@@ -1,0 +1,36 @@
+{
+ "generated_by": "scripts/pipeline/normalize_recipes.py",
+ "root": "D:/ALSRecon/inputs/extracted",
+ "rule": "Raw data samples extracted from pinned RECONSTRUCT evidence that a builder imports as a file (declared input data, not an engine asset); the asset that uses it is rebuilt by the pipeline.",
+ "inputs": [
+  {
+   "file": "landscape/L_Als_Playground/Landscape_1.Layer.r16",
+   "sha256": "7a89b270c6d04f5e59f8551f46ad8ed390baa23163c9018f51c84552e63e654d",
+   "sha1": "79b31e28d07fe76befd962625cb2efc7dda6996a",
+   "origin": "/ALS/ALSExtras/Levels/L_Als_Playground Landscape_1 edit layer Layer (height data)",
+   "extraction": "read in the Reference editor (UE 5.8.3) with FLandscapeEditDataInterface::GetHeightDataFast for edit layer Layer (FC39324144760607407575A764B91788) over the landscape extent [0, 0, 126, 126] (ALSBridgeLevels.cpp ExportLandscape), from the pinned level",
+   "dimensions": {
+    "samples_x": 127,
+    "samples_y": 127,
+    "quads": [
+     126,
+     126
+    ]
+   },
+   "precision": "uint16, little-endian, row-major with X varying fastest (stride = samples_x); raw landscape height units, no other channel",
+   "interpretation": {
+    "local_z": "(h - 32768) / 128 (LANDSCAPE_ZSCALE = 1/128, MidValue 32768; LandscapeDataAccess.h)",
+    "local_xy": "sample (x, y) is landscape vertex (extent min + x, extent min + y), one unit per quad",
+    "actor_location": "(X=-1000.000000,Y=1000.000000,Z=50.000000)",
+    "actor_scale": "(X=16.000000,Y=16.000000,Z=16.000000)",
+    "world": "world = actor location + actor scale * (x, y, local_z) (no rotation)"
+   },
+   "value_range": [
+    32059,
+    33632
+   ],
+   "used_by": "/ALS/ALSExtras/Levels/L_Als_Playground Landscape_1: ALandscape::Import into edit layer Layer (ALSBridgeLevels.cpp BuildLandscape)",
+   "status": "DECLARED - user decision 2026-10-02: raw landscape height samples may be declared as input data; weightmaps and other landscape data are not part of this input (audited separately)"
+  }
+ ]
+}

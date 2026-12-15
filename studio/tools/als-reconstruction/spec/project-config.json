@@ -1,0 +1,17 @@
+{
+ "format": "alsr/1",
+ "asset": {"path": "project-config", "class": "project_config"},
+ "mode": "config",
+ "source": {"package": "project-config", "stage": "S17", "subsystem": "config",
+            "evidence": "manifest/scope-manifest.json item 'project-config' (notes). The pinned repository is a plugin and ships no project config; its own Config/*.ini (CoreRedirects, push model, packed movement RPCs, URO, Iris struct, Enhanced Input default classes, ShowDebug bindings) is retained source installed with the plugin (S0)."},
+ "rationale": "A target must start on the reconstructed example content: editor startup map and game default map = reconstructed L_Als_Playground (whose WorldSettings already selects B_Als_GameMode); global default game mode = reconstructed B_Als_GameMode so any other map (and the packaged smoke test) runs ALS.",
+ "settings": [
+  {"class": "/Script/EngineSettings.GameMapsSettings",
+   "props": {
+    "EditorStartupMap": "/Game/ALSR/ALSExtras/Levels/L_Als_Playground.L_Als_Playground",
+    "GameDefaultMap": "/Game/ALSR/ALSExtras/Levels/L_Als_Playground.L_Als_Playground",
+    "GlobalDefaultGameMode": "/Game/ALSR/ALSExtras/Core/B_Als_GameMode.B_Als_GameMode_C"
+   }}
+ ],
+ "depends_on": ["/ALS/ALSExtras/Levels/L_Als_Playground", "/ALS/ALSExtras/Core/B_Als_GameMode"]
+}

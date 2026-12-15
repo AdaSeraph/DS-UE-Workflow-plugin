@@ -1,0 +1,130 @@
+{
+ "props": {
+  "Interpolation": "Step",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses.A_Als_Torch_Poses:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "HipsDirectionLock",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((Value=-0.000000),(Time=0.033333,Value=-0.000000,LeaveTangent=30.000004),(Time=0.066667,Value=1.000000),(Time=0.100000,Value=1.000000,LeaveTangent=-30.000004),(Time=0.133333,Value=-0.000000,LeaveTangent=30.000004),(Time=0.166667,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.676317,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"HipsDirectionLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=B339999A;.FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[1].Value=B339999A;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[2].Value=3F800001;.FloatCurve.Keys[3].Value=3F800001;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[4].Value=B339999A;.FloatCurve.Keys[5].Time=3E2AAAAB;.FloatCurve.Keys[5].Value=3F800001;.Color.R=3F44C4C6;.Color.G=3F2D231B;.Color.B=3E361B7E"
+   },
+   {
+    "name": "LayerArmLeft",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.283996,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeft\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3E9167FA;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeftAdditive",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((Value=0.500000,LeaveTangent=-9.000000),(Time=0.033333,Value=0.200000,LeaveTangent=9.000000),(Time=0.066667,Value=0.500000,LeaveTangent=-10.500000),(Time=0.100000,Value=0.150000,LeaveTangent=10.500000),(Time=0.133333,Value=0.500000,LeaveTangent=-9.000000),(Time=0.166667,Value=0.200000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.445540,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeftAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[1].Value=3E4CCCCC;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[5].Time=3E2AAAAB;.FloatCurve.Keys[5].Value=3E4CCCCC;.Color.R=3EE41DD8;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeftLocalSpace",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000),(Time=0.033333,Value=1.000000,LeaveTangent=-30.000004),(Time=0.066667,Value=-0.000000),(Time=0.100000,Value=-0.000000,LeaveTangent=30.000004),(Time=0.133333,Value=1.000000,LeaveTangent=-30.000004),(Time=0.166667,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.214764,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeftLocalSpace\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[1].Value=3F800001;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[2].Value=B339999A;.FloatCurve.Keys[3].Value=B339999A;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[4].Value=3F800001;.FloatCurve.Keys[5].Time=3E2AAAAB;.FloatCurve.Keys[5].Value=B339999A;.Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3E5BEAF7"
+   },
+   {
+    "name": "LayerArmRight",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.431694,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmRight\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3EDD06F1;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmRightAdditive",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000),(Time=0.033333,Value=1.000000),(Time=0.066667,Value=1.000000,LeaveTangent=-15.000004),(Time=0.100000,Value=0.500000,LeaveTangent=15.000004),(Time=0.133333,Value=1.000000,LeaveTangent=-15.000004),(Time=0.166667,Value=0.500000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.602468,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmRightAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[1].Value=3F800001;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[2].Value=3F800001;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[4].Value=3F800001;.FloatCurve.Keys[5].Time=3E2AAAAB;.Color.R=3E361B7E;.Color.G=3F1A3B5B;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmRightLocalSpace",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.524004,A=1.000000),Comment=\"\",CurveName=\"LayerArmRightLocalSpace\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F44C4C6;.Color.G=3E361B7E"
+   },
+   {
+    "name": "LayerHandLeft",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.565544,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"LayerHandLeft\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F44C4C6;.Color.G=3F10C77F;.Color.B=3E361B7E"
+   },
+   {
+    "name": "LayerHead",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.237841,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerHead\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E738CA4;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerHeadAdditive",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000),(Time=0.033333,Value=1.000000,LeaveTangent=-7.500004),(Time=0.066667,Value=0.750000),(Time=0.100000,Value=0.750000,LeaveTangent=7.500004),(Time=0.133333,Value=1.000000,LeaveTangent=-7.500004),(Time=0.166667,Value=0.750000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.717856,A=1.000000),Comment=\"\",CurveName=\"LayerHeadAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[1].Value=3F800001;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[4].Value=3F800001;.FloatCurve.Keys[5].Time=3E2AAAAB;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3F37C570"
+   },
+   {
+    "name": "LayerLegs",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.223995,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerLegs\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E655ED5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerPelvis",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.436309,A=1.000000),Comment=\"\",CurveName=\"LayerPelvis\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3EDF63EE"
+   },
+   {
+    "name": "LayerSpine",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.514773,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"LayerSpine\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F03C82C;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "LayerSpineAdditive",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000),(Time=0.033333,Value=1.000000,LeaveTangent=-7.500004),(Time=0.066667,Value=0.750000),(Time=0.100000,Value=0.750000,LeaveTangent=7.500004),(Time=0.133333,Value=1.000000,LeaveTangent=-7.500004),(Time=0.166667,Value=0.750000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.316305,A=1.000000),Comment=\"\",CurveName=\"LayerSpineAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[1].Value=3F800001;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[4].Value=3F800001;.FloatCurve.Keys[5].Time=3E2AAAAB;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EA1F2B9"
+   },
+   {
+    "name": "PoseAiming",
+    "keys": 6,
+    "curve_text": "(FloatCurve=(Keys=((),(Time=0.033333,LeaveTangent=30.000000),(Time=0.066667,Value=1.000000),(Time=0.100000,Value=1.000000,LeaveTangent=-30.000000),(Time=0.133333,LeaveTangent=30.000000),(Time=0.166667,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.487080,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"PoseAiming\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[5].Time=3E2AAAAB;.Color.R=3EF9628A;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 7,
+   "play_length": 0.2,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses.A_Als_Torch_Poses",
+  "package": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "overlay"
+ }
+}

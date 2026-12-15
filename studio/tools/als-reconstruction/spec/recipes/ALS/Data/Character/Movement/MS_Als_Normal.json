@@ -1,0 +1,25 @@
+{
+ "props": {
+  "RotationModes": "(((TagName=\"Als.RotationMode.VelocityDirection\"), (Stances=(((TagName=\"Als.Stance.Standing\"), (AccelerationAndDecelerationAndGroundFrictionCurve=\"/Script/Engine.CurveVector'/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal.CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal'\",RotationInterpolationSpeedCurve=\"/Script/Engine.CurveFloat'/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Responsive.CF_Als_RotationInterpolationSpeed_Responsive'\")),((TagName=\"Als.Stance.Crouching\"), (WalkForwardSpeed=150.000000,WalkBackwardSpeed=150.000000,RunForwardSpeed=200.000000,RunBackwardSpeed=200.000000,SprintSpeed=300.000000,AccelerationAndDecelerationAndGroundFrictionCurve=\"/Script/Engine.CurveVector'/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive.CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive'\",RotationInterpolationSpeedCurve=\"/Script/Engine.CurveFloat'/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.CF_Als_RotationInterpolationSpeed_Normal'\"))))),((TagName=\"Als.RotationMode.ViewDirection\"), (Stances=(((TagName=\"Als.Stance.Standing\"), (AccelerationAndDecelerationAndGroundFrictionCurve=\"/Script/Engine.CurveVector'/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal.CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal'\",RotationInterpolationSpeedCurve=\"/Script/Engine.CurveFloat'/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.CF_Als_RotationInterpolationSpeed_Normal'\")),((TagName=\"Als.Stance.Crouching\"), (WalkForwardSpeed=150.000000,WalkBackwardSpeed=150.000000,RunForwardSpeed=200.000000,RunBackwardSpeed=200.000000,SprintSpeed=300.000000,AccelerationAndDecelerationAndGroundFrictionCurve=\"/Script/Engine.CurveVector'/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive.CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive'\",RotationInterpolationSpeedCurve=\"/Script/Engine.CurveFloat'/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.CF_Als_RotationInterpolationSpeed_Normal'\"))))),((TagName=\"Als.RotationMode.Aiming\"), (Stances=(((TagName=\"Als.Stance.Standing\"), (WalkForwardSpeed=165.000000,WalkBackwardSpeed=165.000000,AccelerationAndDecelerationAndGroundFrictionCurve=\"/Script/Engine.CurveVector'/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal.CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal'\",RotationInterpolationSpeedCurve=\"/Script/Engine.CurveFloat'/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.CF_Als_RotationInterpolationSpeed_Normal'\")),((TagName=\"Als.Stance.Crouching\"), (WalkForwardSpeed=150.000000,WalkBackwardSpeed=150.000000,RunForwardSpeed=200.000000,RunBackwardSpeed=200.000000,SprintSpeed=300.000000,AccelerationAndDecelerationAndGroundFrictionCurve=\"/Script/Engine.CurveVector'/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive.CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive'\",RotationInterpolationSpeedCurve=\"/Script/Engine.CurveFloat'/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.CF_Als_RotationInterpolationSpeed_Normal'\"))))))"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/Movement/MS_Als_Normal.MS_Als_Normal",
+  "package": "/Game/ALSR/ALS/Data/Character/Movement/MS_Als_Normal",
+  "class": "/Script/ALS.AlsMovementSettings"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/Movement/MS_Als_Normal",
+  "disposition": "RECONSTRUCT",
+  "category": "data_asset",
+  "stage": "S11",
+  "subsystem": "locomotion"
+ }
+}

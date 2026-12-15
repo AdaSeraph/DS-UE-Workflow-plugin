@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.375000,Value=0.250000,ArriveTangent=1.994433,LeaveTangent=1.994435),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.625000,Value=0.750000,ArriveTangent=2.019414,LeaveTangent=2.019416),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=1.000000,Value=1.000000)))",
+  "FloatCurve@exact": ".Keys[1].ArriveTangent=3FFF4994;.Keys[1].LeaveTangent=3FFF49A2;.Keys[2].ArriveTangent=40013E13"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Environment/CF_Als_MovingObject.CF_Als_MovingObject",
+  "package": "/Game/ALSR/ALSExtras/Environment/CF_Als_MovingObject",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Environment/CF_Als_MovingObject",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "extras"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "props": {
+  "bEnableRootMotion": "True",
+  "bForceRootLock": "True",
+  "Notifies@exact": "[1].EndLink.LinkValue=3DCCCCCE;[1].LinkValue=3DCCCCCE;[2].EndLink.LinkValue=3EEEEEF0;[2].LinkValue=3EEEEEF0;[3].EndLink.LinkValue=3F6EEEEF;[3].LinkValue=3F6EEEEF;[4].EndLink.LinkValue=3F6EEEF0;[4].LinkValue=3F6EEEF0;[6].EndLink.LinkValue=3F9DDDDE;[6].LinkValue=3F9DDDDE",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)),(TrackName=\"2\",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000)),(TrackName=\"3\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)),(TrackName=\"4\",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000)))",
+  "Notifies": "((TriggerTimeOffset=0.000100,NotifyName=\"AlsRootMotionScale\",NotifyStateClass=\"/Script/ALS.AlsAnimNotifyState_SetRootMotionScale'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotifyState_RootMotionScale_0'\",Duration=1.500000,EndLink=(SegmentIndex=0,SegmentLength=1.500000,LinkValue=1.500000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),Guid=DECC527D454B146702C76397AA1BFB95,TrackIndex=1,SegmentIndex=0,SegmentLength=1.500000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),(NotifyName=\"AlsCameraShake\",Notify=\"/Script/ALSCamera.AlsAnimNotify_CameraShake'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotify_CameraShake_0'\",EndLink=(LinkValue=0.100000),bTriggerOnDedicatedServer=False,Guid=B9E2BD8540978AB9277E1A94A3EE4E3C,TrackIndex=3,SegmentIndex=0,SegmentLength=1.500000,LinkValue=0.100000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),(NotifyName=\"AlsCameraShake\",Notify=\"/Script/ALSCamera.AlsAnimNotify_CameraShake'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotify_CameraShake_1'\",EndLink=(LinkValue=0.466667),bTriggerOnDedicatedServer=False,Guid=B1554E674E0661B3040B67A3C1B84C3D,TrackIndex=3,SegmentIndex=0,SegmentLength=1.500000,LinkValue=0.466667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),(NotifyName=\"AlsSetGroundedEntryMode\",Notify=\"/Script/ALS.AlsAnimNotify_SetGroundedEntryMode'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotify_SetGroundedEntryMode_0'\",EndLink=(LinkValue=0.933333),Guid=DC67D23A40C84F640545E484C7B4E6E6,SegmentIndex=0,SegmentLength=1.500000,LinkValue=0.933333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"AlsFootstepEffects\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotify_FootstepEffects_0'\",EndLink=(LinkValue=0.933333),bTriggerOnDedicatedServer=False,Guid=F713B8B24D1BE63630F782A61680D57A,TrackIndex=2,SegmentIndex=0,SegmentLength=1.500000,LinkValue=0.933333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"AlsFootstepEffects\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotify_FootstepEffects_2'\",EndLink=(LinkValue=1.000000),bTriggerOnDedicatedServer=False,Guid=5596AEA5420C2CC2094081948C645E52,TrackIndex=2,SegmentIndex=0,SegmentLength=1.500000,LinkValue=1.000000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"AlsFootstepEffects\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll:AlsAnimNotify_FootstepEffects_1'\",EndLink=(LinkValue=1.233333),bTriggerOnDedicatedServer=False,Guid=FB904DC549EE44080CA0D28DA321B5F8,TrackIndex=2,SegmentIndex=0,SegmentLength=1.500000,LinkValue=1.233333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "CameraShakeClass": "/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint.B_Als_CameraShake_Sprint_C'"
+   },
+   "name": "AlsAnimNotify_CameraShake_0",
+   "class": "/Script/ALSCamera.AlsAnimNotify_CameraShake"
+  },
+  {
+   "props": {
+    "CameraShakeClass": "/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint.B_Als_CameraShake_Sprint_C'",
+    "CameraShakeScale": "2.000000"
+   },
+   "name": "AlsAnimNotify_CameraShake_1",
+   "class": "/Script/ALSCamera.AlsAnimNotify_CameraShake"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "bSkipEffectsWhenInAir": "True",
+    "SoundVolumeMultiplier": "0.600000",
+    "bSpawnDecal": "False",
+    "bSpawnParticleSystem": "False"
+   },
+   "name": "AlsAnimNotify_FootstepEffects_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "bSkipEffectsWhenInAir": "True",
+    "bSpawnSound": "False"
+   },
+   "name": "AlsAnimNotify_FootstepEffects_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "bSkipEffectsWhenInAir": "True",
+    "bSpawnSound": "False"
+   },
+   "name": "AlsAnimNotify_FootstepEffects_2",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "GroundedEntryMode": "(TagName=\"Als.GroundedEntryMode.FromRoll\")"
+   },
+   "name": "AlsAnimNotify_SetGroundedEntryMode_0",
+   "class": "/Script/ALS.AlsAnimNotify_SetGroundedEntryMode"
+  },
+  {
+   "props": {
+    "TranslationScale": "1.300000"
+   },
+   "name": "AlsAnimNotifyState_RootMotionScale_0",
+   "class": "/Script/ALS.AlsAnimNotifyState_SetRootMotionScale"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "PoseStanding",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.699395,A=1.000000),Comment=\"\",CurveName=\"PoseStanding\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3F330B87"
+   },
+   {
+    "name": "PoseGrounded",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=0.633333,Value=0.000000),(InterpMode=RCIM_Cubic,Time=0.933333,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.371692,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"PoseGrounded\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3F222222;.FloatCurve.Keys[0].Value=3267EB2C;.FloatCurve.Keys[1].Time=3F6EEEEF;.FloatCurve.Keys[1].Value=3F7FFFFF;.Color.R=3F44C4C6;.Color.G=3EBE4E5E;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 46,
+   "play_length": 1.5,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Actions/Roll/A_Als_Roll.A_Als_Roll",
+  "package": "/ALS/ALS/Animations/Actions/Roll/A_Als_Roll",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Actions/Roll/A_Als_Roll",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "rolling"
+ }
+}

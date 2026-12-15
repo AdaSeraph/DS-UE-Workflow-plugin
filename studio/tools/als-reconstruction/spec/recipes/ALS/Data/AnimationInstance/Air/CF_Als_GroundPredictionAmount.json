@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Value=1.000000,ArriveTangent=-2.066087,LeaveTangent=-2.066088),(Time=1.000000)))",
+  "FloatCurve@exact": ".Keys[0].LeaveTangent=C0043ACB"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/AnimationInstance/Air/CF_Als_GroundPredictionAmount.CF_Als_GroundPredictionAmount",
+  "package": "/Game/ALSR/ALS/Data/AnimationInstance/Air/CF_Als_GroundPredictionAmount",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/AnimationInstance/Air/CF_Als_GroundPredictionAmount",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

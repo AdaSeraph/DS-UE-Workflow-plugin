@@ -1,0 +1,25 @@
+# Studio supplement to benui's dictionary (yaml/). Not upstream data.
+#
+# Names in the UE 5.8 specifier list at
+# .claude/skills/ue-cpp-foundations/references/quodsoler-5.8/property-specifiers.md
+# (quodsoler 2.0, which states it was read from the UC::/UP::/UF::/US::/UI::/UM::
+# enums in ObjectMacros.h) that benui's YAML lacks. Computed 2026-11-02 by diffing
+# the two; UNVERIFIED here like the rest. check_specifiers.py loads this after yaml/.
+#
+# bare_ok: meta keys that UHT also accepts written bare (UHT's default specifier
+# table turns them into metadata). Observed compiling bare in tumourlove/monolith
+# 0.24 on UE 5.7 / 5.8 (MonolithSettings.h).
+supplement:
+  UCLASS:
+    main: [CustomFieldNotify, EarlyAccessPreview, EditorConfig, SparseClassDataType]
+  UFUNCTION:
+    main: [BlueprintGetter, BlueprintSetter, Category, FieldNotify]
+    meta: [BlueprintThreadSafe]
+  UINTERFACE:
+    main: [Blueprintable, ConversionRoot, NotBlueprintable]
+  UPROPERTY:
+    main: [FieldNotify]
+    meta: [DisallowedAssetDataTags, LinearDeltaSensitivity, MaxLength, NoEditInline, ShortTooltip]
+  USTRUCT:
+    main: [BlueprintInternalUseOnly, BlueprintInternalUseOnlyHierarchical]
+bare_ok: [DisplayName]

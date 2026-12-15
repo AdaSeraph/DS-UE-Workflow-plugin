@@ -1,0 +1,74 @@
+{
+ "props": {
+  "RefPoseType": "ABPT_AnimFrame",
+  "Notifies@exact": "[0].EndLink.LinkValue=3DCCCCCC;[0].SegmentLength=3F955555;[0].LinkValue=3DCCCCCC;[1].EndLink.LinkValue=3DCCCCCC;[1].SegmentLength=3F955555;[1].LinkValue=3DCCCCCC",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Air/Land/A_Als_Land_Light.A_Als_Land_Light:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)),(TrackName=\"2\",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000)))",
+  "Notifies": "((NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Air/Land/A_Als_Land_Light.A_Als_Land_Light:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.100000),bTriggerOnDedicatedServer=False,Guid=4E59B9A8473E2D3189099EB7AD92FFE7,SegmentIndex=0,SegmentLength=1.166667,LinkValue=0.100000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Air/Land/A_Als_Land_Light.A_Als_Land_Light'\"),(NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Air/Land/A_Als_Land_Light.A_Als_Land_Light:AlsAnimNotify_FootstepEffects_0'\",EndLink=(LinkValue=0.100000),bTriggerOnDedicatedServer=False,Guid=0CEFD71D425D589E07442F9519006844,TrackIndex=1,SegmentIndex=0,SegmentLength=1.166667,LinkValue=0.100000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Air/Land/A_Als_Land_Light.A_Als_Land_Light'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "bSpawnSound": "False",
+    "SoundType": "Land",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "AlsAnimNotify_FootstepEffects_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundType": "Land",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "FootstepSoundBlock",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Value=1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.500000,Value=-0.000000,ArriveTangent=-4.793421,LeaveTangent=-4.793419)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.293228,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootstepSoundBlock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Value=B3666666;.Color.R=3E9621EB;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "SprintBlock",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_Break,Time=0.200000,Value=1.000000),(Time=0.700000,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.302458,A=1.000000),Comment=\"\",CurveName=\"SprintBlock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[2].Value=B3666666;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3E9ADBD3"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 36,
+   "play_length": 1.1666666666666667,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light.A_Als_Land_Light",
+  "package": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

@@ -1,0 +1,363 @@
+{
+  "inputs": {
+    "parent": "/GASPALS/OverlaySystem/Overlays/Poses/ABP_OverlayPose_Base",
+    "skeleton": "/GASPALS/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+    "source_anim": "/GASPALS/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Lean_Pose_Base",
+    "base_anim": "/GASPALS/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Lean_Pose_Base"
+  },
+  "assertions": {
+    "hybrid_overlay_toolset_registered": {
+      "passed": true,
+      "detail": null
+    },
+    "write_guard_rejects_non_animbuild_root": {
+      "passed": true,
+      "detail": {
+        "ok": false,
+        "engine": "5.8.4",
+        "engine_version": "5.8.4",
+        "tool": "AnimLocoHybridOverlayTools.create_child_anim_blueprint_and_override_assets",
+        "detail": "summary",
+        "data": {
+          "error": "refusing to write outside /Game/_AnimBuild/: /Engine/Transient/W05_Illegal",
+          "child": "/Engine/Transient/W05_Illegal"
+        },
+        "asset": "/Engine/Transient/W05_Illegal"
+      }
+    },
+    "dry_run_rolls_back_without_asset": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "engine": "5.8.4",
+        "engine_version": "5.8.4",
+        "tool": "AnimLocoHybridOverlayTools.create_child_anim_blueprint_and_override_assets",
+        "detail": "summary",
+        "data": {
+          "child": "/Game/_AnimBuild/W05_PureNativeGASPALS/DryRun/ABP_W05_DryRun",
+          "parent": "/GASPALS/OverlaySystem/Overlays/Poses/ABP_OverlayPose_Base",
+          "overrides": {},
+          "bridge": {
+            "ok": true,
+            "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/DryRun/ABP_W05_DryRun.ABP_W05_DryRun",
+            "parent": "/GASPALS/OverlaySystem/Overlays/Poses/ABP_OverlayPose_Base.ABP_OverlayPose_Base",
+            "override_count": 0
+          }
+        },
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/DryRun/ABP_W05_DryRun",
+        "guard": {
+          "ok": true,
+          "committed": false,
+          "dry_run": true,
+          "rolled_back": true,
+          "allowed_roots": [
+            "/Game/_AnimBuild/"
+          ],
+          "dirtied_packages": [
+            "/Game/_AnimBuild/W05_PureNativeGASPALS/DryRun/ABP_W05_DryRun"
+          ],
+          "violations": []
+        }
+      }
+    },
+    "child_anim_blueprint_created": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "engine": "5.8.4",
+        "engine_version": "5.8.4",
+        "tool": "AnimLocoHybridOverlayTools.create_child_anim_blueprint_and_override_assets",
+        "detail": "summary",
+        "data": {
+          "child": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild",
+          "parent": "/GASPALS/OverlaySystem/Overlays/Poses/ABP_OverlayPose_Base",
+          "overrides": {},
+          "bridge": {
+            "ok": true,
+            "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild.ABP_W05_OverlayChild",
+            "parent": "/GASPALS/OverlaySystem/Overlays/Poses/ABP_OverlayPose_Base.ABP_OverlayPose_Base",
+            "override_count": 0
+          }
+        },
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild",
+        "guard": {
+          "ok": true,
+          "committed": true,
+          "dry_run": false,
+          "rolled_back": false,
+          "allowed_roots": [
+            "/Game/_AnimBuild/"
+          ],
+          "dirtied_packages": [
+            "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild"
+          ],
+          "violations": []
+        }
+      }
+    },
+    "asset_overrides_roundtrip_readable": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "engine": "5.8.4",
+        "engine_version": "5.8.4",
+        "tool": "AnimLocoHybridOverlayTools.dump_anim_blueprint_asset_overrides",
+        "detail": "summary",
+        "data": {
+          "ok": true,
+          "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild.ABP_W05_OverlayChild",
+          "overrides": [],
+          "count": 0
+        },
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild"
+      }
+    },
+    "curve_bake_forces_leg_and_pelvis_isolation": {
+      "passed": true,
+      "detail": {
+        "bake": {
+          "ok": true,
+          "engine": "5.8.4",
+          "engine_version": "5.8.4",
+          "tool": "AnimLocoHybridOverlayTools.bake_inferred_layering_curves_to_copy",
+          "detail": "summary",
+          "data": {
+            "source": "/GASPALS/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Lean_Pose_Base",
+            "copy": "/Game/_AnimBuild/W05_PureNativeGASPALS/Baked/W05_NoCurve",
+            "curves": {
+              "Layering_Legs": 0.0,
+              "Layering_Legs_Add": 1.0,
+              "Layering_Legs_LS": 0.0,
+              "Layering_Pelvis": 0.0,
+              "Layering_Pelvis_Add": 1.0,
+              "Layering_Pelvis_LS": 0.0,
+              "Layering_Spine": 1.0,
+              "Layering_Spine_Add": 1.0,
+              "Layering_Spine_LS": 0.0,
+              "Layering_Head": 1.0,
+              "Layering_Head_Add": 1.0,
+              "Layering_Head_LS": 0.0,
+              "Layering_Arm_L": 1.0,
+              "Layering_Arm_L_Add": 0.0,
+              "Layering_Arm_L_LS": 1.0,
+              "Layering_Arm_R": 1.0,
+              "Layering_Arm_R_Add": 0.0,
+              "Layering_Arm_R_LS": 1.0,
+              "Layering_Hand_L": 0.0,
+              "Layering_Hand_R": 0.0,
+              "Enable_HandIK_L": 0.0,
+              "Enable_HandIK_R": 0.0,
+              "Enable_SpineRotation": 1.0
+            },
+            "curve_count": 23,
+            "inferred": {
+              "parts": {
+                "Legs": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "Pelvis": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "Spine": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "Head": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "Arm_L": [
+                  1.0,
+                  0.0,
+                  1.0
+                ],
+                "Arm_R": [
+                  1.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "hands": {
+                "L": 0.0,
+                "R": 0.0
+              },
+              "hand_ik": {
+                "L": 0.0,
+                "R": 0.0
+              },
+              "why": [
+                "Arm_L: hand -29 cm up, -1 cm forward of the chest -> held, local space (follows the torso)",
+                "Arm_R: hand -29 cm up, -1 cm forward of the chest -> held, local space (follows the torso)",
+                "hands 60 cm apart -> no shared hold"
+              ]
+            },
+            "leg_isolation": {
+              "Layering_Legs": 0.0,
+              "Layering_Pelvis": 0.0
+            }
+          },
+          "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/Baked/W05_NoCurve",
+          "guard": {
+            "ok": true,
+            "committed": true,
+            "dry_run": false,
+            "rolled_back": false,
+            "allowed_roots": [
+              "/Game/_AnimBuild/"
+            ],
+            "dirtied_packages": [
+              "/Game/_AnimBuild/W05_PureNativeGASPALS/Baked/W05_NoCurve"
+            ],
+            "violations": []
+          }
+        },
+        "leg_check": {
+          "ok": true,
+          "engine": "5.8.4",
+          "engine_version": "5.8.4",
+          "tool": "AnimLocoLayeringTools.check_leg_isolation",
+          "detail": "summary",
+          "data": {
+            "verdict": "DONE",
+            "checked_count": 1,
+            "results": [
+              {
+                "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/Baked/W05_NoCurve",
+                "status": "PASS",
+                "measured_leg_curves": {
+                  "Layering_Legs": 0.0,
+                  "Layering_Pelvis": 0.0
+                },
+                "issues": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    "native_layering_graph_has_no_custom_layering_node": {
+      "passed": true,
+      "detail": {
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_LayerBlending",
+        "node_classes": [
+          "AnimGraphNode_Root",
+          "AnimGraphNode_IdentityPose",
+          "AnimGraphNode_LayeredBoneBlend",
+          "AnimGraphNode_TwoWayBlend",
+          "AnimGraphNode_LinkedInputPose",
+          "AnimGraphNode_SaveCachedPose",
+          "AnimGraphNode_UseCachedPose",
+          "AnimGraphNode_MakeDynamicAdditive",
+          "AnimGraphNode_ApplyAdditive",
+          "AnimGraphNode_TwoBoneIK",
+          "AnimGraphNode_ModifyBone",
+          "K2Node_Event",
+          "K2Node_CallFunction"
+        ],
+        "custom_nodes": []
+      }
+    },
+    "overlay_pose_abp_contains_native_nodes": {
+      "passed": true,
+      "detail": {
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayPose",
+        "node_classes": [
+          "AnimGraphNode_Root",
+          "AnimGraphNode_IdentityPose",
+          "AnimGraphNode_ApplyMeshSpaceAdditive",
+          "AnimGraphNode_StateMachine",
+          "AnimStateEntryNode",
+          "AnimStateNode",
+          "AnimStateNode",
+          "AnimStateNode",
+          "AnimStateTransitionNode",
+          "AnimStateTransitionNode",
+          "AnimGraphNode_StateResult",
+          "AnimGraphNode_ApplyMeshSpaceAdditive",
+          "AnimGraphNode_StateResult",
+          "AnimGraphNode_ApplyMeshSpaceAdditive",
+          "AnimGraphNode_StateResult",
+          "AnimGraphNode_ApplyMeshSpaceAdditive",
+          "AnimGraphNode_TransitionResult",
+          "AnimGraphNode_TransitionResult",
+          "K2Node_Event",
+          "K2Node_CallFunction"
+        ]
+      }
+    },
+    "w05_assets_compile_cleanly": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "engine": "5.8.4",
+        "engine_version": "5.8.4",
+        "tool": "AnimLocoVerifyTools.compile_and_report",
+        "detail": "summary",
+        "data": {
+          "verdict": "DONE",
+          "reports": [
+            {
+              "ok": true,
+              "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild.ABP_W05_OverlayChild",
+              "num_errors": 0,
+              "num_warnings": 0,
+              "messages": [
+                {
+                  "severity": "Info",
+                  "message": "Parent: BlueprintUpdateAnimation (K2Node_CallParentFunction_0) had an invalid function signature - it has now been fixed."
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_LayerBlending.ABP_W05_LayerBlending",
+              "num_errors": 0,
+              "num_warnings": 0,
+              "messages": [
+                {
+                  "severity": "Info",
+                  "message": "Result  was visible but ignored"
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayPose.ABP_W05_OverlayPose",
+              "num_errors": 0,
+              "num_warnings": 0,
+              "messages": [
+                {
+                  "severity": "Info",
+                  "message": "Result  was visible but ignored"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "zero_dirty_packages_outside_animbuild": {
+      "passed": true,
+      "detail": []
+    },
+    "negative_box_mismatch_returns_fail": {
+      "passed": true,
+      "detail": {
+        "ok": false,
+        "observations": [
+          "FAIL: layering Box: no samples in 0.0-1.0 s"
+        ],
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "all_passed": true,
+  "passed_count": 11,
+  "total_count": 11
+}

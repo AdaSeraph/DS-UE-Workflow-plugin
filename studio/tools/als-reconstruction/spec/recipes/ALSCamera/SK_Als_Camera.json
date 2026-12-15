@@ -1,0 +1,28 @@
+{
+ "props": {
+  "BoneTree": "((),())"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "CurveMetaData": "((\"RotationLag\", ()),(\"LocationLagY\", ()),(\"LocationLagZ\", ()),(\"CameraOffsetX\", ()),(\"PivotOffsetX\", ()),(\"PivotOffsetY\", ()),(\"PivotOffsetZ\", ()),(\"CameraOffsetY\", ()),(\"CameraOffsetZ\", ()),(\"LocationLagX\", ()),(\"FirstPersonOverride\", ()),(\"TraceOverride\", ()),(\"FovOffset\", ()))"
+   },
+   "name": "AnimCurveMetaData_0",
+   "class": "/Script/Engine.AnimCurveMetaData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/ALS/ALSCamera/SK_Als_Camera.SK_Als_Camera",
+  "package": "/ALS/ALSCamera/SK_Als_Camera",
+  "class": "/Script/Engine.Skeleton"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALSCamera/SK_Als_Camera",
+  "disposition": "ALLOWED_INPUT",
+  "category": "skeleton",
+  "stage": "S1",
+  "subsystem": "camera"
+ }
+}

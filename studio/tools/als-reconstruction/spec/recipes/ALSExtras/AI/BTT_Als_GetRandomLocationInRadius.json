@@ -1,0 +1,598 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.BTT_Als_GetRandomLocationInRadius",
+  "package": "/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Script/AIModule.BTTask_BlueprintBase",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [
+  {
+   "name": "Radius",
+   "type": "real:double",
+   "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+   "category": "Settings",
+   "friendly_name": "Radius",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "1000.000000"
+  },
+  {
+   "name": "LocationKey",
+   "type": "struct<BlackboardKeySelector>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/AIModule.BlackboardKeySelector'\")",
+   "category": "Settings",
+   "friendly_name": "Location Key",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(SelectedKeyName=\"\",bNoneIsAllowedValue=False)"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "ReceiveExecuteAI",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/AIModule.BTTask_BlueprintBase'\",MemberName=\"ReceiveExecuteAI\")"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "ReceiveExecuteAI",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_2.execute"
+       ]
+      },
+      {
+       "name": "OwnerController",
+       "dir": "out",
+       "type": "object<AIController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.AIController'\")"
+      },
+      {
+       "name": "ControlledPawn",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"LocationKey\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get LocationKey",
+     "layout": {
+      "x": 640,
+      "y": -112
+     },
+     "pins": [
+      {
+       "name": "LocationKey",
+       "dir": "out",
+       "type": "struct<BlackboardKeySelector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/AIModule.BlackboardKeySelector'\")",
+       "links": [
+        "K2Node_CallFunction_4.Key"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<BTT_Als_GetRandomLocationInRadius_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.BTT_Als_GetRandomLocationInRadius_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"FinishExecute\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_6",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Finish Execute\nTarget is BTTask Blueprint Base",
+     "layout": {
+      "x": 1120,
+      "y": -96
+     },
+     "function": "/Script/AIModule.BTTask_BlueprintBase:FinishExecute",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_4.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<BTTask_BlueprintBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.BTTask_BlueprintBase'\")"
+      },
+      {
+       "name": "bSuccess",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"Radius\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Radius",
+     "layout": {
+      "x": 48,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "Radius",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_2.Radius"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<BTT_Als_GetRandomLocationInRadius_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.BTT_Als_GetRandomLocationInRadius_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"FinishExecute\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_5",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Finish Execute\nTarget is BTTask Blueprint Base",
+     "layout": {
+      "x": 816,
+      "y": 80
+     },
+     "function": "/Script/AIModule.BTTask_BlueprintBase:FinishExecute",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_IfThenElse_0.else"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<BTTask_BlueprintBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.BTTask_BlueprintBase'\")"
+      },
+      {
+       "name": "bSuccess",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/AIModule.BTFunctionLibrary'\",MemberName=\"SetBlackboardValueAsVector\")"
+     },
+     "id": "K2Node_CallFunction_4",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Blackboard Value as Vector",
+     "layout": {
+      "x": 816,
+      "y": -80
+     },
+     "function": "/Script/AIModule.BTFunctionLibrary:SetBlackboardValueAsVector",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_IfThenElse_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_6.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<BTFunctionLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.BTFunctionLibrary'\")",
+       "default_object": "/Script/AIModule.Default__BTFunctionLibrary",
+       "hidden": true
+      },
+      {
+       "name": "NodeOwner",
+       "dir": "in",
+       "type": "object<BTNode>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.BTNode'\")",
+       "hidden": true
+      },
+      {
+       "name": "Key",
+       "dir": "in",
+       "type": "struct<BlackboardKeySelector>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/AIModule.BlackboardKeySelector'\",bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_2.LocationKey"
+       ]
+      },
+      {
+       "name": "Value",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_Knot_1.OutputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/NavigationSystem.NavigationSystemV1'\",MemberName=\"K2_GetRandomReachablePointInRadius\")",
+      "NodePurityOverride": "Impure"
+     },
+     "id": "K2Node_CallFunction_2",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Random Reachable Point in Radius",
+     "layout": {
+      "x": 224,
+      "y": 0
+     },
+     "function": "/Script/NavigationSystem.NavigationSystemV1:K2_GetRandomReachablePointInRadius",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_IfThenElse_0.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<NavigationSystemV1>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/NavigationSystem.NavigationSystemV1'\")",
+       "default_object": "/Script/NavigationSystem.Default__NavigationSystemV1",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "hidden": true
+      },
+      {
+       "name": "Origin",
+       "dir": "in",
+       "type": "struct<Vector>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\",bIsReference=True,bIsConst=True)",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "RandomLocation",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_Knot_0.InputPin"
+       ]
+      },
+      {
+       "name": "Radius",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableGet_0.Radius"
+       ]
+      },
+      {
+       "name": "NavData",
+       "dir": "in",
+       "type": "object<NavigationData>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/NavigationSystem.NavigationData'\")"
+      },
+      {
+       "name": "FilterClass",
+       "dir": "in",
+       "type": "class<NavigationQueryFilter>",
+       "type_text": "(PinCategory=\"class\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/NavigationSystem.NavigationQueryFilter'\",bIsUObjectWrapper=True)"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_IfThenElse_0.Condition"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"K2_GetActorLocation\")"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Actor Location\nTarget is Actor",
+     "layout": {
+      "x": -32,
+      "y": 160
+     },
+     "function": "/Script/Engine.Actor:K2_GetActorLocation",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "links": [
+        "K2Node_VariableGet_1.ControlledPawn"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_2.Origin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_IfThenElse_0",
+     "class": "/Script/BlueprintGraph.K2Node_IfThenElse",
+     "title": "Branch",
+     "layout": {
+      "x": 592,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_2.then"
+       ]
+      },
+      {
+       "name": "Condition",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true",
+       "links": [
+        "K2Node_CallFunction_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_4.execute"
+       ]
+      },
+      {
+       "name": "else",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_5.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"ReceiveExecuteAI\",MemberName=\"ControlledPawn\")"
+     },
+     "id": "K2Node_VariableGet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get ControlledPawn",
+     "layout": {
+      "x": -224,
+      "y": 192
+     },
+     "pins": [
+      {
+       "name": "ControlledPawn",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")",
+       "links": [
+        "K2Node_CallFunction_0.self"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_0",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 592,
+      "y": -48
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_CallFunction_2.RandomLocation"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_Knot_1.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_1",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 720,
+      "y": -48
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_Knot_0.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_CallFunction_4.Value"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "NodeName": "Get Random Location in Radius"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S14",
+  "subsystem": "ai"
+ },
+ "expected_compile_messages": []
+}

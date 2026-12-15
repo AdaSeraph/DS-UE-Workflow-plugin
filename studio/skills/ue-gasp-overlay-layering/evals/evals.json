@@ -1,0 +1,30 @@
+{
+  "skill_name": "ue-gasp-overlay-layering",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I'm on GASP (Unreal's Game Animation Sample) and I need my character to hold a rifle and a pistol while still using motion matching for movement. I really don't want to build a separate motion matching database for each weapon. How should I structure the anim blueprint so the upper body shows the weapon pose but the legs stay driven by motion matching?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Recommends one shared Motion Matching base database instead of one per weapon",
+        "Uses a Linked Anim Layer for the overlay on top of the base graph",
+        "Blends the overlay onto the base with a Layered Blend Per Bone rooted around spine_01 (not the pelvis/root)",
+        "Recommends additive overlay poses so weapons are a lightweight pose layer",
+        "Ties weapon/overlay selection to an Overlay State (enum and/or gameplay tag)"
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "我在用 GASP，想把 ALS 的 overlay 姿态叠加上去（比如受伤、拿火把、抱箱子）。为什么我一加 overlay，角色的腿部动画就乱了？应该在哪根骨骼上做 layered blend？",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Identifies that the layered blend is rooted too low (pelvis/root) causing legs to break",
+        "Recommends rooting the Layered Blend Per Bone at spine_01 (or spine_02) so legs stay owned by motion matching",
+        "Mentions Mesh Space Rotation Blend and/or additive application for a correct upper-body overlay",
+        "Explains legs/base trajectory should remain driven by the Motion Matching database"
+      ],
+      "files": []
+    }
+  ]
+}

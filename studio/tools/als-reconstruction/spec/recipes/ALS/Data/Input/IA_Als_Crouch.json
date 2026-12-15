@@ -1,0 +1,32 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[73F6DEDD49F1743E3B05D686E9013531]\", \"1771E4A3439B1EFE2C1993B2F4E9C646\", \"Crouch\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALS/Data/Input/IA_Als_Crouch.IA_Als_Crouch:InputTriggerPressed_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Crouch.IA_Als_Crouch",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Crouch",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Crouch",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

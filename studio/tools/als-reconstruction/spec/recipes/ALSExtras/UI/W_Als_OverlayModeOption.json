@@ -1,0 +1,785 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption",
+  "package": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption",
+  "class": "/Script/UMGEditor.WidgetBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/UMG.UserWidget",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {
+  "WidgetVariableNameToGuidMap": "((\"Border\", 8DBC869F5C423FC094C080EEACF8CAEE),(\"SizeBox_0\", 0454619A96483BA781C3739327922E1C),(\"TextBlock\", 1085FF7187553B0196B3725A26D88F62))",
+  "WidgetTree": "WidgetTree",
+  "GeneratedVariables": "((VarName=\"TextBlock\",VarGuid=1085FF7187553B0196B3725A26D88F62,VarType=(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\"),FriendlyName=\"TextBlock\",PropertyFlags=562952101494812,MetaDataArray=((DataKey=\"Category\",DataValue=\"W_Als_OverlayModeOption\"))),(VarName=\"Border\",VarGuid=8DBC869F5C423FC094C080EEACF8CAEE,VarType=(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Border'\"),FriendlyName=\"Border\",PropertyFlags=562952101494812,MetaDataArray=((DataKey=\"Category\",DataValue=\"W_Als_OverlayModeOption\"))))"
+ },
+ "variables": [
+  {
+   "name": "TextSelectedColor",
+   "type": "struct<SlateColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+   "category": "Settings",
+   "friendly_name": "Text Selected Color",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified)"
+  },
+  {
+   "name": "TextNotSelectedColor",
+   "type": "struct<SlateColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+   "category": "Settings",
+   "friendly_name": "Text Not Selected Color",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified)"
+  },
+  {
+   "name": "BorderSelectedColor",
+   "type": "struct<LinearColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+   "category": "Settings",
+   "friendly_name": "Border Selected Color",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(R=0.150000,G=0.150000,B=0.150000,A=0.500000)"
+  },
+  {
+   "name": "BorderNotSelectedColor",
+   "type": "struct<LinearColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+   "category": "Settings",
+   "friendly_name": "Border Not Selected Color",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(R=0.015000,G=0.015000,B=0.015000,A=0.500000)"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "SetText",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/UMGEditor.WidgetGraphSchema",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"SetText\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "SetText",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [
+      {
+       "name": "Text",
+       "dir": "out",
+       "type": "text",
+       "type_text": "(PinCategory=\"text\")"
+      }
+     ],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_1.execute"
+       ]
+      },
+      {
+       "name": "Text",
+       "dir": "out",
+       "type": "text",
+       "type_text": "(PinCategory=\"text\")",
+       "links": [
+        "K2Node_CallFunction_1.InText"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"TextBlock\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get TextBlock",
+     "layout": {
+      "x": -16,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "TextBlock",
+       "dir": "out",
+       "type": "object<TextBlock>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\")",
+       "links": [
+        "K2Node_CallFunction_1.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\",MemberName=\"SetText\")"
+     },
+     "id": "K2Node_CallFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "SetText (Text)\nTarget is Text",
+     "layout": {
+      "x": 160,
+      "y": -16
+     },
+     "function": "/Script/UMG.TextBlock:SetText",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<TextBlock>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\")",
+       "links": [
+        "K2Node_VariableGet_2.TextBlock"
+       ]
+      },
+      {
+       "name": "InText",
+       "dir": "in",
+       "type": "text",
+       "type_text": "(PinCategory=\"text\")",
+       "links": [
+        "K2Node_FunctionEntry_0.Text"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SetSelected",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"SetSelected\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "SetSelected",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [
+      {
+       "name": "bSelected",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")"
+      }
+     ],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_7.execute"
+       ]
+      },
+      {
+       "name": "bSelected",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"TextBlock\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get TextBlock",
+     "layout": {
+      "x": 240,
+      "y": -240
+     },
+     "pins": [
+      {
+       "name": "TextBlock",
+       "dir": "out",
+       "type": "object<TextBlock>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\")",
+       "links": [
+        "K2Node_CallFunction_3.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"BorderSelectedColor\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_13",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get BorderSelectedColor",
+     "layout": {
+      "x": -272,
+      "y": 240
+     },
+     "pins": [
+      {
+       "name": "BorderSelectedColor",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_Select_1.Option 1"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"BorderNotSelectedColor\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_14",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get BorderNotSelectedColor",
+     "layout": {
+      "x": -288,
+      "y": 176
+     },
+     "pins": [
+      {
+       "name": "BorderNotSelectedColor",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_Select_1.Option 0"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"TextSelectedColor\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_22",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get TextSelectedColor",
+     "layout": {
+      "x": -32,
+      "y": -128
+     },
+     "pins": [
+      {
+       "name": "TextSelectedColor",
+       "dir": "out",
+       "type": "struct<SlateColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+       "links": [
+        "K2Node_Select_0.Option 1"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"TextNotSelectedColor\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_23",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get TextNotSelectedColor",
+     "layout": {
+      "x": -48,
+      "y": -192
+     },
+     "pins": [
+      {
+       "name": "TextNotSelectedColor",
+       "dir": "out",
+       "type": "struct<SlateColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+       "links": [
+        "K2Node_Select_0.Option 0"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"Border\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_3",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Border",
+     "layout": {
+      "x": 16,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "Border",
+       "dir": "out",
+       "type": "object<Border>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Border'\")",
+       "links": [
+        "K2Node_CallFunction_7.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\",MemberName=\"SetColorAndOpacity\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Color and Opacity\nTarget is Text",
+     "layout": {
+      "x": 416,
+      "y": -16
+     },
+     "function": "/Script/UMG.TextBlock:SetColorAndOpacity",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_7.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<TextBlock>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.TextBlock'\")",
+       "links": [
+        "K2Node_VariableGet_2.TextBlock"
+       ]
+      },
+      {
+       "name": "InColorAndOpacity",
+       "dir": "in",
+       "type": "struct<SlateColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+       "links": [
+        "K2Node_Select_0.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "IndexPinType": "(PinCategory=\"bool\",PinSubCategory=\"\")"
+     },
+     "id": "K2Node_Select_1",
+     "class": "/Script/BlueprintGraph.K2Node_Select",
+     "title": "Select",
+     "layout": {
+      "x": -48,
+      "y": 192
+     },
+     "pins": [
+      {
+       "name": "Option 0",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_VariableGet_14.BorderNotSelectedColor"
+       ]
+      },
+      {
+       "name": "Option 1",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_VariableGet_13.BorderSelectedColor"
+       ]
+      },
+      {
+       "name": "Index",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_VariableGet_1.bSelected"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_CallFunction_7.InBrushColor"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "IndexPinType": "(PinCategory=\"bool\",PinSubCategory=\"\")"
+     },
+     "id": "K2Node_Select_0",
+     "class": "/Script/BlueprintGraph.K2Node_Select",
+     "title": "Select",
+     "layout": {
+      "x": 176,
+      "y": -176
+     },
+     "pins": [
+      {
+       "name": "Option 0",
+       "dir": "in",
+       "type": "struct<SlateColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+       "links": [
+        "K2Node_VariableGet_23.TextNotSelectedColor"
+       ]
+      },
+      {
+       "name": "Option 1",
+       "dir": "in",
+       "type": "struct<SlateColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+       "links": [
+        "K2Node_VariableGet_22.TextSelectedColor"
+       ]
+      },
+      {
+       "name": "Index",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_VariableGet_0.bSelected"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<SlateColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.SlateColor'\")",
+       "links": [
+        "K2Node_CallFunction_3.InColorAndOpacity"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.Border'\",MemberName=\"SetBrushColor\")"
+     },
+     "id": "K2Node_CallFunction_7",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Brush Color\nTarget is Border",
+     "layout": {
+      "x": 192,
+      "y": -16
+     },
+     "function": "/Script/UMG.Border:SetBrushColor",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_3.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Border>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Border'\")",
+       "links": [
+        "K2Node_VariableGet_3.Border"
+       ]
+      },
+      {
+       "name": "InBrushColor",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_Select_1.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"SetSelected\",MemberName=\"bSelected\")"
+     },
+     "id": "K2Node_VariableGet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get bSelected",
+     "layout": {
+      "x": -224,
+      "y": 304
+     },
+     "pins": [
+      {
+       "name": "bSelected",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_Select_1.Index"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"SetSelected\",MemberName=\"bSelected\")"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get bSelected",
+     "layout": {
+      "x": 0,
+      "y": -64
+     },
+     "pins": [
+      {
+       "name": "bSelected",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_Select_0.Index"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "DesignSizeMode": "Desired",
+  "bHasScriptImplementedTick": "False",
+  "bHasScriptImplementedPaint": "False"
+ },
+ "widget_tree": {
+  "props": {
+   "RootWidget": "/Script/UMG.SizeBox'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.SizeBox_0'"
+  },
+  "subobjects": [
+   {
+    "props": {
+     "HorizontalAlignment": "HAlign_Center",
+     "VerticalAlignment": "VAlign_Center",
+     "Padding": "(Top=0.000000,Bottom=0.000000)",
+     "BrushColor": "(R=0.015000,G=0.015000,B=0.015000,A=0.500000)",
+     "Slots": "(\"/Script/UMG.BorderSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.Border.BorderSlot_0'\")",
+     "Slot": "/Script/UMG.SizeBoxSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.SizeBox_0.SizeBoxSlot_0'",
+     "bIsVariable": "True",
+     "bExpandedInDesigner": "True",
+     "DisplayLabel": "Border"
+    },
+    "subobjects": [
+     {
+      "props": {
+       "Padding": "(Top=0.000000,Bottom=0.000000)",
+       "HorizontalAlignment": "HAlign_Center",
+       "VerticalAlignment": "VAlign_Center",
+       "Parent": "/Script/UMG.Border'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.Border'",
+       "Content": "/Script/UMG.TextBlock'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.TextBlock'"
+      },
+      "name": "BorderSlot_0",
+      "class": "/Script/UMG.BorderSlot"
+     }
+    ],
+    "name": "Border",
+    "class": "/Script/UMG.Border"
+   },
+   {
+    "props": {
+     "WidthOverride": "200.000000",
+     "HeightOverride": "25.000000",
+     "bOverride_WidthOverride": "True",
+     "bOverride_HeightOverride": "True",
+     "Slots": "(\"/Script/UMG.SizeBoxSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.SizeBox_0.SizeBoxSlot_0'\")",
+     "bExpandedInDesigner": "True",
+     "DisplayLabel": "SizeBox"
+    },
+    "subobjects": [
+     {
+      "props": {
+       "Parent": "/Script/UMG.SizeBox'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.SizeBox_0'",
+       "Content": "/Script/UMG.Border'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.Border'"
+      },
+      "name": "SizeBoxSlot_0",
+      "class": "/Script/UMG.SizeBoxSlot"
+     }
+    ],
+    "name": "SizeBox_0",
+    "class": "/Script/UMG.SizeBox"
+   },
+   {
+    "props": {
+     "Text": "NSLOCTEXT(\"[CDF4C5DB407345C876691BA7052CC3F0]\", \"4158E84F40F6F474E84D36BCFED7769E\", \"Overlay Mode Text\")",
+     "Font": "(TypefaceFontName=\"Regular\",Size=14.000000)",
+     "TextOverflowPolicy": "Ellipsis",
+     "Slot": "/Script/UMG.BorderSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption:WidgetTree.Border.BorderSlot_0'",
+     "bIsVariable": "True",
+     "Clipping": "OnDemand",
+     "DisplayLabel": "TextBlock"
+    },
+    "name": "TextBlock",
+    "class": "/Script/UMG.TextBlock"
+   }
+  ],
+  "name": "WidgetTree",
+  "class": "/Script/UMG.WidgetTree"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/UI/W_Als_OverlayModeOption",
+  "disposition": "RECONSTRUCT",
+  "category": "widget_blueprint",
+  "stage": "S15",
+  "subsystem": "ui"
+ },
+ "expected_compile_messages": []
+}

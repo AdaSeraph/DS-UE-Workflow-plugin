@@ -1,0 +1,77 @@
+{
+ "props": {
+  "bForceRootLock": "True",
+  "Notifies@exact": "[0].EndLink.LinkValue=3EDDDDDF;[0].LinkValue=3EDDDDDF;[1].EndLink.LinkValue=3F3BBBBC;[1].LinkValue=3F3BBBBC",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.A_Als_Crouch_Rotate_90_Right:AnimationModifiersAssetUserData_1'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.500000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.A_Als_Crouch_Rotate_90_Right:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.433333),bTriggerOnDedicatedServer=False,Guid=F04C667A4E2FF1AB8D6756BAB57D966F,SegmentIndex=0,SegmentLength=1.000000,LinkValue=0.433333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.A_Als_Crouch_Rotate_90_Right'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.A_Als_Crouch_Rotate_90_Right:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.733333),bTriggerOnDedicatedServer=False,Guid=5D918D9040EAAAA8977986BA4B8BF7A0,SegmentIndex=0,SegmentLength=1.000000,LinkValue=0.733333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.A_Als_Crouch_Rotate_90_Right'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "subobjects": [
+    {
+     "props": {},
+     "name": "AlsAnimationModifier_CalculateRotationYawSpeed_0",
+     "class": "/Script/ALSEditor.AlsAnimationModifier_CalculateRotationYawSpeed",
+     "applied": true
+    }
+   ],
+   "name": "AnimationModifiersAssetUserData_1",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.350000",
+    "bSpawnDecal": "False",
+    "bSpawnParticleSystem": "False"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.350000"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 31,
+   "play_length": 1,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.A_Als_Crouch_Rotate_90_Right",
+  "package": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "expected_modifier_output": {
+  "curves": [
+   {
+    "name": "RotationYawSpeed",
+    "keys": 31,
+    "curve_text": "(FloatCurve=(Keys=((LeaveTangent=264.000000),(Time=0.033333,Value=8.800000,LeaveTangent=503.999878),(Time=0.066667,Value=25.599997,LeaveTangent=468.000000),(Time=0.100000,Value=41.199997,LeaveTangent=432.000153),(Time=0.133333,Value=55.600002,LeaveTangent=396.000702),(Time=0.166667,Value=68.800026,LeaveTangent=359.997925),(Time=0.200000,Value=80.799957,LeaveTangent=324.000092),(Time=0.233333,Value=91.599960,LeaveTangent=287.999512),(Time=0.266667,Value=101.199944,LeaveTangent=252.005310),(Time=0.300000,Value=109.600121,LeaveTangent=215.994873),(Time=0.333333,Value=116.799950,LeaveTangent=180.008240),(Time=0.366667,Value=122.800224,LeaveTangent=143.987045),(Time=0.400000,Value=127.599792,LeaveTangent=107.999268),(Time=0.433333,Value=131.199768,LeaveTangent=72.015839),(Time=0.466667,Value=133.600296,LeaveTangent=35.982513),(Time=0.500000,Value=134.799713,LeaveTangent=0.010986),(Time=0.533333,Value=134.800079,LeaveTangent=-35.989838),(Time=0.566667,Value=133.600418,LeaveTangent=-72.020416),(Time=0.600000,Value=131.199738,LeaveTangent=-108.000870),(Time=0.633333,Value=127.599709,LeaveTangent=-143.972855),(Time=0.666667,Value=122.800613,LeaveTangent=-180.027237),(Time=0.700000,Value=116.799706,LeaveTangent=-215.995560),(Time=0.733333,Value=109.599854,LeaveTangent=-251.983566),(Time=0.766667,Value=101.200401,LeaveTangent=-288.008423),(Time=0.800000,Value=91.600121,LeaveTangent=-324.013367),(Time=0.833333,Value=80.799675,LeaveTangent=-359.990387),(Time=0.866667,Value=68.799995,LeaveTangent=-395.988464),(Time=0.900000,Value=55.600380,LeaveTangent=-432.021118),(Time=0.933333,Value=41.199677,LeaveTangent=-467.998016),(Time=0.966667,Value=25.599743,LeaveTangent=-503.989349),(Time=1.000000,Value=8.800098)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.353229,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"RotationYawSpeed\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[5].Time=3E2AAAAB;.FloatCurve.Keys[7].Time=3E6EEEEF;.FloatCurve.Keys[8].Time=3E888889;.FloatCurve.Keys[10].Time=3EAAAAAB;.FloatCurve.Keys[11].Time=3EBBBBBC;.FloatCurve.Keys[13].Time=3EDDDDDE;.FloatCurve.Keys[14].Time=3EEEEEEF;.FloatCurve.Keys[15].LeaveTangent=3C340000;.FloatCurve.Keys[16].Time=3F088889;.FloatCurve.Keys[17].Time=3F111111;.FloatCurve.Keys[19].Time=3F222222;.FloatCurve.Keys[20].Time=3F2AAAAB;.FloatCurve.Keys[22].Time=3F3BBBBC;.FloatCurve.Keys[23].Time=3F444444;.FloatCurve.Keys[25].Time=3F555555;.FloatCurve.Keys[26].Time=3F5DDDDE;.FloatCurve.Keys[28].Time=3F6EEEEF;.FloatCurve.Keys[29].Time=3F777777;.Color.R=3E361B7E;.Color.G=3EB4DA7C;.Color.B=3F44C4C6"
+   }
+  ]
+ },
+ "source": {
+  "package": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

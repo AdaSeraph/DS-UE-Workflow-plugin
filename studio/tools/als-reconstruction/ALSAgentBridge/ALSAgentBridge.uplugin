@@ -1,0 +1,62 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "ALS Agent Bridge",
+	"Description": "Editor-only MCP toolsets (AICallable) that export and rebuild the ALS-Refactored asset architecture from a normalized specification: AnimBlueprints and their graphs, state machines, transitions, Property Access, linked layers, skeleton metadata, sequence metadata, montages, blend spaces, Control Rig, data assets, Blueprints, MetaSounds, levels and project settings, plus Play In Editor timelines for behaviour comparison. Not needed at runtime.",
+	"Category": "Editor",
+	"CreatedBy": "Claude Code Game Studios",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": true,
+	"Installed": false,
+	"EditorOnly": true,
+	"Modules": [
+		{
+			"Name": "ALSAgentBridge",
+			"Type": "Editor",
+			"LoadingPhase": "Default",
+			"TargetAllowList": [
+				"Editor"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ToolsetRegistry",
+			"Enabled": true
+		},
+		{
+			"Name": "ControlRig",
+			"Enabled": true
+		},
+		{
+			"Name": "PropertyAccessNode",
+			"Enabled": true
+		},
+		{
+			"Name": "AnimationModifierLibrary",
+			"Enabled": true
+		},
+		{
+			"Name": "ALS",
+			"Enabled": true
+		},
+		{
+			"Name": "RigVM",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
+		},
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		},
+		{
+			"Name": "Metasound",
+			"Enabled": true
+		}
+	]
+}

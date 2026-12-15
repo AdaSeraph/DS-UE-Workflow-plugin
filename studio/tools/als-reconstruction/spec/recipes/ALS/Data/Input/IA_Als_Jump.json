@@ -1,0 +1,37 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[8EC92B8847A94515483856A528338506]\", \"659BDC4E4E92A74D9B3FAA8D4B298381\", \"Jump\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALS/Data/Input/IA_Als_Jump.IA_Als_Jump:InputTriggerPressed_0'\",\"/Script/EnhancedInput.InputTriggerReleased'/Game/ALSR/ALS/Data/Input/IA_Als_Jump.IA_Als_Jump:InputTriggerReleased_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  },
+  {
+   "props": {},
+   "name": "InputTriggerReleased_0",
+   "class": "/Script/EnhancedInput.InputTriggerReleased"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Jump.IA_Als_Jump",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Jump",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Jump",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

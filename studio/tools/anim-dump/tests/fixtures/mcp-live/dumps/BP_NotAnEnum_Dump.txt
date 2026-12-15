@@ -1,0 +1,2 @@
+=== Blueprint: BP_NotAnEnum ===
+  0 = Bogus  (NewEnumerator9)

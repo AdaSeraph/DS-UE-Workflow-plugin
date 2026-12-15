@@ -1,0 +1,243 @@
+{
+ "props": {
+  "RootNode": "/Script/AIModule.BTComposite_Sequence'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTComposite_Sequence_2'",
+  "BTGraph": "/Script/BehaviorTreeEditor.BehaviorTreeGraph'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:Behavior Tree'",
+  "BlackboardAsset": "/Script/AIModule.BlackboardData'/Game/ALSR/ALSExtras/AI/BB_Als.BB_Als'"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "Children": "((ChildTask=\"/Game/ALSR/ALSExtras/AI/BTT_Als_FocusPlayer.BTT_Als_FocusPlayer_C'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:ALS_BTTask_SetFocus_C_0'\"),(ChildTask=\"/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.BTT_Als_GetRandomLocationInRadius_C'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:ALS_BTTask_GetRandomLocation_C_0'\"),(ChildTask=\"/Script/AIModule.BTTask_MoveTo'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTTask_MoveTo_1'\"),(ChildTask=\"/Script/AIModule.BTTask_Wait'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTTask_Wait_2'\"))",
+    "TreeAsset": "/Script/AIModule.BehaviorTree'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als'"
+   },
+   "name": "BTComposite_Sequence_2",
+   "class": "/Script/AIModule.BTComposite_Sequence"
+  },
+  {
+   "props": {
+    "TreeAsset": "/Script/AIModule.BehaviorTree'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als'",
+    "ParentNode": "/Script/AIModule.BTComposite_Sequence'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTComposite_Sequence_2'"
+   },
+   "name": "ALS_BTTask_SetFocus_C_0",
+   "class": "/Game/ALSR/ALSExtras/AI/BTT_Als_FocusPlayer.BTT_Als_FocusPlayer_C"
+  },
+  {
+   "props": {
+    "LocationKey": "(SelectedKeyName=\"MoveLocation\")",
+    "TreeAsset": "/Script/AIModule.BehaviorTree'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als'",
+    "ParentNode": "/Script/AIModule.BTComposite_Sequence'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTComposite_Sequence_2'"
+   },
+   "name": "ALS_BTTask_GetRandomLocation_C_0",
+   "class": "/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.BTT_Als_GetRandomLocationInRadius_C"
+  },
+  {
+   "props": {
+    "AcceptableRadius": "(DefaultValue=100.000000)",
+    "BlackboardKey": "(SelectedKeyName=\"MoveLocation\")",
+    "TreeAsset": "/Script/AIModule.BehaviorTree'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als'",
+    "ParentNode": "/Script/AIModule.BTComposite_Sequence'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTComposite_Sequence_2'"
+   },
+   "name": "BTTask_MoveTo_1",
+   "class": "/Script/AIModule.BTTask_MoveTo"
+  },
+  {
+   "props": {
+    "WaitTime": "(DefaultValue=4.000000)",
+    "TreeAsset": "/Script/AIModule.BehaviorTree'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als'",
+    "ParentNode": "/Script/AIModule.BTComposite_Sequence'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTComposite_Sequence_2'"
+   },
+   "name": "BTTask_Wait_2",
+   "class": "/Script/AIModule.BTTask_Wait"
+  }
+ ],
+ "format": "alsr/1",
+ "graphs": [
+  {
+   "name": "Behavior Tree",
+   "role": "asset_graph",
+   "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraph",
+   "schema": "/Script/BehaviorTreeEditor.EdGraphSchema_BehaviorTree",
+   "props": {
+    "ModCounter": "213",
+    "bIsUsingModCounter": "True",
+    "GraphVersion": "3"
+   },
+   "nodes": [
+    {
+     "props": {
+      "BlackboardAsset": "/Script/AIModule.BlackboardData'/Game/ALSR/ALSExtras/AI/BB_Als.BB_Als'"
+     },
+     "id": "BehaviorTreeGraphNode_Root_0",
+     "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraphNode_Root",
+     "title": "ROOT",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "In",
+       "dir": "out",
+       "type": "SingleComposite",
+       "type_text": "(PinCategory=\"SingleComposite\")",
+       "links": [
+        "BehaviorTreeGraphNode_Composite_4.In"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ClassData": "(ClassName=\"BTTask_MoveTo\")",
+      "NodeInstance": "/Script/AIModule.BTTask_MoveTo'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTTask_MoveTo_1'"
+     },
+     "id": "BehaviorTreeGraphNode_Task_11",
+     "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraphNode_Task",
+     "title": "Move To",
+     "layout": {
+      "x": 160,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "In",
+       "dir": "in",
+       "type": "SingleComposite",
+       "type_text": "(PinCategory=\"SingleComposite\")",
+       "links": [
+        "BehaviorTreeGraphNode_Composite_4.Out"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ClassData": "(ClassName=\"BTComposite_Sequence\")",
+      "NodeInstance": "/Script/AIModule.BTComposite_Sequence'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTComposite_Sequence_2'"
+     },
+     "id": "BehaviorTreeGraphNode_Composite_4",
+     "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraphNode_Composite",
+     "title": "Sequence",
+     "layout": {
+      "x": -16,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "In",
+       "dir": "in",
+       "type": "MultipleNodes",
+       "type_text": "(PinCategory=\"MultipleNodes\")",
+       "links": [
+        "BehaviorTreeGraphNode_Root_0.In"
+       ]
+      },
+      {
+       "name": "Out",
+       "dir": "out",
+       "type": "MultipleNodes",
+       "type_text": "(PinCategory=\"MultipleNodes\")",
+       "links": [
+        "BehaviorTreeGraphNode_Task_1.In",
+        "BehaviorTreeGraphNode_Task_9.In",
+        "BehaviorTreeGraphNode_Task_11.In",
+        "BehaviorTreeGraphNode_Task_2.In"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ClassData": "(AssetName=\"ALS_BTTask_GetRandomLocation\",GeneratedClassPackage=\"/Game/AdvancedMovement/Blueprints/CharacterLogic/AI/Tasks/ALS_BTTask_GetRandomLocation\",ClassName=\"ALS_BTTask_GetRandomLocation_C\")",
+      "NodeInstance": "/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.BTT_Als_GetRandomLocationInRadius_C'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:ALS_BTTask_GetRandomLocation_C_0'"
+     },
+     "id": "BehaviorTreeGraphNode_Task_9",
+     "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraphNode_Task",
+     "title": "Get Random Location in Radius",
+     "layout": {
+      "x": -208,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "In",
+       "dir": "in",
+       "type": "SingleComposite",
+       "type_text": "(PinCategory=\"SingleComposite\")",
+       "links": [
+        "BehaviorTreeGraphNode_Composite_4.Out"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ClassData": "(ClassName=\"BTTask_Wait\")",
+      "NodeInstance": "/Script/AIModule.BTTask_Wait'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:BTTask_Wait_2'"
+     },
+     "id": "BehaviorTreeGraphNode_Task_2",
+     "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraphNode_Task",
+     "title": "Wait",
+     "layout": {
+      "x": 368,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "In",
+       "dir": "in",
+       "type": "SingleComposite",
+       "type_text": "(PinCategory=\"SingleComposite\")",
+       "links": [
+        "BehaviorTreeGraphNode_Composite_4.Out"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ClassData": "(AssetName=\"ALS_BTTask_SetFocus\",GeneratedClassPackage=\"/Game/AdvancedMovement/Blueprints/CharacterLogic/AI/Tasks/ALS_BTTask_SetFocus\",ClassName=\"ALS_BTTask_SetFocus_C\")",
+      "NodeInstance": "/Game/ALSR/ALSExtras/AI/BTT_Als_FocusPlayer.BTT_Als_FocusPlayer_C'/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als:ALS_BTTask_SetFocus_C_0'"
+     },
+     "id": "BehaviorTreeGraphNode_Task_1",
+     "class": "/Script/BehaviorTreeEditor.BehaviorTreeGraphNode_Task",
+     "title": "Focus Player",
+     "layout": {
+      "x": -416,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "In",
+       "dir": "in",
+       "type": "SingleComposite",
+       "type_text": "(PinCategory=\"SingleComposite\")",
+       "links": [
+        "BehaviorTreeGraphNode_Composite_4.Out"
+       ]
+      }
+     ]
+    }
+   ],
+   "property": "BTGraph"
+  }
+ ],
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/AI/BT_Als.BT_Als",
+  "package": "/Game/ALSR/ALSExtras/AI/BT_Als",
+  "class": "/Script/AIModule.BehaviorTree"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/AI/BT_Als",
+  "disposition": "RECONSTRUCT",
+  "category": "behavior_tree",
+  "stage": "S14",
+  "subsystem": "ai"
+ }
+}

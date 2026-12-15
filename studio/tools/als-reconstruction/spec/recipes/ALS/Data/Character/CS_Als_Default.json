@@ -1,0 +1,31 @@
+{
+ "props": {
+  "InAirRotationMode": "KeepViewSpaceRotation",
+  "bSprintHasPriorityOverAiming": "True",
+  "bRotateToVelocityWhenSprinting": "True",
+  "Mantling": "(GroundedTrace=(bDrawFailedTraces=True))",
+  "Mantling@exact": ".SlopeAngleThresholdCos=3F51B3F3",
+  "Ragdolling": "(GetUpFrontMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Front.AM_Als_GetUp_Front'\",GetUpBackMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Back.AM_Als_GetUp_Back'\")",
+  "Rolling": "(Montage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Roll/AM_Als_Roll.AM_Als_Roll'\",bInterruptRollingWhenInAir=False)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/CS_Als_Default.CS_Als_Default",
+  "package": "/Game/ALSR/ALS/Data/Character/CS_Als_Default",
+  "class": "/Script/ALS.AlsCharacterSettings"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/CS_Als_Default",
+  "disposition": "RECONSTRUCT",
+  "category": "data_asset",
+  "stage": "S11",
+  "subsystem": "locomotion"
+ }
+}

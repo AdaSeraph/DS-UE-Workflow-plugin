@@ -1,0 +1,38 @@
+{
+ "props": {
+  "EditorData": "/Script/UnrealEd.UserDefinedStructEditorData'/Game/ALSR/ALSExtras/Editor/F_Als_BoneRetargetingEntry.F_Als_BoneRetargetingEntry:UserDefinedStructEditorData_0'",
+  "Guid": "CDC2B82B40E85BECA950AEB08625F186",
+  "ScriptAndPropertyObjectReferences": "(\"/Script/Engine.UserDefinedEnum'/Game/ALSR/ALSExtras/Editor/E_Als_BoneRetargetingMode.E_Als_BoneRetargetingMode'\")"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "UniqueNameId": "17",
+    "VariablesDescriptions": "((VarName=\"BoneName_10_351CE9D24F8D127F203BCA96A07756BB\",VarGuid=351CE9D24F8D127F203BCA96A07756BB,FriendlyName=\"BoneName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"RetargetingMode_12_5AF83E284797661955BE2B8892C8A26C\",VarGuid=5AF83E284797661955BE2B8892C8A26C,FriendlyName=\"RetargetingMode\",DefaultValue=\"NewEnumerator0\",Category=\"byte\",SubCategoryObject=\"/Game/ALSR/ALSExtras/Editor/E_Als_BoneRetargetingMode.E_Als_BoneRetargetingMode\",CurrentDefaultValue=\"NewEnumerator0\"),(VarName=\"bIncludeDescendants_16_8367346847054454A1D3E2A41AA48EFB\",VarGuid=8367346847054454A1D3E2A41AA48EFB,FriendlyName=\"bIncludeDescendants\",DefaultValue=\"False\",Category=\"bool\",CurrentDefaultValue=\"False\"))",
+    "MetaData": "((\"BlueprintType\", \"true\"))",
+    "bMetaDataConverted": "True"
+   },
+   "name": "UserDefinedStructEditorData_0",
+   "class": "/Script/UnrealEd.UserDefinedStructEditorData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Editor/F_Als_BoneRetargetingEntry.F_Als_BoneRetargetingEntry",
+  "package": "/Game/ALSR/ALSExtras/Editor/F_Als_BoneRetargetingEntry",
+  "class": "/Script/CoreUObject.UserDefinedStruct"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Editor/F_Als_BoneRetargetingEntry",
+  "disposition": "RECONSTRUCT",
+  "category": "user_defined_struct",
+  "stage": "S3",
+  "subsystem": "editor"
+ }
+}

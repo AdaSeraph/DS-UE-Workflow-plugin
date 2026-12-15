@@ -1,0 +1,26 @@
+{
+  "skill_name": "ue-scene-view-extension",
+  "evals": [
+    {
+      "id": 0,
+      "name": "screenspace-effect-before-dof",
+      "prompt": "I'm building a UE5.3 plugin that adds a screen-space effect to the renderer. It needs to read scene depth and world normal from the G-buffer, ray-march in screen space against the depth buffer, and composite the result back into the image. Crucially it has to run BEFORE depth of field so DOF doesn't blur my result. Give me the C++ to set this up: the module (shader path + registration), the SceneViewExtension class, the global shader + parameter struct, the RDG pass, and the .usf skeleton. Also what do I put in Build.cs?",
+      "expected_output": "A plugin-based SceneViewExtension (FSceneViewExtensionBase) that overrides SubscribeToPostProcessingPass and injects at EPostProcessingPass::BeforeDOF, returning an FScreenPassTexture. Global shader with BEGIN_SHADER_PARAMETER_STRUCT binding View (FViewUniformShaderParameters), SceneTextures (FSceneTextureShaderParameters), scene color, RENDER_TARGET_BINDING_SLOTS; IMPLEMENT_GLOBAL_SHADER with a virtual .usf path. StartupModule maps the shader dir via AddShaderSourceDirectoryMapping and registers via FSceneViewExtensions::NewExtension (deferred to OnPostEngineInit). Build.cs adds RenderCore, RHI, Renderer, Projects. .usf includes Engine Common/DeferredShadingCommon and reconstructs position/normal from depth.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "gbuffer-normal-debug-pass",
+      "prompt": "Without using any material, I want a C++ post-process pass in a plugin that tints the whole screen by the G-buffer world normal (visualize normals for debugging). Full-screen. How do I hook it into the render pipeline, read the normal out of the GBuffer, and draw it over the scene? And how do I register/unregister it cleanly so I don't crash on shutdown?",
+      "expected_output": "A SceneViewExtension that reads the G-buffer (FSceneTextureShaderParameters / GetScreenSpaceData -> FGBufferData.WorldNormal) and draws a full-screen pixel pass, either via PrePostProcessPass_RenderThread writing scene color in place (ELoad) or via SubscribeToPostProcessingPass. Uses FPixelShaderUtils::AddFullscreenPass or AddDrawScreenPass. Correct registration (NewExtension) and safe teardown on the render thread (neutralize IsActiveThisFrameFunctions, Reset inside ENQUEUE_RENDER_COMMAND, FlushRenderingCommands). Notes the Renderer/Private include-path caveat if casting to FViewInfo.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "custom-raytraced-shadow-via-sve",
+      "prompt": "I want to add a custom hardware ray-traced contact-shadow pass to UE5's renderer through a SceneViewExtension. It's lightweight — just a visibility/occlusion test, I do NOT need to shade materials at the hit point. How should I integrate it, how do I bind the TLAS, and what should I guard against so it doesn't crash on non-RT setups?",
+      "expected_output": "Recommends the inline ray-tracing paradigm (RayQuery inside a pixel shader) over the full SF_RayGen pipeline because no material hits are needed. Hooks via PrePostProcessPass_RenderThread. Binds the acceleration structure with SHADER_PARAMETER_RDG_BUFFER_SRV(RaytracingAccelerationStructure, TLAS) from Scene->RayTracingScene.GetLayerView(...). Guards with #if RHI_RAYTRACING and runtime checks (IsRayTracingAllowedForView, valid Scene). Mentions the CVar gate and that FViewInfo access needs the Renderer/Private include path.",
+      "files": []
+    }
+  ]
+}

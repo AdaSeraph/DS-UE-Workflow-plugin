@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Common User",
+	"Description": "Local user initialization for each local player (CCGS minimal Lyra template). Online login and sessions are added by the story that needs them.",
+	"Category": "Gameplay",
+	"CreatedBy": "CCGS lyra-bootstrap",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "CommonUser",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

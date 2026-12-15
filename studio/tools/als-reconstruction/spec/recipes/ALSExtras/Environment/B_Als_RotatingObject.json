@@ -1,0 +1,727 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Environment/B_Als_RotatingObject.B_Als_RotatingObject",
+  "package": "/Game/ALSR/ALSExtras/Environment/B_Als_RotatingObject",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [
+  {
+   "name": "RotationSpeed",
+   "type": "struct<Rotator>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Rotator'\")",
+   "category": "Settings|Rotating Object",
+   "friendly_name": "Rotation Speed",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(Pitch=0.000000,Yaw=50.000000,Roll=0.000000)"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveTick\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_1",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event Tick",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveTick\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_0.execute"
+       ]
+      },
+      {
+       "name": "DeltaSeconds",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallParentFunction_0.DeltaSeconds"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"RefreshMeshRotation\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_13",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Refresh Mesh Rotation\nTarget is B Als Rotating Object",
+     "layout": {
+      "x": 400,
+      "y": -16
+     },
+     "function": "/Game/ALSR/ALSExtras/Environment/B_Als_RotatingObject.SKEL_B_Als_RotatingObject_C:RefreshMeshRotation",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object:self",
+       "type_text": "(PinCategory=\"object\",PinSubCategory=\"self\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveTick\")"
+     },
+     "id": "K2Node_CallParentFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallParentFunction",
+     "title": "Parent: Tick",
+     "layout": {
+      "x": 176,
+      "y": 0
+     },
+     "function": "/Script/Engine.Actor:ReceiveTick",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_13.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "hidden": true
+      },
+      {
+       "name": "DeltaSeconds",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_Event_1.DeltaSeconds"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "UserConstructionScript",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"UserConstructionScript\")"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "Construction Script",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_0.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\",MemberName=\"UserConstructionScript\")"
+     },
+     "id": "K2Node_CallParentFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallParentFunction",
+     "title": "Parent: Construction Script",
+     "layout": {
+      "x": 240,
+      "y": 0
+     },
+     "function": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.SKEL_B_Als_StaticObject_C:UserConstructionScript",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RefreshMeshRotation",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"RefreshMeshRotation\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "RefreshMeshRotation",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.exec"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"GetGameState\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Game State",
+     "layout": {
+      "x": -384,
+      "y": 208
+     },
+     "function": "/Script/Engine.GameplayStatics:GetGameState",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<GameStateBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\")",
+       "links": [
+        "K2Node_CallFunction_4.self"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\",MemberName=\"GetServerWorldTimeSeconds\")"
+     },
+     "id": "K2Node_CallFunction_4",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Server World Time Seconds\nTarget is Game State Base",
+     "layout": {
+      "x": -176,
+      "y": 192
+     },
+     "function": "/Script/Engine.GameStateBase:GetServerWorldTimeSeconds",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameStateBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\")",
+       "links": [
+        "K2Node_CallFunction_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_0.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"GetGameState\")"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Game State",
+     "layout": {
+      "x": 32,
+      "y": 96
+     },
+     "function": "/Script/Engine.GameplayStatics:GetGameState",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<GameStateBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\")",
+       "links": [
+        "K2Node_MacroInstance_0.InputObject"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "MacroGraphReference": "(MacroGraph=\"/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'\",GraphBlueprint=\"/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'\",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)"
+     },
+     "id": "K2Node_MacroInstance_0",
+     "class": "/Script/BlueprintGraph.K2Node_MacroInstance",
+     "title": "Is Valid",
+     "layout": {
+      "x": 240,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "exec",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "InputObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_CallFunction_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "Is Valid",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_1.execute"
+       ]
+      },
+      {
+       "name": "Is Not Valid",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\",MemberName=\"GetFirstPlayerPingSeconds\")"
+     },
+     "id": "K2Node_CallFunction_8",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get First Player Ping Seconds",
+     "layout": {
+      "x": -160,
+      "y": 304
+     },
+     "function": "/Script/ALS.AlsUtility:GetFirstPlayerPingSeconds",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsUtility>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\")",
+       "default_object": "/Script/ALS.Default__AlsUtility",
+       "hidden": true
+      },
+      {
+       "name": "WorldContext",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "default": "WorldContext",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_0.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"RotationSpeed\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_4",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get RotationSpeed",
+     "layout": {
+      "x": 128,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "RotationSpeed",
+       "dir": "out",
+       "type": "struct<Rotator>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Rotator'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_PromotableOperator_1.A"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_RotatingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_RotatingObject.B_Als_RotatingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Add",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Add_DoubleDouble\")"
+     },
+     "id": "K2Node_PromotableOperator_0",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "float + float",
+     "layout": {
+      "x": 128,
+      "y": 272
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Add_DoubleDouble",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_4.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_8.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_PromotableOperator_1.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Multiply",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Multiply_RotatorFloat\")"
+     },
+     "id": "K2Node_PromotableOperator_1",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "Scale Rotator (Float)",
+     "layout": {
+      "x": 320,
+      "y": 224
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Multiply_RotatorFloat",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "struct<Rotator>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Rotator'\")",
+       "links": [
+        "K2Node_VariableGet_4.RotationSpeed"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "links": [
+        "K2Node_PromotableOperator_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Rotator>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Rotator'\")",
+       "links": [
+        "K2Node_CallFunction_1.NewRotation"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 336,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_1.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\",MemberName=\"K2_SetRelativeRotation\")"
+     },
+     "id": "K2Node_CallFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Relative Rotation\nTarget is Scene Component",
+     "layout": {
+      "x": 512,
+      "y": -16
+     },
+     "function": "/Script/Engine.SceneComponent:K2_SetRelativeRotation",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.Is Valid"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SceneComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\")",
+       "links": [
+        "K2Node_VariableGet_0.StaticMesh"
+       ]
+      },
+      {
+       "name": "NewRotation",
+       "dir": "in",
+       "type": "struct<Rotator>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Rotator'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_PromotableOperator_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "bSweep",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      },
+      {
+       "name": "SweepHitResult",
+       "dir": "out",
+       "type": "struct<HitResult>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'\")"
+      },
+      {
+       "name": "bTeleport",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "PrimaryActorTick": "(bCanEverTick=True)",
+  "ActorLabel": "SimpleBlockMesh-1"
+ },
+ "components": [],
+ "inherited_component_overrides": [
+  {
+   "props": {
+    "bEvaluateWorldPositionOffsetInRayTracing": "True",
+    "BodyInstance": "(ObjectType=ECC_WorldDynamic,CollisionProfileName=\"BlockAllDynamic\")",
+    "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889",
+    "Mobility": "Movable"
+   },
+   "template_name": "StaticMesh_GEN_VARIABLE",
+   "class": "/Script/Engine.StaticMeshComponent"
+  }
+ ],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Environment/B_Als_RotatingObject",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S15",
+  "subsystem": "extras"
+ },
+ "expected_compile_messages": []
+}

@@ -1,0 +1,61 @@
+{
+ "props": {
+  "Notifies@exact": "[0].SegmentLength=3FD55555",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left.A_Als_Jump_Run_Left:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerTimeOffset=0.000100,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left.A_Als_Jump_Run_Left:BMAnimNotifyFootstep_0'\",bTriggerOnDedicatedServer=False,Guid=3C0DB4A54BE716051319F4BAB693AA70,SegmentIndex=0,SegmentLength=1.666667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left.A_Als_Jump_Run_Left'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "LayerLegs",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=-0.500000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.223995,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerLegs\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=BF000001;.Color.R=3E655ED5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "GroundPredictionBlock",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_Break,Time=0.500000,Value=1.000000),(Time=1.000000,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.764012,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"GroundPredictionBlock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Value=3F800001;.FloatCurve.Keys[2].Value=B2CCCCCD;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 51,
+   "play_length": 1.6666666666666667,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left.A_Als_Jump_Run_Left",
+  "package": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "skill_name": "ue-rdg-compute-shaders",
+  "evals": [
+    {
+      "id": 0,
+      "name": "texture-box-blur-compute",
+      "prompt": "Write me a UE5 plugin that runs a compute shader to box-blur a texture: it takes an input Texture2D and writes a blurred RWTexture2D of the same size. I want the full C++ (module setup so the engine finds my .usf, the global shader class with its parameter struct, and the dispatch) plus the .usf itself, and what Build.cs needs.",
+      "expected_output": "A FGlobalShader compute shader (IMPLEMENT_GLOBAL_SHADER ... SF_Compute) with SHADER_PARAMETER_RDG_TEXTURE input + SHADER_PARAMETER_RDG_TEXTURE_UAV output (and a sampler if sampling). StartupModule maps the shader dir via AddShaderSourceDirectoryMapping. Dispatch via FComputeShaderUtils::AddPass with a 2D group count (GetGroupCount(Extent, FIntPoint(8,8))) matching [numthreads(8,8,1)]. The .usf includes /Engine/Public/Platform.ush, bounds-checks against texture dimensions, and box-blurs. Build.cs adds RenderCore, RHI (Projects for the path mapping).",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "per-frame-reduction-readback-no-stall",
+      "prompt": "Every frame I need to reduce a large GPU buffer down to a single value (say an average luminance) and use that number on the game thread to drive gameplay. The obvious way — reading the buffer back on the game thread — causes a nasty frame hitch. How do I dispatch the compute shader and get the result back to the CPU without stalling the frame? Show me the readback code.",
+      "expected_output": "Explains the CPU-GPU sync-point problem and reads back ASYNCHRONOUSLY: enqueue a copy of the output buffer into an FRHIGPUBufferReadback (AddEnqueueCopyPass / EnqueueCopy) during the graph, then poll IsReady() on later frames (render thread, non-blocking) and marshal the value to the game thread with AsyncTask(ENamedThreads::GameThread, ...). Explicitly does NOT Lock/read on the game thread inline. Compute dispatch via FComputeShaderUtils with a correct group count. Bonus: mentions a fence-guarded / in-flight-flag production variant for per-frame use.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "gpu-particle-sim-structured-buffer",
+      "prompt": "I want a GPU particle simulation in UE5 driven by a compute shader: a buffer of particle structs (position + velocity) that the shader updates every frame, persisting between frames. How do I set up the structured buffer shared between C++ and HLSL, dispatch the update each frame, and keep the particle state alive across frames?",
+      "expected_output": "Uses a structured buffer (SHADER_PARAMETER_RDG_BUFFER_UAV(RWStructuredBuffer<FParticle>, ...)) with a struct declared consistently in C++ and a shared .ush, created via FRDGBufferDesc::CreateStructuredDesc. Dispatches with FComputeShaderUtils and a group count matching [numthreads]. Persists state across frames by extracting the buffer to a pooled resource (QueueBufferExtraction) and re-registering it next frame (RegisterExternalBuffer), i.e. ping-pong or persistent buffer — not recreating from scratch each frame. .usf indexes by SV_DispatchThreadID with a bounds check.",
+      "files": []
+    }
+  ]
+}

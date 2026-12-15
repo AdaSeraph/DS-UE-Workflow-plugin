@@ -1,0 +1,363 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing",
+  "package": "/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing",
+  "class": "/Script/Engine.AnimBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/Engine.AnimInstance",
+  "blueprint_type": "BPTYPE_Normal",
+  "target_skeleton": "/ALS/ALS/Character/SK_Als.SK_Als",
+  "preview_mesh": "None",
+  "is_template": false
+ },
+ "props": {},
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "AnimGraph",
+   "role": "function",
+   "class": "/Script/AnimGraph.AnimationGraph",
+   "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "Node": "(LayerGroup=\"\")",
+      "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Root_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "title": "Output Pose\nAnimGraph",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "Result",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_ComponentToLocalSpace_0.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ShowPinForProperties": "((PropertyName=\"Name\",PropertyFriendlyName=\"Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedInputPose:Name\", \"The name of this linked input pose node\\'s pose, used to identify the input of this graph.\"),CategoryName=\"Inputs\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_SubInput_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_SubInput_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedInputPose",
+     "title": "Input Pose\nInPose",
+     "layout": {
+      "x": -1120,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LayeredBoneBlend_0.BlendPoses_0"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(LayerSetup=((BranchFilters=((BoneName=\"clavicle_l\"),(BoneName=\"clavicle_r\"),(BoneName=\"ik_hand_root\")))))",
+      "ShowPinForProperties": "((PropertyName=\"BasePose\",PropertyFriendlyName=\"Base Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:BasePose\", \"The source pose\"),CategoryName=\"Links\",bShowPin=True),(PropertyName=\"BlendPoses\",PropertyFriendlyName=\"Blend Poses\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:BlendPoses\", \"Each layer\\'s blended pose\"),CategoryName=\"Links\",bShowPin=True),(PropertyName=\"BlendMode\",PropertyFriendlyName=\"Blend Mode\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:BlendMode\", \"Whether to use branch filters or a blend mask to specify an input pose per-bone influence\"),CategoryName=\"Config\"),(PropertyName=\"BlendMasks\",PropertyFriendlyName=\"Blend Masks\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:BlendMasks\", \"The blend masks to use for our layer inputs. Allows the use of per-bone alphas.\\nBlend masks are used when BlendMode is BlendMask.\"),CategoryName=\"Config\"),(PropertyName=\"LayerSetup\",PropertyFriendlyName=\"Layer Setup\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:LayerSetup\", \"Configuration for the parts of the skeleton to blend for each layer. Allows\\ncertain parts of the tree to be blended out or omitted from the pose.\\nLayerSetup is used when BlendMode is BranchFilter.\"),CategoryName=\"Config\"),(PropertyName=\"BlendWeights\",PropertyFriendlyName=\"Blend Weights\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:BlendWeights\", \"The weights of each layer\"),CategoryName=\"Runtime\",bCanToggleVisibility=True),(PropertyName=\"LODThreshold\",PropertyFriendlyName=\"LOD Threshold\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:LODThreshold\", \"Max LOD that this node is allowed to run\\nFor example if you have LODThreshold to be 2, it will run until LOD 2 (based on 0 index)\\nwhen the component LOD becomes 3, it will stop update/evaluate\\ncurrently transition would be issue and that has to be re-visited\"),CategoryName=\"Performance\"),(PropertyName=\"bMeshSpaceRotationBlend\",PropertyFriendlyName=\"Mesh Space Rotation Blend\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:bMeshSpaceRotationBlend\", \"Whether to blend bone rotations in mesh space or in local space\"),CategoryName=\"Config\"),(PropertyName=\"bRootSpaceRotationBlend\",PropertyFriendlyName=\"Root Space Rotation Blend\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:bRootSpaceRotationBlend\", \"Whether to blend bone rotations in root space or in mesh space\"),CategoryName=\"Config\",bHasOverridePin=True),(PropertyName=\"bMeshSpaceScaleBlend\",PropertyFriendlyName=\"Mesh Space Scale Blend\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:bMeshSpaceScaleBlend\", \"Whether to blend bone scales in mesh space or in local space\"),CategoryName=\"Config\"),(PropertyName=\"CurveBlendOption\",PropertyFriendlyName=\"Curve Blend Option\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:CurveBlendOption\", \"How to blend the layers together\"),CategoryName=\"Config\"),(PropertyName=\"bBlendRootMotionBasedOnRootBone\",PropertyFriendlyName=\"Blend Root Motion Based on Root Bone\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:bBlendRootMotionBasedOnRootBone\", \"Whether to incorporate the per-bone blend weight of the root bone when lending root motion\"),CategoryName=\"Config\"),(PropertyName=\"bUpdateBasePoseFirst\",PropertyFriendlyName=\"Update Base Pose First\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LayeredBoneBlend:bUpdateBasePoseFirst\", \"Whether to update the base pose first or after all the blend poses\"),CategoryName=\"Config\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_LayeredBoneBlend_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LayeredBoneBlend_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_LayeredBoneBlend",
+     "title": "Layered blend per bone",
+     "layout": {
+      "x": -960,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "BasePose",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_SequenceEvaluator_0.Pose"
+       ]
+      },
+      {
+       "name": "BlendPoses_0",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_SubInput_0.Pose"
+       ]
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LocalToComponentSpace_0.LocalPose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Base/A_Als_Stand_Pose.A_Als_Stand_Pose'\",bUseExplicitFrame=True)",
+      "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_SequenceEvaluator_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_SequenceEvaluator_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+     "title": "A_Als_Stand_Pose\nSequence Evaluator (by frame)",
+     "layout": {
+      "x": -1248,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "ExplicitFrame",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0"
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LayeredBoneBlend_0.BasePose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(BoneToModify=(BoneName=\"ik_hand_gun\"),ConstraintSetup=((TargetBone=(BoneName=\"VB hand_r_to_ik_hand_gun\"),TransformType=Parent)),ConstraintWeights=(1.000000),AlphaBoolBlend=(BlendOption=Linear))",
+      "ShowPinForProperties": "((PropertyName=\"ComponentPose\",PropertyFriendlyName=\"Component Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SkeletalControlBase:ComponentPose\", \"Input link\"),CategoryName=\"Links\",bShowPin=True),(PropertyName=\"LODThreshold\",PropertyFriendlyName=\"LOD Threshold\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SkeletalControlBase:LODThreshold\", \"Max LOD that this node is allowed to run\\nFor example if you have LODThreshold to be 2, it will run until LOD 2 (based on 0 index)\\nwhen the component LOD becomes 3, it will stop update/evaluate\\ncurrently transition would be issue and that has to be re-visited\"),CategoryName=\"Performance\",bCanToggleVisibility=True),(PropertyName=\"AlphaInputType\",PropertyFriendlyName=\"Alpha Input Type\",CategoryName=\"Alpha\"),(PropertyName=\"bAlphaBoolEnabled\",PropertyFriendlyName=\"bEnabled\",CategoryName=\"Alpha\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SkeletalControlBase:Alpha\", \"Current strength of the skeletal control\"),CategoryName=\"Alpha\",bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Alpha\"),(PropertyName=\"AlphaBoolBlend\",PropertyFriendlyName=\"Blend Settings\",CategoryName=\"Alpha\"),(PropertyName=\"AlphaCurveName\",PropertyFriendlyName=\"Alpha Curve Name\",CategoryName=\"Alpha\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBiasClamp\",PropertyFriendlyName=\"Alpha Scale Bias Clamp\",CategoryName=\"Alpha\"),(PropertyName=\"BoneToModify\",PropertyFriendlyName=\"Bone to Modify\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Constraint:BoneToModify\", \"Name of bone to control. This is the main bone chain to modify from. *\"),CategoryName=\"SkeletalControl\"),(PropertyName=\"ConstraintSetup\",PropertyFriendlyName=\"Constraint Setup\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Constraint:ConstraintSetup\", \"List of constraints\"),CategoryName=\"Constraints\"),(PropertyName=\"ConstraintWeights\",PropertyFriendlyName=\"Constraint Weights\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Constraint:ConstraintWeights\", \"Weight data - post edit syncs up to ConstraintSetups\"),CategoryName=\"Runtime\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_Constraint_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Constraint_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Constraint",
+     "title": "Constraint - ik_hand_gun (P)",
+     "layout": {
+      "x": -496,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "ComponentPose",
+       "dir": "in",
+       "type": "struct<ComponentSpacePoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.ComponentSpacePoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LocalToComponentSpace_0.ComponentPose"
+       ]
+      },
+      {
+       "name": "bAlphaBoolEnabled",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "True",
+       "hidden": true
+      },
+      {
+       "name": "AlphaCurveName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "hidden": true
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<ComponentSpacePoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.ComponentSpacePoseLink'\")",
+       "links": [
+        "AnimGraphNode_ComponentToLocalSpace_0.ComponentPose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ShowPinForProperties": "((PropertyName=\"LocalPose\",PropertyFriendlyName=\"Local Pose\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_LocalToComponentSpace_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LocalToComponentSpace_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_LocalToComponentSpace",
+     "title": "Local To Component",
+     "layout": {
+      "x": -720,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "LocalPose",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LayeredBoneBlend_0.Pose"
+       ]
+      },
+      {
+       "name": "ComponentPose",
+       "dir": "out",
+       "type": "struct<ComponentSpacePoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.ComponentSpacePoseLink'\")",
+       "links": [
+        "AnimGraphNode_Constraint_0.ComponentPose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "ShowPinForProperties": "((PropertyName=\"ComponentPose\",PropertyFriendlyName=\"Component Pose\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing.AB_Als_PostProcessing:AnimGraph.AnimGraphNode_ComponentToLocalSpace_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_ComponentToLocalSpace_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_ComponentToLocalSpace",
+     "title": "Component To Local",
+     "layout": {
+      "x": -224,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "ComponentPose",
+       "dir": "in",
+       "type": "struct<ComponentSpacePoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.ComponentSpacePoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_Constraint_0.Pose"
+       ]
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Root_0.Result"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "This animation blueprint can be used in the editor as a post-process instance to modify an animation, which can then be recorded / exported as a new asset. Below is the logic I used on the Rifle run and sprint animations so that it plays only on the arms, which I then exported as a new asset for use in the other animation blueprint.\r\n\r\nThis is a technique I used as a timesaver, so I didn't have to further edit the animation in Maya."
+     },
+     "id": "EdGraphNode_Comment_0",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "This animation blueprint can be used in the editor as a post-process instance to modify an animation, which can then be recorded / exported as a new asset. Below is the logic I used on the Rifle run and sprint animations so that it plays only on the arms, which I then exported as a new asset for use in the other animation blueprint.\r\n\r\nThis is a technique I used as a timesaver, so I didn't have to further edit the animation in Maya.",
+     "comment": "This animation blueprint can be used in the editor as a post-process instance to modify an animation, which can then be recorded / exported as a new asset. Below is the logic I used on the Rifle run and sprint animations so that it plays only on the arms, which I then exported as a new asset for use in the other animation blueprint.\r\n\r\nThis is a technique I used as a timesaver, so I didn't have to further edit the animation in Maya.",
+     "layout": {
+      "x": -1248,
+      "y": -192,
+      "w": 1456,
+      "h": 160
+     },
+     "pins": []
+    }
+   ]
+  }
+ ],
+ "class_defaults": {},
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Core/AB_Als_PostProcessing",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_blueprint",
+  "stage": "S10",
+  "subsystem": "extras"
+ },
+ "expected_compile_messages": []
+}

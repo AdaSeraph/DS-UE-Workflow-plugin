@@ -1,0 +1,42 @@
+{
+  "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_LayerBlending",
+  "node_classes": [
+    "AnimGraphNode_Root",
+    "AnimGraphNode_IdentityPose",
+    "AnimGraphNode_LayeredBoneBlend",
+    "AnimGraphNode_TwoWayBlend",
+    "AnimGraphNode_LinkedInputPose",
+    "AnimGraphNode_SaveCachedPose",
+    "AnimGraphNode_UseCachedPose",
+    "AnimGraphNode_MakeDynamicAdditive",
+    "AnimGraphNode_ApplyAdditive",
+    "AnimGraphNode_TwoBoneIK",
+    "AnimGraphNode_ModifyBone",
+    "K2Node_Event",
+    "K2Node_CallFunction"
+  ],
+  "custom_nodes": [],
+  "overlay_asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayPose",
+  "overlay_node_classes": [
+    "AnimGraphNode_Root",
+    "AnimGraphNode_IdentityPose",
+    "AnimGraphNode_ApplyMeshSpaceAdditive",
+    "AnimGraphNode_StateMachine",
+    "AnimStateEntryNode",
+    "AnimStateNode",
+    "AnimStateNode",
+    "AnimStateNode",
+    "AnimStateTransitionNode",
+    "AnimStateTransitionNode",
+    "AnimGraphNode_StateResult",
+    "AnimGraphNode_ApplyMeshSpaceAdditive",
+    "AnimGraphNode_StateResult",
+    "AnimGraphNode_ApplyMeshSpaceAdditive",
+    "AnimGraphNode_StateResult",
+    "AnimGraphNode_ApplyMeshSpaceAdditive",
+    "AnimGraphNode_TransitionResult",
+    "AnimGraphNode_TransitionResult",
+    "K2Node_Event",
+    "K2Node_CallFunction"
+  ]
+}

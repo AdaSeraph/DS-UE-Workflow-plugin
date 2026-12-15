@@ -1,0 +1,7 @@
+=== Enum: E_MovementMode (UserDefinedEnum) ===
+
+=== Enumerators ===
+  0 = OnGround  (NewEnumerator4)
+  1 = InAir  (NewEnumerator5)
+  2 = Sliding  (NewEnumerator6)
+  3 = E MAX  (E_MAX)

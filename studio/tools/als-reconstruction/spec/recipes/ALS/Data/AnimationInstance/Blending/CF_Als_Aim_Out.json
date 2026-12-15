@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.500000,Value=0.500000,ArriveTangent=3.123493,LeaveTangent=3.123493),(Time=1.000000,Value=1.000000)))",
+  "FloatCurve@exact": ".Keys[1].ArriveTangent=4047E74E;.Keys[1].LeaveTangent=4047E74E"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_Out.CF_Als_Aim_Out",
+  "package": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_Out",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_Out",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "props": {
+  "Notifies@exact": "[1].EndLink.LinkValue=3F666667;[1].LinkValue=3F666667",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand.A_Als_CrouchToStand:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand.A_Als_CrouchToStand:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.600000),bTriggerOnDedicatedServer=False,Guid=369B92B349C362216E6569B06E8757EE,SegmentIndex=0,SegmentLength=1.000000,LinkValue=0.600000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand.A_Als_CrouchToStand'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand.A_Als_CrouchToStand:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.900000),bTriggerOnDedicatedServer=False,Guid=842ED4B34CFFC503BC2EE59B17392A78,SegmentIndex=0,SegmentLength=1.000000,LinkValue=0.900000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand.A_Als_CrouchToStand'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.500000",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.500000",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "PoseCrouching",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Value=1.000000),(Time=0.833333,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.270150,A=1.000000),Comment=\"\",CurveName=\"PoseCrouching\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3F555555;.FloatCurve.Keys[1].Value=B339999A;.Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3E8A5117"
+   },
+   {
+    "name": "PoseStanding",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Value=-0.000000),(Time=0.833333,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.699395,A=1.000000),Comment=\"\",CurveName=\"PoseStanding\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=B339999A;.FloatCurve.Keys[1].Time=3F555555;.FloatCurve.Keys[1].Value=3F800001;.Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3F330B87"
+   },
+   {
+    "name": "FootLeftLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=0.633333,Value=1.000000),(Time=0.833333,Value=-0.000000,LeaveTangent=0.000001),(Time=0.866667,Value=-0.000000,LeaveTangent=30.000004),(Time=0.900000,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.357845,A=1.000000),Comment=\"\",CurveName=\"FootLeftLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3F222222;.FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3F555555;.FloatCurve.Keys[1].Value=B339999A;.FloatCurve.Keys[1].LeaveTangent=358A15A0;.FloatCurve.Keys[2].Time=3F5DDDDE;.FloatCurve.Keys[2].Value=B2193D59;.FloatCurve.Keys[3].Value=3F800001;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EB7376E"
+   },
+   {
+    "name": "FootRightLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=0.233333,Value=1.000000),(Time=0.533333,Value=-0.000000,LeaveTangent=0.000001),(Time=0.566667,Value=-0.000000,LeaveTangent=30.000004),(Time=0.600000,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.371691,A=1.000000),Comment=\"\",CurveName=\"FootRightLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3E6EEEEF;.FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].Time=3F088889;.FloatCurve.Keys[1].Value=B339999A;.FloatCurve.Keys[1].LeaveTangent=359A1B70;.FloatCurve.Keys[2].Time=3F111111;.FloatCurve.Keys[2].Value=B1A9C08F;.FloatCurve.Keys[3].Value=3F800001;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EBE4E55"
+   },
+   {
+    "name": "FootstepSoundBlock",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.293228,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootstepSoundBlock\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E9621EB;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 31,
+   "play_length": 1,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand.A_Als_CrouchToStand",
+  "package": "/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

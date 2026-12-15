@@ -1,0 +1,39 @@
+{
+ "props": {
+  "Interpolation": "Step",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves.A_Als_PistolTwoHanded_Poses_NoCurves:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 11,
+   "play_length": 0.3333333333333333,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves.A_Als_PistolTwoHanded_Poses_NoCurves",
+  "package": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "overlay"
+ }
+}

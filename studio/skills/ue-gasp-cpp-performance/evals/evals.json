@@ -1,0 +1,31 @@
+{
+  "skill_name": "ue-gasp-cpp-performance",
+  "evals": [
+    {
+      "id": 2,
+      "prompt": "My GASP-based game runs fine with one character but drops to about 30fps when I spawn 50 AI using the same animation blueprint. The profiler shows a ton of time in the anim blueprint update on the game thread. How do I fix this?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Diagnoses that heavy work is on Event Blueprint Update Animation / the game thread",
+        "Recommends moving the heavy work to BlueprintThreadSafeUpdateAnimation / NativeThreadSafeUpdateAnimation (worker thread)",
+        "Explains the win is parallelizing across worker threads rather than micro-optimizing the math",
+        "Mentions Property Access or caching values on the game thread for safe worker-thread reads",
+        "Suggests verifying with stat anim / Unreal Insights (AnimGameThreadTime)"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to rewrite the stock GASP ABP_SandboxCharacter blueprint into C++ and move the heavy stuff (essential values, trajectory generation, state updates) off the game thread. What's the right way to split NativeUpdateAnimation vs the thread-safe update, and how do I safely read the pawn's velocity?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Puts value copying (reading the pawn/movement) in NativeUpdateAnimation on the game thread",
+        "Puts the heavy computation (essential values, trajectory, states) in NativeThreadSafeUpdateAnimation",
+        "States the worker-thread update may only read cached UPROPERTY members, not call GetOwner/GetWorld/traces",
+        "Shows velocity being snapshotted on the game thread and read on the worker thread (Property Access pattern)",
+        "Uses UPROPERTY(Transient, BlueprintReadOnly) members for the cached values"
+      ],
+      "files": []
+    }
+  ]
+}

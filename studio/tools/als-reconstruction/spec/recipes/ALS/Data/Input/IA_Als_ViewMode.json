@@ -1,0 +1,32 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[77787B46402FE0E71118089926524032]\", \"133DEC9C452DBC1B32D8F8A6FBCADA86\", \"View Mode\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALS/Data/Input/IA_Als_ViewMode.IA_Als_ViewMode:InputTriggerPressed_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_ViewMode.IA_Als_ViewMode",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_ViewMode",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_ViewMode",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

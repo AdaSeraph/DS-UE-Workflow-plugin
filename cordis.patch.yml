@@ -1,0 +1,25 @@
+# UE Studio bundle host rows. The skill and role presets are in presets/.
+- insert:
+    # Runtime half: registers DSH_UE_STUDIO_ROOT with the shell environment.
+    - id: ue-studio-runtime
+      name: '@adaseraph/dsh-ue-studio'
+
+    # Optional Unreal MCP connections. Both rows are off by default and are
+    # enabled by the user in Plugins. The Unreal Editor must be running.
+    # Port 8000 is Epic's ModelContextProtocol server (also used by VibeUE).
+    - id: ue-studio-mcp-unreal
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      disabled: true
+      config:
+        serverName: unreal-mcp
+        transport: streamable-http
+        url: http://127.0.0.1:8000/mcp
+
+    # AnimLoco's isolated ModelContextProtocol port.
+    - id: ue-studio-mcp-animloco
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      disabled: true
+      config:
+        serverName: animloco
+        transport: streamable-http
+        url: http://127.0.0.1:8017/mcp

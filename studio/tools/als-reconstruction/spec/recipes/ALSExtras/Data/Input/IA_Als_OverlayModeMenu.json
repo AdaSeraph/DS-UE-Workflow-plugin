@@ -1,0 +1,37 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[EBB36620492C049640635EA32A59C80C]\", \"EF20CA144615C7D85D9502874BC6FC87\", \"Overlay Mode Menu\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu.IA_Als_OverlayModeMenu:InputTriggerPressed_0'\",\"/Script/EnhancedInput.InputTriggerReleased'/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu.IA_Als_OverlayModeMenu:InputTriggerReleased_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  },
+  {
+   "props": {},
+   "name": "InputTriggerReleased_0",
+   "class": "/Script/EnhancedInput.InputTriggerReleased"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu.IA_Als_OverlayModeMenu",
+  "package": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Data/Input/IA_Als_OverlayModeMenu",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "extras"
+ }
+}

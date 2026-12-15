@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "gate": "runtime core (replaces the 2-session envelope rule for core; the envelope FAILs of 2026-10-03 at 620aa9d and 6fd88ca stay on record)",
+ "decided_by": "user directive 2026-10-03: locate the earliest divergence, correct the harness symmetrically, then freeze a justified protocol and evaluate it on new runs",
+ "frozen_before_evaluation": "hashed into <eval root>/MANIFEST.json (with core_protocol.py and runtime_tests.py) before the first evaluation run; a change needs a new version and a new evaluation set",
+ "scenario": "runtime_tests.scenario_core_trace_bodies: the core scenario unchanged (L_Als_Grid, standalone, 3481 frames: idle, stances, 13 overlays, aiming, gaits, jump, roll, mantle, ragdoll, get-up) plus every character tracked every frame with exact values (bit patterns of actor / mesh transforms and velocity, world time and delta; 64-bit hashes of bone-space and component-space pose, animation curves and rigid bodies; per rigid body transform and linear / angular velocity bits; ALS state properties, movement mode, crouch, simulating)",
+ "harness": {
+  "version": 2,
+  "world_ticks": "a frame is a play-world tick (engine iterations without one are skipped and counted)",
+  "rng": "FMath::RandInit / SRandInit(20261003 + frame) at the start of every frame (the sprint camera shake draws its wave-oscillator phase with FMath::FRand)",
+  "warm_up": "one discarded play session per editor per session",
+  "sides": "reference runs, then target runs; never both editors playing at once"
+ },
+ "sessions": 3,
+ "runs_per_session": 3,
+ "min_valid_runs_per_side": 6,
+ "tracked_frames": 3481,
+ "session_definition": "one editor process lifetime of each project; both editors stopped (stop_editor.py) and relaunched (launch_editor.py) between sessions",
+ "validity": "no run issues; every frame 1..3481 tracked; run under harness 2 (count_world_ticks, rng_seed in the result)",
+ "compared_fields": [
+  "xb",
+  "wt.dt",
+  "ph",
+  "cs",
+  "ch",
+  "bh",
+  "bodies",
+  "p",
+  "mm",
+  "crouched",
+  "sim"
+ ],
+ "not_compared": {
+  "wt.t (absolute world time)": "the world-time base can start one tick later in a session (development: one reference run, all game state identical); any effect of it on the game would show in the compared state fields"
+ },
+ "rule": "PASS when every valid target run is identical on every compared field of every frame to at least one valid reference run, and its observations (runtime_tests.compare with the core scenario rules) show 0 differences against that run; FAIL otherwise; INCONCLUSIVE with fewer valid runs than required on either side",
+ "margins": "none (exact)",
+ "justification": "development under harness 2: reference and target runs bit-identical on every frame and field when the editors play one after the other (D:/ALSRecon/evidence/runtime/20261003T084855 target alone, 20261003T085113 reference alone); with both editors playing at once, two-frame kinematic-body velocity glitches and skipped world ticks (20261003T081215, 20261003T084543); without the RNG reseed every run diverged at frame 2370 (sprint camera shake, 20261003T075225)",
+ "verdict_order": "FAIL outranks INCONCLUSIVE outranks PASS"
+}

@@ -1,0 +1,7 @@
+=== Enum: E_Gait (UserDefinedEnum) ===
+
+=== Enumerators ===
+  0 = Walk  (NewEnumerator0)
+  1 = Run  (NewEnumerator1)
+  2 = Sprint  (NewEnumerator2)
+  3 = E MAX  (E_MAX)

@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "engine": "5.8.4",
+  "engine_version": "5.8.4",
+  "tool": "AnimLocoVerifyTools.compile_and_report",
+  "detail": "summary",
+  "data": {
+    "verdict": "DONE",
+    "reports": [
+      {
+        "ok": true,
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayChild.ABP_W05_OverlayChild",
+        "num_errors": 0,
+        "num_warnings": 0,
+        "messages": [
+          {
+            "severity": "Info",
+            "message": "Parent: BlueprintUpdateAnimation (K2Node_CallParentFunction_0) had an invalid function signature - it has now been fixed."
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_LayerBlending.ABP_W05_LayerBlending",
+        "num_errors": 0,
+        "num_warnings": 0,
+        "messages": [
+          {
+            "severity": "Info",
+            "message": "Result  was visible but ignored"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "asset": "/Game/_AnimBuild/W05_PureNativeGASPALS/ABP_W05_OverlayPose.ABP_W05_OverlayPose",
+        "num_errors": 0,
+        "num_warnings": 0,
+        "messages": [
+          {
+            "severity": "Info",
+            "message": "Result  was visible but ignored"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+=== Enum: E_MovementState (UserDefinedEnum) ===
+
+=== Enumerators ===
+  0 = Idle  (NewEnumerator4)
+  1 = Moving  (NewEnumerator0)

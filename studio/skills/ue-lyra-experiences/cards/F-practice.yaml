@@ -1,0 +1,84 @@
+# Knowledge cards — F. Practice: new GFP + Experience, extending without editing LyraGame, debugging, upgrades.
+# Source pin and schema: see D-experience.yaml header.
+
+- id: F.howto.new-gfp
+  topic: Practice / new GFP
+  claim: >-
+    New GFP: Edit → Plugins → Add → Game Feature (Content Only or with C++), saved under Plugins/GameFeatures/<Name>/.
+    Set "BuiltInInitialFeatureState": "Registered" (the Experience activates it) and "ExplicitlyLoaded": true; list the
+    plugins it uses in "Plugins". Create its GameFeatureData at the plugin content root and add PrimaryAssetTypesToScan
+    for any experiences/data it holds (relative paths are rebased to the plugin root).
+  key_symbols: [BuiltInInitialFeatureState, ExplicitlyLoaded, UGameFeatureData::PrimaryAssetTypesToScan]
+  code_ref:
+    - Samples/Games/Lyra/Plugins/GameFeatures/ShooterCore/ShooterCore.uplugin
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:3076
+  ue_version: "5.8.4 (verified)"
+  pitfalls:
+    - 'Epic''s tutorial says a newly created GameFeatureData only works after one editor restart (it loads at startup).'
+  sources: [T0, "T1:epic-tut-new-gfp-experience", "T1:epic-gamefeatures-modular", "T2:forum-tut-gfp-experience"]
+  confidence: verified
+
+- id: F.howto.new-experience
+  topic: Practice / new Experience
+  claim: >-
+    New Experience: Blueprint subclass of ULyraExperienceDefinition (one level), DefaultPawnData, GameFeaturesToEnable =
+    ["<YourPlugin>"], Actions / ActionSets; make it reachable via a scanned directory; select it with LyraWorldSettings,
+    a ULyraUserFacingExperienceDefinition (MapID + ExperienceID, bShowInFrontEnd) for the front end, ?Experience= or
+    PIE ExperienceOverride.
+  key_symbols: [ULyraExperienceDefinition, ULyraUserFacingExperienceDefinition, ALyraWorldSettings]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraUserFacingExperienceDefinition.h
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraGameMode.cpp:88-164
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-tut-new-gfp-experience", "T2:forum-tut-gfp-experience"]
+  confidence: verified
+
+- id: F.extend.no-core-edits
+  topic: Practice / extending without editing LyraGame
+  claim: >-
+    Extend Lyra from your own GFP or module: inject components into Lyra's receiver actors (LyraCharacter, LyraPlayerState,
+    LyraPlayerController, LyraHUD, LyraGameState) with AddComponents, grant abilities with AddAbilities, input with
+    AddInputContextMapping/AddInputBinding, UI with AddWidgets, data via PawnData/Experience assets, and new action types
+    from a module the GFP depends on. A component that must start after the pawn is ready implements
+    IGameFrameworkInitStateInterface and waits on "PawnExtension" reaching InitState.GameplayReady.
+  key_symbols: [UGameFeatureAction_AddComponents, IGameFrameworkInitStateInterface, UGameFrameworkComponentManager::RegisterAndCallForActorInitState]
+  code_ref:
+    - Samples/Games/Lyra/Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime
+    - Samples/Games/Lyra/Plugins/GameFeatures/TopDownArena/Source/TopDownArenaRuntime/Public/LyraCameraMode_TopDownArenaCamera.h
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-dev-considerations", "T2:forum-best-practices", "T2:reignance-modular"]
+  confidence: verified
+
+- id: F.debug.commands
+  topic: Practice / debugging
+  claim: >-
+    Debug: ListGameFeaturePlugins (state of every GFP), LoadGameFeaturePlugin / DeactivateGameFeaturePlugin <Name> to
+    toggle one, ModularGameplay.DumpGameFrameworkComponentManagers (non-Shipping: requests, instanced components,
+    editor-only receiver list — not init states), LogModularGameplay Verbose for InitState transitions
+    ("TryToChangeInitState: Cannot transition ..."),
+    Lyra.DumpLoadedAssets, lyra.chaos.ExperienceDelayLoad.MinSecs / RandomSecs to shake out load-order bugs;
+    log categories LogGameFeatures, LogModularGameplay, LogLyraExperience ("EXPERIENCE: ..." lines,
+    "Identified experience X (Source: Y)").
+  key_symbols: [ListGameFeaturePlugins, ModularGameplay.DumpGameFrameworkComponentManagers, lyra.chaos.ExperienceDelayLoad.MinSecs, LogLyraExperience]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:580-700
+    - Engine/Plugins/Runtime/ModularGameplay/Source/ModularGameplay/Private/Components/GameFrameworkComponentManager.cpp:13-17
+    - Engine/Plugins/Runtime/ModularGameplay/Source/ModularGameplay/Private/Components/GameFrameworkInitStateInterface.cpp:86-138
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:32-39
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraGameMode.cpp:293
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-modulargameplay", "T2:x157-experience"]
+  confidence: verified
+
+- id: F.upgrade.lyra-core
+  topic: Practice / version upgrade
+  claim: >-
+    Keep project code out of LyraGame so a new Lyra release can be merged: Lyra's own files are upstream; diff the new
+    Samples/Games/Lyra against the old one and re-apply. Re-verify every version-qualified claim against the new
+    engine's GameFeatures source — the state list grew between 5.0 and 5.8 (B.sm.ue50-chain-myth).
+  key_symbols: [LyraGame]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame]
+  ue_version: "5.0 → 5.8.4"
+  pitfalls: ['x157 describes keeping Lyra on a vendor branch and merging upgrades — community workflow, not Epic guidance.']
+  sources: ["T2:x157-upgrading-core", "T2:x157-new-project"]
+  confidence: verified

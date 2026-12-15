@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "UE Studio 工作流",
+    "description": "把 DSH 变成一个 Unreal Engine 5 游戏工作室。新建会话并选择 UE Studio 预设后，可使用 162 个斜杠技能和 49 个可按名称委派的角色代理。插件随包提供工作室的命令行辅助脚本、模板、文档和 Unreal MCP 扩展安装器；它只注册一个 shell 环境变量和一段提示词，默认不发起网络连接。Unreal MCP 服务器默认关闭，需在插件页启用。Claude 专属的 hooks、按技能限制工具、模型层级和代理记忆未迁移；Unreal 侧的 MCP 扩展仍是 Unreal 插件，由工作室安装技能部署。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

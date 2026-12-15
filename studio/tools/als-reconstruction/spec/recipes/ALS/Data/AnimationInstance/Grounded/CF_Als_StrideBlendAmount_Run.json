@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic,Value=0.200000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=166.899994,Value=0.450000,ArriveTangent=0.003366,LeaveTangent=0.003366),(Time=350.000000,Value=1.000000)))",
+  "FloatCurve@exact": ".Keys[1].Value=3EE66667;.Keys[1].ArriveTangent=3B5C936F;.Keys[1].LeaveTangent=3B5C936F"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Run.CF_Als_StrideBlendAmount_Run",
+  "package": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Run",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Run",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

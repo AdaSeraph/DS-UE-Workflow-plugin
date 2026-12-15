@@ -1,0 +1,15 @@
+Begin Object Class=/Script/Chooser.ChooserTable Name="CHT_Fixture" ExportPath="/Script/Chooser.ChooserTable'/Game/Test/CHT_Fixture.CHT_Fixture'"
+   Begin Object Class=/Script/Chooser.ChooserTable Name="Moving" ExportPath="/Script/Chooser.ChooserTable'/Game/Test/CHT_Fixture.CHT_Fixture:Moving'"
+   End Object
+   Begin Object Name="Moving" ExportPath="/Script/Chooser.ChooserTable'/Game/Test/CHT_Fixture.CHT_Fixture:Moving'"
+      ResultsStructs(0)=/Script/Chooser.AssetChooser(Asset="/Script/PoseSearch.PoseSearchDatabase'/Game/Test/PSD_Walk_Loops.PSD_Walk_Loops'")
+      ResultsStructs(2)=/Script/Chooser.AssetChooser(Asset="/Script/PoseSearch.PoseSearchDatabase'/Game/Test/PSD_Walk_Starts.PSD_Walk_Starts'")
+      DisabledRows(1)=True
+      ColumnsStructs(0)=/Script/Chooser.BoolColumn(InputValue=/Script/Chooser.BoolContextProperty(Binding=(PropertyBindingChain=("IsStarting"))),RowValues_DEPRECATED=(True,True,True),RowValuesWithAny=(MatchFalse,MatchAny,MatchTrue))
+      ColumnsStructs(1)=/Script/Chooser.FloatRangeColumn(InputValue=/Script/Chooser.FloatContextProperty(Binding=(PropertyBindingChain=("Inputs","Speed_12_7B2F6B2946E5852C3FB47E80642F1F46"))),RowValues=((Min=20.000000,bNoMax=True),(),(Min=0.000000,Max=20.000000)))
+      ColumnsStructs(2)=/Script/Chooser.RandomizeColumn(InputValue=/Script/Chooser.RandomizeContextProperty(Binding=(PropertyBindingChain=("Rand"))))
+   End Object
+   FallbackResult=/Script/Chooser.EvaluateChooser(Chooser="/Script/Chooser.ChooserTable'/Game/Test/CHT_Fixture.CHT_Fixture:Moving'")
+   ResultsStructs(0)=/Script/Chooser.EvaluateChooser(Chooser="/Script/Chooser.ChooserTable'/Game/Test/CHT_Fixture.CHT_Fixture:Moving'")
+   ColumnsStructs(0)=/Script/Chooser.EnumColumn(InputValue=/Script/Chooser.EnumContextProperty(Binding=(PropertyBindingChain=("Gait"))),RowValues=((ValueName="E_Gait::NewEnumerator1",Comparison=MatchNotEqual)))
+End Object

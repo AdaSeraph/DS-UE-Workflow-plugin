@@ -1,0 +1,4239 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu",
+  "package": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu",
+  "class": "/Script/UMGEditor.WidgetBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/UMG.UserWidget",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {
+  "WidgetVariableNameToGuidMap": "((\"Border_0\", F1C357BABD343E35A27613167436F07D),(\"CanvasPanel\", 08363BDC30843144BBFD42DE999D9944),(\"VerticalBox\", 1356B556C85D31AFBF1A8F07D9B0EC45),(\"CanvasPanel_0\", D02F29E386E03908A337528FA8E1ABC6))",
+  "TickPrediction": "WillTick",
+  "TickPredictionReason": "Script",
+  "WidgetTree": "WidgetTree",
+  "GeneratedVariables": "((VarName=\"VerticalBox\",VarGuid=1356B556C85D31AFBF1A8F07D9B0EC45,VarType=(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBox'\"),FriendlyName=\"VerticalBox\",PropertyFlags=562952101494812,MetaDataArray=((DataKey=\"Category\",DataValue=\"W_Als_OverlayModeMenu\"))),(VarName=\"CanvasPanel\",VarGuid=08363BDC30843144BBFD42DE999D9944,VarType=(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.CanvasPanel'\"),FriendlyName=\"CanvasPanel\",PropertyFlags=562952101494812,MetaDataArray=((DataKey=\"Category\",DataValue=\"W_Als_OverlayModeMenu\"))))"
+ },
+ "variables": [
+  {
+   "name": "OverlayModes",
+   "type": "Array of struct<GameplayTag>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+   "category": "State",
+   "friendly_name": "Overlay Modes",
+   "property_flags": "8197",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": ""
+  },
+  {
+   "name": "SelectedOverlayMode",
+   "type": "struct<GameplayTag>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+   "category": "State",
+   "friendly_name": "Selected Overlay Mode",
+   "property_flags": "8197",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(TagName=\"\")"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",MemberName=\"Construct\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_1",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event Construct",
+     "layout": {
+      "x": 0,
+      "y": 512
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",MemberName=\"Construct\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_1.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableSet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set SelectedOverlayMode",
+     "layout": {
+      "x": 752,
+      "y": 528
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_7.execute"
+       ]
+      },
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_VariableGet_4.OverlayMode"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"OnSelectedOverlayModeChanged\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_7",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "On Selected Overlay Mode Changed\nTarget is W Als Overlay Mode Menu",
+     "layout": {
+      "x": 1024,
+      "y": 496
+     },
+     "function": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.SKEL_W_Als_OverlayModeMenu_C:OnSelectedOverlayModeChanged",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_25.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object:self",
+       "type_text": "(PinCategory=\"object\",PinSubCategory=\"self\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",MemberName=\"Tick\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_3",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event Tick",
+     "layout": {
+      "x": 0,
+      "y": 896
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",MemberName=\"Tick\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_0.execute"
+       ]
+      },
+      {
+       "name": "MyGeometry",
+       "dir": "out",
+       "type": "struct<Geometry>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.Geometry'\")"
+      },
+      {
+       "name": "InDeltaTime",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0"
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.WidgetLayoutLibrary'\",MemberName=\"ProjectWorldLocationToWidgetPosition\")"
+     },
+     "id": "K2Node_CallFunction_18",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Project World Location to Widget Position",
+     "layout": {
+      "x": 1504,
+      "y": 1040
+     },
+     "function": "/Script/UMG.WidgetLayoutLibrary:ProjectWorldLocationToWidgetPosition",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<WidgetLayoutLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.WidgetLayoutLibrary'\")",
+       "default_object": "/Script/UMG.Default__WidgetLayoutLibrary",
+       "hidden": true
+      },
+      {
+       "name": "PlayerController",
+       "dir": "in",
+       "type": "object<PlayerController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.PlayerController'\",bIsConst=True)",
+       "links": [
+        "K2Node_CallFunction_11.ReturnValue"
+       ]
+      },
+      {
+       "name": "WorldLocation",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_PromotableOperator_4.ReturnValue"
+       ]
+      },
+      {
+       "name": "ScreenPosition",
+       "dir": "out",
+       "type": "struct<Vector2D>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector2D'\")",
+       "links": [
+        "K2Node_CallFunction_13.Translation"
+       ]
+      },
+      {
+       "name": "bPlayerViewportRelative",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberName=\"GetOwningPlayer\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_11",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Owning Player\nTarget is Widget",
+     "layout": {
+      "x": 1216,
+      "y": 992
+     },
+     "function": "/Script/UMG.Widget:GetOwningPlayer",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<PlayerController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.PlayerController'\")",
+       "links": [
+        "K2Node_CallFunction_18.PlayerController"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"CanvasPanel\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_21",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get CanvasPanel",
+     "layout": {
+      "x": 1696,
+      "y": 976
+     },
+     "pins": [
+      {
+       "name": "CanvasPanel",
+       "dir": "out",
+       "type": "object<CanvasPanel>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.CanvasPanel'\")",
+       "links": [
+        "K2Node_CallFunction_13.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "TargetType": "/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'",
+      "PureState": "Impure"
+     },
+     "id": "K2Node_DynamicCast_1",
+     "class": "/Script/BlueprintGraph.K2Node_DynamicCast",
+     "title": "Cast To AlsCharacter",
+     "layout": {
+      "x": 208,
+      "y": 512
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.execute"
+       ]
+      },
+      {
+       "name": "CastFailed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "Object",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_CallFunction_6.ReturnValue"
+       ]
+      },
+      {
+       "name": "AsAls Character",
+       "dir": "out",
+       "type": "object<AlsCharacter>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'\")",
+       "links": [
+        "K2Node_VariableGet_4.self"
+       ]
+      },
+      {
+       "name": "bSuccess",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'\",MemberName=\"OverlayMode\")",
+      "SelfContextInfo": "NotSelfContext"
+     },
+     "id": "K2Node_VariableGet_4",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayMode",
+     "layout": {
+      "x": 480,
+      "y": 592
+     },
+     "pins": [
+      {
+       "name": "OverlayMode",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_VariableSet_0.SelectedOverlayMode"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsCharacter>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'\")",
+       "links": [
+        "K2Node_DynamicCast_1.AsAls Character"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableSet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set OverlayModes",
+     "layout": {
+      "x": 224,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.Exec"
+       ]
+      },
+      {
+       "name": "OverlayModes",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallFunction_12.ReturnValue_GameplayTags"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_MacroInstance_0.Array"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",MemberName=\"OnInitialized\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_0",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event OnInitialized",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",MemberName=\"OnInitialized\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_1.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\",MemberName=\"GetChildTags\")"
+     },
+     "id": "K2Node_CallFunction_12",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Child Tags",
+     "layout": {
+      "x": -208,
+      "y": 96
+     },
+     "function": "/Script/ALS.AlsUtility:GetChildTags",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsUtility>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\")",
+       "default_object": "/Script/ALS.Default__AlsUtility",
+       "hidden": true
+      },
+      {
+       "name": "Tag",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "default": "(TagName=\"Als.OverlayMode\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<GameplayTagContainer>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTagContainer'\")",
+       "hidden": true,
+       "split": true
+      },
+      {
+       "name": "ReturnValue_GameplayTags",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "parent": "ReturnValue",
+       "links": [
+        "K2Node_VariableSet_1.OverlayModes"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "MacroGraphReference": "(MacroGraph=\"/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:ForEachLoop'\",GraphBlueprint=\"/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'\",GraphGuid=99DBFD5540A796041F72A5A9DA655026)",
+      "ResolvedWildcardType": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)"
+     },
+     "id": "K2Node_MacroInstance_0",
+     "class": "/Script/BlueprintGraph.K2Node_MacroInstance",
+     "title": "For Each Loop",
+     "layout": {
+      "x": 448,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "Exec",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_1.then"
+       ]
+      },
+      {
+       "name": "Array",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_VariableSet_1.Output_Get"
+       ]
+      },
+      {
+       "name": "LoopBody",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CreateWidget_0.execute"
+       ]
+      },
+      {
+       "name": "Array Element",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_CallFunction_4.Tag"
+       ]
+      },
+      {
+       "name": "Array Index",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_6.InputPin"
+       ]
+      },
+      {
+       "name": "Completed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_CreateWidget_0",
+     "class": "/Script/UMGEditor.K2Node_CreateWidget",
+     "title": "Create W Als Overlay Mode Option Widget",
+     "layout": {
+      "x": 688,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.LoopBody"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_16.execute"
+       ]
+      },
+      {
+       "name": "Class",
+       "dir": "in",
+       "type": "class<UserWidget>",
+       "type_text": "(PinCategory=\"class\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\")",
+       "default_object": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_CallFunction_16.self",
+        "K2Node_Knot_2.InputPin"
+       ]
+      },
+      {
+       "name": "OwningPlayer",
+       "dir": "in",
+       "type": "object<PlayerController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.PlayerController'\")",
+       "links": [
+        "K2Node_CallFunction_17.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberName=\"GetOwningPlayer\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_17",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Owning Player\nTarget is Widget",
+     "layout": {
+      "x": 400,
+      "y": 192
+     },
+     "function": "/Script/UMG.Widget:GetOwningPlayer",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<PlayerController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.PlayerController'\")",
+       "links": [
+        "K2Node_CreateWidget_0.OwningPlayer"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"VerticalBox\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get VerticalBox",
+     "layout": {
+      "x": 1632,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "VerticalBox",
+       "dir": "out",
+       "type": "object<VerticalBox>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBox'\")",
+       "links": [
+        "K2Node_CallFunction_14.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBox'\",MemberName=\"AddChildToVerticalBox\")"
+     },
+     "id": "K2Node_CallFunction_14",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Add Child to Vertical Box\nTarget is Vertical Box",
+     "layout": {
+      "x": 1808,
+      "y": -16
+     },
+     "function": "/Script/UMG.VerticalBox:AddChildToVerticalBox",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_16.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_IfThenElse_1.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<VerticalBox>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBox'\")",
+       "links": [
+        "K2Node_VariableGet_0.VerticalBox"
+       ]
+      },
+      {
+       "name": "Content",
+       "dir": "in",
+       "type": "object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\")",
+       "links": [
+        "K2Node_Knot_3.OutputPin"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<VerticalBoxSlot>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\")",
+       "links": [
+        "K2Node_Knot_0.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"SetRenderTranslation\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_13",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Render Translation\nTarget is Widget",
+     "layout": {
+      "x": 1872,
+      "y": 880
+     },
+     "function": "/Script/UMG.Widget:SetRenderTranslation",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\")",
+       "links": [
+        "K2Node_VariableGet_21.CanvasPanel"
+       ]
+      },
+      {
+       "name": "Translation",
+       "dir": "in",
+       "type": "struct<Vector2D>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector2D'\")",
+       "links": [
+        "K2Node_CallFunction_18.ScreenPosition"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\",MemberName=\"GetSocketLocation\")"
+     },
+     "id": "K2Node_CallFunction_9",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Socket Location\nTarget is Scene Component",
+     "layout": {
+      "x": 656,
+      "y": 1024
+     },
+     "function": "/Script/Engine.SceneComponent:GetSocketLocation",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SceneComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\")",
+       "links": [
+        "K2Node_VariableGet_1.Mesh"
+       ]
+      },
+      {
+       "name": "InSocketName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_PromotableOperator_0.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\",MemberName=\"GetSocketLocation\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Socket Location\nTarget is Scene Component",
+     "layout": {
+      "x": 656,
+      "y": 1152
+     },
+     "function": "/Script/Engine.SceneComponent:GetSocketLocation",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SceneComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\")",
+       "links": [
+        "K2Node_VariableGet_1.Mesh"
+       ]
+      },
+      {
+       "name": "InSocketName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_10.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_PromotableOperator_2.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "TargetType": "/Script/CoreUObject.Class'/Script/Engine.Character'",
+      "PureState": "Impure"
+     },
+     "id": "K2Node_DynamicCast_0",
+     "class": "/Script/BlueprintGraph.K2Node_DynamicCast",
+     "title": "Cast To Character",
+     "layout": {
+      "x": 176,
+      "y": 896
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_3.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_13.execute"
+       ]
+      },
+      {
+       "name": "CastFailed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "Object",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_CallFunction_15.ReturnValue"
+       ]
+      },
+      {
+       "name": "AsCharacter",
+       "dir": "out",
+       "type": "object<Character>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Character'\")",
+       "links": [
+        "K2Node_VariableGet_1.self"
+       ]
+      },
+      {
+       "name": "bSuccess",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Character'\",MemberName=\"Mesh\")",
+      "SelfContextInfo": "NotSelfContext"
+     },
+     "id": "K2Node_VariableGet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Mesh",
+     "layout": {
+      "x": 432,
+      "y": 1136
+     },
+     "pins": [
+      {
+       "name": "Mesh",
+       "dir": "out",
+       "type": "object<SkeletalMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'\",bIsUObjectWrapper=True)",
+       "links": [
+        "K2Node_CallFunction_3.self",
+        "K2Node_CallFunction_9.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Character>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Character'\")",
+       "links": [
+        "K2Node_DynamicCast_0.AsCharacter"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberName=\"GetOwningPlayerPawn\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_15",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Owning Player Pawn\nTarget is User Widget",
+     "layout": {
+      "x": -112,
+      "y": 1056
+     },
+     "function": "/Script/UMG.UserWidget:GetOwningPlayerPawn",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<UserWidget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")",
+       "links": [
+        "K2Node_DynamicCast_0.Object"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\",MemberName=\"SetPadding\")"
+     },
+     "id": "K2Node_CallFunction_8",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Padding\nTarget is Vertical Box Slot",
+     "layout": {
+      "x": 2304,
+      "y": -16
+     },
+     "function": "/Script/UMG.VerticalBoxSlot:SetPadding",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_IfThenElse_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<VerticalBoxSlot>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\")",
+       "links": [
+        "K2Node_Knot_1.OutputPin"
+       ]
+      },
+      {
+       "name": "InPadding",
+       "dir": "in",
+       "type": "struct<Margin>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/SlateCore.Margin'\")",
+       "hidden": true,
+       "split": true
+      },
+      {
+       "name": "InPadding_Left",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.000000",
+       "parent": "InPadding"
+      },
+      {
+       "name": "InPadding_Top",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "4.000000",
+       "parent": "InPadding"
+      },
+      {
+       "name": "InPadding_Right",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.000000",
+       "parent": "InPadding"
+      },
+      {
+       "name": "InPadding_Bottom",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.000000",
+       "parent": "InPadding"
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_IfThenElse_1",
+     "class": "/Script/BlueprintGraph.K2Node_IfThenElse",
+     "title": "Branch",
+     "layout": {
+      "x": 2080,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_14.then"
+       ]
+      },
+      {
+       "name": "Condition",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true",
+       "links": [
+        "K2Node_PromotableOperator_5.ReturnValue"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_8.execute"
+       ]
+      },
+      {
+       "name": "else",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_6",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 688,
+      "y": 256
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_MacroInstance_0.Array Index"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_7.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_7",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 1808,
+      "y": 256
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_6.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_PromotableOperator_5.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"PlaySound2D\")"
+     },
+     "id": "K2Node_CallFunction_25",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Play Sound 2D",
+     "layout": {
+      "x": 1360,
+      "y": 512
+     },
+     "function": "/Script/Engine.GameplayStatics:PlaySound2D",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_7.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "Sound",
+       "dir": "in",
+       "type": "object<SoundBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundBase'\")",
+       "default_object": "/ALS/ALSExtras/Audio/UI/S_Als_UI_Click.S_Als_UI_Click"
+      },
+      {
+       "name": "VolumeMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.250000"
+      },
+      {
+       "name": "PitchMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "StartTime",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.200000"
+      },
+      {
+       "name": "ConcurrencySettings",
+       "dir": "in",
+       "type": "object<SoundConcurrency>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundConcurrency'\")"
+      },
+      {
+       "name": "OwningActor",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",bIsConst=True)"
+      },
+      {
+       "name": "bIsUISound",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_0",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 2064,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "object<VerticalBoxSlot>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\")",
+       "links": [
+        "K2Node_CallFunction_14.ReturnValue"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "object<VerticalBoxSlot>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\")",
+       "links": [
+        "K2Node_Knot_1.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_1",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 2224,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "object<VerticalBoxSlot>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\")",
+       "links": [
+        "K2Node_Knot_0.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "object<VerticalBoxSlot>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBoxSlot'\")",
+       "links": [
+        "K2Node_CallFunction_8.self"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsConstants'\",MemberName=\"HeadBoneName\")"
+     },
+     "id": "K2Node_CallFunction_2",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Head Bone Name",
+     "layout": {
+      "x": 432,
+      "y": 1040
+     },
+     "function": "/Script/ALS.AlsConstants:HeadBoneName",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsConstants>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsConstants'\")",
+       "default_object": "/Script/ALS.Default__AlsConstants",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_9.InSocketName"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsConstants'\",MemberName=\"RootBoneName\")"
+     },
+     "id": "K2Node_CallFunction_10",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Root Bone Name",
+     "layout": {
+      "x": 432,
+      "y": 1200
+     },
+     "function": "/Script/ALS.AlsConstants:RootBoneName",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsConstants>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsConstants'\")",
+       "default_object": "/Script/ALS.Default__AlsConstants",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_3.InSocketName"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Multiply",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Multiply_VectorVector\")"
+     },
+     "id": "K2Node_PromotableOperator_0",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "vector * vector",
+     "layout": {
+      "x": 960,
+      "y": 1040
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Multiply_VectorVector",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_CallFunction_9.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.500000"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_PromotableOperator_4.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Add",
+      "NumAdditionalInputs": "1",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Add_VectorVector\")"
+     },
+     "id": "K2Node_PromotableOperator_4",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "vector + vector",
+     "layout": {
+      "x": 1168,
+      "y": 1104
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Add_VectorVector",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_PromotableOperator_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_PromotableOperator_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_CallFunction_18.WorldLocation"
+       ]
+      },
+      {
+       "name": "C",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0,0,100.000000"
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Greater",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Greater_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_5",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "integer > integer",
+     "layout": {
+      "x": 1888,
+      "y": 240
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Greater_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_7.OutputPin"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "links": [
+        "K2Node_IfThenElse_1.Condition"
+       ]
+      },
+      {
+       "name": "ErrorTolerance",
+       "dir": "in",
+       "type": "None",
+       "type_text": "()",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Multiply",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Multiply_VectorVector\")"
+     },
+     "id": "K2Node_PromotableOperator_2",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "vector * vector",
+     "layout": {
+      "x": 960,
+      "y": 1168
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Multiply_VectorVector",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_CallFunction_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.500000"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "links": [
+        "K2Node_PromotableOperator_4.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberName=\"GetOwningPlayerPawn\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_6",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Owning Player Pawn\nTarget is User Widget",
+     "layout": {
+      "x": -80,
+      "y": 608
+     },
+     "function": "/Script/UMG.UserWidget:GetOwningPlayerPawn",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<UserWidget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")",
+       "links": [
+        "K2Node_DynamicCast_1.Object"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\",MemberName=\"GetSimpleTagName\")"
+     },
+     "id": "K2Node_CallFunction_4",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Simple Tag Name",
+     "layout": {
+      "x": 688,
+      "y": -128
+     },
+     "function": "/Script/ALS.AlsUtility:GetSimpleTagName",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsUtility>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\")",
+       "default_object": "/Script/ALS.Default__AlsUtility",
+       "hidden": true
+      },
+      {
+       "name": "Tag",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_MacroInstance_0.Array Element"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_1.Name"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\",MemberName=\"NameToDisplayString\")"
+     },
+     "id": "K2Node_CallFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Name to Display String",
+     "layout": {
+      "x": 928,
+      "y": -128
+     },
+     "function": "/Script/ALS.AlsUtility:NameToDisplayString",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsUtility>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\")",
+       "default_object": "/Script/ALS.Default__AlsUtility",
+       "hidden": true
+      },
+      {
+       "name": "Name",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_4.ReturnValue"
+       ]
+      },
+      {
+       "name": "bNameIsBool",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "string",
+       "type_text": "(PinCategory=\"string\")",
+       "links": [
+        "K2Node_CallFunction_5.InString"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'\",MemberName=\"Conv_StringToText\")"
+     },
+     "id": "K2Node_CallFunction_5",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "To Text (String)",
+     "layout": {
+      "x": 1248,
+      "y": -128
+     },
+     "function": "/Script/Engine.KismetTextLibrary:Conv_StringToText",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetTextLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetTextLibrary",
+       "hidden": true
+      },
+      {
+       "name": "InString",
+       "dir": "in",
+       "type": "string",
+       "type_text": "(PinCategory=\"string\")",
+       "links": [
+        "K2Node_CallFunction_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "text",
+       "type_text": "(PinCategory=\"text\")",
+       "links": [
+        "K2Node_CallFunction_16.Text"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\",MemberName=\"SetText\")"
+     },
+     "id": "K2Node_CallFunction_16",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Text\nTarget is W Als Overlay Mode Option",
+     "layout": {
+      "x": 1504,
+      "y": -16
+     },
+     "function": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.SKEL_W_Als_OverlayModeOption_C:SetText",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CreateWidget_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_14.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_CreateWidget_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "Text",
+       "dir": "in",
+       "type": "text",
+       "type_text": "(PinCategory=\"text\")",
+       "links": [
+        "K2Node_CallFunction_5.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_2",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 1040,
+      "y": 224
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_CreateWidget_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_Knot_3.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_3",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 1728,
+      "y": 224
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_Knot_2.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_CallFunction_14.Content"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SelectPreviousOverlayMode",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/UMGEditor.WidgetGraphSchema",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "LocalVariables": "((VarName=\"TempEnum\",VarGuid=C17E77D5498075ACAB8F108879D7351E,VarType=(PinCategory=\"byte\",ContainerType=Array),FriendlyName=\"Temp Enum\",Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"),PropertyFlags=5))",
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"SelectPreviousOverlayMode\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "SelectPreviousOverlayMode",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_12",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get SelectedOverlayMode",
+     "layout": {
+      "x": -832,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.ItemToFind"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableSet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set SelectedOverlayMode",
+     "layout": {
+      "x": 288,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.execute"
+       ]
+      },
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_GetArrayItem_0.Output"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_4",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": -784,
+      "y": 144
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallArrayFunction_0.TargetArray"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\",MemberName=\"Array_Find\")"
+     },
+     "id": "K2Node_CallArrayFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallArrayFunction",
+     "title": "Find Item",
+     "layout": {
+      "x": -608,
+      "y": 160
+     },
+     "function": "/Script/Engine.KismetArrayLibrary:Array_Find",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetArrayLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetArrayLibrary",
+       "hidden": true
+      },
+      {
+       "name": "TargetArray",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array,bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_4.OverlayModes"
+       ]
+      },
+      {
+       "name": "ItemToFind",
+       "dir": "in",
+       "type": "struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_12.SelectedOverlayMode"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_PromotableOperator_0.A",
+        "K2Node_PromotableOperator_1.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"SelectInt\")"
+     },
+     "id": "K2Node_CallFunction_6",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Select Int",
+     "layout": {
+      "x": -176,
+      "y": 160
+     },
+     "function": "/Script/Engine.KismetMathLibrary:SelectInt",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0"
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_PromotableOperator_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "bPickA",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_PromotableOperator_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_GetArrayItem_0.Dimension 1"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bReturnByRefDesired": "False"
+     },
+     "id": "K2Node_GetArrayItem_0",
+     "class": "/Script/BlueprintGraph.K2Node_GetArrayItem",
+     "title": "GET",
+     "layout": {
+      "x": 80,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "Array",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_VariableGet_0.OverlayModes"
+       ]
+      },
+      {
+       "name": "Dimension 1",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_CallFunction_6.ReturnValue"
+       ]
+      },
+      {
+       "name": "Output",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_VariableSet_0.SelectedOverlayMode"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\",MemberName=\"Array_LastIndex\")"
+     },
+     "id": "K2Node_CallArrayFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallArrayFunction",
+     "title": "Last Index",
+     "layout": {
+      "x": -640,
+      "y": 272
+     },
+     "function": "/Script/Engine.KismetArrayLibrary:Array_LastIndex",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetArrayLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetArrayLibrary",
+       "hidden": true
+      },
+      {
+       "name": "TargetArray",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array,bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_5.OverlayModes"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_PromotableOperator_1.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_5",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": -816,
+      "y": 288
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallArrayFunction_1.TargetArray"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": -96,
+      "y": 96
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_GetArrayItem_0.Array"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"OnSelectedOverlayModeChanged\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "On Selected Overlay Mode Changed\nTarget is W Als Overlay Mode Menu",
+     "layout": {
+      "x": 560,
+      "y": -16
+     },
+     "function": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.SKEL_W_Als_OverlayModeMenu_C:OnSelectedOverlayModeChanged",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_26.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object:self",
+       "type_text": "(PinCategory=\"object\",PinSubCategory=\"self\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"PlaySound2D\")"
+     },
+     "id": "K2Node_CallFunction_26",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Play Sound 2D",
+     "layout": {
+      "x": 896,
+      "y": 0
+     },
+     "function": "/Script/Engine.GameplayStatics:PlaySound2D",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "Sound",
+       "dir": "in",
+       "type": "object<SoundBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundBase'\")",
+       "default_object": "/ALS/ALSExtras/Audio/UI/S_Als_UI_Click.S_Als_UI_Click"
+      },
+      {
+       "name": "VolumeMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.250000"
+      },
+      {
+       "name": "PitchMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "StartTime",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.200000"
+      },
+      {
+       "name": "ConcurrencySettings",
+       "dir": "in",
+       "type": "object<SoundConcurrency>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundConcurrency'\")"
+      },
+      {
+       "name": "OwningActor",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",bIsConst=True)"
+      },
+      {
+       "name": "bIsUISound",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Add",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Add_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_0",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "int + int",
+     "layout": {
+      "x": -368,
+      "y": 176
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Add_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "1"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallFunction_6.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "EqualEqual",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"EqualEqual_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_1",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "Equal (Integer)",
+     "layout": {
+      "x": -368,
+      "y": 272
+     },
+     "function": "/Script/Engine.KismetMathLibrary:EqualEqual_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallArrayFunction_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "links": [
+        "K2Node_CallFunction_6.bPickA"
+       ]
+      },
+      {
+       "name": "ErrorTolerance",
+       "dir": "in",
+       "type": "None",
+       "type_text": "()",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SelectNextOverlayMode",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/UMGEditor.WidgetGraphSchema",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "MetaData": "(Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"))",
+      "LocalVariables": "((VarName=\"TempEnum\",VarGuid=C17E77D5498075ACAB8F108879D7351E,VarType=(PinCategory=\"byte\",ContainerType=Array),FriendlyName=\"Temp Enum\",Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"),PropertyFlags=5))",
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"SelectNextOverlayMode\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "SelectNextOverlayMode",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_14",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get SelectedOverlayMode",
+     "layout": {
+      "x": -880,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_CallArrayFunction_3.ItemToFind"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableSet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set SelectedOverlayMode",
+     "layout": {
+      "x": 256,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.execute"
+       ]
+      },
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_GetArrayItem_1.Output"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_3",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": -832,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallArrayFunction_3.TargetArray"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\",MemberName=\"Array_Find\")"
+     },
+     "id": "K2Node_CallArrayFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallArrayFunction",
+     "title": "Find Item",
+     "layout": {
+      "x": -656,
+      "y": 224
+     },
+     "function": "/Script/Engine.KismetArrayLibrary:Array_Find",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetArrayLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetArrayLibrary",
+       "hidden": true
+      },
+      {
+       "name": "TargetArray",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array,bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_3.OverlayModes"
+       ]
+      },
+      {
+       "name": "ItemToFind",
+       "dir": "in",
+       "type": "struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_14.SelectedOverlayMode"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_PromotableOperator_2.A",
+        "K2Node_PromotableOperator_3.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"SelectInt\")"
+     },
+     "id": "K2Node_CallFunction_5",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Select Int",
+     "layout": {
+      "x": -208,
+      "y": 160
+     },
+     "function": "/Script/Engine.KismetMathLibrary:SelectInt",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_CallArrayFunction_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_PromotableOperator_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "bPickA",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_PromotableOperator_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_GetArrayItem_1.Dimension 1"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bReturnByRefDesired": "False"
+     },
+     "id": "K2Node_GetArrayItem_1",
+     "class": "/Script/BlueprintGraph.K2Node_GetArrayItem",
+     "title": "GET",
+     "layout": {
+      "x": 48,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "Array",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_VariableGet_2.OverlayModes"
+       ]
+      },
+      {
+       "name": "Dimension 1",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_CallFunction_5.ReturnValue"
+       ]
+      },
+      {
+       "name": "Output",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_VariableSet_0.SelectedOverlayMode"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\",MemberName=\"Array_LastIndex\")"
+     },
+     "id": "K2Node_CallArrayFunction_2",
+     "class": "/Script/BlueprintGraph.K2Node_CallArrayFunction",
+     "title": "Last Index",
+     "layout": {
+      "x": -480,
+      "y": 80
+     },
+     "function": "/Script/Engine.KismetArrayLibrary:Array_LastIndex",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetArrayLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetArrayLibrary",
+       "hidden": true
+      },
+      {
+       "name": "TargetArray",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array,bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_1.OverlayModes"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_CallFunction_5.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": -656,
+      "y": 96
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallArrayFunction_2.TargetArray"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": -128,
+      "y": 96
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_GetArrayItem_1.Array"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"OnSelectedOverlayModeChanged\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "On Selected Overlay Mode Changed\nTarget is W Als Overlay Mode Menu",
+     "layout": {
+      "x": 528,
+      "y": -16
+     },
+     "function": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.SKEL_W_Als_OverlayModeMenu_C:OnSelectedOverlayModeChanged",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_26.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object:self",
+       "type_text": "(PinCategory=\"object\",PinSubCategory=\"self\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"PlaySound2D\")"
+     },
+     "id": "K2Node_CallFunction_26",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Play Sound 2D",
+     "layout": {
+      "x": 864,
+      "y": 0
+     },
+     "function": "/Script/Engine.GameplayStatics:PlaySound2D",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "Sound",
+       "dir": "in",
+       "type": "object<SoundBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundBase'\")",
+       "default_object": "/ALS/ALSExtras/Audio/UI/S_Als_UI_Click.S_Als_UI_Click"
+      },
+      {
+       "name": "VolumeMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.250000"
+      },
+      {
+       "name": "PitchMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "StartTime",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.200000"
+      },
+      {
+       "name": "ConcurrencySettings",
+       "dir": "in",
+       "type": "object<SoundConcurrency>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundConcurrency'\")"
+      },
+      {
+       "name": "OwningActor",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",bIsConst=True)"
+      },
+      {
+       "name": "bIsUISound",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Subtract",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Subtract_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_2",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "int - int",
+     "layout": {
+      "x": -400,
+      "y": 192
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Subtract_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallArrayFunction_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "1"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallFunction_5.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "LessEqual",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"LessEqual_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_3",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "integer <= integer",
+     "layout": {
+      "x": -416,
+      "y": 288
+     },
+     "function": "/Script/Engine.KismetMathLibrary:LessEqual_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallArrayFunction_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "links": [
+        "K2Node_CallFunction_5.bPickA"
+       ]
+      },
+      {
+       "name": "ErrorTolerance",
+       "dir": "in",
+       "type": "None",
+       "type_text": "()",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ApproveOverlayMode",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "MetaData": "(Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"))",
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"ApproveOverlayMode\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "ApproveOverlayMode",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_2.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get SelectedOverlayMode",
+     "layout": {
+      "x": 288,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_CallFunction_8.NewOverlayMode"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'\",MemberName=\"SetOverlayMode\")"
+     },
+     "id": "K2Node_CallFunction_8",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Overlay Mode\nTarget is Als Character",
+     "layout": {
+      "x": 512,
+      "y": -16
+     },
+     "function": "/Script/ALS.AlsCharacter:SetOverlayMode",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_2.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_25.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsCharacter>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'\")",
+       "links": [
+        "K2Node_DynamicCast_2.AsAls Character"
+       ]
+      },
+      {
+       "name": "NewOverlayMode",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_VariableGet_2.SelectedOverlayMode"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "TargetType": "/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'",
+      "PureState": "Impure"
+     },
+     "id": "K2Node_DynamicCast_2",
+     "class": "/Script/BlueprintGraph.K2Node_DynamicCast",
+     "title": "Cast To AlsCharacter",
+     "layout": {
+      "x": 240,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_8.execute"
+       ]
+      },
+      {
+       "name": "CastFailed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "Object",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_CallFunction_6.ReturnValue"
+       ]
+      },
+      {
+       "name": "AsAls Character",
+       "dir": "out",
+       "type": "object<AlsCharacter>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsCharacter'\")",
+       "links": [
+        "K2Node_CallFunction_8.self"
+       ]
+      },
+      {
+       "name": "bSuccess",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"PlaySound2D\")"
+     },
+     "id": "K2Node_CallFunction_25",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Play Sound 2D",
+     "layout": {
+      "x": 752,
+      "y": 0
+     },
+     "function": "/Script/Engine.GameplayStatics:PlaySound2D",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_8.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "Sound",
+       "dir": "in",
+       "type": "object<SoundBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundBase'\")",
+       "default_object": "/ALS/ALSExtras/Audio/UI/S_Als_UI_Click.S_Als_UI_Click"
+      },
+      {
+       "name": "VolumeMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.250000"
+      },
+      {
+       "name": "PitchMultiplier",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "StartTime",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.200000"
+      },
+      {
+       "name": "ConcurrencySettings",
+       "dir": "in",
+       "type": "object<SoundConcurrency>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SoundConcurrency'\")"
+      },
+      {
+       "name": "OwningActor",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",bIsConst=True)"
+      },
+      {
+       "name": "bIsUISound",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberName=\"GetOwningPlayerPawn\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_6",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Owning Player Pawn\nTarget is User Widget",
+     "layout": {
+      "x": -48,
+      "y": 96
+     },
+     "function": "/Script/UMG.UserWidget:GetOwningPlayerPawn",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<UserWidget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")",
+       "links": [
+        "K2Node_DynamicCast_2.Object"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "OnSelectedOverlayModeChanged",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/UMGEditor.WidgetGraphSchema",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "MetaData": "(Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"))",
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"OnSelectedOverlayModeChanged\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "OnSelectedOverlayModeChanged",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"VerticalBox\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get VerticalBox",
+     "layout": {
+      "x": 336,
+      "y": 144
+     },
+     "pins": [
+      {
+       "name": "VerticalBox",
+       "dir": "out",
+       "type": "object<VerticalBox>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.VerticalBox'\")",
+       "links": [
+        "K2Node_CallFunction_1.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/UMG.PanelWidget'\",MemberName=\"GetAllChildren\")",
+      "NodePurityOverride": "Impure"
+     },
+     "id": "K2Node_CallFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get All Children\nTarget is Panel Widget",
+     "layout": {
+      "x": 512,
+      "y": -16
+     },
+     "function": "/Script/UMG.PanelWidget:GetAllChildren",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.Exec"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<PanelWidget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.PanelWidget'\")",
+       "links": [
+        "K2Node_VariableGet_2.VerticalBox"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "Array of object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\",ContainerType=Array)",
+       "links": [
+        "K2Node_MacroInstance_0.Array"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "MacroGraphReference": "(MacroGraph=\"/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:ForEachLoop'\",GraphBlueprint=\"/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'\",GraphGuid=99DBFD5540A796041F72A5A9DA655026)",
+      "ResolvedWildcardType": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\",ContainerType=Array)"
+     },
+     "id": "K2Node_MacroInstance_0",
+     "class": "/Script/BlueprintGraph.K2Node_MacroInstance",
+     "title": "For Each Loop",
+     "layout": {
+      "x": 752,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "Exec",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_1.then"
+       ]
+      },
+      {
+       "name": "Array",
+       "dir": "in",
+       "type": "Array of object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallFunction_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "LoopBody",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_0.execute"
+       ]
+      },
+      {
+       "name": "Array Element",
+       "dir": "out",
+       "type": "object<Widget>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.Widget'\")",
+       "links": [
+        "K2Node_DynamicCast_0.Object"
+       ]
+      },
+      {
+       "name": "Array Index",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_2.InputPin"
+       ]
+      },
+      {
+       "name": "Completed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "TargetType": "/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'",
+      "PureState": "Impure"
+     },
+     "id": "K2Node_DynamicCast_0",
+     "class": "/Script/BlueprintGraph.K2Node_DynamicCast",
+     "title": "Cast To W_Als_OverlayModeOption",
+     "layout": {
+      "x": 992,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.LoopBody"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.execute"
+       ]
+      },
+      {
+       "name": "CastFailed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "Object",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_MacroInstance_0.Array Element"
+       ]
+      },
+      {
+       "name": "AsW Als Overlay Mode Option",
+       "dir": "out",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_CallFunction_0.self"
+       ]
+      },
+      {
+       "name": "bSuccess",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"OverlayModes\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get OverlayModes",
+     "layout": {
+      "x": 144,
+      "y": 96
+     },
+     "pins": [
+      {
+       "name": "OverlayModes",
+       "dir": "out",
+       "type": "Array of struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array)",
+       "links": [
+        "K2Node_CallArrayFunction_0.TargetArray"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\",MemberName=\"Array_Find\")",
+      "NodePurityOverride": "Impure"
+     },
+     "id": "K2Node_CallArrayFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallArrayFunction",
+     "title": "Find Item",
+     "layout": {
+      "x": 320,
+      "y": 16
+     },
+     "function": "/Script/Engine.KismetArrayLibrary:Array_Find",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_1.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetArrayLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetArrayLibrary",
+       "hidden": true
+      },
+      {
+       "name": "TargetArray",
+       "dir": "in",
+       "type": "Array of struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",ContainerType=Array,bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_0.OverlayModes"
+       ]
+      },
+      {
+       "name": "ItemToFind",
+       "dir": "in",
+       "type": "struct<GameplayTag>&",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\",bIsReference=True,bIsConst=True)",
+       "links": [
+        "K2Node_VariableGet_1.SelectedOverlayMode"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_Knot_0.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SelectedOverlayMode\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get SelectedOverlayMode",
+     "layout": {
+      "x": 96,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "SelectedOverlayMode",
+       "dir": "out",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.ItemToFind"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeMenu_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\",MemberName=\"SetSelected\")"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Selected\nTarget is W Als Overlay Mode Option",
+     "layout": {
+      "x": 1344,
+      "y": -16
+     },
+     "function": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.SKEL_W_Als_OverlayModeOption_C:SetSelected",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<W_Als_OverlayModeOption_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/UMG.WidgetBlueprintGeneratedClass'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption.W_Als_OverlayModeOption_C'\")",
+       "links": [
+        "K2Node_DynamicCast_0.AsW Als Overlay Mode Option"
+       ]
+      },
+      {
+       "name": "bSelected",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_PromotableOperator_0.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "EqualEqual",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"EqualEqual_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_0",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "Equal (Integer)",
+     "layout": {
+      "x": 1152,
+      "y": 160
+     },
+     "function": "/Script/Engine.KismetMathLibrary:EqualEqual_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_3.OutputPin"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_1.OutputPin"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "links": [
+        "K2Node_CallFunction_0.bSelected"
+       ]
+      },
+      {
+       "name": "ErrorTolerance",
+       "dir": "in",
+       "type": "None",
+       "type_text": "()",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_2",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 992,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_MacroInstance_0.Array Index"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_3.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_3",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 1072,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_2.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_PromotableOperator_0.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_0",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 512,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallArrayFunction_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_1.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_1",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": 1072,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_Knot_0.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_PromotableOperator_0.B"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "bHasScriptImplementedPaint": "False"
+ },
+ "widget_tree": {
+  "props": {
+   "RootWidget": "/Script/UMG.CanvasPanel'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel_0'"
+  },
+  "subobjects": [
+   {
+    "props": {
+     "Padding": "(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)",
+     "BrushColor": "(R=0.015000,G=0.015000,B=0.015000,A=0.250000)",
+     "Slots": "(\"/Script/UMG.BorderSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.Border_0.BorderSlot_0'\")",
+     "Slot": "/Script/UMG.CanvasPanelSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel.CanvasPanelSlot_0'",
+     "bExpandedInDesigner": "True"
+    },
+    "subobjects": [
+     {
+      "props": {
+       "Padding": "(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)",
+       "Parent": "/Script/UMG.Border'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.Border_0'",
+       "Content": "/Script/UMG.VerticalBox'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.VerticalBox'"
+      },
+      "name": "BorderSlot_0",
+      "class": "/Script/UMG.BorderSlot"
+     }
+    ],
+    "name": "Border_0",
+    "class": "/Script/UMG.Border"
+   },
+   {
+    "props": {
+     "Slots": "(\"/Script/UMG.CanvasPanelSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel.CanvasPanelSlot_0'\")",
+     "Slot": "/Script/UMG.CanvasPanelSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel_0.CanvasPanelSlot_19'",
+     "bIsVariable": "True",
+     "bExpandedInDesigner": "True",
+     "DisplayLabel": "CanvasPanel"
+    },
+    "subobjects": [
+     {
+      "props": {
+       "LayoutData": "(Offsets=(Left=200.000000,Right=0.000000,Bottom=0.000000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)))",
+       "bAutoSize": "True",
+       "Parent": "/Script/UMG.CanvasPanel'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel'",
+       "Content": "/Script/UMG.Border'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.Border_0'"
+      },
+      "name": "CanvasPanelSlot_0",
+      "class": "/Script/UMG.CanvasPanelSlot"
+     }
+    ],
+    "name": "CanvasPanel",
+    "class": "/Script/UMG.CanvasPanel"
+   },
+   {
+    "props": {
+     "Slot": "/Script/UMG.BorderSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.Border_0.BorderSlot_0'",
+     "bIsVariable": "True",
+     "DisplayLabel": "VerticalBox"
+    },
+    "name": "VerticalBox",
+    "class": "/Script/UMG.VerticalBox"
+   },
+   {
+    "props": {
+     "Slots": "(\"/Script/UMG.CanvasPanelSlot'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel_0.CanvasPanelSlot_19'\")",
+     "bExpandedInDesigner": "True",
+     "DisplayLabel": "CanvasPanel"
+    },
+    "subobjects": [
+     {
+      "props": {
+       "LayoutData": "(Alignment=(X=0.500000,Y=0.500000))",
+       "bAutoSize": "True",
+       "Parent": "/Script/UMG.CanvasPanel'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel_0'",
+       "Content": "/Script/UMG.CanvasPanel'/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu.W_Als_OverlayModeMenu:WidgetTree.CanvasPanel'"
+      },
+      "name": "CanvasPanelSlot_19",
+      "class": "/Script/UMG.CanvasPanelSlot"
+     }
+    ],
+    "name": "CanvasPanel_0",
+    "class": "/Script/UMG.CanvasPanel"
+   }
+  ],
+  "name": "WidgetTree",
+  "class": "/Script/UMG.WidgetTree"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/UI/W_Als_OverlayModeMenu",
+  "disposition": "RECONSTRUCT",
+  "category": "widget_blueprint",
+  "stage": "S15",
+  "subsystem": "ui"
+ },
+ "expected_compile_messages": []
+}

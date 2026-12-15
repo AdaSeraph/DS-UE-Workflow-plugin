@@ -1,0 +1,73 @@
+# Knowledge cards — E. Cross-cutting systems reached through Experiences/GFPs.
+# Each card names the studio skill that OWNS the topic (owner_skill); the depth lives there, this card is the
+# verified hook point. Source pin and schema: see D-experience.yaml header.
+
+- id: E.gas.addabilities
+  topic: Cross-cutting / GAS
+  owner_skill: ue-gameplay-abilities
+  claim: >-
+    GameFeatureAction_AddAbilities registers an extension handler per ActorClass; on NAME_ExtensionAdded or
+    ALyraPlayerState::NAME_LyraAbilityReady it grants abilities, attribute sets and ULyraAbilitySets to the actor's
+    ASC — authority only; on NAME_ExtensionRemoved / NAME_ReceiverRemoved it removes them.
+  key_symbols: [UGameFeatureAction_AddAbilities::HandleActorExtension, UGameFeatureAction_AddAbilities::AddActorAbilities, ULyraAbilitySet::GiveToAbilitySystem]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameFeatures/GameFeatureAction_AddAbilities.cpp:142-175
+    - Samples/Games/Lyra/Source/LyraGame/AbilitySystem/LyraAbilitySet.h:134
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-abilities-in-lyra", "T2:x157-gas"]
+  confidence: verified
+
+- id: E.gas.pawndata-abilitysets
+  topic: Cross-cutting / GAS
+  owner_skill: ue-gameplay-abilities
+  claim: 'PawnData.AbilitySets are granted by ALyraPlayerState::SetPawnData to the PlayerState-owned ASC, which then sends NAME_LyraAbilityReady ("LyraAbilitiesReady").'
+  key_symbols: [ALyraPlayerState::SetPawnData, ALyraPlayerState::NAME_LyraAbilityReady]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/Player/LyraPlayerState.cpp:28, Samples/Games/Lyra/Source/LyraGame/Player/LyraPlayerState.cpp:211]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-abilities-in-lyra"]
+  confidence: verified
+
+- id: E.input.imc
+  topic: Cross-cutting / Enhanced Input
+  owner_skill: ue-lyra-input
+  claim: >-
+    GameFeatureAction_AddInputContextMapping registers its IMCs with each local player's Enhanced Input user settings
+    when the GFP registers (bRegisterWithSettings) and adds them to the subsystem on NAME_BindInputsNow /
+    NAME_ExtensionAdded for the PlayerController. ULyraHeroComponent sends NAME_BindInputsNow to the PC and pawn after
+    InitializePlayerInput.
+  key_symbols: [UGameFeatureAction_AddInputContextMapping::RegisterInputMappingContextsForLocalPlayer, ULyraHeroComponent::NAME_BindInputsNow]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameFeatures/GameFeatureAction_AddInputContextMapping.cpp:31-110
+    - Samples/Games/Lyra/Source/LyraGame/Character/LyraHeroComponent.cpp:300-301
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-lyra-input", "T2:x157-input"]
+  confidence: verified
+
+- id: E.ui.addwidgets
+  topic: Cross-cutting / CommonUI + UIExtension
+  owner_skill: ue-lyra-ui
+  claim: >-
+    GameFeatureAction_AddWidgets listens on ALyraHUD (a receiver: AddGameFrameworkComponentReceiver in
+    PreInitializeComponents) for NAME_ExtensionAdded or NAME_GameActorReady (sent in ALyraHUD::BeginPlay) and, for
+    the HUD's local player, pushes Layout entries with
+    UCommonUIExtensions::PushContentToLayer_ForPlayer(LayerID) and registers Widget entries into UIExtension slots with
+    RegisterExtensionAsWidgetForContext(SlotID).
+  key_symbols: [UGameFeatureAction_AddWidgets, UCommonUIExtensions::PushContentToLayer_ForPlayer, UUIExtensionSubsystem::RegisterExtensionAsWidgetForContext]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameFeatures/GameFeatureAction_AddWidget.cpp:132-162
+    - Samples/Games/Lyra/Source/LyraGame/UI/LyraHUD.cpp:34
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-lyra-commonui", "T2:medium-modular-ui"]
+  confidence: verified
+
+- id: E.msg.router
+  topic: Cross-cutting / GameplayMessageRouter
+  owner_skill: ue-lyra-experiences (references/gameplay-messages.md)
+  claim: >-
+    UGameplayMessageSubsystem::BroadcastMessage(Channel tag, struct) and RegisterListener(Channel, callback,
+    EGameplayMessageMatch) decouple producers (e.g. ShooterCore accolades) from consumers (HUD) across GFP boundaries.
+  key_symbols: [UGameplayMessageSubsystem::BroadcastMessage, UGameplayMessageSubsystem::RegisterListener, EGameplayMessageMatch]
+  code_ref: [Samples/Games/Lyra/Plugins/GameplayMessageRouter/Source/GameplayMessageRuntime/Public/GameFramework/GameplayMessageSubsystem.h:117-132]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-shootercore"]
+  confidence: verified

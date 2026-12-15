@@ -1,0 +1,26 @@
+{
+ "props": {
+  "UniqueNameIndex": "5",
+  "DisplayNameMap": "((\"NewEnumerator0\", NSLOCTEXT(\"[4A8E76FE45DE089838CD74B1DEF176B9]\", \"0607963C4ECDCFAFFF876981833A8778\", \"Animation\")),(\"NewEnumerator1\", NSLOCTEXT(\"[4A8E76FE45DE089838CD74B1DEF176B9]\", \"334F8E7945A7CFB4996A27895EDC3EA7\", \"Skeleton\")),(\"NewEnumerator2\", NSLOCTEXT(\"[4A8E76FE45DE089838CD74B1DEF176B9]\", \"7BEE8665475AA50286FBC5A177E16FD6\", \"AnimationScaled\")),(\"NewEnumerator3\", NSLOCTEXT(\"[4A8E76FE45DE089838CD74B1DEF176B9]\", \"DA34D1664A5D2832023DB9839B1B635E\", \"AnimationRelative\")),(\"NewEnumerator4\", NSLOCTEXT(\"[4A8E76FE45DE089838CD74B1DEF176B9]\", \"D39C13C04DBA02E495B8CC959006439D\", \"OrientAndScale\")))"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Editor/E_Als_BoneRetargetingMode.E_Als_BoneRetargetingMode",
+  "package": "/Game/ALSR/ALSExtras/Editor/E_Als_BoneRetargetingMode",
+  "class": "/Script/Engine.UserDefinedEnum"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Editor/E_Als_BoneRetargetingMode",
+  "disposition": "RECONSTRUCT",
+  "category": "user_defined_enum",
+  "stage": "S3",
+  "subsystem": "editor"
+ }
+}

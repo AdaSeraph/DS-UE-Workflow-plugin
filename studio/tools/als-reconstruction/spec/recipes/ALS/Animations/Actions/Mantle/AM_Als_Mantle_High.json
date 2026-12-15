@@ -1,0 +1,156 @@
+{
+ "props": {
+  "Skeleton": "/Script/Engine.Skeleton'/ALS/ALS/Character/SK_Als.SK_Als'",
+  "SlotAnimTracks": "((SlotName=\"PostLocomotion\",AnimTrack=(AnimSegments=((AnimReference=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\",AnimEndTime=2.666667)))))",
+  "CompositeSections": "((SectionName=\"Default\",LinkedMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High'\",SegmentIndex=0,SegmentLength=2.666667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"))",
+  "SequenceLength": "2.666667",
+  "BlendIn": "(BlendTime=0.200000)",
+  "BlendOut": "(BlendTime=0.200000,BlendOption=Cubic)",
+  "BlendOutTriggerTime": "0.000000",
+  "CompositeSections@exact": "[0].SegmentLength=402AAAAB",
+  "SlotAnimTracks@exact": "[0].AnimTrack.AnimSegments[0].AnimEndTime=402AAAAB",
+  "Notifies@exact": "[0].Duration=40044444;[0].EndLink.SegmentLength=402AAAAB;[0].EndLink.LinkValue=40044444;[0].SegmentLength=402AAAAB;[1].Duration=3F088888;[1].EndLink.SegmentLength=402AAAAB;[1].EndLink.LinkValue=402AAAAB;[1].SegmentLength=402AAAAB;[1].LinkValue=40088889",
+  "SequenceLength@exact": "=402AAAAB",
+  "RateScale": "1.200000",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)),(TrackName=\"2\",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000)))",
+  "Notifies": "((TriggerTimeOffset=-0.000100,NotifyName=\"BMNotifyStateMovementAction\",NotifyStateClass=\"/Script/ALS.AlsAnimNotifyState_SetLocomotionAction'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High:BMNotifyStateMovementAction_0'\",Duration=2.066667,EndLink=(LinkedMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High'\",SegmentIndex=0,SegmentLength=2.666667,LinkValue=2.066667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"),Guid=653DF6B2467C38E963497E8D1CBDCBE6,LinkedMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High'\",SegmentIndex=0,SegmentLength=2.666667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"),(EndTriggerTimeOffset=-0.000100,NotifyName=\"BMNotifyStateEarlyBlendOut\",NotifyStateClass=\"/Script/ALS.AlsAnimNotifyState_EarlyBlendOut'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High:BMNotifyStateEarlyBlendOut_0'\",Duration=0.533333,EndLink=(LinkedMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High'\",SegmentIndex=0,SegmentLength=2.666667,LinkValue=2.666667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"),Guid=A24456EC4A8EBB7FC0672DAF6FEAA068,TrackIndex=1,LinkedMontage=\"/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High'\",SegmentIndex=0,SegmentLength=2.666667,LinkValue=2.133333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "BlendOutDuration": "0.400000"
+   },
+   "name": "BMNotifyStateEarlyBlendOut_0",
+   "class": "/Script/ALS.AlsAnimNotifyState_EarlyBlendOut"
+  },
+  {
+   "props": {
+    "LocomotionAction": "(TagName=\"Als.LocomotionAction.Mantling\")"
+   },
+   "name": "BMNotifyStateMovementAction_0",
+   "class": "/Script/ALS.AlsAnimNotifyState_SetLocomotionAction"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "frame_rate": "60000 fps",
+  "number_of_keys": 160001,
+  "play_length": 2.6666666666666665,
+  "bone_tracks": 0,
+  "float_curves": [
+   {
+    "name": "FootLeftIk",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=2.066667),(Time=2.300000,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.187070,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"FootLeftIk\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=40044444;.Color.R=3E361B7E;.Color.G=3E3F8F53;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "FootRightIk",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=1.466667),(Time=1.666667,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.662470,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootRightIk\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3FBBBBBC;.FloatCurve.Keys[1].Time=3FD55555;.Color.R=3F44C4C6;.Color.G=3F2997A7;.Color.B=3E361B7E"
+   },
+   {
+    "name": "FootLeftLock",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((),(Time=2.266667,Value=-0.000000),(Time=2.300000,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.357845,A=1.000000),Comment=\"\",CurveName=\"FootLeftLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=40111111;.FloatCurve.Keys[1].Value=B17700AD;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EB7376E"
+   },
+   {
+    "name": "FootRightLock",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((),(Time=1.666667,Value=-0.000000),(Time=1.700000,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.371691,A=1.000000),Comment=\"\",CurveName=\"FootRightLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3FD55555;.FloatCurve.Keys[1].Value=B1878D92;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EBE4E55"
+   },
+   {
+    "name": "LayerArmLeft",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.283996,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeft\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3E361B7E;.Color.G=3E9167FA;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmRight",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.431694,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmRight\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3EDD06F1;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerHandLeft",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.565544,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"LayerHandLeft\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3F44C4C6;.Color.G=3F10C77F;.Color.B=3E361B7E"
+   },
+   {
+    "name": "LayerHandRight",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.330152,A=1.000000),Comment=\"\",CurveName=\"LayerHandRight\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EA909A1"
+   },
+   {
+    "name": "LayerHead",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.237841,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerHead\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3E738CA4;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerLegs",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.223995,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerLegs\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3E655ED5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerPelvis",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.436309,A=1.000000),Comment=\"\",CurveName=\"LayerPelvis\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3EDF63EE"
+   },
+   {
+    "name": "LayerSpine",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic),(Time=0.433333,Value=-1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.033333,Value=-1.000000),(Time=2.300000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.514773,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"LayerSpine\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[2].Time=40022222;.Color.R=3F03C82C;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "ViewBlock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic),(Time=0.433333,Value=1.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.000000,Value=1.000000),(Time=2.366667)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.362460,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"ViewBlock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3EDDDDDE;.FloatCurve.Keys[3].Time=40177777;.Color.R=3EB9946C;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": []
+ },
+ "asset": {
+  "path": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.AM_Als_Mantle_High",
+  "package": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High",
+  "class": "/Script/Engine.AnimMontage"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "DataModelInterface": "reference to the asset's own data model object",
+  "PackageMetaData": "editor package metadata",
+  "RawCurveData": "deprecated pre-data-model curve copy; the runtime reads the data model",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "derived": {
+  "compared": [
+   "BranchingPointMarkers",
+   "BranchingPointStateNotifyIndices",
+   "CommonTargetFrameRate",
+   "TimeStretchCurve"
+  ],
+  "props": {
+   "BranchingPointMarkers": "((NotifyIndex=0,TriggerTime=-0.000100),(NotifyIndex=0,TriggerTime=2.066567,NotifyEventType=End),(NotifyIndex=1,TriggerTime=2.133333),(NotifyIndex=1,TriggerTime=2.666567,NotifyEventType=End))",
+   "BranchingPointMarkers@exact": "[1].TriggerTime=400442A1;[2].TriggerTime=40088889;[3].TriggerTime=402AA908",
+   "BranchingPointStateNotifyIndices": "(0,1)",
+   "CommonTargetFrameRate": "(Numerator=30)"
+  }
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_montage",
+  "stage": "S7",
+  "subsystem": "mantling"
+ }
+}

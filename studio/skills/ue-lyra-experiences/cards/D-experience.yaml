@@ -1,0 +1,166 @@
+# Knowledge cards — D. Lyra Experience system
+# Source of truth: AdaSeraph/UnrealEngine5.8 @ f45729c (5.8.4), Samples/Games/Lyra. code_ref paths are relative
+# to that repo root. Schema and process: docs/engine-reference/unreal/lyra-gamefeatures-distill.md
+
+- id: D.def.fields
+  topic: Experience / definition
+  claim: >-
+    ULyraExperienceDefinition (UPrimaryDataAsset, Blueprint-subclassed) has GameFeaturesToEnable (plugin NAME strings),
+    DefaultPawnData, Actions (instanced UGameFeatureAction list) and ActionSets. ULyraExperienceActionSet carries its own
+    Actions + GameFeaturesToEnable for reuse across experiences.
+  key_symbols: [ULyraExperienceDefinition, ULyraExperienceActionSet, ULyraExperienceDefinition::GameFeaturesToEnable]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceDefinition.h
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceActionSet.h
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-experience", "T2:unrealist-lyra-2"]
+  confidence: verified
+
+- id: D.def.bp-depth
+  topic: Experience / definition
+  claim: 'IsDataValid rejects a Blueprint experience whose parent is another Blueprint experience — subclass the native class once and compose with ActionSets.'
+  key_symbols: [ULyraExperienceDefinition::IsDataValid]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceDefinition.cpp:40-55]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: D.def.asset-scan
+  topic: Experience / asset manager
+  claim: >-
+    Experiences are primary assets of type LyraExperienceDefinition with bHasBlueprintClasses=True, scanned from
+    /Game/System/Experiences in DefaultGame.ini; experiences inside a GFP are found through that GFP's
+    GameFeatureData PrimaryAssetTypesToScan. LyraWorldSettings.DefaultGameplayExperience is a
+    TSoftClassPtr<ULyraExperienceDefinition>.
+  key_symbols: [PrimaryAssetTypesToScan, ALyraWorldSettings::DefaultGameplayExperience, ALyraWorldSettings::GetDefaultGameplayExperience]
+  code_ref:
+    - Samples/Games/Lyra/Config/DefaultGame.ini:65
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraWorldSettings.h
+  ue_version: "5.8.4 (verified)"
+  pitfalls: ['An experience in a directory nobody scans has no FPrimaryAssetId; GameMode logs "couldn''t find it, falling back to the default".']
+  sources: [T0, "T2:unrealist-lyra-2", "T2:unrealcode-lyra-1"]
+  confidence: verified
+
+- id: D.select.precedence
+  topic: Experience / selection
+  claim: >-
+    ALyraGameMode::InitGame defers to HandleMatchAssignmentIfNotExpectingOne on the next tick. Precedence (first
+    valid wins): URL option ?Experience= → ULyraDeveloperSettings::ExperienceOverride (PIE only) → command line
+    -Experience= → ALyraWorldSettings default → (if still none) TryDedicatedServerLogin, else hard-coded
+    B_LyraDefaultExperience. An id the AssetManager cannot resolve is discarded before the fallback.
+    "Matchmaking assignment" is listed first in the comment but has no code path in 5.8.4.
+  key_symbols: [ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne, ALyraGameMode::OnMatchAssignmentGiven, ULyraDeveloperSettings::ExperienceOverride]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraGameMode.cpp:80-164]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-experience", "T2:unrealist-lyra-3"]
+  confidence: verified
+
+- id: D.load.states
+  topic: Experience / loading
+  claim: 'ELyraExperienceLoadState: Unloaded, Loading, LoadingGameFeatures, LoadingChaosTestingDelay, ExecutingActions, Loaded, Deactivating.'
+  key_symbols: [ELyraExperienceLoadState]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.h:18-27]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:unrealist-lyra-3"]
+  confidence: verified
+
+- id: D.load.sequence
+  topic: Experience / loading
+  claim: >-
+    SetCurrentExperience (server; CurrentExperience replicates, clients enter via OnRep_CurrentExperience) →
+    StartExperienceLoad: bundle-load the experience + action sets with Equipped plus Client/Server bundle states by net mode →
+    OnExperienceLoadComplete: collect GameFeaturesToEnable from experience and action sets, GetPluginURLByName each,
+    LoadAndActivateGameFeaturePlugin each → when all return, OnExperienceFullLoadCompleted (optional
+    lyra.chaos.ExperienceDelayLoad delay) → ExecutingActions → Loaded → broadcast.
+  key_symbols: [ULyraExperienceManagerComponent::StartExperienceLoad, ULyraExperienceManagerComponent::OnExperienceLoadComplete, ULyraExperienceManagerComponent::OnExperienceFullLoadCompleted]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:56-355]
+  ue_version: "5.8.4 (verified)"
+  pitfalls: ['A name in GameFeaturesToEnable that is not a known plugin triggers ensureMsgf and is skipped for that run — the experience still "loads".']
+  sources: [T0, "T2:unrealist-lyra-3", "T2:x157-experience"]
+  confidence: verified
+
+- id: D.load.experience-actions-direct
+  topic: Experience / loading
+  claim: >-
+    The experience's own Actions (and its ActionSets' Actions) are not run by a GFP state machine: the manager calls
+    OnGameFeatureRegistering, OnGameFeatureLoading and OnGameFeatureActivating(Context) on each directly, with the
+    context bound to this world (SetRequiredWorldContextHandle). Actions inside a GFP's GameFeatureData run when that
+    GFP activates.
+  key_symbols: [FGameFeatureActivatingContext::SetRequiredWorldContextHandle, ULyraExperienceManagerComponent::OnExperienceFullLoadCompleted]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:308-341]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:unrealist-lyra-3"]
+  confidence: verified
+
+- id: D.load.delegates
+  topic: Experience / OnExperienceLoaded
+  claim: >-
+    Three multicast delegates on ULyraExperienceManagerComponent broadcast in order and are cleared after:
+    OnExperienceLoaded_HighPriority, OnExperienceLoaded, OnExperienceLoaded_LowPriority. CallOrRegister_* fires
+    immediately when already loaded. Blueprint: UAsyncAction_ExperienceReady (broadcasts on the next tick).
+  key_symbols: [ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded, ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded_HighPriority, UAsyncAction_ExperienceReady]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.h:52-103
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:343-349
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/AsyncAction_ExperienceReady.cpp:76
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-experience"]
+  confidence: verified
+
+- id: D.load.spawn-gate
+  topic: Experience / spawning
+  claim: 'ALyraGameMode holds player spawning until IsExperienceLoaded(); pawn class comes from PawnData resolved after the experience loads.'
+  key_symbols: [ALyraGameMode::IsExperienceLoaded, ALyraGameMode::GetPawnDataForController]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraGameMode.cpp:323-395]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-initgame"]
+  confidence: verified
+
+- id: D.teardown.refcount
+  topic: Experience / teardown
+  claim: >-
+    On EndPlay the manager deactivates each plugin it activated when ULyraExperienceManager::RequestToDeactivatePlugin
+    returns true — in the editor only when the per-PIE request count reaches 0, outside the editor always — then runs
+    OnGameFeatureDeactivating on the experience actions (with pausers) and goes Deactivating → Unloaded.
+  key_symbols: [ULyraExperienceManagerComponent::EndPlay, ULyraExperienceManager::RequestToDeactivatePlugin]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:380-465
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManager.cpp
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: D.teardown.leak-todo-myth
+  topic: Experience / teardown
+  claim: 'The studio''s skill (from the file-header TODO "right now we leak them enabled") said experience teardown leaks enabled plugins.'
+  correct: 'The header TODO is stale: EndPlay deactivates ref-counted plugins (D.teardown.refcount). What is still missing is FILO ordering and diffing plugin sets between experiences.'
+  key_symbols: [ULyraExperienceManagerComponent::EndPlay]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:24]
+  ue_version: "5.8.4"
+  sources: ["studio:.claude/skills/ue-lyra-experiences/SKILL.md@864b227 Gotchas"]
+  confidence: conflict
+
+- id: D.pawndata.fields
+  topic: Experience / PawnData
+  claim: 'ULyraPawnData: PawnClass, AbilitySets, TagRelationshipMapping, InputConfig, DefaultCameraMode.'
+  key_symbols: [ULyraPawnData]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/Character/LyraPawnData.h]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-experience"]
+  confidence: verified
+
+- id: D.initstate.lyra-rules
+  topic: Experience / pawn InitState
+  claim: >-
+    PawnExtension (feature "PawnExtension"): Spawned→DataAvailable needs PawnData and, on authority or local control,
+    a controller; DataAvailable→DataInitialized needs HaveAllFeaturesReachedInitState(DataAvailable).
+    Hero (feature "Hero"): Spawned→DataAvailable needs a LyraPlayerState, controller paired with it (non-sim-proxy) and,
+    for a local human, InputComponent + LocalPlayer; DataAvailable→DataInitialized needs PawnExtension at DataInitialized,
+    and HandleChangeInitState then calls InitializeAbilitySystem(PS ASC, PS), InitializePlayerInput and binds the camera mode.
+  key_symbols: [ULyraPawnExtensionComponent::CanChangeInitState, ULyraHeroComponent::CanChangeInitState, ULyraHeroComponent::HandleChangeInitState]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/Character/LyraPawnExtensionComponent.cpp:224-278
+    - Samples/Games/Lyra/Source/LyraGame/Character/LyraHeroComponent.cpp:76-184
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-initgame", "T1:epic-tut-initstate-cn"]
+  confidence: verified

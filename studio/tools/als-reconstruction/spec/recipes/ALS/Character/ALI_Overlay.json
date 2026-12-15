@@ -1,0 +1,71 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay",
+  "package": "/Game/ALSR/ALS/Character/ALI_Overlay",
+  "class": "/Script/Engine.AnimBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/Engine.AnimLayerInterface",
+  "blueprint_type": "BPTYPE_Interface",
+  "target_skeleton": "None",
+  "preview_mesh": "None",
+  "is_template": false
+ },
+ "props": {
+  "BlueprintType": "BPTYPE_Interface"
+ },
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "Overlay",
+   "role": "function",
+   "class": "/Script/AnimGraph.AnimationGraph",
+   "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "Node": "(LayerGroup=\"Default Shared Group\")",
+      "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay:Overlay.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Root_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "title": "Output Pose\nOverlay",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "Result",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {},
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Character/ALI_Overlay",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_blueprint",
+  "stage": "S10",
+  "subsystem": "overlay"
+ },
+ "expected_compile_messages": []
+}

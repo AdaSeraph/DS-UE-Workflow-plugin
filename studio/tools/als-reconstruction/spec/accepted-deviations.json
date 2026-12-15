@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "rule": "A difference the gates accept is listed here, one entry per (asset package, object, field). semantic_diff.py applies an entry only to exactly that asset, object and field, and only when the target value satisfies the entry's rule; the same field anywhere else, or a value outside the rule, is a difference. Entries are added only after the user's decision and with verification evidence (deviations.md).",
+ "decisions": {
+  "D-7": "User decision 2026-10-03: accepted only if verified that the engine-generated metadata does not change authority behavior, property identity resolution, bindings or serialization behavior, as a narrow field-specific exception with evidence. Verified 2026-10-03 (deviations.md \u00a7 D-7: verification).",
+  "D-11": "User decision 2026-10-03: accepted only if variable initialization, graph connectivity, references and audio behavior remain equivalent, with a verified semantic mapping instead of dropping names. Verified 2026-10-03 (deviations.md \u00a7 D-11: verification): mapping verified per variable; offline renders identified in both projects.",
+  "D-10": "User decisions 2026-10-03: first \"not accepted yet; fix avoidable differences, propose a narrow exception\"; then the proposed exception (engine-derived heightmap normals and lower mips) was REJECTED: the reconstruction must reproduce the pinned level's persisted heightmap data, stale normals included. The builder writes the recorded texel values (normals of mip 0, every lower mip) per texture role; the comparison is exact in every mip, and no exception exists for it."
+ },
+ "exceptions": [
+  {
+   "id": "D-7/LastAuthority",
+   "deviation": "D-7",
+   "package": "/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject",
+   "where": "component MovementSpline",
+   "field": "LastAuthority",
+   "rule": "spline_save_authority",
+   "expected": "SplineCurves",
+   "reference_holds": "nothing (Unset)",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-7/probe.reference.json, probe.target.json, probe.reference_reads_target.json"
+  },
+  {
+   "id": "D-7/PropertyIDs/F_Als_AnimationSlot",
+   "deviation": "D-7",
+   "package": "/Game/ALSR/ALSExtras/Editor/F_Als_AnimationSlot",
+   "where": "props",
+   "field": "PropertyIDs",
+   "rule": "struct_members",
+   "reference_holds": "nothing",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-7/"
+  },
+  {
+   "id": "D-7/PropertyIDs/F_Als_BlendProfile",
+   "deviation": "D-7",
+   "package": "/Game/ALSR/ALSExtras/Editor/F_Als_BlendProfile",
+   "where": "props",
+   "field": "PropertyIDs",
+   "rule": "struct_members",
+   "reference_holds": "nothing",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-7/"
+  },
+  {
+   "id": "D-7/PropertyIDs/F_Als_BoneRetargetingEntry",
+   "deviation": "D-7",
+   "package": "/Game/ALSR/ALSExtras/Editor/F_Als_BoneRetargetingEntry",
+   "where": "props",
+   "field": "PropertyIDs",
+   "rule": "struct_members",
+   "reference_holds": "nothing",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-7/"
+  },
+  {
+   "id": "D-7/PropertyIDs/F_Als_Socket",
+   "deviation": "D-7",
+   "package": "/Game/ALSR/ALSExtras/Editor/F_Als_Socket",
+   "where": "props",
+   "field": "PropertyIDs",
+   "rule": "struct_members",
+   "reference_holds": "nothing",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-7/"
+  },
+  {
+   "id": "D-7/PropertyIDs/F_Als_VirtualBone",
+   "deviation": "D-7",
+   "package": "/Game/ALSR/ALSExtras/Editor/F_Als_VirtualBone",
+   "where": "props",
+   "field": "PropertyIDs",
+   "rule": "struct_members",
+   "reference_holds": "nothing",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-7/"
+  },
+  {
+   "id": "D-11/MS_Als_Footstep/StepWaves",
+   "deviation": "D-11",
+   "package": "/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep",
+   "where": "metasound/nodes/variable:StepWaves",
+   "field": "name",
+   "rule": "metasound_builder_name_with_verified_mapping",
+   "expected": "InitVariable.WaveAsset:Array (Namespace.Name of the init node class), only while normalize_metasound.variable_mapping verifies the variable",
+   "reference_holds": "WaveAsset:Array",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-11/variable_mapping.target_verify_20261002T183316.json, identification.json"
+  },
+  {
+   "id": "D-11/MS_Als_Footstep/WalkWaves",
+   "deviation": "D-11",
+   "package": "/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep",
+   "where": "metasound/nodes/variable:WalkWaves",
+   "field": "name",
+   "rule": "metasound_builder_name_with_verified_mapping",
+   "expected": "InitVariable.WaveAsset:Array (Namespace.Name of the init node class), only while normalize_metasound.variable_mapping verifies the variable",
+   "reference_holds": "WaveAsset:Array",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-11/variable_mapping.target_verify_20261002T183316.json, identification.json"
+  },
+  {
+   "id": "D-11/MS_Als_Footstep/LandWaves",
+   "deviation": "D-11",
+   "package": "/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep",
+   "where": "metasound/nodes/variable:LandWaves",
+   "field": "name",
+   "rule": "metasound_builder_name_with_verified_mapping",
+   "expected": "InitVariable.WaveAsset:Array (Namespace.Name of the init node class), only while normalize_metasound.variable_mapping verifies the variable",
+   "reference_holds": "WaveAsset:Array",
+   "evidence": "D:/ALSRecon/evidence/deviations/D-11/variable_mapping.target_verify_20261002T183316.json, identification.json"
+  }
+ ]
+}

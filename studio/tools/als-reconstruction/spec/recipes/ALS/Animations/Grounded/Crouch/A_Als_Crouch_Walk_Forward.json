@@ -1,0 +1,81 @@
+{
+ "props": {
+  "Notifies@exact": "[0].EndLink.LinkValue=3E088888;[0].SegmentLength=3F911111;[0].LinkValue=3E088888;[1].EndLink.LinkValue=3F333332;[1].SegmentLength=3F911111;[1].LinkValue=3F333332",
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.A_Als_Crouch_Walk_Forward:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.A_Als_Crouch_Walk_Forward:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.133333),bTriggerOnDedicatedServer=False,Guid=82383DAB4041435749491EB60C51A68A,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.133333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.A_Als_Crouch_Walk_Forward'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.A_Als_Crouch_Walk_Forward:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.700000),bTriggerOnDedicatedServer=False,Guid=EAF01CEC471D26B8815C638CE47E8568,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.700000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.A_Als_Crouch_Walk_Forward'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.500000",
+    "SoundPitchMultiplier": "0.800000",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.500000",
+    "SoundPitchMultiplier": "0.800000",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "subobjects": [
+    {
+     "props": {},
+     "name": "B_Als_AnimationModifier_FootSyncMarkers_C_0",
+     "class": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers.B_Als_AnimationModifier_FootSyncMarkers_C",
+     "applied": true
+    }
+   ],
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "PoseGait",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.450156,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"PoseGait\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3EE67ACB;.Color.B=3F44C4C6"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 35,
+   "play_length": 1.1333333333333333,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.A_Als_Crouch_Walk_Forward",
+  "package": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "expected_modifier_output": {
+  "sync_markers": "((MarkerName=\"Left\",Time=0.091667,TrackIndex=1,Guid=5E59E4A74D32CD688CB559B7F111163E),(MarkerName=\"Right\",Time=0.650000,TrackIndex=1,Guid=1EE6215041AAE4A0B4E6FCAFBE2B870B))",
+  "sync_markers_exact": "[0].Time=3DBBBBBC;[1].Time=3F266667",
+  "notify_track": "FootSyncMarkers"
+ },
+ "source": {
+  "package": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

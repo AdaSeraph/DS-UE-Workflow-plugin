@@ -1,0 +1,34 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[930B888D452BB49A1F1BCD95F5CD0EA4]\", \"592E4C7548B0E61914C8D98F139E5939\", \"Roll\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerTap'/Game/ALSR/ALS/Data/Input/IA_Als_Roll.IA_Als_Roll:InputTriggerTap_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "TapReleaseTimeThreshold": "0.300000"
+   },
+   "name": "InputTriggerTap_0",
+   "class": "/Script/EnhancedInput.InputTriggerTap"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Roll.IA_Als_Roll",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Roll",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Roll",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((Value=0.150000,LeaveTangentWeight=0.333333),(Time=1.000000,Value=0.150000,ArriveTangentWeight=0.333333,LeaveTangentWeight=0.333333),(Time=2.000000,Value=0.150000,ArriveTangentWeight=0.333333,LeaveTangentWeight=0.333333),(Time=3.000000,Value=0.050000,ArriveTangentWeight=0.333333)))",
+  "FloatCurve@exact": ".Keys[0].LeaveTangentWeight=3EAAAAAB;.Keys[1].ArriveTangentWeight=3EAAAAAB;.Keys[1].LeaveTangentWeight=3EAAAAAB;.Keys[2].ArriveTangentWeight=3EAAAAAB;.Keys[2].LeaveTangentWeight=3EAAAAAB;.Keys[3].ArriveTangentWeight=3EAAAAAB"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.CF_Als_RotationInterpolationSpeed_Normal",
+  "package": "/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

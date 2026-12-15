@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "schema": "studio.chooser-dump/1",
+  "asset": "/Game/Anim/CHT_Locomotion.CHT_Locomotion",
+  "class": "/Script/Chooser.ChooserTable",
+  "properties": {
+    "ResultType": "ObjectResult",
+    "OutputObjectType": "/Script/PoseSearch.PoseSearchDatabase",
+    "ContextData": [{"struct": "ContextObjectTypeClass", "value": {"Class": "/Script/Engine.AnimInstance", "Direction": "Read"}}],
+    "FallbackResult": {"struct": "AssetChooser", "value": {"Asset": "/Game/Anim/PSD_Idle.PSD_Idle"}}
+  },
+  "missing_properties": [],
+  "columns": [
+    {"index": 0, "struct": "BoolColumn", "row_value_property": "RowValuesWithAny", "row_value_count": 2},
+    {"index": 1, "struct": "FloatRangeColumn", "row_value_property": "RowValues", "row_value_count": 2}
+  ],
+  "row_count": 2,
+  "rows_truncated": false,
+  "rows": [
+    {"index": 0, "disabled": "False", "result_struct": "AssetChooser", "result": {"Asset": "/Game/Anim/PSD_Idle.PSD_Idle"}, "cells": ["False", {"Min": 0.0, "Max": 10.0}]},
+    {"index": 1, "disabled": "False", "result_struct": "AssetChooser", "result": {"Asset": "/Game/Anim/PSD_Jog.PSD_Jog"}, "cells": ["True", {"Min": 10.0, "Max": 600.0}]}
+  ],
+  "nested_choosers": []
+}

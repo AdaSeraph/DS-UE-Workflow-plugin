@@ -1,0 +1,26 @@
+{
+ "props": {
+  "BoneTree": "((),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),(),())"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimCurveMetaData_0",
+   "class": "/Script/Engine.AnimCurveMetaData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/ALS/ALS/OverlayObjects/Bow/SK_Als_Bow.SK_Als_Bow",
+  "package": "/ALS/ALS/OverlayObjects/Bow/SK_Als_Bow",
+  "class": "/Script/Engine.Skeleton"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/OverlayObjects/Bow/SK_Als_Bow",
+  "disposition": "ALLOWED_INPUT",
+  "category": "skeleton",
+  "stage": "S1",
+  "subsystem": "overlay"
+ }
+}

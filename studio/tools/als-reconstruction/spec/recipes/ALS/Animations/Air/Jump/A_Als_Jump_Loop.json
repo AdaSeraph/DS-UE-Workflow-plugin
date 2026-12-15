@@ -1,0 +1,46 @@
+{
+ "props": {
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Loop.A_Als_Jump_Loop:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "LayerLegs",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=-0.500000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.223995,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerLegs\",CurveTypeFlags=4)",
+    "curve_exact": ".Color.R=3E655ED5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 21,
+   "play_length": 0.6666666666666666,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Loop.A_Als_Jump_Loop",
+  "package": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Loop",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Loop",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

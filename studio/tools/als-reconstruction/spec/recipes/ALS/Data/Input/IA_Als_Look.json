@@ -1,0 +1,33 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[33D840C54F30DE468AF1999493E763F8]\", \"69A6B14945EF72C6C9CC33AA18F4FA45\", \"Look\")",
+  "ValueType": "Axis2D",
+  "Modifiers": "(\"/Script/EnhancedInput.InputModifierScaleByDeltaTime'/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look:InputModifierScaleByDeltaTime_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputModifierScaleByDeltaTime_0",
+   "class": "/Script/EnhancedInput.InputModifierScaleByDeltaTime"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Look",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Look",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

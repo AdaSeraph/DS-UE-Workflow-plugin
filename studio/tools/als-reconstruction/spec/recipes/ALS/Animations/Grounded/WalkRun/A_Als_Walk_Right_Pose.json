@@ -1,0 +1,74 @@
+{
+ "props": {
+  "AuthoredSyncMarkers": "((MarkerName=\"Left\",Time=0.091667,TrackIndex=1,Guid=1CABB3A2474BA07B9F8CA994ED0BB18E),(MarkerName=\"Right\",Time=0.650000,TrackIndex=1,Guid=C30069BC460F9BE53B90CAA37419EEB9))",
+  "Notifies@exact": "[0].EndLink.LinkValue=3E088888;[0].SegmentLength=3F911111;[0].LinkValue=3E088888;[1].EndLink.LinkValue=3F333332;[1].SegmentLength=3F911111;[1].LinkValue=3F333332",
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.A_Als_Walk_Right_Pose:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)),(TrackName=\"FootSyncMarkers\",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.A_Als_Walk_Right_Pose:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.133333),bTriggerOnDedicatedServer=False,Guid=8B0111A546C23D305648AFBFDE5D8063,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.133333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.A_Als_Walk_Right_Pose'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.A_Als_Walk_Right_Pose:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.700000),bTriggerOnDedicatedServer=False,Guid=E7C35BF640CE34016CAB40A41CB8A2AC,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.700000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.A_Als_Walk_Right_Pose'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.750000",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.750000",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "FootPlanted",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=-1.000000,LeaveTangent=0.000000),(Time=0.533333,Value=-1.000000,LeaveTangent=59.999992),(Time=0.566667,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.500926,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootPlanted\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=BF800001;.FloatCurve.Keys[0].LeaveTangent=34700000;.FloatCurve.Keys[1].Time=3F088889;.FloatCurve.Keys[2].Time=3F111111;.FloatCurve.Keys[2].Value=3F7FFFFD;.Color.R=3F003CB8;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "PoseGait",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.450156,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"PoseGait\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3EE67ACB;.Color.B=3F44C4C6"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 35,
+   "play_length": 1.1333333333333333,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.A_Als_Walk_Right_Pose",
+  "package": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

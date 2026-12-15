@@ -1,0 +1,26 @@
+{
+ "props": {
+  "Effects": "((SurfaceType_Default, (Sound=(Sound=\"/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep.MS_Als_Footstep\"),Decal=(DecalMaterial=\"/ALS/ALS/MaterialLibrary/Footprint/M_Als_Footprint_Decal.M_Als_Footprint_Decal\",FootLeftRotationOffsetQuaternion=(X=0.500000,Y=-0.500000,Z=0.500000,W=0.500000),FootRightRotationOffsetQuaternion=(X=-0.500000,Y=0.500000,Z=0.500000,W=0.500000)))))",
+  "Effects@exact": "<0>v.Decal.FootLeftRotationOffsetQuaternion.X=3EFFFFFE;<0>v.Decal.FootLeftRotationOffsetQuaternion.Y=BEFFFFFE;<0>v.Decal.FootLeftRotationOffsetQuaternion.Z=3EFFFFFF;<0>v.Decal.FootLeftRotationOffsetQuaternion.W=3EFFFFFD;<0>v.Decal.FootRightRotationOffsetQuaternion.X=BEFFFFFE;<0>v.Decal.FootRightRotationOffsetQuaternion.Y=3EFFFFFE;<0>v.Decal.FootRightRotationOffsetQuaternion.Z=3EFFFFFF;<0>v.Decal.FootRightRotationOffsetQuaternion.W=3EFFFFFD"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default",
+  "package": "/Game/ALSR/ALS/Data/Footstep/FES_Als_Default",
+  "class": "/Script/ALS.AlsFootstepEffectsSettings"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Footstep/FES_Als_Default",
+  "disposition": "RECONSTRUCT",
+  "category": "data_asset",
+  "stage": "S4",
+  "subsystem": "footsteps"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "props": {
+  "Skeleton": "/Script/Engine.Skeleton'/ALS/ALS/Character/SK_Als.SK_Als'",
+  "bLoop": "False",
+  "PreviewBasePose": "/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward_Pose.A_Als_Run_Forward_Pose'",
+  "SampleData": "((Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean.A_Als_Lean'\"),(Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Forward.A_Als_Lean_Forward'\",SampleValue=(X=0.000000,Y=1.000000,Z=0.000000)),(Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Backward.A_Als_Lean_Backward'\",SampleValue=(X=0.000000,Y=-1.000000,Z=0.000000)),(Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Left.A_Als_Lean_Left'\",SampleValue=(X=-1.000000,Y=0.000000,Z=0.000000)),(Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Right.A_Als_Lean_Right'\",SampleValue=(X=1.000000,Y=0.000000,Z=0.000000)))",
+  "BlendParameters[0]": "(DisplayName=\"Lean Right Amount\",Min=-1.000000,Max=1.000000)",
+  "BlendParameters[1]": "(DisplayName=\"Lean Forward Amount\",Min=-1.000000,Max=1.000000)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Animations/Grounded/Lean/BS_Als_Lean.BS_Als_Lean",
+  "package": "/Game/ALSR/ALS/Animations/Grounded/Lean/BS_Als_Lean",
+  "class": "/Script/Engine.BlendSpace"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "derived": {
+  "compared": [
+   "AnimLength",
+   "BlendSpaceData",
+   "GridSamples",
+   "SampleIndexWithMarkers"
+  ],
+  "props": {
+   "AnimLength": "0.033333",
+   "AnimLength@exact": "=3D088889",
+   "BlendSpaceData": "(Triangles=((SampleIndices[0]=2,SampleIndices[1]=0,SampleIndices[2]=3,Vertices[0]=(X=0.500000,Y=0.000000),Vertices[1]=(X=0.500000,Y=0.500000),Vertices[2]=(X=0.000000,Y=0.500000),EdgeInfo[0]=(Normal=(X=1.000000,Y=0.000000),NeighbourTriangleIndex=1),EdgeInfo[1]=(Normal=(X=0.000000,Y=1.000000),NeighbourTriangleIndex=2),EdgeInfo[2]=(Normal=(X=-0.707107,Y=-0.707107),AdjacentPerimeterTriangleIndices[0]=2,AdjacentPerimeterTriangleIndices[1]=1,AdjacentPerimeterVertexIndices[0]=1,AdjacentPerimeterVertexIndices[1]=0)),(SampleIndices[0]=2,SampleIndices[1]=4,SampleIndices[2]=0,Vertices[0]=(X=0.500000,Y=0.000000),Vertices[1]=(X=1.000000,Y=0.500000),Vertices[2]=(X=0.500000,Y=0.500000),EdgeInfo[0]=(Normal=(X=0.707107,Y=-0.707107),AdjacentPerimeterTriangleIndices[0]=0,AdjacentPerimeterTriangleIndices[1]=3,AdjacentPerimeterVertexIndices[0]=2,AdjacentPerimeterVertexIndices[1]=0),EdgeInfo[1]=(Normal=(X=0.000000,Y=1.000000),NeighbourTriangleIndex=3),EdgeInfo[2]=(Normal=(X=-1.000000,Y=0.000000),NeighbourTriangleIndex=0)),(SampleIndices[0]=0,SampleIndices[1]=1,SampleIndices[2]=3,Vertices[0]=(X=0.500000,Y=0.500000),Vertices[1]=(X=0.500000,Y=1.000000),Vertices[2]=(X=0.000000,Y=0.500000),EdgeInfo[0]=(Normal=(X=1.000000,Y=0.000000),NeighbourTriangleIndex=3),EdgeInfo[1]=(Normal=(X=-0.707107,Y=0.707107),AdjacentPerimeterTriangleIndices[0]=3,AdjacentPerimeterTriangleIndices[1]=0,AdjacentPerimeterVertexIndices[0]=0,AdjacentPerimeterVertexIndices[1]=2),EdgeInfo[2]=(Normal=(X=0.000000,Y=-1.000000),NeighbourTriangleIndex=0)),(SampleIndices[0]=4,SampleIndices[1]=1,SampleIndices[2]=0,Vertices[0]=(X=1.000000,Y=0.500000),Vertices[1]=(X=0.500000,Y=1.000000),Vertices[2]=(X=0.500000,Y=0.500000),EdgeInfo[0]=(Normal=(X=0.707107,Y=0.707107),AdjacentPerimeterTriangleIndices[0]=1,AdjacentPerimeterTriangleIndices[1]=2,AdjacentPerimeterVertexIndices[0]=0,AdjacentPerimeterVertexIndices[1]=1),EdgeInfo[1]=(Normal=(X=-1.000000,Y=0.000000),NeighbourTriangleIndex=2),EdgeInfo[2]=(Normal=(X=0.000000,Y=-1.000000),NeighbourTriangleIndex=1))))",
+   "BlendSpaceData@exact": ".Triangles[0].EdgeInfo[2].Normal.X=BFE6A09E667F3BCC;.Triangles[0].EdgeInfo[2].Normal.Y=BFE6A09E667F3BCC;.Triangles[1].EdgeInfo[0].Normal.X=3FE6A09E667F3BCC;.Triangles[1].EdgeInfo[0].Normal.Y=BFE6A09E667F3BCC;.Triangles[2].EdgeInfo[1].Normal.X=BFE6A09E667F3BCC;.Triangles[2].EdgeInfo[1].Normal.Y=3FE6A09E667F3BCC;.Triangles[3].EdgeInfo[0].Normal.X=3FE6A09E667F3BCC;.Triangles[3].EdgeInfo[0].Normal.Y=3FE6A09E667F3BCC"
+  }
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Animations/Grounded/Lean/BS_Als_Lean",
+  "disposition": "RECONSTRUCT",
+  "category": "blend_space",
+  "stage": "S6",
+  "subsystem": "locomotion"
+ }
+}

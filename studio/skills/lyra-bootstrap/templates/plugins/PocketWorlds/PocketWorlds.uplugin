@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Pocket Worlds",
+	"Description": "Small streamed levels per local player, plus render-target capture, for 3D previews inside UI (CCGS minimal Lyra template).",
+	"Category": "Gameplay",
+	"CreatedBy": "CCGS lyra-bootstrap",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "PocketWorlds",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

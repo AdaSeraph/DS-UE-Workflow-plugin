@@ -1,0 +1,95 @@
+{
+ "props": {
+  "Notifies@exact": "[0].EndLink.LinkValue=3E088888;[0].SegmentLength=3F911111;[0].LinkValue=3E088888;[1].EndLink.LinkValue=3F333332;[1].SegmentLength=3F911111;[1].LinkValue=3F333332",
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.A_Als_Walk_Left_Forward:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.A_Als_Walk_Left_Forward:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.133333),bTriggerOnDedicatedServer=False,Guid=CE9D69824CD673D6D33672B8BD4FD9FE,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.133333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.A_Als_Walk_Left_Forward'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.A_Als_Walk_Left_Forward:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.700000),bTriggerOnDedicatedServer=False,Guid=31806BB9468E3D23FEB2A7A819EEDC96,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.700000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.A_Als_Walk_Left_Forward'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "subobjects": [
+    {
+     "props": {},
+     "name": "B_Als_AnimationModifier_FootSyncMarkers_C_0",
+     "class": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers.B_Als_AnimationModifier_FootSyncMarkers_C",
+     "applied": true
+    }
+   ],
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "FeetCrossing",
+    "keys": 5,
+    "curve_text": "(FloatCurve=(Keys=((Value=0.000000,LeaveTangent=-0.000000),(Time=0.200000,Value=-0.000000,LeaveTangent=29.999994),(Time=0.233333,Value=1.000000,LeaveTangent=0.000000),(Time=0.833333,Value=1.000000,LeaveTangent=-29.999998),(Time=0.866667,Value=0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.191686,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FeetCrossing\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=334CCCCD;.FloatCurve.Keys[0].LeaveTangent=B4BBB322;.FloatCurve.Keys[1].Value=B2BF0A05;.FloatCurve.Keys[2].Time=3E6EEEEF;.FloatCurve.Keys[2].Value=3F7FFFFD;.FloatCurve.Keys[2].LeaveTangent=34A00000;.FloatCurve.Keys[3].Time=3F555555;.FloatCurve.Keys[4].Time=3F5DDDDE;.FloatCurve.Keys[4].Value=334CCCCD;.Color.R=3F44C4C6;.Color.G=3E44494D;.Color.B=3E361B7E"
+   },
+   {
+    "name": "FootPlanted",
+    "keys": 9,
+    "curve_text": "(FloatCurve=(Keys=((Value=-0.250000,LeaveTangent=0.000000),(Time=0.166667,Value=-0.250000,LeaveTangent=-22.500006),(Time=0.200000,Value=-1.000000,LeaveTangent=0.000001),(Time=0.400000,Value=-1.000000,LeaveTangent=37.500000),(Time=0.433333,Value=0.250000,LeaveTangent=-0.000000),(Time=0.766667,Value=0.250000,LeaveTangent=22.499994),(Time=0.800000,Value=1.000000,LeaveTangent=0.000001),(Time=0.966667,Value=1.000000,LeaveTangent=-37.500000),(Time=1.000000,Value=-0.250000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.500926,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootPlanted\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=BE7FFFFD;.FloatCurve.Keys[0].LeaveTangent=33C00000;.FloatCurve.Keys[1].Time=3E2AAAAB;.FloatCurve.Keys[1].Value=BE7FFFFC;.FloatCurve.Keys[2].Value=BF800001;.FloatCurve.Keys[2].LeaveTangent=35200000;.FloatCurve.Keys[4].Time=3EDDDDDE;.FloatCurve.Keys[4].Value=3E800002;.FloatCurve.Keys[4].LeaveTangent=B4700000;.FloatCurve.Keys[5].Time=3F444444;.FloatCurve.Keys[5].Value=3E7FFFFF;.FloatCurve.Keys[6].Value=3F7FFFFD;.FloatCurve.Keys[6].LeaveTangent=35900000;.FloatCurve.Keys[7].Time=3F777777;.FloatCurve.Keys[8].Value=BE7FFFFD;.Color.R=3F003CB8;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "LayerLegs",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=-1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.223995,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerLegs\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=BF800001;.Color.R=3E655ED5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "PoseGait",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.450156,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"PoseGait\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3EE67ACB;.Color.B=3F44C4C6"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 35,
+   "play_length": 1.1333333333333333,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.A_Als_Walk_Left_Forward",
+  "package": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "expected_modifier_output": {
+  "sync_markers": "((MarkerName=\"Left\",Time=0.083333,TrackIndex=1,Guid=5B833609438C02B9272E1DB783F1BEE9),(MarkerName=\"Right\",Time=0.658333,TrackIndex=1,Guid=D03C178E41D18A2F6B6A3083E333F7D4))",
+  "sync_markers_exact": "[0].Time=3DAAAAAB;[1].Time=3F288889",
+  "notify_track": "FootSyncMarkers"
+ },
+ "source": {
+  "package": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

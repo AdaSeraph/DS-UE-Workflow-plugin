@@ -1,0 +1,87 @@
+{
+ "format": "alsr/1",
+ "comment": "M1 toolchain proof (plan 10 §10.6). Not an ALS asset: a new AnimBlueprint with two states, two Boolean transition rules and valid pose links, built only through ALSAgentBridge.",
+ "asset": {"path": "/Game/ALSR_Probe/M1/AB_M1.AB_M1", "class": "/Script/Engine.AnimBlueprint"},
+ "create": {
+  "parent_class": "/Script/Engine.AnimInstance",
+  "target_skeleton": "/ALS/ALS/Character/SK_Als.SK_Als",
+  "preview_mesh": "/ALS/ALS/Character/SKM_Als.SKM_Als",
+  "is_template": false
+ },
+ "variables": [
+  {"name": "bMove", "type_text": "(PinCategory=\"bool\")", "category": "M1", "property_flags": "5", "default": "False", "metadata": {}}
+ ],
+ "graphs": [
+  {"name": "EventGraph", "role": "ubergraph", "class": "/Script/Engine.EdGraph", "schema": "/Script/BlueprintGraph.EdGraphSchema_K2", "nodes": []},
+  {
+   "name": "AnimGraph", "role": "function", "class": "/Script/AnimGraph.AnimationGraph", "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "nodes": [
+    {"id": "AnimGraphNode_Root_0", "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "pins": [{"name": "Result", "dir": "in", "links": ["AnimGraphNode_StateMachine_0.Pose"]}]},
+    {"id": "AnimGraphNode_StateMachine_0", "class": "/Script/AnimGraph.AnimGraphNode_StateMachine",
+     "pins": [{"name": "Pose", "dir": "out", "links": ["AnimGraphNode_Root_0.Result"]}],
+     "graphs": [{
+      "name": "Locomotion", "class": "/Script/AnimGraph.AnimationStateMachineGraph", "schema": "/Script/AnimGraph.AnimationStateMachineSchema",
+      "nodes": [
+       {"id": "AnimStateEntryNode_0", "class": "/Script/AnimGraph.AnimStateEntryNode",
+        "pins": [{"name": "Entry", "dir": "out", "links": ["AnimStateNode_0.In"]}]},
+       {"id": "AnimStateNode_0", "class": "/Script/AnimGraph.AnimStateNode", "state_name": "Idle",
+        "graphs": [{
+         "name": "Idle", "class": "/Script/AnimGraph.AnimationStateGraph", "schema": "/Script/AnimGraph.AnimationStateGraphSchema",
+         "nodes": [
+          {"id": "AnimGraphNode_StateResult_0", "class": "/Script/AnimGraph.AnimGraphNode_StateResult",
+           "pins": [{"name": "Result", "dir": "in", "links": ["AnimGraphNode_SequencePlayer_0.Pose"]}]},
+          {"id": "AnimGraphNode_SequencePlayer_0", "class": "/Script/AnimGraph.AnimGraphNode_SequencePlayer",
+           "props": {"Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Base/A_Als_Idle.A_Als_Idle'\")"},
+           "pins": [{"name": "Pose", "dir": "out", "links": ["AnimGraphNode_StateResult_0.Result"]}]}
+         ]
+        }]},
+       {"id": "AnimStateNode_1", "class": "/Script/AnimGraph.AnimStateNode", "state_name": "Move",
+        "graphs": [{
+         "name": "Move", "class": "/Script/AnimGraph.AnimationStateGraph", "schema": "/Script/AnimGraph.AnimationStateGraphSchema",
+         "nodes": [
+          {"id": "AnimGraphNode_StateResult_0", "class": "/Script/AnimGraph.AnimGraphNode_StateResult",
+           "pins": [{"name": "Result", "dir": "in", "links": ["AnimGraphNode_SequencePlayer_0.Pose"]}]},
+          {"id": "AnimGraphNode_SequencePlayer_0", "class": "/Script/AnimGraph.AnimGraphNode_SequencePlayer",
+           "props": {"Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward'\")"},
+           "pins": [{"name": "Pose", "dir": "out", "links": ["AnimGraphNode_StateResult_0.Result"]}]}
+         ]
+        }]},
+       {"id": "AnimStateTransitionNode_0", "class": "/Script/AnimGraph.AnimStateTransitionNode",
+        "transition": {"from": "AnimStateNode_0", "to": "AnimStateNode_1"},
+        "props": {"CrossfadeDuration": "0.300000"},
+        "graphs": [{
+         "name": "", "class": "/Script/AnimGraph.AnimationTransitionGraph", "schema": "/Script/AnimGraph.AnimationTransitionSchema",
+         "nodes": [
+          {"id": "AnimGraphNode_TransitionResult_0", "class": "/Script/AnimGraph.AnimGraphNode_TransitionResult",
+           "pins": [{"name": "bCanEnterTransition", "dir": "in", "links": ["K2Node_VariableGet_0.bMove"]}]},
+          {"id": "K2Node_VariableGet_0", "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+           "props": {"VariableReference": "(MemberName=\"bMove\",bSelfContext=True)"},
+           "pins": [{"name": "bMove", "dir": "out", "links": ["AnimGraphNode_TransitionResult_0.bCanEnterTransition"]}]}
+         ]
+        }]},
+       {"id": "AnimStateTransitionNode_1", "class": "/Script/AnimGraph.AnimStateTransitionNode",
+        "transition": {"from": "AnimStateNode_1", "to": "AnimStateNode_0"},
+        "props": {"CrossfadeDuration": "0.300000"},
+        "graphs": [{
+         "name": "", "class": "/Script/AnimGraph.AnimationTransitionGraph", "schema": "/Script/AnimGraph.AnimationTransitionSchema",
+         "nodes": [
+          {"id": "AnimGraphNode_TransitionResult_0", "class": "/Script/AnimGraph.AnimGraphNode_TransitionResult",
+           "pins": [{"name": "bCanEnterTransition", "dir": "in", "links": ["K2Node_CallFunction_0.ReturnValue"]}]},
+          {"id": "K2Node_VariableGet_0", "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+           "props": {"VariableReference": "(MemberName=\"bMove\",bSelfContext=True)"},
+           "pins": [{"name": "bMove", "dir": "out", "links": ["K2Node_CallFunction_0.A"]}]},
+          {"id": "K2Node_CallFunction_0", "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+           "props": {"FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Not_PreBool\")"},
+           "pins": [
+            {"name": "A", "dir": "in", "links": ["K2Node_VariableGet_0.bMove"]},
+            {"name": "ReturnValue", "dir": "out", "links": ["AnimGraphNode_TransitionResult_0.bCanEnterTransition"]}
+           ]}
+         ]
+        }]}
+      ]
+     }]}
+   ]
+  }
+ ]
+}

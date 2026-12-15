@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Common Loading Screen",
+	"Description": "Shows a loading screen while maps load, travel is pending, or any game object reports it is still loading (CCGS minimal Lyra template).",
+	"Category": "Gameplay",
+	"CreatedBy": "CCGS lyra-bootstrap",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "CommonLoadingScreen",
+			"Type": "RuntimeNoCommandlet",
+			"LoadingPhase": "Default"
+		}
+	]
+}

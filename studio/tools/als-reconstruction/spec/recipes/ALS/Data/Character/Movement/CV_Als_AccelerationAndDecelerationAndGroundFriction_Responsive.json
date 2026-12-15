@@ -1,0 +1,30 @@
+{
+ "props": {
+  "FloatCurves[0]": "(Keys=((Value=2500.000000),(Time=1.000000,Value=2500.000000,ArriveTangentWeight=0.333333),(InterpMode=RCIM_Cubic,TangentMode=RCTM_Break,Time=2.000000,Value=2500.000000,ArriveTangentWeight=0.333333,LeaveTangent=-5863.394043),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=3.000000,Value=500.000000,ArriveTangentWeight=0.333333)))",
+  "FloatCurves[0]@exact": ".Keys[1].ArriveTangentWeight=3EAAAAAB;.Keys[2].ArriveTangentWeight=3EAAAAAB;.Keys[3].ArriveTangentWeight=3EAAAAAB",
+  "FloatCurves[1]": "(Keys=((Value=2000.000000),(Time=1.000000,Value=2000.000000,ArriveTangentWeight=0.333333),(InterpMode=RCIM_Cubic,TangentMode=RCTM_Break,Time=2.000000,Value=2000.000000,ArriveTangentWeight=0.333333,LeaveTangent=-2715.640381),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=3.000000,Value=800.000000,ArriveTangentWeight=0.333333)))",
+  "FloatCurves[1]@exact": ".Keys[1].ArriveTangentWeight=3EAAAAAB;.Keys[2].ArriveTangentWeight=3EAAAAAB;.Keys[3].ArriveTangentWeight=3EAAAAAB",
+  "FloatCurves[2]": "(Keys=((Value=10.000000),(Time=1.000000,Value=10.000000,ArriveTangentWeight=0.333333),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=2.000000,Value=10.000000,ArriveTangentWeight=0.333333),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=3.000000,Value=5.000000,ArriveTangentWeight=0.333333)))",
+  "FloatCurves[2]@exact": ".Keys[1].ArriveTangentWeight=3EAAAAAB;.Keys[2].ArriveTangentWeight=3EAAAAAB;.Keys[3].ArriveTangentWeight=3EAAAAAB"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive.CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive",
+  "package": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive",
+  "class": "/Script/Engine.CurveVector"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

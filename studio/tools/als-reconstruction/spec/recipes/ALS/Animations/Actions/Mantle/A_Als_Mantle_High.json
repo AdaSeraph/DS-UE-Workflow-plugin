@@ -1,0 +1,82 @@
+{
+ "props": {
+  "bForceRootLock": "True",
+  "Notifies@exact": "[0].EndLink.LinkValue=3F111112;[0].SegmentLength=402AAAAB;[0].LinkValue=3F111112;[1].SegmentLength=402AAAAB;[2].EndLink.LinkValue=40155556;[2].SegmentLength=402AAAAB;[2].LinkValue=40155556",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.566667),bTriggerOnDedicatedServer=False,Guid=BC2B9D17443CA479E6D9519138E2E1CA,SegmentIndex=0,SegmentLength=2.666667,LinkValue=0.566667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"),(NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=1.700000),bTriggerOnDedicatedServer=False,Guid=F520261B480F752C36D83F9ABEB5AA9A,SegmentIndex=0,SegmentLength=2.666667,LinkValue=1.700000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"),(NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High:BMAnimNotifyFootstep_2'\",EndLink=(LinkValue=2.333333),bTriggerOnDedicatedServer=False,Guid=46D1DC134040AABC605058AAC28B1AC1,SegmentIndex=0,SegmentLength=2.666667,LinkValue=2.333333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.800000",
+    "SoundPitchMultiplier": "2.000000",
+    "bSpawnDecal": "False",
+    "bSpawnParticleSystem": "False"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.800000"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.800000"
+   },
+   "name": "BMAnimNotifyFootstep_2",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "PoseStanding",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.699395,A=1.000000),Comment=\"\",CurveName=\"PoseStanding\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3F330B87"
+   },
+   {
+    "name": "PoseGrounded",
+    "keys": 2,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=2.033333,Value=0.000000),(InterpMode=RCIM_Cubic,Time=2.333333,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.371692,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"PoseGrounded\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=40022222;.FloatCurve.Keys[0].Value=334600E8;.FloatCurve.Keys[1].Time=40155555;.Color.R=3F44C4C6;.Color.G=3EBE4E5E;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 81,
+   "play_length": 2.6666666666666665,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.A_Als_Mantle_High",
+  "package": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "mantling"
+ }
+}

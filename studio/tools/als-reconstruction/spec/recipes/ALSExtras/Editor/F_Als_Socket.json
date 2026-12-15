@@ -1,0 +1,37 @@
+{
+ "props": {
+  "EditorData": "/Script/UnrealEd.UserDefinedStructEditorData'/Game/ALSR/ALSExtras/Editor/F_Als_Socket.F_Als_Socket:UserDefinedStructEditorData_0'",
+  "Guid": "21EF4EED4AC8686F7D0D3F9BB0A353EE"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "UniqueNameId": "17",
+    "VariablesDescriptions": "((VarName=\"SocketName_10_351CE9D24F8D127F203BCA96A07756BB\",VarGuid=351CE9D24F8D127F203BCA96A07756BB,FriendlyName=\"SocketName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"BoneName_11_5AF83E284797661955BE2B8892C8A26C\",VarGuid=5AF83E284797661955BE2B8892C8A26C,FriendlyName=\"BoneName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"RelativeLocation_16_8367346847054454A1D3E2A41AA48EFB\",VarGuid=8367346847054454A1D3E2A41AA48EFB,FriendlyName=\"RelativeLocation\",DefaultValue=\"0.000000,0.000000,0.000000\",Category=\"struct\",SubCategoryObject=\"/Script/CoreUObject.Vector\",CurrentDefaultValue=\"0.000000,0.000000,0.000000\"),(VarName=\"RelativeRotation_15_3861C57E4DB503415BDD7A8BC03D354A\",VarGuid=3861C57E4DB503415BDD7A8BC03D354A,FriendlyName=\"RelativeRotation\",DefaultValue=\"0.000000,0.000000,0.000000\",Category=\"struct\",SubCategoryObject=\"/Script/CoreUObject.Rotator\",CurrentDefaultValue=\"0.000000,0.000000,0.000000\"))",
+    "MetaData": "((\"BlueprintType\", \"true\"))",
+    "bMetaDataConverted": "True"
+   },
+   "name": "UserDefinedStructEditorData_0",
+   "class": "/Script/UnrealEd.UserDefinedStructEditorData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Editor/F_Als_Socket.F_Als_Socket",
+  "package": "/Game/ALSR/ALSExtras/Editor/F_Als_Socket",
+  "class": "/Script/CoreUObject.UserDefinedStruct"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Editor/F_Als_Socket",
+  "disposition": "RECONSTRUCT",
+  "category": "user_defined_struct",
+  "stage": "S3",
+  "subsystem": "editor"
+ }
+}

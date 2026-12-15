@@ -1,0 +1,26 @@
+{
+  "name": "@ibrews/blueprint-reader",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Read BlueprintUE links and Unreal Blueprint clipboard text as connected graphs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:live": "node --test tests/live/*.test.mjs",
+    "start": "node scripts/serve.mjs",
+    "build:web": "node web/build.mjs",
+    "build:helper": "node helper/build.mjs"
+  },
+  "dependencies": {
+    "entities": "6.0.1",
+    "htmlparser2": "10.0.0",
+    "ueblueprint": "3.0.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

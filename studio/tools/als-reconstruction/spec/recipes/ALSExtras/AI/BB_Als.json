@@ -1,0 +1,38 @@
+{
+ "props": {
+  "Keys": "((EntryName=\"SelfActor\",KeyType=\"/Script/AIModule.BlackboardKeyType_Object'/Game/ALSR/ALSExtras/AI/BB_Als.BB_Als:BlackboardKeyType_Object_0'\"),(EntryName=\"MoveLocation\",KeyType=\"/Script/AIModule.BlackboardKeyType_Vector'/Game/ALSR/ALSExtras/AI/BB_Als.BB_Als:BlackboardKeyType_Vector_1'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "BaseClass": "/Script/CoreUObject.Class'/Script/Engine.Actor'"
+   },
+   "name": "BlackboardKeyType_Object_0",
+   "class": "/Script/AIModule.BlackboardKeyType_Object"
+  },
+  {
+   "props": {},
+   "name": "BlackboardKeyType_Vector_1",
+   "class": "/Script/AIModule.BlackboardKeyType_Vector"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/AI/BB_Als.BB_Als",
+  "package": "/Game/ALSR/ALSExtras/AI/BB_Als",
+  "class": "/Script/AIModule.BlackboardData"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/AI/BB_Als",
+  "disposition": "RECONSTRUCT",
+  "category": "blackboard",
+  "stage": "S14",
+  "subsystem": "ai"
+ }
+}

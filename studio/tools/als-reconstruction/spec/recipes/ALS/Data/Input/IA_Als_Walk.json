@@ -1,0 +1,32 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[2C27C50B4EBA9DA90AB2F5AE36EECF10]\", \"0725E6244AF16D059F621080BD2EAAEE\", \"Walk\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALS/Data/Input/IA_Als_Walk.IA_Als_Walk:InputTriggerPressed_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Walk.IA_Als_Walk",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Walk",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Walk",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

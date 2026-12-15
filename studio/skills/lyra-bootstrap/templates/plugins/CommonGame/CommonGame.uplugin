@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Common Game",
+	"Description": "Game-side CommonUI framework: UI manager and policy, layered root layout per player, messaging dialogs, common local player and game instance (CCGS minimal Lyra template).",
+	"Category": "Gameplay",
+	"CreatedBy": "CCGS lyra-bootstrap",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "CommonGame",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "CommonUI", "Enabled": true },
+		{ "Name": "CommonUser", "Enabled": true },
+		{ "Name": "ModularGameplayActors", "Enabled": true }
+	]
+}

@@ -1,0 +1,88 @@
+{
+ "props": {
+  "bForceRootLock": "True",
+  "Notifies@exact": "[1].EndLink.LinkValue=3F777778;[1].LinkValue=3F777778",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.A_Als_Rotate_90_Right:AnimationModifiersAssetUserData_1'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.500000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.A_Als_Rotate_90_Right:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.500000),bTriggerOnDedicatedServer=False,Guid=C8C0F633453B64B67090AAABD34F5C94,SegmentIndex=0,SegmentLength=1.000000,LinkValue=0.500000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.A_Als_Rotate_90_Right'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.A_Als_Rotate_90_Right:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.966667),bTriggerOnDedicatedServer=False,Guid=5008CD7A49729AE6D6AE9CAE82E7DE35,SegmentIndex=0,SegmentLength=1.000000,LinkValue=0.966667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.A_Als_Rotate_90_Right'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "subobjects": [
+    {
+     "props": {},
+     "name": "AlsAnimationModifier_CalculateRotationYawSpeed_0",
+     "class": "/Script/ALSEditor.AlsAnimationModifier_CalculateRotationYawSpeed",
+     "applied": true
+    }
+   ],
+   "name": "AnimationModifiersAssetUserData_1",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.350000"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.350000"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "FootLeftLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=0.500000,Value=1.000000),(Time=0.900000,LeaveTangent=0.000001),(Time=0.933333,Value=0.000000,LeaveTangent=30.000004),(Time=0.966667,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.357845,A=1.000000),Comment=\"\",CurveName=\"FootLeftLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].LeaveTangent=3545844C;.FloatCurve.Keys[2].Time=3F6EEEEF;.FloatCurve.Keys[2].Value=32D2AF40;.FloatCurve.Keys[3].Time=3F777777;.FloatCurve.Keys[3].Value=3F800001;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EB7376E"
+   },
+   {
+    "name": "FootRightLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,Time=0.033333,Value=1.000000),(Time=0.400000,LeaveTangent=0.000000),(Time=0.466667,Value=0.000000,LeaveTangent=30.000004),(Time=0.500000,Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.371691,A=1.000000),Comment=\"\",CurveName=\"FootRightLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3D088889;.FloatCurve.Keys[0].Value=3F800001;.FloatCurve.Keys[1].LeaveTangent=32D18E4A;.FloatCurve.Keys[2].Time=3EEEEEEF;.FloatCurve.Keys[2].Value=30DF86B5;.FloatCurve.Keys[3].Value=3F800001;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EBE4E55"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 31,
+   "play_length": 1,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.A_Als_Rotate_90_Right",
+  "package": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "expected_modifier_output": {
+  "curves": [
+   {
+    "name": "RotationYawSpeed",
+    "keys": 31,
+    "curve_text": "(FloatCurve=(Keys=((LeaveTangent=571.123779),(Time=0.033333,Value=19.037460,LeaveTangent=1059.069336),(Time=0.066667,Value=54.339771,LeaveTangent=934.302429),(Time=0.100000,Value=85.483185,LeaveTangent=809.532837),(Time=0.133333,Value=112.467613,LeaveTangent=684.769348),(Time=0.166667,Value=135.293259,LeaveTangent=560.002441),(Time=0.200000,Value=153.960007,LeaveTangent=435.236206),(Time=0.233333,Value=168.467880,LeaveTangent=310.453033),(Time=0.266667,Value=178.816315,LeaveTangent=185.713806),(Time=0.300000,Value=185.006775,LeaveTangent=60.910950),(Time=0.333333,Value=187.037140,LeaveTangent=-63.830109),(Time=0.366667,Value=184.909470,LeaveTangent=-188.600464),(Time=0.400000,Value=178.622787,LeaveTangent=-313.365784),(Time=0.433333,Value=168.177261,LeaveTangent=-438.151245),(Time=0.466667,Value=153.572220,LeaveTangent=-562.891418),(Time=0.500000,Value=134.809174,LeaveTangent=-573.355164),(Time=0.533333,Value=115.697334,LeaveTangent=-477.075134),(Time=0.566667,Value=99.794830,LeaveTangent=-441.867371),(Time=0.600000,Value=85.065918,LeaveTangent=-406.632172),(Time=0.633333,Value=71.511513,LeaveTangent=-371.374390),(Time=0.666667,Value=59.132366,LeaveTangent=-336.199493),(Time=0.700000,Value=47.925716,LeaveTangent=-300.903748),(Time=0.733333,Value=37.895592,LeaveTangent=-265.702789),(Time=0.766667,Value=29.038832,LeaveTangent=-230.472961),(Time=0.800000,Value=21.356400,LeaveTangent=-195.229080),(Time=0.833333,Value=14.848763,LeaveTangent=-159.985977),(Time=0.866667,Value=9.515898,LeaveTangent=-124.794456),(Time=0.900000,Value=5.356082,LeaveTangent=-89.518089),(Time=0.933333,Value=2.372146,LeaveTangent=-54.300186),(Time=0.966667,Value=0.562140,LeaveTangent=-19.081045),(Time=1.000000,Value=-0.073895)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.353229,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"RotationYawSpeed\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.FloatCurve.Keys[4].Time=3E088889;.FloatCurve.Keys[5].Time=3E2AAAAB;.FloatCurve.Keys[7].Time=3E6EEEEF;.FloatCurve.Keys[8].Time=3E888889;.FloatCurve.Keys[10].Time=3EAAAAAB;.FloatCurve.Keys[11].Time=3EBBBBBC;.FloatCurve.Keys[13].Time=3EDDDDDE;.FloatCurve.Keys[14].Time=3EEEEEEF;.FloatCurve.Keys[16].Time=3F088889;.FloatCurve.Keys[17].Time=3F111111;.FloatCurve.Keys[19].Time=3F222222;.FloatCurve.Keys[20].Time=3F2AAAAB;.FloatCurve.Keys[22].Time=3F3BBBBC;.FloatCurve.Keys[23].Time=3F444444;.FloatCurve.Keys[25].Time=3F555555;.FloatCurve.Keys[26].Time=3F5DDDDE;.FloatCurve.Keys[27].Value=40AB6507;.FloatCurve.Keys[28].Time=3F6EEEEF;.FloatCurve.Keys[28].Value=4017D13E;.FloatCurve.Keys[29].Time=3F777777;.FloatCurve.Keys[29].Value=3F0FE869;.FloatCurve.Keys[30].Value=BD975628;.Color.R=3E361B7E;.Color.G=3EB4DA7C;.Color.B=3F44C4C6"
+   }
+  ]
+ },
+ "source": {
+  "package": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

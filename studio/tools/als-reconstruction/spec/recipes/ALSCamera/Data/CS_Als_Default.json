@@ -1,0 +1,23 @@
+{
+ "props": {},
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSCamera/Data/CS_Als_Default.CS_Als_Default",
+  "package": "/Game/ALSR/ALSCamera/Data/CS_Als_Default",
+  "class": "/Script/ALSCamera.AlsCameraSettings"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSCamera/Data/CS_Als_Default",
+  "disposition": "RECONSTRUCT",
+  "category": "data_asset",
+  "stage": "S11",
+  "subsystem": "camera"
+ }
+}

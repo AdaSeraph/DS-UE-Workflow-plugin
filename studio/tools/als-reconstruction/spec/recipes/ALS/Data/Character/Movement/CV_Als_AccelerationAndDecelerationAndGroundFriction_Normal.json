@@ -1,0 +1,27 @@
+{
+ "props": {
+  "FloatCurves[0]": "(Keys=((Value=2000.000000),(Time=1.000000,Value=2000.000000),(InterpMode=RCIM_Cubic,TangentMode=RCTM_Break,Time=2.000000,Value=2000.000000,LeaveTangent=-3642.372070),(Time=3.000000,Value=750.000000)))",
+  "FloatCurves[1]": "(Keys=((Value=1500.000000),(Time=1.000000,Value=1500.000000),(Time=2.000000,Value=1250.000000),(Time=3.000000,Value=500.000000)))",
+  "FloatCurves[2]": "(Keys=((Value=5.000000),(Time=1.000000,Value=5.000000),(Time=2.000000,Value=4.000000),(Time=3.000000,Value=0.500000)))"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal.CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal",
+  "package": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal",
+  "class": "/Script/Engine.CurveVector"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

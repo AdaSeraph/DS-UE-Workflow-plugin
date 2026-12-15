@@ -1,0 +1,26 @@
+{
+  "skill_name": "ue-engine-shader-modification",
+  "evals": [
+    {
+      "id": 0,
+      "name": "retroreflection-on-binary-engine",
+      "prompt": "I want a directional retroreflective material in UE5 — think road signs or cat's-eye reflectors that light up when your headlights hit them. The problem: I'm on the installed binary engine from the launcher, I can't build UE from source. Is there any way to get this custom retroreflection look without a source build, and how exactly do I do it?",
+      "expected_output": "Recommends the drop-in ShadingModels.ush override (works on a binary engine, no source build). Hijacks the Clear Coat shading model: rewrite ClearCoatBxDF, read the retroreflection mask/depth from GBuffer.CustomData channels, drive it from the Clear Coat + Clear Coat Roughness material pins. Tells the user to replace Engine/Shaders/Private/ShadingModels.ush and to BACK UP the original first, and warns of the cost: you lose real Clear Coat, and the file is version-specific.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "add-real-custom-shading-model",
+      "prompt": "I need to add a genuinely new shading model to UE5 — my own 'Velvet' model with its own custom material output pins — and I do NOT want to give up any of the existing shading models to do it. We build the engine from source. What files do I need to touch to add a real shading model with proper pins, and how do I keep the change maintainable across engine updates?",
+      "expected_output": "Recommends adding a real custom shading model (source build), NOT a drop-in hijack. Enumerates the change surface: the shading-model enum in EngineTypes.h / SceneTypes.h / ShadingCommon.ush (SHADINGMODELID); G-buffer pack/unpack in DeferredShadingCommon.ush; the BxDF in ShadingModels.ush (+ ShadingModelsMaterial.ush / BRDF.ush); material output pins via Material.h/.cpp + HLSLMaterialTranslator.cpp + MaterialTemplate.ush; editor UI in MaterialEditor.cpp / MaterialGraph.cpp. Says to keep it as a version-locked git patch applied to a specific engine tag, re-verified each upgrade.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "toon-shading-with-lumen-decision",
+      "prompt": "I want full anime/toon-style shading across my whole UE5 game, but it absolutely has to still work with Lumen GI and dynamic shadows — it can't look flat. Should I do this as a post-process effect, a plugin, a shader-file edit, or actually fork the engine? Help me pick the right approach and explain the tradeoffs.",
+      "expected_output": "Frames the decision as a spectrum. Explains that a post-process/SceneViewExtension overwrite runs AFTER lighting so it can't cooperate with Lumen GI/shadows and tends to look flat. For pervasive NPR that must stay compatible with Lumen, Virtual Shadow Maps, and ray-traced shadows, recommends integrating stylized shading INTO the DeferredShadingRenderer — i.e. an engine fork (MooaToon-style) — and is honest about the maintenance/rebase-per-release cost and distribution burden. Notes lighter alternatives (drop-in .ush, a plugin pass) for narrower needs.",
+      "files": []
+    }
+  ]
+}

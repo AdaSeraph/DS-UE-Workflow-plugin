@@ -1,0 +1,21 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "GASP Agent Bridge",
+  "Description": "GASP-aware audit and validation tools exposed through UE 5.8 Toolset Registry and Unreal MCP.",
+  "Category": "AI",
+  "CreatedBy": "Codex",
+  "CanContainContent": true,
+  "EditorOnly": true,
+  "EnabledByDefault": false,
+  "IsExperimentalVersion": true,
+  "Plugins": [
+    { "Name": "ToolsetRegistry", "Enabled": true },
+    { "Name": "EditorToolset", "Enabled": true },
+    { "Name": "ModelContextProtocol", "Enabled": true },
+    { "Name": "PoseSearch", "Enabled": true },
+    { "Name": "Chooser", "Enabled": true }
+  ]
+}
+

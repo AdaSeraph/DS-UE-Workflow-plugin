@@ -1,0 +1,65 @@
+{
+  "name": "@adaseraph/dsh-ue-studio",
+  "version": "1.0.0",
+  "description": "Unreal Engine 5 game-studio workflow for DeepSeek Harness: 162 skills, 49 role agents, an optional Unreal MCP connection, and Unreal MCP extension tooling.",
+  "license": "MIT",
+  "author": "AdaSeraph",
+  "type": "module",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./context": "./context.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "context.js",
+    "cordis.patch.yml",
+    "presets",
+    "studio",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "UPSTREAM.md",
+    "CONVERSION.md",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/ue-studio.patch.yml",
+        "./presets/agents.patch.yml"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin.git"
+  },
+  "homepage": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "unreal-engine",
+    "ue5",
+    "game-development",
+    "agent-skills"
+  ],
+  "scripts": {
+    "test": "python tests/test_bundle.py"
+  }
+}

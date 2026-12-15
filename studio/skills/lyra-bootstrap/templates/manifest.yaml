@@ -1,0 +1,90 @@
+# CCGS minimal Lyra template — manifest.
+#
+# Read by render-template.sh (what to write, per stage), lyra-source.sh (each file's Lyra
+# counterpart, for version reconciliation) and studio-doctor (manifest <-> files agree).
+#
+# Format is deliberately flat so the scripts can parse it with awk:
+#   - `key: value` scalars at column 0;
+#   - section headers (`plugins:`, `module:`, `config:`) followed by two-space-indented
+#     `name: stage` lines, with an optional `# lyra: <path>` override.
+#
+# Counterparts are DERIVED, not listed: a plugin file maps to the same relative path under
+# `<LYRA>/Plugins/`; a module file maps to `<LYRA>/Source/LyraGame/<path>` with `{{PREFIX}}`
+# replaced by `Lyra`. Only files whose Lyra name differs carry a `# lyra:` override, and
+# `# lyra: none` marks a studio-only file.
+
+template_version: 5.8
+template_verified_with: 5.8.3
+tokens: PREFIX MODULE MODULE_API
+
+# Framework plugins keep Lyra's framework names (no project prefix).
+# Rendered to <Project>/Plugins/<Plugin>/.
+plugins:
+  ModularGameplayActors: 1
+  GameplayMessageRouter: 1
+  AsyncMixin: 1
+  GameSubtitles: 1
+  PocketWorlds: 1
+  CommonUser: 2
+  CommonGame: 2
+  UIExtension: 2
+  CommonLoadingScreen: 2
+  CommonStartupLoadingScreen: 2
+  GameSettings: 2
+
+# Lyra core in the game module, project prefix in place of Lyra.
+# Key = path under templates/module/ without extension (covers the .h/.cpp pair).
+# Rendered to <Project>/Source/<Module>/<path>.
+module:
+  # Stage 0 — module wiring
+  {{PREFIX}}LogChannels: 0
+  {{PREFIX}}GameplayTags: 0
+  # Stage 3 — ability and input data (GAS types the Lyra core points at; no pawn code yet)
+  AbilitySystem/{{PREFIX}}AbilitySystemComponent: 3
+  AbilitySystem/Abilities/{{PREFIX}}GameplayAbility: 3
+  AbilitySystem/{{PREFIX}}AbilitySet: 3
+  AbilitySystem/{{PREFIX}}AbilityTagRelationshipMapping: 3
+  AbilitySystem/Attributes/{{PREFIX}}AttributeSet: 3
+  Input/{{PREFIX}}InputConfig: 3
+  # Stage 4 — Experiences and UI
+  Character/{{PREFIX}}PawnData: 4
+  GameModes/{{PREFIX}}ExperienceDefinition: 4
+  GameModes/{{PREFIX}}ExperienceActionSet: 4
+  GameModes/{{PREFIX}}ExperienceManager: 4
+  GameModes/{{PREFIX}}ExperienceManagerComponent: 4
+  GameModes/{{PREFIX}}ExperienceSettings: 4  # lyra: Development/LyraDeveloperSettings
+  GameModes/{{PREFIX}}WorldSettings: 4
+  GameModes/{{PREFIX}}GameState: 4
+  GameModes/AsyncAction_ExperienceReady: 4
+  System/{{PREFIX}}AssetManager: 4
+  System/{{PREFIX}}GameInstance: 4
+  Player/{{PREFIX}}LocalPlayer: 4
+  UI/{{PREFIX}}HUD: 4
+  UI/{{PREFIX}}ActivatableWidget: 4
+  UI/Subsystem/{{PREFIX}}UIManagerSubsystem: 4
+  UI/Subsystem/{{PREFIX}}UIMessaging: 4
+  GameFeatures/GameFeatureAction_WorldActionBase: 4
+  GameFeatures/GameFeatureAction_AddWidget: 4
+  # Stage 5 — pawn, controller, input and the GAS wiring (ASC on the player state)
+  Character/{{PREFIX}}PawnExtensionComponent: 5
+  Character/{{PREFIX}}HeroComponent: 5
+  Character/{{PREFIX}}Character: 5
+  Player/{{PREFIX}}PlayerController: 5
+  Player/{{PREFIX}}PlayerState: 5
+  GameModes/{{PREFIX}}GameMode: 5
+  Input/{{PREFIX}}InputComponent: 5
+  GameFeatures/GameFeatureAction_AddInputContextMapping: 5
+  GameFeatures/GameFeatureAction_AddInputBinding: 5
+  GameFeatures/GameFeatureAction_AddAbilities: 5
+
+# Config fragments: never written by the renderer. /lyra-bootstrap shows each as a diff
+# against the project's Config/ file and merges it after stage 5 builds, before the boot check.
+config:
+  DefaultEngine.ini: 5  # lyra: none
+  DefaultGame.ini: 5  # lyra: none
+  DefaultInput.ini: 5  # lyra: none
+
+# Stage 0 wiring, applied as diffs (Build.cs / .uproject), never rendered as files.
+module_dependencies: Core CoreUObject Engine InputCore NetCore DeveloperSettings Slate SlateCore UMG GameplayTags GameplayTasks GameplayAbilities EnhancedInput ModularGameplay ModularGameplayActors GameFeatures CommonUI CommonInput CommonUser CommonGame CommonLoadingScreen UIExtension GameplayMessageRuntime AsyncMixin
+engine_plugins: GameplayAbilities GameFeatures ModularGameplay EnhancedInput CommonUI
+include_path_line: PublicIncludePaths.Add(ModuleDirectory);

@@ -1,0 +1,27 @@
+{
+ "props": {},
+ "format": "alsr/1",
+ "redirector": {
+  "destination": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Head.AB_Als_Head",
+  "destination_class": "/Script/Engine.AnimBlueprint"
+ },
+ "asset": {
+  "path": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_View.AB_Als_View",
+  "package": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_View",
+  "class": "/Script/CoreUObject.ObjectRedirector"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Character/AnimationInstances/AB_Als_View",
+  "disposition": "RECONSTRUCT",
+  "category": "redirector",
+  "stage": "S10",
+  "subsystem": "locomotion"
+ }
+}

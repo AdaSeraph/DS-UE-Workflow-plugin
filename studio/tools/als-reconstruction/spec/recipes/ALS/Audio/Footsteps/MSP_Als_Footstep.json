@@ -1,0 +1,1176 @@
+{
+ "props": {
+  "AssetClassID": "7B039F194582EB6309885F833F720D06",
+  "RegistryVersionMajor": "1"
+ },
+ "subobjects": [],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Audio/Footsteps/MSP_Als_Footstep.MSP_Als_Footstep",
+  "package": "/Game/ALSR/ALS/Audio/Footsteps/MSP_Als_Footstep",
+  "class": "/Script/MetasoundEngine.MetaSoundPatch"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail",
+  "node locations": "editor layout (graph positions); never compared for any graph",
+  "MemberMetadata": "the MetaSound editor's member-default UI objects; their values mirror the graph input defaults, which are compared",
+  "subobjects": "MetasoundEditorGraphMemberDefault* objects referenced by MemberMetadata (editor UI)",
+  "IDs": "variable IDs and member-node vertex IDs are assigned by the builder; members are identified by name"
+ },
+ "metasound": {
+  "class_name": "(Name=\"7B039F194582EB6309885F833F720D06\")",
+  "interfaces": [
+   "(Name=\"MetaSound\",Number=(Major=1))"
+  ],
+  "inputs": [
+   {
+    "name": "Play",
+    "type": "Trigger",
+    "text": "(Defaults=(()),NodeID=136E67364C52B11B01A46F9DEB20121F,Name=\"Play\",TypeName=\"Trigger\",VertexID=E59151EA4B4F58AD2FB0C798065ED888)"
+   },
+   {
+    "name": "MinPitchShift",
+    "type": "Float",
+    "text": "(Defaults=((Literal=(Type=Float,AsFloat=(0.000000)))),NodeID=63B0644148D26F6F89E8AA9A287F7405,Metadata=(SortOrderIndex=4),Name=\"MinPitchShift\",TypeName=\"Float\",VertexID=EE03AC74464014EA4187CD9FD6EA4C38)"
+   },
+   {
+    "name": "MaxPitchShift",
+    "type": "Float",
+    "text": "(Defaults=((Literal=(Type=Float,AsFloat=(0.000000)))),NodeID=0A250B23432483E431987FA33514B1B3,Metadata=(SortOrderIndex=5),Name=\"MaxPitchShift\",TypeName=\"Float\",VertexID=AA336E994AAC66B41DDA4692BAC2692B)"
+   },
+   {
+    "name": "MinVolume",
+    "type": "Float",
+    "text": "(Defaults=((Literal=(Type=Float,AsFloat=(1.000000)))),NodeID=B6F36CF544E8D5FBBC1E668751F58AAB,Metadata=(SortOrderIndex=2),Name=\"MinVolume\",TypeName=\"Float\",VertexID=308AA0154A1F650AA60D30BA66E1DD4E)"
+   },
+   {
+    "name": "MaxVolume",
+    "type": "Float",
+    "text": "(Defaults=((Literal=(Type=Float,AsFloat=(1.000000)))),NodeID=32F487FD4A13BC6BCAA17B8C24BCE4CE,Metadata=(SortOrderIndex=3),Name=\"MaxVolume\",TypeName=\"Float\",VertexID=1F43733A4D9F83E4DFEF27ADCE6651DF)"
+   },
+   {
+    "name": "Waves",
+    "type": "WaveAsset:Array",
+    "text": "(Defaults=((Literal=(Type=UObjectArray))),NodeID=5190F03042DBC233AFE18EA5644370E9,Metadata=(SortOrderIndex=1),Name=\"Waves\",TypeName=\"WaveAsset:Array\",VertexID=74DA65DD4735D1497D5F70A89639B9D0)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "OutLeft",
+    "type": "Audio",
+    "text": "(NodeID=AE777DD747EFD9F9B84EA7965DD5C307,Name=\"OutLeft\",TypeName=\"Audio\",VertexID=846E7ED4455CB592EB0A74ACFE5FA19F)"
+   },
+   {
+    "name": "OutRight",
+    "type": "Audio",
+    "text": "(NodeID=575A7522422698B7B11E1C91934E9E03,Name=\"OutRight\",TypeName=\"Audio\",VertexID=3015162B400595564F85E8827E5B2E7E)"
+   },
+   {
+    "name": "OnFinished",
+    "type": "Trigger",
+    "text": "(NodeID=368BA5C44EA6C0255C5C5F98C068AF8E,Name=\"OnFinished\",TypeName=\"Trigger\",VertexID=E31586E04CC10C07AFFED5A2220C5995)"
+   }
+  ],
+  "variables": [],
+  "nodes": [
+   {
+    "id": "E3FD25664FC37073B7D7A395CA961AC2",
+    "kind": "External",
+    "name": "RandomFloat",
+    "class": "(Namespace=\"UE\",Name=\"RandomFloat\")",
+    "major": 1,
+    "minor": 1,
+    "literals": [],
+    "location": [
+     528.0,
+     0.0
+    ]
+   },
+   {
+    "id": "7ED770C246A023AF7D0BDAA267B5834D",
+    "kind": "External",
+    "name": "RandomFloat",
+    "class": "(Namespace=\"UE\",Name=\"RandomFloat\")",
+    "major": 1,
+    "minor": 1,
+    "literals": [],
+    "location": [
+     1104.0,
+     -16.0
+    ]
+   },
+   {
+    "id": "7379D8E543F985679350D3A567B3A52A",
+    "kind": "External",
+    "name": "Multiply",
+    "class": "(Namespace=\"UE\",Name=\"Multiply\",Variant=\"Audio by Float\")",
+    "major": 1,
+    "minor": 1,
+    "literals": [],
+    "location": [
+     1344.0,
+     128.0
+    ]
+   },
+   {
+    "id": "CE00B3EF4B29FCCE305B46B0B7FEA80E",
+    "kind": "External",
+    "name": "Multiply",
+    "class": "(Namespace=\"UE\",Name=\"Multiply\",Variant=\"Audio by Float\")",
+    "major": 1,
+    "minor": 1,
+    "literals": [],
+    "location": [
+     1344.0,
+     224.0
+    ]
+   },
+   {
+    "id": "136E67364C52B11B01A46F9DEB20121F",
+    "kind": "Input",
+    "name": "Play",
+    "class": "(Namespace=\"Input\",Name=\"Trigger\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "63B0644148D26F6F89E8AA9A287F7405",
+    "kind": "Input",
+    "name": "MinPitchShift",
+    "class": "(Namespace=\"Input\",Name=\"Float\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "0A250B23432483E431987FA33514B1B3",
+    "kind": "Input",
+    "name": "MaxPitchShift",
+    "class": "(Namespace=\"Input\",Name=\"Float\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "B6F36CF544E8D5FBBC1E668751F58AAB",
+    "kind": "Input",
+    "name": "MinVolume",
+    "class": "(Namespace=\"Input\",Name=\"Float\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "32F487FD4A13BC6BCAA17B8C24BCE4CE",
+    "kind": "Input",
+    "name": "MaxVolume",
+    "class": "(Namespace=\"Input\",Name=\"Float\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "AE777DD747EFD9F9B84EA7965DD5C307",
+    "kind": "Output",
+    "name": "OutLeft",
+    "class": "(Namespace=\"Output\",Name=\"Audio\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     1504.0,
+     128.0
+    ]
+   },
+   {
+    "id": "575A7522422698B7B11E1C91934E9E03",
+    "kind": "Output",
+    "name": "OutRight",
+    "class": "(Namespace=\"Output\",Name=\"Audio\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     1504.0,
+     224.0
+    ]
+   },
+   {
+    "id": "368BA5C44EA6C0255C5C5F98C068AF8E",
+    "kind": "Output",
+    "name": "OnFinished",
+    "class": "(Namespace=\"Output\",Name=\"Trigger\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     1104.0,
+     208.0
+    ]
+   },
+   {
+    "id": "B94ACEBE4EA769CCE7064984BD01294D",
+    "kind": "Template",
+    "name": "Reroute",
+    "class": "(Namespace=\"UE\",Name=\"Reroute\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "WaveAsset"
+    ],
+    "template_outputs": [
+     "WaveAsset"
+    ],
+    "location": [
+     528.0,
+     -48.0
+    ]
+   },
+   {
+    "id": "059027A14B9284A90BDC0A90FCB02CFD",
+    "kind": "Template",
+    "name": "Reroute",
+    "class": "(Namespace=\"UE\",Name=\"Reroute\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "WaveAsset"
+    ],
+    "template_outputs": [
+     "WaveAsset"
+    ],
+    "location": [
+     688.0,
+     -48.0
+    ]
+   },
+   {
+    "id": "F63E90384C840560F0CE33A2CE1B6A6B",
+    "kind": "Template",
+    "name": "Reroute",
+    "class": "(Namespace=\"UE\",Name=\"Reroute\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Audio"
+    ],
+    "template_outputs": [
+     "Audio"
+    ],
+    "location": [
+     1104.0,
+     288.0
+    ]
+   },
+   {
+    "id": "296C84A94E518A59A00A28BA375C3411",
+    "kind": "Template",
+    "name": "Reroute",
+    "class": "(Namespace=\"UE\",Name=\"Reroute\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Audio"
+    ],
+    "template_outputs": [
+     "Audio"
+    ],
+    "location": [
+     1104.0,
+     320.0
+    ]
+   },
+   {
+    "id": "5190F03042DBC233AFE18EA5644370E9",
+    "kind": "Input",
+    "name": "Waves",
+    "class": "(Namespace=\"Input\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "F761E19B4F18C34B07F6DE987BC03E3A",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Trigger"
+    ],
+    "template_outputs": [
+     "Trigger"
+    ],
+    "location": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "1CE098E54C002D6D4D42DCB7BB80AFC0",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "WaveAsset:Array"
+    ],
+    "template_outputs": [
+     "WaveAsset:Array"
+    ],
+    "location": [
+     16.0,
+     96.0
+    ]
+   },
+   {
+    "id": "1DAF99624779AA4C84363DB0B59F37BE",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Float"
+    ],
+    "template_outputs": [
+     "Float"
+    ],
+    "location": [
+     352.0,
+     -192.0
+    ]
+   },
+   {
+    "id": "4B37014E449FEF1269101F8006718971",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Float"
+    ],
+    "template_outputs": [
+     "Float"
+    ],
+    "location": [
+     352.0,
+     -96.0
+    ]
+   },
+   {
+    "id": "7F13390E4ADD16C1C6BA5D97E2A7F0DD",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Float"
+    ],
+    "template_outputs": [
+     "Float"
+    ],
+    "location": [
+     944.0,
+     -192.0
+    ]
+   },
+   {
+    "id": "2690F86C4A8872C37D652397F2458393",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Float"
+    ],
+    "template_outputs": [
+     "Float"
+    ],
+    "location": [
+     944.0,
+     -96.0
+    ]
+   },
+   {
+    "id": "5887C67A4D059942479DC79D7C8925E9",
+    "kind": "External",
+    "name": "Random Get",
+    "class": "(Namespace=\"Array\",Name=\"Random Get\",Variant=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 1,
+    "literals": [],
+    "location": [
+     144.0,
+     0.0
+    ]
+   },
+   {
+    "id": "2C491FB54AE70270E2B86BB17702AF27",
+    "kind": "Template",
+    "name": "Reroute",
+    "class": "(Namespace=\"UE\",Name=\"Reroute\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Audio"
+    ],
+    "template_outputs": [
+     "Audio"
+    ],
+    "location": [
+     1264.0,
+     320.0
+    ]
+   },
+   {
+    "id": "0035E9694DB60286B9ED34912E3CE0DB",
+    "kind": "Template",
+    "name": "Reroute",
+    "class": "(Namespace=\"UE\",Name=\"Reroute\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Audio"
+    ],
+    "template_outputs": [
+     "Audio"
+    ],
+    "location": [
+     1264.0,
+     288.0
+    ]
+   },
+   {
+    "id": "2A7041564E6D0480815F93AB76D686B9",
+    "kind": "External",
+    "name": "Wave Player",
+    "class": "(Namespace=\"UE\",Name=\"Wave Player\",Variant=\"Stereo\")",
+    "major": 1,
+    "minor": 1,
+    "literals": [],
+    "location": [
+     768.0,
+     0.0
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "7ED770C246A023AF7D0BDAA267B5834D",
+    "out": "Value",
+    "to": "7379D8E543F985679350D3A567B3A52A",
+    "in": "AdditionalOperands"
+   },
+   {
+    "from": "7ED770C246A023AF7D0BDAA267B5834D",
+    "out": "Value",
+    "to": "CE00B3EF4B29FCCE305B46B0B7FEA80E",
+    "in": "AdditionalOperands"
+   },
+   {
+    "from": "136E67364C52B11B01A46F9DEB20121F",
+    "out": "Play",
+    "to": "F761E19B4F18C34B07F6DE987BC03E3A",
+    "in": "Value"
+   },
+   {
+    "from": "7379D8E543F985679350D3A567B3A52A",
+    "out": "Out",
+    "to": "AE777DD747EFD9F9B84EA7965DD5C307",
+    "in": "OutLeft"
+   },
+   {
+    "from": "CE00B3EF4B29FCCE305B46B0B7FEA80E",
+    "out": "Out",
+    "to": "575A7522422698B7B11E1C91934E9E03",
+    "in": "OutRight"
+   },
+   {
+    "from": "63B0644148D26F6F89E8AA9A287F7405",
+    "out": "MinPitchShift",
+    "to": "1DAF99624779AA4C84363DB0B59F37BE",
+    "in": "Value"
+   },
+   {
+    "from": "0A250B23432483E431987FA33514B1B3",
+    "out": "MaxPitchShift",
+    "to": "4B37014E449FEF1269101F8006718971",
+    "in": "Value"
+   },
+   {
+    "from": "B6F36CF544E8D5FBBC1E668751F58AAB",
+    "out": "MinVolume",
+    "to": "7F13390E4ADD16C1C6BA5D97E2A7F0DD",
+    "in": "Value"
+   },
+   {
+    "from": "32F487FD4A13BC6BCAA17B8C24BCE4CE",
+    "out": "MaxVolume",
+    "to": "2690F86C4A8872C37D652397F2458393",
+    "in": "Value"
+   },
+   {
+    "from": "B94ACEBE4EA769CCE7064984BD01294D",
+    "out": "Value",
+    "to": "059027A14B9284A90BDC0A90FCB02CFD",
+    "in": "Value"
+   },
+   {
+    "from": "F63E90384C840560F0CE33A2CE1B6A6B",
+    "out": "Value",
+    "to": "0035E9694DB60286B9ED34912E3CE0DB",
+    "in": "Value"
+   },
+   {
+    "from": "296C84A94E518A59A00A28BA375C3411",
+    "out": "Value",
+    "to": "2C491FB54AE70270E2B86BB17702AF27",
+    "in": "Value"
+   },
+   {
+    "from": "5190F03042DBC233AFE18EA5644370E9",
+    "out": "Waves",
+    "to": "1CE098E54C002D6D4D42DCB7BB80AFC0",
+    "in": "Value"
+   },
+   {
+    "from": "1DAF99624779AA4C84363DB0B59F37BE",
+    "out": "Value",
+    "to": "E3FD25664FC37073B7D7A395CA961AC2",
+    "in": "Min"
+   },
+   {
+    "from": "4B37014E449FEF1269101F8006718971",
+    "out": "Value",
+    "to": "E3FD25664FC37073B7D7A395CA961AC2",
+    "in": "Max"
+   },
+   {
+    "from": "7F13390E4ADD16C1C6BA5D97E2A7F0DD",
+    "out": "Value",
+    "to": "7ED770C246A023AF7D0BDAA267B5834D",
+    "in": "Min"
+   },
+   {
+    "from": "2690F86C4A8872C37D652397F2458393",
+    "out": "Value",
+    "to": "7ED770C246A023AF7D0BDAA267B5834D",
+    "in": "Max"
+   },
+   {
+    "from": "F761E19B4F18C34B07F6DE987BC03E3A",
+    "out": "Value",
+    "to": "5887C67A4D059942479DC79D7C8925E9",
+    "in": "Next"
+   },
+   {
+    "from": "2A7041564E6D0480815F93AB76D686B9",
+    "out": "Out Right",
+    "to": "296C84A94E518A59A00A28BA375C3411",
+    "in": "Value"
+   },
+   {
+    "from": "5887C67A4D059942479DC79D7C8925E9",
+    "out": "On Next",
+    "to": "E3FD25664FC37073B7D7A395CA961AC2",
+    "in": "Next"
+   },
+   {
+    "from": "5887C67A4D059942479DC79D7C8925E9",
+    "out": "Value",
+    "to": "B94ACEBE4EA769CCE7064984BD01294D",
+    "in": "Value"
+   },
+   {
+    "from": "2C491FB54AE70270E2B86BB17702AF27",
+    "out": "Value",
+    "to": "CE00B3EF4B29FCCE305B46B0B7FEA80E",
+    "in": "PrimaryOperand"
+   },
+   {
+    "from": "0035E9694DB60286B9ED34912E3CE0DB",
+    "out": "Value",
+    "to": "7379D8E543F985679350D3A567B3A52A",
+    "in": "PrimaryOperand"
+   },
+   {
+    "from": "E3FD25664FC37073B7D7A395CA961AC2",
+    "out": "On Next",
+    "to": "2A7041564E6D0480815F93AB76D686B9",
+    "in": "Play"
+   },
+   {
+    "from": "059027A14B9284A90BDC0A90FCB02CFD",
+    "out": "Value",
+    "to": "2A7041564E6D0480815F93AB76D686B9",
+    "in": "Wave Asset"
+   },
+   {
+    "from": "E3FD25664FC37073B7D7A395CA961AC2",
+    "out": "Value",
+    "to": "2A7041564E6D0480815F93AB76D686B9",
+    "in": "Pitch Shift"
+   },
+   {
+    "from": "2A7041564E6D0480815F93AB76D686B9",
+    "out": "On Play",
+    "to": "7ED770C246A023AF7D0BDAA267B5834D",
+    "in": "Next"
+   },
+   {
+    "from": "2A7041564E6D0480815F93AB76D686B9",
+    "out": "On Nearly Finished",
+    "to": "368BA5C44EA6C0255C5C5F98C068AF8E",
+    "in": "OnFinished"
+   },
+   {
+    "from": "2A7041564E6D0480815F93AB76D686B9",
+    "out": "Out Left",
+    "to": "F63E90384C840560F0CE33A2CE1B6A6B",
+    "in": "Value"
+   },
+   {
+    "from": "1CE098E54C002D6D4D42DCB7BB80AFC0",
+    "out": "Value",
+    "to": "5887C67A4D059942479DC79D7C8925E9",
+    "in": "In Array"
+   }
+  ],
+  "compare": {
+   "class_name": {
+    "Name": "7B039F194582EB6309885F833F720D06"
+   },
+   "document_version": "(Number=(Minor=17))",
+   "interfaces": [
+    "MetaSound@(1, 0)"
+   ],
+   "inputs": {
+    "Play": {
+     "Defaults": "(())",
+     "Name": "\"Play\"",
+     "TypeName": "\"Trigger\""
+    },
+    "MinPitchShift": {
+     "Defaults": "((Literal=(Type=Float,AsFloat=(0.000000))))",
+     "Metadata": "(SortOrderIndex=4)",
+     "Name": "\"MinPitchShift\"",
+     "TypeName": "\"Float\""
+    },
+    "MaxPitchShift": {
+     "Defaults": "((Literal=(Type=Float,AsFloat=(0.000000))))",
+     "Metadata": "(SortOrderIndex=5)",
+     "Name": "\"MaxPitchShift\"",
+     "TypeName": "\"Float\""
+    },
+    "MinVolume": {
+     "Defaults": "((Literal=(Type=Float,AsFloat=(1.000000))))",
+     "Metadata": "(SortOrderIndex=2)",
+     "Name": "\"MinVolume\"",
+     "TypeName": "\"Float\""
+    },
+    "MaxVolume": {
+     "Defaults": "((Literal=(Type=Float,AsFloat=(1.000000))))",
+     "Metadata": "(SortOrderIndex=3)",
+     "Name": "\"MaxVolume\"",
+     "TypeName": "\"Float\""
+    },
+    "Waves": {
+     "Defaults": "((Literal=(Type=UObjectArray)))",
+     "Metadata": "(SortOrderIndex=1)",
+     "Name": "\"Waves\"",
+     "TypeName": "\"WaveAsset:Array\""
+    }
+   },
+   "outputs": {
+    "OutLeft": {
+     "Name": "\"OutLeft\"",
+     "TypeName": "\"Audio\""
+    },
+    "OutRight": {
+     "Name": "\"OutRight\"",
+     "TypeName": "\"Audio\""
+    },
+    "OnFinished": {
+     "Name": "\"OnFinished\"",
+     "TypeName": "\"Trigger\""
+    }
+   },
+   "variables": {},
+   "nodes": {
+    "E3FD25664FC37073B7D7A395CA961AC2": {
+     "kind": "External",
+     "name": "RandomFloat",
+     "class": "UE::RandomFloat::",
+     "version": [
+      1,
+      1
+     ],
+     "inputs": [
+      "Max:Float",
+      "Min:Float",
+      "Next:Trigger",
+      "Reset:Trigger",
+      "Seed:Int32"
+     ],
+     "outputs": [
+      "On Next:Trigger",
+      "On Reset:Trigger",
+      "Value:Float"
+     ],
+     "literals": {}
+    },
+    "7ED770C246A023AF7D0BDAA267B5834D": {
+     "kind": "External",
+     "name": "RandomFloat",
+     "class": "UE::RandomFloat::",
+     "version": [
+      1,
+      1
+     ],
+     "inputs": [
+      "Max:Float",
+      "Min:Float",
+      "Next:Trigger",
+      "Reset:Trigger",
+      "Seed:Int32"
+     ],
+     "outputs": [
+      "On Next:Trigger",
+      "On Reset:Trigger",
+      "Value:Float"
+     ],
+     "literals": {}
+    },
+    "7379D8E543F985679350D3A567B3A52A": {
+     "kind": "External",
+     "name": "Multiply",
+     "class": "UE::Multiply::Audio by Float",
+     "version": [
+      1,
+      1
+     ],
+     "inputs": [
+      "AdditionalOperands:Float",
+      "PrimaryOperand:Audio"
+     ],
+     "outputs": [
+      "Out:Audio"
+     ],
+     "literals": {}
+    },
+    "CE00B3EF4B29FCCE305B46B0B7FEA80E": {
+     "kind": "External",
+     "name": "Multiply",
+     "class": "UE::Multiply::Audio by Float",
+     "version": [
+      1,
+      1
+     ],
+     "inputs": [
+      "AdditionalOperands:Float",
+      "PrimaryOperand:Audio"
+     ],
+     "outputs": [
+      "Out:Audio"
+     ],
+     "literals": {}
+    },
+    "input:Play": {
+     "kind": "Input",
+     "name": "Play",
+     "class": "Input::Trigger::",
+     "version": null,
+     "inputs": [
+      "Play:Trigger"
+     ],
+     "outputs": [
+      "Play:Trigger"
+     ],
+     "literals": {}
+    },
+    "input:MinPitchShift": {
+     "kind": "Input",
+     "name": "MinPitchShift",
+     "class": "Input::Float::",
+     "version": null,
+     "inputs": [
+      "MinPitchShift:Float"
+     ],
+     "outputs": [
+      "MinPitchShift:Float"
+     ],
+     "literals": {}
+    },
+    "input:MaxPitchShift": {
+     "kind": "Input",
+     "name": "MaxPitchShift",
+     "class": "Input::Float::",
+     "version": null,
+     "inputs": [
+      "MaxPitchShift:Float"
+     ],
+     "outputs": [
+      "MaxPitchShift:Float"
+     ],
+     "literals": {}
+    },
+    "input:MinVolume": {
+     "kind": "Input",
+     "name": "MinVolume",
+     "class": "Input::Float::",
+     "version": null,
+     "inputs": [
+      "MinVolume:Float"
+     ],
+     "outputs": [
+      "MinVolume:Float"
+     ],
+     "literals": {}
+    },
+    "input:MaxVolume": {
+     "kind": "Input",
+     "name": "MaxVolume",
+     "class": "Input::Float::",
+     "version": null,
+     "inputs": [
+      "MaxVolume:Float"
+     ],
+     "outputs": [
+      "MaxVolume:Float"
+     ],
+     "literals": {}
+    },
+    "output:OutLeft": {
+     "kind": "Output",
+     "name": "OutLeft",
+     "class": "Output::Audio::",
+     "version": null,
+     "inputs": [
+      "OutLeft:Audio"
+     ],
+     "outputs": [
+      "OutLeft:Audio"
+     ],
+     "literals": {}
+    },
+    "output:OutRight": {
+     "kind": "Output",
+     "name": "OutRight",
+     "class": "Output::Audio::",
+     "version": null,
+     "inputs": [
+      "OutRight:Audio"
+     ],
+     "outputs": [
+      "OutRight:Audio"
+     ],
+     "literals": {}
+    },
+    "output:OnFinished": {
+     "kind": "Output",
+     "name": "OnFinished",
+     "class": "Output::Trigger::",
+     "version": null,
+     "inputs": [
+      "OnFinished:Trigger"
+     ],
+     "outputs": [
+      "OnFinished:Trigger"
+     ],
+     "literals": {}
+    },
+    "B94ACEBE4EA769CCE7064984BD01294D": {
+     "kind": "Template",
+     "name": "Reroute",
+     "class": "UE::Reroute::",
+     "version": null,
+     "inputs": [
+      "Value:WaveAsset"
+     ],
+     "outputs": [
+      "Value:WaveAsset"
+     ],
+     "literals": {}
+    },
+    "059027A14B9284A90BDC0A90FCB02CFD": {
+     "kind": "Template",
+     "name": "Reroute",
+     "class": "UE::Reroute::",
+     "version": null,
+     "inputs": [
+      "Value:WaveAsset"
+     ],
+     "outputs": [
+      "Value:WaveAsset"
+     ],
+     "literals": {}
+    },
+    "F63E90384C840560F0CE33A2CE1B6A6B": {
+     "kind": "Template",
+     "name": "Reroute",
+     "class": "UE::Reroute::",
+     "version": null,
+     "inputs": [
+      "Value:Audio"
+     ],
+     "outputs": [
+      "Value:Audio"
+     ],
+     "literals": {}
+    },
+    "296C84A94E518A59A00A28BA375C3411": {
+     "kind": "Template",
+     "name": "Reroute",
+     "class": "UE::Reroute::",
+     "version": null,
+     "inputs": [
+      "Value:Audio"
+     ],
+     "outputs": [
+      "Value:Audio"
+     ],
+     "literals": {}
+    },
+    "input:Waves": {
+     "kind": "Input",
+     "name": "Waves",
+     "class": "Input::WaveAsset:Array::",
+     "version": null,
+     "inputs": [
+      "Waves:WaveAsset:Array"
+     ],
+     "outputs": [
+      "Waves:WaveAsset:Array"
+     ],
+     "literals": {}
+    },
+    "F761E19B4F18C34B07F6DE987BC03E3A": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Trigger"
+     ],
+     "outputs": [
+      "Value:Trigger"
+     ],
+     "literals": {}
+    },
+    "1CE098E54C002D6D4D42DCB7BB80AFC0": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:WaveAsset:Array"
+     ],
+     "outputs": [
+      "Value:WaveAsset:Array"
+     ],
+     "literals": {}
+    },
+    "1DAF99624779AA4C84363DB0B59F37BE": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Float"
+     ],
+     "outputs": [
+      "Value:Float"
+     ],
+     "literals": {}
+    },
+    "4B37014E449FEF1269101F8006718971": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Float"
+     ],
+     "outputs": [
+      "Value:Float"
+     ],
+     "literals": {}
+    },
+    "7F13390E4ADD16C1C6BA5D97E2A7F0DD": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Float"
+     ],
+     "outputs": [
+      "Value:Float"
+     ],
+     "literals": {}
+    },
+    "2690F86C4A8872C37D652397F2458393": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Float"
+     ],
+     "outputs": [
+      "Value:Float"
+     ],
+     "literals": {}
+    },
+    "5887C67A4D059942479DC79D7C8925E9": {
+     "kind": "External",
+     "name": "Random Get",
+     "class": "Array::Random Get::WaveAsset:Array",
+     "version": [
+      1,
+      1
+     ],
+     "inputs": [
+      "Enable Shared State:Bool",
+      "In Array:WaveAsset:Array",
+      "Next:Trigger",
+      "No Repeats:Int32",
+      "Reset:Trigger",
+      "Seed:Int32",
+      "Shared State Behavior:Enum:SharedStateBehaviorType",
+      "Weights:Float:Array"
+     ],
+     "outputs": [
+      "Index:Int32",
+      "On Next:Trigger",
+      "On Reset:Trigger",
+      "Value:WaveAsset"
+     ],
+     "literals": {}
+    },
+    "2C491FB54AE70270E2B86BB17702AF27": {
+     "kind": "Template",
+     "name": "Reroute",
+     "class": "UE::Reroute::",
+     "version": null,
+     "inputs": [
+      "Value:Audio"
+     ],
+     "outputs": [
+      "Value:Audio"
+     ],
+     "literals": {}
+    },
+    "0035E9694DB60286B9ED34912E3CE0DB": {
+     "kind": "Template",
+     "name": "Reroute",
+     "class": "UE::Reroute::",
+     "version": null,
+     "inputs": [
+      "Value:Audio"
+     ],
+     "outputs": [
+      "Value:Audio"
+     ],
+     "literals": {}
+    },
+    "2A7041564E6D0480815F93AB76D686B9": {
+     "kind": "External",
+     "name": "Wave Player",
+     "class": "UE::Wave Player::Stereo",
+     "version": [
+      1,
+      1
+     ],
+     "inputs": [
+      "Loop Duration:Time",
+      "Loop Start:Time",
+      "Loop:Bool",
+      "Maintain Audio Sync:Bool",
+      "Pitch Shift:Float",
+      "Play:Trigger",
+      "Start Time:Time",
+      "Stop:Trigger",
+      "Wave Asset:WaveAsset"
+     ],
+     "outputs": [
+      "Cue Point ID:Int32",
+      "Cue Point Label:String",
+      "Loop Percent:Float",
+      "On Cue Point:Trigger",
+      "On Finished:Trigger",
+      "On Looped:Trigger",
+      "On Nearly Finished:Trigger",
+      "On Play:Trigger",
+      "Out Left:Audio",
+      "Out Right:Audio",
+      "Playback Location:Float",
+      "Playback Time:Time"
+     ],
+     "literals": {}
+    }
+   },
+   "edges": [
+    "0035E9694DB60286B9ED34912E3CE0DB.Value -> 7379D8E543F985679350D3A567B3A52A.PrimaryOperand",
+    "059027A14B9284A90BDC0A90FCB02CFD.Value -> 2A7041564E6D0480815F93AB76D686B9.Wave Asset",
+    "1CE098E54C002D6D4D42DCB7BB80AFC0.Value -> 5887C67A4D059942479DC79D7C8925E9.In Array",
+    "1DAF99624779AA4C84363DB0B59F37BE.Value -> E3FD25664FC37073B7D7A395CA961AC2.Min",
+    "2690F86C4A8872C37D652397F2458393.Value -> 7ED770C246A023AF7D0BDAA267B5834D.Max",
+    "296C84A94E518A59A00A28BA375C3411.Value -> 2C491FB54AE70270E2B86BB17702AF27.Value",
+    "2A7041564E6D0480815F93AB76D686B9.On Nearly Finished -> output:OnFinished.OnFinished",
+    "2A7041564E6D0480815F93AB76D686B9.On Play -> 7ED770C246A023AF7D0BDAA267B5834D.Next",
+    "2A7041564E6D0480815F93AB76D686B9.Out Left -> F63E90384C840560F0CE33A2CE1B6A6B.Value",
+    "2A7041564E6D0480815F93AB76D686B9.Out Right -> 296C84A94E518A59A00A28BA375C3411.Value",
+    "2C491FB54AE70270E2B86BB17702AF27.Value -> CE00B3EF4B29FCCE305B46B0B7FEA80E.PrimaryOperand",
+    "4B37014E449FEF1269101F8006718971.Value -> E3FD25664FC37073B7D7A395CA961AC2.Max",
+    "5887C67A4D059942479DC79D7C8925E9.On Next -> E3FD25664FC37073B7D7A395CA961AC2.Next",
+    "5887C67A4D059942479DC79D7C8925E9.Value -> B94ACEBE4EA769CCE7064984BD01294D.Value",
+    "7379D8E543F985679350D3A567B3A52A.Out -> output:OutLeft.OutLeft",
+    "7ED770C246A023AF7D0BDAA267B5834D.Value -> 7379D8E543F985679350D3A567B3A52A.AdditionalOperands",
+    "7ED770C246A023AF7D0BDAA267B5834D.Value -> CE00B3EF4B29FCCE305B46B0B7FEA80E.AdditionalOperands",
+    "7F13390E4ADD16C1C6BA5D97E2A7F0DD.Value -> 7ED770C246A023AF7D0BDAA267B5834D.Min",
+    "B94ACEBE4EA769CCE7064984BD01294D.Value -> 059027A14B9284A90BDC0A90FCB02CFD.Value",
+    "CE00B3EF4B29FCCE305B46B0B7FEA80E.Out -> output:OutRight.OutRight",
+    "E3FD25664FC37073B7D7A395CA961AC2.On Next -> 2A7041564E6D0480815F93AB76D686B9.Play",
+    "E3FD25664FC37073B7D7A395CA961AC2.Value -> 2A7041564E6D0480815F93AB76D686B9.Pitch Shift",
+    "F63E90384C840560F0CE33A2CE1B6A6B.Value -> 0035E9694DB60286B9ED34912E3CE0DB.Value",
+    "F761E19B4F18C34B07F6DE987BC03E3A.Value -> 5887C67A4D059942479DC79D7C8925E9.Next",
+    "input:MaxPitchShift.MaxPitchShift -> 4B37014E449FEF1269101F8006718971.Value",
+    "input:MaxVolume.MaxVolume -> 2690F86C4A8872C37D652397F2458393.Value",
+    "input:MinPitchShift.MinPitchShift -> 1DAF99624779AA4C84363DB0B59F37BE.Value",
+    "input:MinVolume.MinVolume -> 7F13390E4ADD16C1C6BA5D97E2A7F0DD.Value",
+    "input:Play.Play -> F761E19B4F18C34B07F6DE987BC03E3A.Value",
+    "input:Waves.Waves -> 1CE098E54C002D6D4D42DCB7BB80AFC0.Value"
+   ]
+  }
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Audio/Footsteps/MSP_Als_Footstep",
+  "disposition": "RECONSTRUCT",
+  "category": "metasound",
+  "stage": "S4",
+  "subsystem": "footsteps"
+ }
+}

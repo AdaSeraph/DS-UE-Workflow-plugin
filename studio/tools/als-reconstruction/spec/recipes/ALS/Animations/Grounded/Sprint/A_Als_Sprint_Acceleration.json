@@ -1,0 +1,97 @@
+{
+ "props": {
+  "Notifies@exact": "[0].EndLink.LinkValue=3D888889;[0].LinkValue=3D888889;[1].EndLink.LinkValue=3D888889;[1].LinkValue=3D888889;[2].EndLink.LinkValue=3EBBBBBC;[2].LinkValue=3EBBBBBC;[3].EndLink.LinkValue=3EBBBBBC;[3].LinkValue=3EBBBBBC",
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)),(TrackName=\"2\",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.066667),bTriggerOnDedicatedServer=False,Guid=E33BDCCC45153D9A6A68878118D470D2,SegmentIndex=0,SegmentLength=0.600000,LinkValue=0.066667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"AlsCameraShake\",Notify=\"/Script/ALSCamera.AlsAnimNotify_CameraShake'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration:AlsAnimNotify_CameraShake_0'\",EndLink=(LinkValue=0.066667),bTriggerOnDedicatedServer=False,Guid=BEC20984434890C5A1238CAED4C99178,TrackIndex=1,SegmentIndex=0,SegmentLength=0.600000,LinkValue=0.066667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.366667),bTriggerOnDedicatedServer=False,Guid=30045D744ADE33EFF2B4BF9B930C12A0,SegmentIndex=0,SegmentLength=0.600000,LinkValue=0.366667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration'\"),(TriggerWeightThreshold=0.500000,NotifyName=\"AlsCameraShake\",Notify=\"/Script/ALSCamera.AlsAnimNotify_CameraShake'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration:AlsAnimNotify_CameraShake_1'\",EndLink=(LinkValue=0.366667),bTriggerOnDedicatedServer=False,Guid=383BDBAB4984AB279ED6B99453CF7F4F,TrackIndex=1,SegmentIndex=0,SegmentLength=0.600000,LinkValue=0.366667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "CameraShakeClass": "/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint.B_Als_CameraShake_Sprint_C'",
+    "CameraShakeScale": "1.250000"
+   },
+   "name": "AlsAnimNotify_CameraShake_0",
+   "class": "/Script/ALSCamera.AlsAnimNotify_CameraShake"
+  },
+  {
+   "props": {
+    "CameraShakeClass": "/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint.B_Als_CameraShake_Sprint_C'",
+    "CameraShakeScale": "1.250000"
+   },
+   "name": "AlsAnimNotify_CameraShake_1",
+   "class": "/Script/ALSCamera.AlsAnimNotify_CameraShake"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "1.500000",
+    "SoundPitchMultiplier": "1.200000",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "1.500000",
+    "SoundPitchMultiplier": "1.200000",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "subobjects": [
+    {
+     "props": {},
+     "name": "B_Als_AnimationModifier_FootSyncMarkers_C_0",
+     "class": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers.B_Als_AnimationModifier_FootSyncMarkers_C",
+     "applied": true
+    }
+   ],
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "PoseGait",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=3.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.450156,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"PoseGait\",CurveTypeFlags=4)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3EE67ACB;.Color.B=3F44C4C6"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 19,
+   "play_length": 0.6,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.A_Als_Sprint_Acceleration",
+  "package": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "expected_modifier_output": {
+  "sync_markers": "((MarkerName=\"Left\",Time=0.016667,TrackIndex=2,Guid=21163E6C461095502100A1B141CE4844),(MarkerName=\"Right\",Time=0.316667,TrackIndex=2,Guid=1FCA498646FCF752B2D55BBF66DAF7EA))",
+  "sync_markers_exact": "[0].Time=3C888889;[1].Time=3EA22223",
+  "notify_track": "FootSyncMarkers"
+ },
+ "source": {
+  "package": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

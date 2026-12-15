@@ -1,0 +1,25 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((Time=-180.000000),(Time=-120.000000,Value=60.000000),(Time=-90.000000),(Time=-60.000000,Value=-60.000000),(),(Time=60.000000,Value=60.000000),(Time=90.000000),(Time=120.000000,Value=-60.000000),(Time=180.000000)),PreInfinityExtrap=RCCE_CycleWithOffset,PostInfinityExtrap=RCCE_CycleWithOffset)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_ForwardBackward.CF_Als_RotationYawOffset_ForwardBackward",
+  "package": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_ForwardBackward",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_ForwardBackward",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

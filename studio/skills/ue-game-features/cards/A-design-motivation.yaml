@@ -1,0 +1,80 @@
+# Knowledge cards — A. Design motivation
+# Design intent is not in code; these cards are verified against T1 (Epic's own pages) and cross-checked
+# with the T2 author who presented the framework in China (InsideUE5 / UOD2021). Source pin and schema:
+# see B-gamefeatures-plugin.yaml header.
+
+- id: A.motivation.isolation
+  topic: Design / anti-monolith
+  claim: >-
+    Game Features + Modular Gameplay exist to build standalone features: keep the codebase clean and avoid
+    accidental interactions or dependencies between unrelated features, which matters most for live products
+    whose feature set changes over time.
+  key_symbols: [UGameFeatureData, UGameFrameworkComponentManager]
+  code_ref: []
+  ue_version: "5.0+ (T1 page served as 5.8 documentation, 2026-11-03)"
+  sources: ["T1:https://dev.epicgames.com/documentation/en-us/unreal-engine/game-features-and-modular-gameplay-in-unreal-engine", "T1:epic-blog-exploring"]
+  confidence: verified
+
+- id: A.motivation.feature-granularity
+  topic: Design / anti-monolith
+  claim: >-
+    Subsystems and GAS already decouple at system level; Game Features decouple at the granularity of a
+    whole gameplay feature, born from Fortnite's need to ship and retire modes and abilities without touching
+    the core game ("CoreGame" stays ignorant of every feature).
+  key_symbols: [UGameFeaturesSubsystem]
+  code_ref: []
+  ue_version: "5.0+"
+  pitfalls: ['Author''s framing (Fortnite lineage) — design history, not an API fact.']
+  sources: ["T2:zhihu-insideue5-gamefeatures-1", "T2:x157-gamefeatures", "T1:epic-blog-exploring"]
+  confidence: verified
+
+- id: A.motivation.dependency-direction
+  topic: Design / dependency direction
+  claim: >-
+    Dependencies point one way: a GFP may depend on the core game module and on other plugins (its .uplugin
+    "Plugins" list, resolved in WaitingForDependencies); the core game must never reference GFP classes or assets.
+    Actor classes come from the core, components come from the feature.
+  key_symbols: [FWaitingForDependenciesTransitionPolicy, FGameFeatureComponentEntry::ActorClass, FGameFeatureComponentEntry::ComponentClass]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:3008-3044
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-gamefeatures-modular", "T2:zhihu-insideue5-gamefeatures-6", "T2:x157-dev-considerations"]
+  confidence: verified
+
+- id: A.motivation.hot-plug
+  topic: Design / hot-plug, live service
+  claim: >-
+    Features can be turned on and off at runtime and even delivered later: the state machine is bidirectional,
+    installbundle: URLs download content (Downloading/Releasing/Uninstalling), and Experiences in Lyra activate
+    the features a match needs and deactivate them on teardown.
+  key_symbols: [EGameFeaturePluginProtocol::InstallBundle, UGameFeaturesSubsystem::DeactivateGameFeaturePlugin, ULyraExperienceManagerComponent::EndPlay]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureTypes.h:79-90
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:380-395
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-1", "T2:zhihu-insideue5-gamefeatures-6"]
+  confidence: verified
+
+- id: A.motivation.not-dlc
+  topic: Design / GFP vs pak/DLC
+  claim: >-
+    A GFP is a runtime on/off unit of behaviour; pak/DLC are asset-level delivery. They combine (a GFP can be
+    delivered by an install bundle) but are not the same thing.
+  key_symbols: [GetPluginURL_InstallBundleProtocol]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystem.h:553-557]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-6"]
+  confidence: verified
+
+- id: A.lyra.tradeoffs
+  topic: Design / building on Lyra
+  claim: >-
+    Lyra is a reference architecture, not a finished framework: its core (LyraGame) changes between engine
+    versions, so a project extends it from its own plugins/modules and merges upstream Lyra changes on upgrade
+    rather than editing LyraGame in place.
+  key_symbols: [LyraGame]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame]
+  ue_version: "5.0+"
+  pitfalls: ['x157''s upgrade notes describe a git-branch workflow for pulling new Lyra versions — community practice, not Epic guidance.']
+  sources: ["T2:x157-pros-cons", "T2:x157-upgrading-core", "T2:x157-dev-considerations", "T2:forum-best-practices"]
+  confidence: verified

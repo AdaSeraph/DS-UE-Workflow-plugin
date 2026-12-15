@@ -1,0 +1,1786 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject",
+  "package": "/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [
+  {
+   "name": "MovementCurve",
+   "type": "object<CurveFloat>",
+   "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.CurveFloat'\")",
+   "category": "Settings|Moving Object",
+   "friendly_name": "Movement Curve",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "/Script/Engine.CurveFloat'/Game/ALSR/ALSExtras/Environment/CF_Als_MovingObject.CF_Als_MovingObject'"
+  },
+  {
+   "name": "MovementDuration",
+   "type": "real:double",
+   "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+   "category": "Settings|Moving Object",
+   "friendly_name": "Movement Duration",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true",
+    "ClampMin": "0",
+    "ForceUnits": "Seconds"
+   },
+   "default": "1.000000"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveTick\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_1",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event Tick",
+     "layout": {
+      "x": 0,
+      "y": 384
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveTick\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_0.execute"
+       ]
+      },
+      {
+       "name": "DeltaSeconds",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallParentFunction_0.DeltaSeconds"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"RefreshMeshLocation\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_13",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Refresh Mesh Location\nTarget is B Als Moving Object",
+     "layout": {
+      "x": 400,
+      "y": 368
+     },
+     "function": "/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.SKEL_B_Als_MovingObject_C:RefreshMeshLocation",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object:self",
+       "type_text": "(PinCategory=\"object\",PinSubCategory=\"self\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveTick\")"
+     },
+     "id": "K2Node_CallParentFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallParentFunction",
+     "title": "Parent: Tick",
+     "layout": {
+      "x": 176,
+      "y": 384
+     },
+     "function": "/Script/Engine.Actor:ReceiveTick",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_13.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "hidden": true
+      },
+      {
+       "name": "DeltaSeconds",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_Event_1.DeltaSeconds"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveBeginPlay\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_0",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event BeginPlay",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveBeginPlay\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_1.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"MovementSpline\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_4",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementSpline",
+     "layout": {
+      "x": 240,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "MovementSpline",
+       "dir": "out",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableSet_0.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_MovingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\",MemberName=\"Duration\")",
+      "SelfContextInfo": "NotSelfContext"
+     },
+     "id": "K2Node_VariableSet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set Duration",
+     "layout": {
+      "x": 432,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "Duration",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableGet_2.MovementDuration"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableGet_4.MovementSpline"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"MovementDuration\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementDuration",
+     "layout": {
+      "x": 224,
+      "y": 96
+     },
+     "pins": [
+      {
+       "name": "MovementDuration",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableSet_0.Duration"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_MovingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"ReceiveBeginPlay\")"
+     },
+     "id": "K2Node_CallParentFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallParentFunction",
+     "title": "Parent: BeginPlay",
+     "layout": {
+      "x": 208,
+      "y": 0
+     },
+     "function": "/Script/Engine.Actor:ReceiveBeginPlay",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "UserConstructionScript",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"UserConstructionScript\")"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "Construction Script",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallParentFunction_0.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\",MemberName=\"UserConstructionScript\")"
+     },
+     "id": "K2Node_CallParentFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallParentFunction",
+     "title": "Parent: Construction Script",
+     "layout": {
+      "x": 240,
+      "y": 0
+     },
+     "function": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.SKEL_B_Als_StaticObject_C:UserConstructionScript",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RefreshMeshLocation",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {},
+   "nodes": [
+    {
+     "props": {
+      "LocalVariables": "((VarName=\"bInverseMovement\",VarGuid=265150984C9C878CA96D4EA3CEE2DB16,VarType=(PinCategory=\"bool\"),FriendlyName=\"Inverse Movement\",Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"),PropertyFlags=5,DefaultValue=\"false\"),(VarName=\"MovementTimeRatio\",VarGuid=73608BCA4265EDCD1683B89A9F3E4C46,VarType=(PinCategory=\"real\",PinSubCategory=\"double\"),FriendlyName=\"Movement Time Ratio\",Category=NSLOCTEXT(\"KismetSchema\", \"Default\", \"Default\"),PropertyFlags=5,DefaultValue=\"0.000000\"))",
+      "ExtraFlags": "201457664",
+      "FunctionReference": "(MemberName=\"RefreshMeshLocation\")",
+      "bIsEditable": "True"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "RefreshMeshLocation",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.exec"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"MovementSpline\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_19",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementSpline",
+     "layout": {
+      "x": -112,
+      "y": -64
+     },
+     "pins": [
+      {
+       "name": "MovementSpline",
+       "dir": "out",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableGet_20.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_MovingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\",MemberName=\"Duration\")",
+      "SelfContextInfo": "NotSelfContext"
+     },
+     "id": "K2Node_VariableGet_20",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Duration",
+     "layout": {
+      "x": 80,
+      "y": -64
+     },
+     "pins": [
+      {
+       "name": "Duration",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_3.B"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableGet_19.MovementSpline"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"FFloor\")"
+     },
+     "id": "K2Node_CallFunction_33",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Floor",
+     "layout": {
+      "x": 160,
+      "y": 192
+     },
+     "function": "/Script/Engine.KismetMathLibrary:FFloor",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableGet_17.MovementTimeRatio"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_CallFunction_12.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Percent_IntInt\")"
+     },
+     "id": "K2Node_CallFunction_12",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "% (Integer)",
+     "layout": {
+      "x": 384,
+      "y": 192
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Percent_IntInt",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_CallFunction_33.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "2"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0",
+       "links": [
+        "K2Node_PromotableOperator_4.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"RefreshMeshLocation\",MemberName=\"bInverseMovement\")"
+     },
+     "id": "K2Node_VariableSet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set bInverseMovement",
+     "layout": {
+      "x": 784,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_2.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_5.execute"
+       ]
+      },
+      {
+       "name": "bInverseMovement",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_PromotableOperator_4.ReturnValue"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"MovementSpline\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementSpline",
+     "layout": {
+      "x": 432,
+      "y": 352
+     },
+     "pins": [
+      {
+       "name": "MovementSpline",
+       "dir": "out",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_CallFunction_30.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_MovingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"MovementCurve\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_3",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementCurve",
+     "layout": {
+      "x": -16,
+      "y": 304
+     },
+     "pins": [
+      {
+       "name": "MovementCurve",
+       "dir": "out",
+       "type": "object<CurveFloat>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.CurveFloat'\")",
+       "links": [
+        "K2Node_CallFunction_1.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_MovingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.CurveFloat'\",MemberName=\"GetFloatValue\")"
+     },
+     "id": "K2Node_CallFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Float Value\nTarget is Curve Float",
+     "layout": {
+      "x": 176,
+      "y": 288
+     },
+     "function": "/Script/Engine.CurveFloat:GetFloatValue",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<CurveFloat>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.CurveFloat'\")",
+       "links": [
+        "K2Node_VariableGet_3.MovementCurve"
+       ]
+      },
+      {
+       "name": "InTime",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_21.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_1.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\",MemberName=\"GetLocationAtTime\")"
+     },
+     "id": "K2Node_CallFunction_30",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Location at Time\nTarget is Spline Component",
+     "layout": {
+      "x": 624,
+      "y": 336
+     },
+     "function": "/Script/Engine.SplineComponent:GetLocationAtTime",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableGet_0.MovementSpline"
+       ]
+      },
+      {
+       "name": "Time",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "CoordinateSpace",
+       "dir": "in",
+       "type": "byte<ESplineCoordinateSpace>",
+       "type_text": "(PinCategory=\"byte\",PinSubCategoryObject=\"/Script/CoreUObject.Enum'/Script/Engine.ESplineCoordinateSpace'\")",
+       "default": "World"
+      },
+      {
+       "name": "bUseConstantVelocity",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_5.NewLocation"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_9",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 864,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_5.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\",MemberName=\"K2_SetWorldLocation\")"
+     },
+     "id": "K2Node_CallFunction_5",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set World Location\nTarget is Scene Component",
+     "layout": {
+      "x": 1040,
+      "y": -16
+     },
+     "function": "/Script/Engine.SceneComponent:K2_SetWorldLocation",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SceneComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SceneComponent'\")",
+       "links": [
+        "K2Node_VariableGet_9.StaticMesh"
+       ]
+      },
+      {
+       "name": "NewLocation",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_30.ReturnValue"
+       ]
+      },
+      {
+       "name": "bSweep",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      },
+      {
+       "name": "SweepHitResult",
+       "dir": "out",
+       "type": "struct<HitResult>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'\")"
+      },
+      {
+       "name": "bTeleport",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"MovementSpline\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_18",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementSpline",
+     "layout": {
+      "x": 0,
+      "y": 512
+     },
+     "pins": [
+      {
+       "name": "MovementSpline",
+       "dir": "out",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableGet_21.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_MovingObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject.B_Als_MovingObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\",MemberName=\"Duration\")",
+      "SelfContextInfo": "NotSelfContext"
+     },
+     "id": "K2Node_VariableGet_21",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Duration",
+     "layout": {
+      "x": 192,
+      "y": 512
+     },
+     "pins": [
+      {
+       "name": "Duration",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_1.B"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<SplineComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.SplineComponent'\")",
+       "links": [
+        "K2Node_VariableGet_18.MovementSpline"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"RefreshMeshLocation\",MemberName=\"bInverseMovement\")"
+     },
+     "id": "K2Node_VariableGet_13",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get bInverseMovement",
+     "layout": {
+      "x": -288,
+      "y": 496
+     },
+     "pins": [
+      {
+       "name": "bInverseMovement",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_CallFunction_21.bPickA"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"SelectFloat\")"
+     },
+     "id": "K2Node_CallFunction_21",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Select Float",
+     "layout": {
+      "x": -80,
+      "y": 368
+     },
+     "function": "/Script/Engine.KismetMathLibrary:SelectFloat",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_Knot_5.OutputPin"
+       ]
+      },
+      {
+       "name": "bPickA",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false",
+       "links": [
+        "K2Node_VariableGet_13.bInverseMovement"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_1.InTime"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"GetGameState\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Game State",
+     "layout": {
+      "x": -384,
+      "y": -256
+     },
+     "function": "/Script/Engine.GameplayStatics:GetGameState",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<GameStateBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\")",
+       "links": [
+        "K2Node_CallFunction_4.self"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\",MemberName=\"GetServerWorldTimeSeconds\")"
+     },
+     "id": "K2Node_CallFunction_4",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Server World Time Seconds\nTarget is Game State Base",
+     "layout": {
+      "x": -176,
+      "y": -272
+     },
+     "function": "/Script/Engine.GameStateBase:GetServerWorldTimeSeconds",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameStateBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\")",
+       "links": [
+        "K2Node_CallFunction_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_2.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"RefreshMeshLocation\",MemberName=\"MovementTimeRatio\")"
+     },
+     "id": "K2Node_VariableSet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set MovementTimeRatio",
+     "layout": {
+      "x": 512,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_MacroInstance_0.Is Valid"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.execute"
+       ]
+      },
+      {
+       "name": "MovementTimeRatio",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"RefreshMeshLocation\",MemberName=\"MovementTimeRatio\")"
+     },
+     "id": "K2Node_VariableGet_17",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementTimeRatio",
+     "layout": {
+      "x": -64,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "MovementTimeRatio",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_33.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberScope=\"RefreshMeshLocation\",MemberName=\"MovementTimeRatio\")"
+     },
+     "id": "K2Node_VariableGet_15",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get MovementTimeRatio",
+     "layout": {
+      "x": -720,
+      "y": 400
+     },
+     "pins": [
+      {
+       "name": "MovementTimeRatio",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_34.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_4",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": -288,
+      "y": 448
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_34.ReturnValue"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_Knot_5.InputPin"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {},
+     "id": "K2Node_Knot_5",
+     "class": "/Script/BlueprintGraph.K2Node_Knot",
+     "title": "Reroute Node",
+     "layout": {
+      "x": -160,
+      "y": 448
+     },
+     "pins": [
+      {
+       "name": "InputPin",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_Knot_4.OutputPin"
+       ]
+      },
+      {
+       "name": "OutputPin",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_21.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Percent_FloatFloat\")"
+     },
+     "id": "K2Node_CallFunction_34",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "% (Float)",
+     "layout": {
+      "x": -496,
+      "y": 400
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Percent_FloatFloat",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableGet_15.MovementTimeRatio"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_Knot_4.InputPin",
+        "K2Node_PromotableOperator_0.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"GetGameState\")"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Game State",
+     "layout": {
+      "x": 32,
+      "y": 96
+     },
+     "function": "/Script/Engine.GameplayStatics:GetGameState",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<GameStateBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameStateBase'\")",
+       "links": [
+        "K2Node_MacroInstance_0.InputObject"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "MacroGraphReference": "(MacroGraph=\"/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'\",GraphBlueprint=\"/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'\",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)"
+     },
+     "id": "K2Node_MacroInstance_0",
+     "class": "/Script/BlueprintGraph.K2Node_MacroInstance",
+     "title": "Is Valid",
+     "layout": {
+      "x": 240,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "exec",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "InputObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_CallFunction_0.ReturnValue"
+       ]
+      },
+      {
+       "name": "Is Valid",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_2.execute"
+       ]
+      },
+      {
+       "name": "Is Not Valid",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\",MemberName=\"GetFirstPlayerPingSeconds\")"
+     },
+     "id": "K2Node_CallFunction_8",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get First Player Ping Seconds",
+     "layout": {
+      "x": -160,
+      "y": -160
+     },
+     "function": "/Script/ALS.AlsUtility:GetFirstPlayerPingSeconds",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsUtility>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\")",
+       "default_object": "/Script/ALS.Default__AlsUtility",
+       "hidden": true
+      },
+      {
+       "name": "WorldContext",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "default": "WorldContext",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_PromotableOperator_2.B"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Subtract",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Subtract_DoubleDouble\")"
+     },
+     "id": "K2Node_PromotableOperator_0",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "float - float",
+     "layout": {
+      "x": -288,
+      "y": 352
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Subtract_DoubleDouble",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_34.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_21.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Multiply",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Multiply_DoubleDouble\")"
+     },
+     "id": "K2Node_PromotableOperator_1",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "float * float",
+     "layout": {
+      "x": 432,
+      "y": 416
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Multiply_DoubleDouble",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_VariableGet_21.Duration"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_30.Time"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Add",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Add_DoubleDouble\")"
+     },
+     "id": "K2Node_PromotableOperator_2",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "float + float",
+     "layout": {
+      "x": 128,
+      "y": -208
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Add_DoubleDouble",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_4.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_CallFunction_8.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_PromotableOperator_3.A"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "Divide",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Divide_DoubleDouble\")"
+     },
+     "id": "K2Node_PromotableOperator_3",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "float / float",
+     "layout": {
+      "x": 320,
+      "y": -144
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Divide_DoubleDouble",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_PromotableOperator_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_VariableGet_20.Duration"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "links": [
+        "K2Node_VariableSet_2.MovementTimeRatio"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "OperationName": "NotEqual",
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"NotEqual_IntInt\")"
+     },
+     "id": "K2Node_PromotableOperator_4",
+     "class": "/Script/BlueprintGraph.K2Node_PromotableOperator",
+     "title": "Not Equal (Integer)",
+     "layout": {
+      "x": 576,
+      "y": 192
+     },
+     "function": "/Script/Engine.KismetMathLibrary:NotEqual_IntInt",
+     "pins": [
+      {
+       "name": "A",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "links": [
+        "K2Node_CallFunction_12.ReturnValue"
+       ]
+      },
+      {
+       "name": "B",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "links": [
+        "K2Node_VariableSet_0.bInverseMovement"
+       ]
+      },
+      {
+       "name": "ErrorTolerance",
+       "dir": "in",
+       "type": "None",
+       "type_text": "()",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "PrimaryActorTick": "(bCanEverTick=True)",
+  "ActorLabel": "SimpleBlockMesh-1"
+ },
+ "components": [
+  {
+   "variable": "MovementSpline",
+   "class": "/Script/Engine.SplineComponent",
+   "parent_component": "DefaultSceneRoot",
+   "parent_owner_class": "B_Als_StaticObject_C",
+   "parent_is_native": false,
+   "attach_to_name": "None",
+   "children": [],
+   "template": {
+    "props": {
+     "Spline": "SplineData SplineDataLen=2 SplineData=00\r\n",
+     "EditorSelectedSplineSegmentColor": "(R=0.728000,G=0.364000,B=0.003000,A=1.000000)",
+     "Mobility": "Static"
+    }
+   }
+  }
+ ],
+ "inherited_component_overrides": [
+  {
+   "props": {
+    "bEvaluateWorldPositionOffsetInRayTracing": "True",
+    "BodyInstance": "(ObjectType=ECC_WorldDynamic,CollisionProfileName=\"BlockAllDynamic\")",
+    "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889",
+    "Mobility": "Movable"
+   },
+   "template_name": "StaticMesh_GEN_VARIABLE",
+   "class": "/Script/Engine.StaticMeshComponent"
+  }
+ ],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Environment/B_Als_MovingObject",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S15",
+  "subsystem": "extras"
+ },
+ "expected_compile_messages": []
+}

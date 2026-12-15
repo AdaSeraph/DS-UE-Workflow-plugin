@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.300000,Value=0.250000,ArriveTangent=2.200196,LeaveTangent=2.200196),(Time=1.000000,Value=1.000000)))",
+  "FloatCurve@exact": ".Keys[1].ArriveTangent=400CD002;.Keys[1].LeaveTangent=400CD002"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSCamera/Data/CF_Als_CameraBlend_Smooth.CF_Als_CameraBlend_Smooth",
+  "package": "/Game/ALSR/ALSCamera/Data/CF_Als_CameraBlend_Smooth",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSCamera/Data/CF_Als_CameraBlend_Smooth",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "camera"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "props": {
+  "Interpolation": "Step",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Overlays/Other/A_Als_Box_Poses.A_Als_Box_Poses:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "HandLeftIk",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.713241,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"HandLeftIk\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeft",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.283996,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeft\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3E9167FA;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeftAdditive",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((),(Time=0.033333),(Time=0.066667)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.445540,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeftAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.Color.R=3EE41DD8;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeftLocalSpace",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.214764,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeftLocalSpace\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3E5BEAF7"
+   },
+   {
+    "name": "LayerArmRight",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.431694,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmRight\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3EDD06F1;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmRightAdditive",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((),(Time=0.033333),(Time=0.066667)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.602468,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmRightAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.Color.R=3E361B7E;.Color.G=3F1A3B5B;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmRightLocalSpace",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.524004,A=1.000000),Comment=\"\",CurveName=\"LayerArmRightLocalSpace\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F44C4C6;.Color.G=3E361B7E"
+   },
+   {
+    "name": "LayerHead",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.237841,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerHead\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E738CA4;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerHeadAdditive",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=0.500000),(Time=0.033333,Value=0.500000),(Time=0.066667,Value=0.500000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.717856,A=1.000000),Comment=\"\",CurveName=\"LayerHeadAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3F37C570"
+   },
+   {
+    "name": "LayerLegs",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.223995,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerLegs\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E655ED5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerPelvis",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.436309,A=1.000000),Comment=\"\",CurveName=\"LayerPelvis\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3EDF63EE"
+   },
+   {
+    "name": "LayerSpine",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.514773,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"LayerSpine\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F03C82C;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "LayerSpineAdditive",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=0.750000),(Time=0.033333,Value=0.750000),(Time=0.066667,Value=0.750000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.316305,A=1.000000),Comment=\"\",CurveName=\"LayerSpineAdditive\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[1].Time=3D088889;.FloatCurve.Keys[2].Time=3D888889;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EA1F2B9"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 4,
+   "play_length": 0.1,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Overlays/Other/A_Als_Box_Poses.A_Als_Box_Poses",
+  "package": "/ALS/ALS/Animations/Overlays/Other/A_Als_Box_Poses",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Overlays/Other/A_Als_Box_Poses",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "overlay"
+ }
+}

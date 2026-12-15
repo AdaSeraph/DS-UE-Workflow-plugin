@@ -1,0 +1,3 @@
+Begin Object Class=/Script/Engine.UserDefinedEnum Name="E_Gait" ExportPath="/Script/Engine.UserDefinedEnum'/Game/Test/E_Gait.E_Gait'"
+   DisplayNameMap=(("NewEnumerator0", NSLOCTEXT("[K]", "A", "Walk")),("NewEnumerator1", NSLOCTEXT("[K]", "B", "Run")))
+End Object

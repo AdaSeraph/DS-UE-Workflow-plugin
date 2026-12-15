@@ -1,0 +1,37 @@
+{
+ "props": {
+  "EditorData": "/Script/UnrealEd.UserDefinedStructEditorData'/Game/ALSR/ALSExtras/Editor/F_Als_BlendProfile.F_Als_BlendProfile:UserDefinedStructEditorData_0'",
+  "Guid": "306F1B3640127011EDBA75B289AACE92"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "UniqueNameId": "14",
+    "VariablesDescriptions": "((VarName=\"BlendProfileName_5_8367346847054454A1D3E2A41AA48EFB\",VarGuid=8367346847054454A1D3E2A41AA48EFB,FriendlyName=\"BlendProfileName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"Entries_13_351CE9D24F8D127F203BCA96A07756BB\",VarGuid=351CE9D24F8D127F203BCA96A07756BB,FriendlyName=\"Entries\",Category=\"struct\",SubCategoryObject=\"/Script/ALSEditor.AlsBlendProfileEntry\",ContainerType=Array))",
+    "MetaData": "((\"BlueprintType\", \"true\"))",
+    "bMetaDataConverted": "True"
+   },
+   "name": "UserDefinedStructEditorData_0",
+   "class": "/Script/UnrealEd.UserDefinedStructEditorData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Editor/F_Als_BlendProfile.F_Als_BlendProfile",
+  "package": "/Game/ALSR/ALSExtras/Editor/F_Als_BlendProfile",
+  "class": "/Script/CoreUObject.UserDefinedStruct"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Editor/F_Als_BlendProfile",
+  "disposition": "RECONSTRUCT",
+  "category": "user_defined_struct",
+  "stage": "S3",
+  "subsystem": "editor"
+ }
+}

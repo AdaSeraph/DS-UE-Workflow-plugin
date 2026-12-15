@@ -1,0 +1,32 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[CF855CF34F448CBD6FA878BEF7AE6611]\", \"3CBA85284398FE223CFC25971DC96AA7\", \"Switch Shoulder\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALS/Data/Input/IA_Als_SwitchShoulder.IA_Als_SwitchShoulder:InputTriggerPressed_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_SwitchShoulder.IA_Als_SwitchShoulder",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_SwitchShoulder",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_SwitchShoulder",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

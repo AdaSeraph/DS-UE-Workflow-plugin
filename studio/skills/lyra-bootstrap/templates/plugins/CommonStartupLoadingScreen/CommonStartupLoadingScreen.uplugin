@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Common Startup Loading Screen",
+	"Description": "Covers engine startup with a loading screen until the first map can show its own (CCGS minimal Lyra template).",
+	"Category": "Gameplay",
+	"CreatedBy": "CCGS lyra-bootstrap",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "CommonStartupLoadingScreen",
+			"Type": "ClientOnlyNoCommandlet",
+			"LoadingPhase": "PreLoadingScreen"
+		}
+	],
+	"Plugins": [
+		{ "Name": "CommonLoadingScreen", "Enabled": true }
+	]
+}

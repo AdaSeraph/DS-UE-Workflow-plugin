@@ -1,0 +1,300 @@
+{
+ "version": 2,
+ "status": "FROZEN at the delivery commit that adds it; an evaluation set is valid only with a MANIFEST.json written before its first run (protocol and script sha256)",
+ "supersedes_for_acceptance": "procedures/d12-protocol-v1.json (kept with its records: set 2 PASS, set 3 FAIL at 4eda883)",
+ "scenarios": "d12_protocol.py v1 scenarios unchanged: part A matched inputs (feed spec/d12/feed-A.json), part B listen server + client with no emulation (B0) and 60 ms fixed latency on server and client (B60)",
+ "classes": {
+  "phase_base": 22,
+  "phase_base_rationale": "development (reference runs only, sets dev/1/2/3): turn delay minus lag was 22 or 23 in every B0 run and 22-24 in every B60 run, for lag 3 and 4 alike; phase 0 = early, 1 = one frame late, 2 = two frames late",
+  "correction_cm": 1.5,
+  "correction_rationale": "development: the owning client's largest per-frame jump beyond the server's motion fell in two clusters in reference runs (0.40-0.88 cm and 2.30-2.70 cm at 60 ms); 1.5 cm separates them"
+ },
+ "endpoints": [
+  {
+   "pair": "simulated_proxy",
+   "metric": "phase_late",
+   "kind": "equivalence",
+   "margin": 0.3,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "frequency of a late turn (phase >= 1: one frame, 16.7 ms, or more); a change of 0.3 adds or removes at most 0.3 x 16.7 ms = 5 ms of mean turn delay, below one frame; a systematic one-frame delay would change it by up to 1.0",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "phase_worst",
+   "kind": "non_inferiority",
+   "margin": 0.15,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "frequency of the worst class (turn two frames, 33 ms, late; 1 of 26 reference runs at 60 ms): at most 0.15 more frequent, i.e. at most 0.15 x 33 ms = 5 ms of added mean turn delay, the same bound as phase_late's 0.3 x 16.7 ms",
+   "method": "newcombe"
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "lag_frames",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "latency alignment in frames; half a frame (8 ms); paired by session, whose latency state both editors usually share"
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "err_pos_aligned_p95_cm",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "0.5 cm: the convergence tolerance, half the runtime gate's 1 cm location tolerance (v1 floor)",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "yaw_err_mean_aligned_deg",
+   "kind": "equivalence",
+   "margin": 1.0,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "rotation error over time (mean |yaw error| over the active window after latency alignment); 1 degree of mean error, a fifth of the 5-degree visible-snap threshold",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "convergence_frames",
+   "kind": "equivalence",
+   "margin": 2.0,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "convergence duration after the authoritative character rests; 2 frames (33 ms), v1 floor",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "persistent_pos_cm",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "persistent offset, 0.5 cm",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "persistent_yaw_deg",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "persistent offset, 0.5 degree",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "any_snap",
+   "kind": "non_inferiority",
+   "margin": 0.1,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "visible snap (> 5 cm or 5 deg per frame beyond the server's motion) in a run: at most 0.1 more frequent",
+   "method": "newcombe"
+  },
+  {
+   "pair": "simulated_proxy",
+   "metric": "failed_to_recover",
+   "kind": "non_inferiority",
+   "margin": 0.1,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "no convergence (0.5 cm / 0.5 deg) inside the settle window: at most 0.1 more frequent",
+   "method": "newcombe"
+  },
+  {
+   "pair": "owning_client",
+   "metric": "lag_frames",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy"
+  },
+  {
+   "pair": "owning_client",
+   "metric": "err_pos_aligned_p95_cm",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "owning_client",
+   "metric": "yaw_err_mean_aligned_deg",
+   "kind": "equivalence",
+   "margin": 1.0,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy (the owning client's server copy does not turn in place in ALS, on both sides)",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "owning_client",
+   "metric": "correction_event",
+   "kind": "equivalence",
+   "margin": 0.3,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "frequency of the owning client's correction (a jump of more than 1.5 cm beyond the server's motion); 0.3 as for the phase frequency",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "owning_client",
+   "metric": "convergence_frames",
+   "kind": "equivalence",
+   "margin": 2.0,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "owning_client",
+   "metric": "persistent_pos_cm",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "owning_client",
+   "metric": "persistent_yaw_deg",
+   "kind": "equivalence",
+   "margin": 0.5,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy",
+   "stratify_by_lag": [
+    "B60"
+   ]
+  },
+  {
+   "pair": "owning_client",
+   "metric": "any_snap",
+   "kind": "non_inferiority",
+   "margin": 0.1,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy",
+   "method": "newcombe"
+  },
+  {
+   "pair": "owning_client",
+   "metric": "failed_to_recover",
+   "kind": "non_inferiority",
+   "margin": 0.1,
+   "conditions": [
+    "B0",
+    "B60"
+   ],
+   "rationale": "as for the simulated proxy",
+   "method": "newcombe"
+  }
+ ],
+ "part_A": "matched inputs: every target run identical to every reference run under v1's comparison (0 differences); one run per side per session; INCONCLUSIVE with fewer valid runs per side than min_valid_sessions",
+ "analysis": "per endpoint, condition and pair. session_paired_t (equivalence endpoints): d_s = mean(target runs of session s) - mean(reference runs of s) over sessions with at least min_valid_runs_per_side_per_session valid runs per side; D = mean d_s; two-sided 90 % t interval over sessions (the session is the unit). B60 endpoints other than lag_frames are stratified by each run's lag class (run-count-weighted within-class differences over the classes present on both sides of the session; a session sharing no class is not used for that endpoint). newcombe (non-inferiority endpoints, rare binary outcomes): target - reference risk difference over the pooled runs of the usable sessions, Newcombe hybrid score interval with each side's run count divided by the design effect 1 + (m - 1) * icc. Equivalence: PASS inside (-margin, margin), FAIL entirely outside, else INCONCLUSIVE. Non-inferiority: PASS upper bound < margin, FAIL lower bound >= margin, else INCONCLUSIVE. Fewer than min_valid_sessions usable sessions: INCONCLUSIVE. Overall: FAIL if any FAIL (part A or B), else INCONCLUSIVE if any INCONCLUSIVE, else PASS. Lag-class frequency is reported, not judged: it is a property of the editor session's real-time pacing that differed between reference sessions alone (set 2: 2 of 3 at lag 3, set 3: none)",
+ "sample": {
+  "sessions": 16,
+  "runs_per_side_per_condition": 8,
+  "min_valid_sessions": 12,
+  "min_valid_runs_per_side_per_session": 6,
+  "min_ref_vs_ref_pass": 0.8
+ },
+ "order": {
+  "seed": 20261004,
+  "conditions": [
+   "B0",
+   "B60"
+  ],
+  "block": 2,
+  "rule": "both editors restarted before every session; part A first (side order alternating by session index); the two part-B conditions in an order drawn per session from the seed; within a condition, side blocks of `block` runs in the counterbalanced pattern reference, target, target, reference (even sessions) or target, reference, reference, target (odd sessions)"
+ },
+ "development": {
+  "reference_sources": [
+   "D:/ALSRecon/evidence/deviations/D-12/development/dev",
+   "D:/ALSRecon/evidence/deviations/D-12/evaluation-v1",
+   "D:/ALSRecon/evidence/deviations/D-12/evaluation-v1-set2",
+   "D:/ALSRecon/evidence/deviations/D-12/evaluation-v1-set3-4eda883"
+  ],
+  "seed": 7,
+  "simulations": 1000,
+  "rule": "existing observations only; reference runs only for the stability check; the design is frozen only if ref-vs-ref gives an overall PASS in at least min_ref_vs_ref_pass of simulated evaluations in the 'mixed' variant, and FAIL in essentially none (paired and unpaired variants reported)",
+  "session_mismatch_probability": 0.2,
+  "session_mismatch_rationale": "observed in sets 2 and 3: the two editors of a session differed in lag state in 1 of 6 sessions; the 'mixed' variant draws the pseudo-target from another session with this probability"
+ },
+ "analysis_parameters": {
+  "icc": 0.1,
+  "icc_rationale": "development, reference B0 late-phase counts per session [0,2,3,1,2,1,1,2,0] of 3: between-session variance of counts 0.89 against a binomial 0.74, ICC about 0.1",
+  "interval": "two-sided 90 % (one-sided 95 % per bound)"
+ }
+}

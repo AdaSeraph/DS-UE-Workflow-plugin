@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic,Time=-4000.000000),(InterpMode=RCIM_Cubic,Time=-3277.683105,Value=-0.122851,ArriveTangent=-0.000533,LeaveTangent=-0.000533),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=-2251.930908,Value=-0.932240,ArriveTangent=-0.000466,LeaveTangent=-0.000466),(InterpMode=RCIM_Cubic,Time=-1247.548828,Value=-0.794192,ArriveTangent=0.000858,LeaveTangent=0.000858),(Value=1.000000)))",
+  "FloatCurve@exact": ".Keys[1].Value=BDFB9990;.Keys[1].ArriveTangent=BA0BCCF7;.Keys[1].LeaveTangent=BA0BCCF7;.Keys[2].Value=BF6EA74C;.Keys[2].ArriveTangent=B9F4455D;.Keys[2].LeaveTangent=B9F47B48;.Keys[3].Value=BF4B5024;.Keys[3].ArriveTangent=3A60EDE5;.Keys[3].LeaveTangent=3A60EDE5"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/AnimationInstance/Air/CF_Als_LeanAmount_Air.CF_Als_LeanAmount_Air",
+  "package": "/Game/ALSR/ALS/Data/AnimationInstance/Air/CF_Als_LeanAmount_Air",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/AnimationInstance/Air/CF_Als_LeanAmount_Air",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

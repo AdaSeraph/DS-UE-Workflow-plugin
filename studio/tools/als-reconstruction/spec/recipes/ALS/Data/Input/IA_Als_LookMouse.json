@@ -1,0 +1,26 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[4D173B5F4DF521A6794D199EE552EA30]\", \"998184234BFEB1C85003728BECFC9AFF\", \"Look\")",
+  "ValueType": "Axis2D"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_LookMouse.IA_Als_LookMouse",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_LookMouse",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_LookMouse",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

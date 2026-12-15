@@ -1,0 +1,351 @@
+# Knowledge cards — B. GameFeatures plugin (descriptor, data, state machine, subsystem, policies, actions)
+# Source of truth: AdaSeraph/UnrealEngine5.8 @ f45729c ("5.8.4 release", Build.version 5.8.4), read 2026-11-03.
+# code_ref paths are relative to that repo root. confidence: verified = read in that source; conflict = a
+# community claim the source contradicts (the claim is kept, `correct:` says what 5.8.4 does).
+# Schema and process: docs/engine-reference/unreal/lyra-gamefeatures-distill.md
+
+- id: B.uplugin.no-type-key
+  topic: GameFeatures / .uplugin
+  claim: >-
+    A plugin is a Game Feature plugin because of WHERE its .uplugin lives, not because of a key in it.
+    UGameFeaturesSubsystemSettings::IsValidGameFeaturePlugin accepts a descriptor whose path is under
+    <Project>/Plugins/GameFeatures/ (plus its platform/restricted extension dirs) or under
+    <AdditionalPluginDirectory>/GameFeatures/. There is no plugin-level "Type": "GameFeature" key;
+    "Type" only appears inside "Modules" entries (Runtime, Editor...).
+  key_symbols: [UGameFeaturesSubsystemSettings::IsValidGameFeaturePlugin, FPaths::GetExtensionDirs, GetAdditionalPluginDirectories]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystemSettings.cpp:23-75
+    - Samples/Games/Lyra/Plugins/GameFeatures/ShooterCore/ShooterCore.uplugin
+  ue_version: "5.8.4 (verified)"
+  pitfalls:
+    - 'A plugin moved out of Plugins/GameFeatures/ silently stops being a GFP: no state machine, no GameFeatureData load.'
+  sources: [T0, "T1:epic-gamefeatures-modular", "T2:zhihu-insideue5-gamefeatures-2"]
+  confidence: verified
+
+- id: B.uplugin.type-gamefeature-myth
+  topic: GameFeatures / .uplugin
+  claim: 'Some guides (and the studio''s own pre-2026-11 ue-game-features SKILL.md) put "Type": "GameFeature" at the top of the .uplugin.'
+  correct: 'No such key is read. Placement under Plugins/GameFeatures/ is what makes it a GFP (B.uplugin.no-type-key).'
+  key_symbols: [IsValidGameFeaturePlugin]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystemSettings.cpp:23]
+  ue_version: "5.8.4"
+  sources: ["studio:.claude/skills/ue-game-features/SKILL.md@864b227:56", "studio:references/game-feature-patterns.md@864b227:24"]
+  confidence: conflict
+
+- id: B.uplugin.builtin-initial-state
+  topic: GameFeatures / .uplugin
+  claim: >-
+    "BuiltInInitialFeatureState" takes Installed | Registered | Loaded | Active and sets how far a built-in
+    GFP is driven at startup. An unknown string logs an error and defaults to Active. When the key is absent,
+    the legacy booleans BuiltInAutoRegister / BuiltInAutoLoad / BuiltInAutoActivate (each default true) are read,
+    so a GFP with none of these keys goes all the way to Active.
+  key_symbols: [UGameFeaturesSubsystem::DetermineBuiltInInitialFeatureState, EBuiltInAutoState, BuiltInAutoRegister, BuiltInAutoLoad, BuiltInAutoActivate]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:5044-5100]
+  ue_version: "5.8.4 (verified)"
+  pitfalls:
+    - 'Lyra ships ShooterCore etc. at "Registered" so the Experience, not startup, decides activation. Leaving the key out makes the feature always-on.'
+  sources: [T0, "T1:epic-gamefeatures-api"]
+  confidence: verified
+
+- id: B.uplugin.explicitly-loaded
+  topic: GameFeatures / .uplugin
+  claim: >-
+    "ExplicitlyLoaded": true keeps the plugin manager from mounting the plugin at startup; the GFP state machine
+    then mounts it in Mounting (IPluginManager::MountExplicitlyLoadedPlugin) and can unmount it in Unmounting.
+    Without it the plugin is mounted like any enabled plugin and Mounting skips the mount.
+  key_symbols: [FPluginDescriptor::bExplicitlyLoaded, IPluginManager::MountExplicitlyLoadedPlugin, IPluginManager::UnmountExplicitlyLoadedPlugin]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:2705-2763
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:2350-2372
+  ue_version: "5.8.4 (verified)"
+  pitfalls:
+    - 'Not strictly required for a GFP to work, but it is what makes code/content truly unloadable; every Lyra GFP sets it.'
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-3"]
+  confidence: verified
+
+- id: B.uplugin.explicitly-loaded-mandatory-myth
+  topic: GameFeatures / .uplugin
+  claim: 'The studio checklist said "ExplicitlyLoaded: true is mandatory for a Game Feature plugin".'
+  correct: 'Mounting handles both cases (bNeedsPluginMount = plugin missing || bExplicitlyLoaded). It is recommended, not required (B.uplugin.explicitly-loaded).'
+  key_symbols: [bExplicitlyLoaded]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:2705]
+  ue_version: "5.8.4"
+  sources: ["studio:.claude/skills/ue-game-features/SKILL.md@864b227:465"]
+  confidence: conflict
+
+- id: B.gfd.lookup-path
+  topic: GameFeatures / UGameFeatureData
+  claim: >-
+    During Registering the state machine loads the plugin's UGameFeatureData from, in order:
+    an ini override ([GameFeatureData] <Plugin>_Override in Game.ini, or [GameFeatureData] Override in
+    <Plugin>/Config/Settings.ini), else /<Plugin>/GameFeatureData.GameFeatureData, else /<Plugin>/<Plugin>.<Plugin>.
+    A plugin with no content gets a transient GameFeatureData.
+  key_symbols: [PreferredGameFeatureDataPath, BackupGameFeatureDataPath, CreateTransientGameFeatureData, ShouldAllowMissingGameFeatureData]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:3483-3590]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: B.gfd.same-name-myth
+  topic: GameFeatures / UGameFeatureData
+  claim: 'InsideUE5 (UE 5.0), BoilTask, CSDN and Epic''s setup page: "the GameFeatureData must be named exactly like the plugin".'
+  correct: >-
+    Same-name is the fallback (/<Plugin>/<Plugin>) and still works; 5.8.4 first tries an ini override, then an
+    asset literally named GameFeatureData at the plugin root. Either name works; keep only one.
+  key_symbols: [PreferredGameFeatureDataPath, BackupGameFeatureDataPath]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:3546-3590]
+  ue_version: "5.0 claim; 5.8.4 behaviour"
+  sources: ["T2:zhihu-insideue5-gamefeatures-2", "T2:boiltask-gamefeatures", "T2:csdn-133265912", "T1:epic-gamefeatures-modular"]
+  confidence: conflict
+
+- id: B.gfd.fields
+  topic: GameFeatures / UGameFeatureData
+  claim: >-
+    UGameFeatureData holds Actions (instanced TArray<UGameFeatureAction>) and PrimaryAssetTypesToScan. On
+    Registering, the scan rules are added to the Asset Manager with directories made relative to the plugin
+    mount root (FixPluginPackagePath), which is how Experiences living inside a GFP become FPrimaryAssetIds.
+  key_symbols: [UGameFeatureData::Actions, UGameFeatureData::PrimaryAssetTypesToScan, UGameFeaturesSubsystem::AddGameFeatureToAssetManager, FixPluginPackagePath]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureData.h:120-124
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:895
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:3076
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:3683
+  ue_version: "5.8.4 (verified)"
+  pitfalls:
+    - 'The project AssetManager must also scan the GameFeatureData primary asset type (Lyra: DefaultGame.ini PrimaryAssetTypesToScan GameFeatureData).'
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-2", "T2:unrealist-lyra-2"]
+  confidence: verified
+
+- id: B.sm.public-states
+  topic: GameFeatures / state machine
+  claim: >-
+    EGameFeaturePluginState is generated from GAME_FEATURE_PLUGIN_STATE_LIST (38 states incl. errors). The
+    destination (resting) states are Terminal, UnknownStatus, StatusKnown, Uninstalled, Installed, Registered,
+    Loaded, Active; everything else is a transition or error state. Callers target EGameFeatureTargetState
+    {Installed, Registered, Loaded, Active}.
+  key_symbols: [EGameFeaturePluginState, GAME_FEATURE_PLUGIN_STATE_LIST, EGameFeatureTargetState, FDestinationGameFeaturePluginState]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureTypes.h:17-66
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystem.h:242-249
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-4"]
+  confidence: verified
+
+- id: B.sm.forward-chain
+  topic: GameFeatures / state machine
+  claim: >-
+    Forward path in 5.8.4: Uninitialized → UnknownStatus → CheckingStatus → StatusKnown → Downloading
+    (file: protocol marks itself downloaded in BeginState; installbundle: really downloads) → Installed → Mounting → WaitingForDependencies → [AssetDependencyStreaming if GameFeaturePlugin.EnableAssetStreaming]
+    → Registering → Registered → Loading → Loaded → ActivatingDependencies → Activating → Active.
+  key_symbols: [FGameFeaturePluginState_StatusKnown, FGameFeaturePluginState_Downloading, FGameFeaturePluginState_Mounting, FWaitingForDependenciesTransitionPolicy, FActivatingDependenciesTransitionPolicy, GameFeaturePlugin.EnableAssetStreaming]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:1507-1513
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:2111-2120
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:3008-3044
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:4052-4094
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: B.sm.backward-chain
+  topic: GameFeatures / state machine
+  claim: >-
+    Backward path: Active → DeactivatingDependencies → Deactivating → Loaded → Unloading → Registered → Unregistering
+    → AssetDependencyStreamOut → Unmounting → Installed → Releasing → StatusKnown → Uninstalling → Uninstalled → Terminal.
+    Each error state can retry forward or fall back (e.g. ErrorLoading → Loading | Unloading).
+  key_symbols: [FDeactivatingDependenciesTransitionPolicy, FGameFeaturePluginState_Unregistering, FGameFeaturePluginState_Unmounting]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:3300-3374]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: B.sm.ue50-chain-myth
+  topic: GameFeatures / state machine
+  claim: 'InsideUE5 part 4 (UE 5.0.0): Loaded → Activating → Active and Active → Deactivating → Loaded; Installed → Mounting → WaitingForDependencies → Registering.'
+  correct: >-
+    5.8.4 inserts ActivatingDependencies / DeactivatingDependencies around (de)activation and an optional
+    AssetDependencyStreaming / AssetDependencyStreamOut around (un)registration. The 4 resting states the
+    article teaches (Installed/Registered/Loaded/Active) are unchanged.
+  key_symbols: [ActivatingDependencies, DeactivatingDependencies, AssetDependencyStreaming]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureTypes.h:36-53]
+  ue_version: "5.0 claim; 5.8.4 behaviour"
+  sources: ["T2:zhihu-insideue5-gamefeatures-4"]
+  confidence: conflict
+
+- id: B.sm.studio-chain-myth
+  topic: GameFeatures / state machine
+  claim: 'The studio''s pre-2026-11 SKILL.md drew the lifecycle as "Uninitialized → Terminal → UnknownStatus → StatusKnown → Installed → ...".'
+  correct: 'Terminal is the END of the backward chain (state machine about to be destroyed), not a step after Uninitialized (B.sm.forward-chain, B.sm.backward-chain).'
+  key_symbols: [FGameFeaturePluginState_Terminal]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturePluginStateMachine.cpp:1368]
+  ue_version: "5.8.4"
+  sources: ["studio:.claude/skills/ue-game-features/SKILL.md@864b227:105"]
+  confidence: conflict
+
+- id: B.sm.action-callbacks
+  topic: GameFeatures / state machine
+  claim: >-
+    Actions are called from the state machine in this order: OnGameFeatureRegistering (Registering),
+    OnGameFeatureLoading (Loading), OnGameFeatureActivating(FGameFeatureActivatingContext&) then
+    OnGameFeatureActivated (Activating), OnGameFeatureDeactivating(FGameFeatureDeactivatingContext&) (Deactivating),
+    OnGameFeatureUnloading, OnGameFeatureUnregistering. The no-arg OnGameFeatureActivating() is the legacy
+    overload the context version forwards to.
+  key_symbols: [UGameFeatureAction::OnGameFeatureActivating, UGameFeatureAction::OnGameFeatureActivated, UGameFeatureAction::OnGameFeatureDeactivating, UGameFeaturesSubsystem::OnGameFeatureActivating]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureAction.h:21-50
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:1424-1500
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-4"]
+  confidence: verified
+
+- id: B.sm.async-deactivation
+  topic: GameFeatures / Actions
+  claim: >-
+    An action that needs async cleanup calls Context.PauseDeactivationUntilComplete(PauserTag) inside
+    OnGameFeatureDeactivating and must execute the returned FSimpleDelegate when done; until every pauser
+    resumes, the plugin stays in Deactivating.
+  key_symbols: [FGameFeatureDeactivatingContext::PauseDeactivationUntilComplete]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystem.h:128]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: B.subsystem.engine-subsystem
+  topic: GameFeatures / UGameFeaturesSubsystem
+  claim: >-
+    UGameFeaturesSubsystem is an engine subsystem: GFP state survives PIE sessions in the editor. That is why
+    Lyra ref-counts activations per PIE (ULyraExperienceManager) and why world-scoped actions derive from
+    UGameFeatureAction_WorldActionBase and filter by world context.
+  key_symbols: [UGameFeaturesSubsystem::Get, ULyraExperienceManager::NotifyOfPluginActivation, ULyraExperienceManager::RequestToDeactivatePlugin]
+  code_ref:
+    - Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManager.cpp
+    - Samples/Games/Lyra/Source/LyraGame/GameFeatures/GameFeatureAction_WorldActionBase.cpp:12-41
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-3", "T2:zhihu-insideue5-gamefeatures-6"]
+  confidence: verified
+
+- id: B.subsystem.api
+  topic: GameFeatures / UGameFeaturesSubsystem
+  claim: >-
+    Runtime control is by plugin URL: GetPluginURLByName(Name, OutURL) or GetPluginURL_FileProtocol(DescriptorPath);
+    then LoadAndActivateGameFeaturePlugin, LoadGameFeaturePlugin (to Loaded), ChangeGameFeatureTargetState,
+    DeactivateGameFeaturePlugin, UnloadGameFeaturePlugin(bKeepRegistered), ReleaseGameFeaturePlugin,
+    UninstallGameFeaturePlugin, TerminateGameFeaturePlugin. Single-URL and TConstArrayView batch overloads exist.
+    Query with GetPluginState / IsGameFeaturePluginActive(URL, bCheckForActivating).
+  key_symbols: [UGameFeaturesSubsystem::GetPluginURLByName, UGameFeaturesSubsystem::LoadAndActivateGameFeaturePlugin, UGameFeaturesSubsystem::ChangeGameFeatureTargetState, UGameFeaturesSubsystem::GetPluginState]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystem.h:546-734]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-gamefeatures-api"]
+  confidence: verified
+
+- id: B.subsystem.observer
+  topic: GameFeatures / UGameFeaturesSubsystem
+  claim: >-
+    Global listeners implement IGameFeatureStateChangeObserver (UINTERFACE UGameFeatureStateChangeObserver) and
+    register with AddObserver(Observer[, EObserverPluginStateUpdateMode]). 5.8.4 has hooks from
+    OnGameFeatureCheckingStatus through PreMounting/PostMounting, Registering, Loading, Activating, Activated,
+    Deactivating, PauseChange and batch begin/end.
+  key_symbols: [IGameFeatureStateChangeObserver, UGameFeaturesSubsystem::AddObserver, EObserverPluginStateUpdateMode]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureStateChangeObserver.h:15-89
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystem.h:489-499
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-4"]
+  confidence: verified
+
+- id: B.policy.class
+  topic: GameFeatures / project policies
+  claim: >-
+    The project policy class comes from [/Script/GameFeatures.GameFeaturesSubsystemSettings]
+    GameFeaturesManagerClassName (Lyra: /Script/LyraGame.LyraGameFeaturePolicy, a UDefaultGameFeaturesProjectPolicies
+    subclass). Its InitGameFeatureManager loads the built-in GFPs; IsPluginAllowed, GetGameFeatureLoadingMode and
+    GetPreloadAssetListForGameFeature filter and shape loading. The same settings object has EnabledPlugins /
+    DisabledPlugins lists.
+  key_symbols: [UGameFeaturesSubsystemSettings::GameFeaturesManagerClassName, UGameFeaturesProjectPolicies, UDefaultGameFeaturesProjectPolicies, ULyraGameFeaturePolicy]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystemSettings.h:26-39
+    - Samples/Games/Lyra/Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h:19-39
+    - Samples/Games/Lyra/Config/DefaultGame.ini:52
+  ue_version: "5.8.4 (verified)"
+  pitfalls:
+    - 'The policy class must live in an always-loaded module (Lyra: LyraGame), never inside a GFP, or it does not exist when the subsystem starts.'
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-3", "T2:zhihu-insideue5-gamefeatures-6"]
+  confidence: verified
+
+- id: B.actions.builtin-list
+  topic: GameFeatures / Actions
+  claim: >-
+    Engine-provided actions in 5.8.4: Add Components, Add Cheats, Add Data Registry, Add Data Registry Source,
+    Add World Partition Content, Add World Partition Content (Content Bundle) (AddWPContent), Add Actor Factory,
+    Add Chunk Override, Create Iris Network Filter, plus the abstract UGameFeatureAction_AudioActionBase.
+    AddComponents, AddCheats, AddActorFactory and AddChunkOverride are declared final.
+  key_symbols: [UGameFeatureAction_AddComponents, UGameFeatureAction_AddCheats, UGameFeatureAction_DataRegistry, UGameFeatureAction_DataRegistrySource, UGameFeatureAction_AddWorldPartitionContent, UGameFeatureAction_AddActorFactory, UGameFeatureAction_AddChunkOverride, UIrisFilterGameFeatureAction]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-gamefeatures-modular"]
+  confidence: verified
+
+- id: B.actions.addcomponents-entry
+  topic: GameFeatures / Actions / AddComponents
+  claim: >-
+    FGameFeatureComponentEntry = ActorClass (TSoftClassPtr<AActor>), ComponentClass (TSoftClassPtr<UActorComponent>),
+    bClientComponent (default true), bServerComponent (default true), AdditionFlags (EGameFrameworkAddComponentFlags).
+    On activation it adds one component request per entry for worlds whose net mode matches
+    ((server && bServerComponent) || (client && bClientComponent)); the handles drop on deactivation.
+  key_symbols: [FGameFeatureComponentEntry, UGameFeatureAction_AddComponents::ComponentList, EGameFrameworkAddComponentFlags]
+  code_ref:
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureAction_AddComponents.h:35-84
+    - Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeatureAction_AddComponents.cpp:160-175
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T1:epic-gamefeatures-modular", "T2:zhihu-insideue5-gamefeatures-5"]
+  confidence: verified
+
+- id: B.actions.lyra-list
+  topic: GameFeatures / Actions (Lyra)
+  claim: >-
+    Lyra adds AddAbilities, AddInputContextMapping, AddInputBinding, AddWidgets, AddGameplayCuePath,
+    SplitscreenConfig, all but AddGameplayCuePath built on UGameFeatureAction_WorldActionBase (override
+    AddToWorld; it iterates existing world contexts and FWorldDelegates::OnStartGameInstance).
+  key_symbols: [UGameFeatureAction_WorldActionBase::AddToWorld, UGameFeatureAction_AddAbilities, UGameFeatureAction_AddWidgets, UGameFeatureAction_AddInputContextMapping]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameFeatures]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:x157-gamefeatures", "T2:zhihu-insideue5-gamefeatures-6"]
+  confidence: verified
+
+- id: B.actions.gameplaycuepath-is-data
+  topic: GameFeatures / Actions (Lyra)
+  claim: >-
+    UGameFeatureAction_AddGameplayCuePath does nothing by itself. ULyraGameFeature_AddGameplayCuePaths, an observer
+    the Lyra policy registers, scans each GameFeatureData for that action in OnGameFeatureRegistering and adds the
+    directories to ULyraGameplayCueManager (removed on Unregistering). So cue paths apply at Registered, not Active.
+  key_symbols: [UGameFeatureAction_AddGameplayCuePath, ULyraGameFeature_AddGameplayCuePaths::OnGameFeatureRegistering, ULyraGameplayCueManager]
+  code_ref: [Samples/Games/Lyra/Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.cpp:91-110]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified
+
+- id: B.actions.custom
+  topic: GameFeatures / Actions
+  claim: >-
+    A custom action is a UCLASS deriving from UGameFeatureAction (or Lyra's UGameFeatureAction_WorldActionBase),
+    DefaultToInstanced/EditInlineNew via the base, overriding the activation/deactivation pair symmetrically.
+    Its class must be in a module loaded before the GFP's GameFeatureData is (core game module or an always-on plugin).
+  key_symbols: [UGameFeatureAction, UGameFeatureAction_WorldActionBase]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeatureAction.h:15]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0, "T2:zhihu-insideue5-gamefeatures-6"]
+  confidence: verified
+
+- id: B.debug.console
+  topic: GameFeatures / debugging
+  claim: >-
+    Console commands registered by UGameFeaturesSubsystem: ListGameFeaturePlugins [-activeonly] [-csv],
+    LoadGameFeaturePlugin, DeactivateGameFeaturePlugin, UnloadGameFeaturePlugin, UnloadAndKeepRegisteredGameFeaturePlugin,
+    ReleaseGameFeaturePlugin, CancelGameFeaturePlugin, TerminateGameFeaturePlugin (each by PluginName or URL),
+    EnableDebugGameFeatureState / DisableDebugGameFeatureState, GameFeaturePlugin.PrintLoadStats, ListGameFeatureStateHandles.
+    Log category: LogGameFeatures.
+  key_symbols: [ListGameFeaturePlugins, LoadGameFeaturePlugin, LogGameFeatures]
+  code_ref: [Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Private/GameFeaturesSubsystem.cpp:580-700]
+  ue_version: "5.8.4 (verified)"
+  sources: [T0]
+  confidence: verified

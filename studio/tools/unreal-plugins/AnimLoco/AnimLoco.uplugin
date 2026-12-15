@@ -1,0 +1,70 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.1.0",
+	"FriendlyName": "AnimLoco MCP Toolset",
+	"Description": "Native UE 5.8 MCP Toolsets for ALS, GASP, Mover 2.0, and ALS-GASP Animation Architectures (L0-L6 Methodology: Skeleton Profiling, Asset Classification, Movement & Mover Ownership, Chooser, PoseSearch, AnimGraph + BlueprintDumpTool Introspection, Layering, Actions, and PIE Verification).",
+	"Category": "Animation",
+	"CreatedBy": "AnimLoco",
+	"CanContainContent": true,
+	"EnabledByDefault": true,
+	"IsExperimentalVersion": false,
+	"Modules": [
+		{
+			"Name": "AnimBuildRuntime",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "AnimBuildEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ToolsetRegistry",
+			"Enabled": true,
+			"TargetAllowList": ["Editor"]
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": ["Editor"]
+		},
+		{
+			"Name": "BlueprintDumpTool",
+			"Enabled": true,
+			"Optional": true,
+			"TargetAllowList": ["Editor"]
+		},
+		{
+			"Name": "PoseSearch",
+			"Enabled": true
+		},
+		{
+			"Name": "Chooser",
+			"Enabled": true
+		},
+		{
+			"Name": "AnimationWarping",
+			"Enabled": true
+		},
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		},
+		{
+			"Name": "BlendStack",
+			"Enabled": true
+		},
+		{
+			"Name": "ControlRig",
+			"Enabled": true
+		},
+		{
+			"Name": "StructUtils",
+			"Enabled": true
+		}
+	]
+}

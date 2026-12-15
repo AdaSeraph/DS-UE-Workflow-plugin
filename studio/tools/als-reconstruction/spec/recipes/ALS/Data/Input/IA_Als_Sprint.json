@@ -1,0 +1,40 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[8BFF223B4C0907727EF3C180436E0C3C]\", \"90A120E542C5E99B94A727AEA83690EA\", \"Sprint\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerHold'/Game/ALSR/ALS/Data/Input/IA_Als_Sprint.IA_Als_Sprint:InputTriggerHold_0'\",\"/Script/EnhancedInput.InputTriggerReleased'/Game/ALSR/ALS/Data/Input/IA_Als_Sprint.IA_Als_Sprint:InputTriggerReleased_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "HoldTimeThreshold": "0.100000",
+    "bIsOneShot": "True"
+   },
+   "name": "InputTriggerHold_0",
+   "class": "/Script/EnhancedInput.InputTriggerHold"
+  },
+  {
+   "props": {},
+   "name": "InputTriggerReleased_0",
+   "class": "/Script/EnhancedInput.InputTriggerReleased"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Sprint.IA_Als_Sprint",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Sprint",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Sprint",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

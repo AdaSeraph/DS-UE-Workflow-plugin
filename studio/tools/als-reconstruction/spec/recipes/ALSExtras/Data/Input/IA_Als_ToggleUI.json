@@ -1,0 +1,32 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[5D6B8E6E4FFBC124D71EEEAB8FE4B0D8]\", \"0DF93F494477924E23DD15BFC9F64B5E\", \"Toggle UI\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALSExtras/Data/Input/IA_Als_ToggleUI.IA_Als_ToggleUI:InputTriggerPressed_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_ToggleUI.IA_Als_ToggleUI",
+  "package": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_ToggleUI",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Data/Input/IA_Als_ToggleUI",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "extras"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "props": {
+  "AdditiveAnimType": "AAT_RotationOffsetMeshSpace",
+  "RefPoseType": "ABPT_AnimFrame",
+  "RefPoseSeq": "/Script/Engine.AnimSequence'/ALS/ALS/Animations/Base/A_Als_Stand_Pose.A_Als_Stand_Pose'",
+  "Notifies@exact": "[0].EndLink.LinkValue=3F111111;[0].SegmentLength=3FC44444;[0].LinkValue=3F111111",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left.A_Als_Stand_DynamicTransition_Left:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left.A_Als_Stand_DynamicTransition_Left:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.566667),bTriggerOnDedicatedServer=False,Guid=E8EDA29F4AD2F76ED93B5DBA32C3DF15,SegmentIndex=0,SegmentLength=1.533333,LinkValue=0.566667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left.A_Als_Stand_DynamicTransition_Left'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.350000",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "AllowTransitions",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=-1.000000),(Time=0.500000,Value=-1.000000,LeaveTangent=30.000000),(Time=0.533333)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.722472,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"AllowTransitions\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[2].Time=3F088889;.Color.R=3F38F3F5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "FootLeftLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.033333),(Time=0.466667,Value=-1.000000),(Time=0.500000,Value=-1.000000,LeaveTangent=30.000000),(Time=0.533333)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.357845,A=1.000000),Comment=\"\",CurveName=\"FootLeftLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3D088889;.FloatCurve.Keys[1].Time=3EEEEEEF;.FloatCurve.Keys[3].Time=3F088889;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EB7376E"
+   },
+   {
+    "name": "FootstepSoundBlock",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.293228,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootstepSoundBlock\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E9621EB;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 47,
+   "play_length": 1.5333333333333334,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left.A_Als_Stand_DynamicTransition_Left",
+  "package": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

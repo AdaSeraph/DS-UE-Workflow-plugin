@@ -1,0 +1,26 @@
+{
+ "props": {
+  "FloatCurve": "(Keys=((InterpMode=RCIM_Cubic),(InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.400000,Value=0.400000,ArriveTangent=2.730308,LeaveTangent=2.730308),(Time=1.000000,Value=1.000000)))",
+  "FloatCurve@exact": ".Keys[1].ArriveTangent=402EBD5C;.Keys[1].LeaveTangent=402EBD5C"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_StanceChange.CF_Als_StanceChange",
+  "package": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_StanceChange",
+  "class": "/Script/Engine.CurveFloat"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/AnimationInstance/Blending/CF_Als_StanceChange",
+  "disposition": "RECONSTRUCT",
+  "category": "curve",
+  "stage": "S4",
+  "subsystem": "locomotion"
+ }
+}

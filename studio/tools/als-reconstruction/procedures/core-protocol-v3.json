@@ -1,0 +1,56 @@
+{
+ "version": 3,
+ "supersedes_for_acceptance": "procedures/core-protocol-v2.json (its evaluation set evaluation-v2-71d60e7, PASS, is kept: it ran under harness 2, in which the first render of a respawned character is a render-thread race that can make identical runs of either project differ; none occurred in that set)",
+ "scenario": "core_trace_steps (runtime_tests): the core scenario (idle, stances, overlays, aiming, gaits, jump, roll, mantle, ragdoll and get-up) traced every frame with exact values, every body's transform and velocities, and a per-physics-step record of the kinematic targets sent to physics and the pose at the step",
+ "harness": "harness 3: harness 2 (world-tick frames, engine random generators reseeded every frame, one discarded warm-up per editor, the editors playing one after the other) plus render_ready (every character counts as rendered from the timeline's first frame and from its respawn; diagnostic batches F1-F4), and input isolation",
+ "tracked_frames": 3481,
+ "alignment": "frame f = the f-th world tick of play world 0; record f sampled after world tick f (its physics step and result pull) and before world tick f + 1; physics steps aligned by their order and the timeline frame they belong to",
+ "compared": {
+  "per_frame": [
+   "xb",
+   "cr",
+   "wt.dt",
+   "ph",
+   "cs",
+   "ch",
+   "p",
+   "mm",
+   "crouched",
+   "rm",
+   "mce",
+   "bsim",
+   "sim",
+   "pk.steps",
+   "pk.deferred"
+  ],
+  "per_body_per_frame": "transform (location, rotation) always; linear and angular velocity when the body simulates, when the mesh collision allows physics contacts (mce 2 or 3), or on frames S-2 .. S of a transition S to simulating",
+  "per_step": [
+   "step delta",
+   "kinematic target hash of the non-simulating bodies",
+   "pose hash of the same bodies at the step",
+   "simulating body count"
+  ],
+  "observations": "runtime_tests.compare of the scenario's observations: 0 differences",
+  "per_run": [
+   "timeline step issues (bridge issues raised at a timeline step)",
+   "tracked frame set",
+   "number of physics step records"
+  ]
+ },
+ "not_compared": {
+  "wt.t": "absolute world time: its base differs per editor session",
+  "wc / frame_wall_ms": "wall clock: real-time pacing, not simulation",
+  "pk solver / engine frame numbers": "absolute counters; the per-frame step count and the pending deferred update are compared",
+  "kinematic_velocity_excluded": "linear and angular velocity of a non-simulating body on a frame where the mesh collision allows no physics contacts and outside a transition window: the physics solver's report of the kinematic target displacement, read by no ALS, bridge or relevant engine path (deviations.md § Core: velocity classification); every difference is listed as an anomaly of the run"
+ },
+ "rule": "FAIL when a valid target run is identical to no valid reference run on every compared value, or has runtime-gate observation differences against the reference run it matches; otherwise INCONCLUSIVE with fewer valid runs per side than min_valid_runs_per_side; otherwise PASS. Reported with the verdict: every invalid run with its reasons, reference runs' mutual identity, and every excluded-velocity anomaly (pairs reference/reference and target/reference, frames, bodies)",
+ "sample": {
+  "sessions": 4,
+  "runs_per_side_per_session": 4,
+  "block": 2,
+  "min_valid_runs_per_side": 12
+ },
+ "order": "both editors restarted and identity verified before every session; one discarded warm-up per editor; side blocks of 2 runs in the pattern reference, target, target, reference (even sessions) or target, reference, reference, target (odd sessions)",
+ "margins": "none: compared values must be bit-identical (the runs are deterministic once the harness causes are controlled)",
+ "validity": "a run that could not be assessed is invalid: an issue not raised at a timeline step (harness, play session, isolation: external input, timeout), not harness 2, viewport input not ignored, a compared field missing, no tracked frame, no physics step record; a reference run also when a timeline step raised an issue or its tracked frames are not 3481 or its physics step records not 3480 (the scenario did not execute as designed on the reference). On a target run the timeline-step issues and the frame and step counts are compared values, not validity conditions; a run not played with render_ready (result field render_ready) is invalid"
+}

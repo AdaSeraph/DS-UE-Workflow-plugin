@@ -1,0 +1,37 @@
+{
+ "props": {
+  "EditorData": "/Script/UnrealEd.UserDefinedStructEditorData'/Game/ALSR/ALSExtras/Editor/F_Als_VirtualBone.F_Als_VirtualBone:UserDefinedStructEditorData_0'",
+  "Guid": "1938BBA840921F8F3D67A5AD068EB6A4"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "UniqueNameId": "10",
+    "VariablesDescriptions": "((VarName=\"SourceBoneName_6_351CE9D24F8D127F203BCA96A07756BB\",VarGuid=351CE9D24F8D127F203BCA96A07756BB,FriendlyName=\"SourceBoneName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"TargetBoneName_9_5AF83E284797661955BE2B8892C8A26C\",VarGuid=5AF83E284797661955BE2B8892C8A26C,FriendlyName=\"TargetBoneName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"VirtualBoneName_5_8367346847054454A1D3E2A41AA48EFB\",VarGuid=8367346847054454A1D3E2A41AA48EFB,FriendlyName=\"VirtualBoneName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"))",
+    "MetaData": "((\"BlueprintType\", \"true\"))",
+    "bMetaDataConverted": "True"
+   },
+   "name": "UserDefinedStructEditorData_0",
+   "class": "/Script/UnrealEd.UserDefinedStructEditorData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Editor/F_Als_VirtualBone.F_Als_VirtualBone",
+  "package": "/Game/ALSR/ALSExtras/Editor/F_Als_VirtualBone",
+  "class": "/Script/CoreUObject.UserDefinedStruct"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Editor/F_Als_VirtualBone",
+  "disposition": "RECONSTRUCT",
+  "category": "user_defined_struct",
+  "stage": "S3",
+  "subsystem": "editor"
+ }
+}

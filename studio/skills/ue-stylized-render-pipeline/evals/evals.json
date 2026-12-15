@@ -1,0 +1,29 @@
+{
+  "skill_name": "ue-stylized-render-pipeline",
+  "evals": [
+    {
+      "id": 0,
+      "name": "toon-cel-with-lumen-and-outlines",
+      "prompt": "I'm building an anime-style game in UE5.3 with Lumen enabled. I want cel shading on my characters, but when I quantize the lighting into hard bands the global illumination goes flat and gray in the shadows and loses all depth. I also need clean outlines on the characters that stay stable and don't shimmer or crawl when the camera moves. How should I actually structure this in the render pipeline — which parts go where, and where do I need to touch engine source vs. not?",
+      "expected_output": "Should decompose toon into features and route them: banded diffuse -> custom shading model (engine source); the flat-GI problem -> split direct/indirect, ramp only the direct term against VSM, keep Lumen indirect smooth as fill, composite (the anti-flat-fill); stable outlines -> object-space backface mesh draw pass (not screen-space edge detect, which shimmers) with per-object width/color via Custom Primitive Data; mention CustomStencil masking for character-only styling. Should point to ue-engine-shader-modification for the shading model + GI patch and to the custom-mesh-draw-pass reference for outlines.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "oil-painting-where-to-start",
+      "prompt": "I want my UE5 scene to look like an oil painting — visible brushstrokes that follow the shapes and edges, reduced painterly detail, a bit of canvas texture. I have no idea where in the render pipeline to even start, and I'm worried I'll have to fork and modify the whole engine to pull this off. Where does this belong?",
+      "expected_output": "Should classify oil as almost entirely SCREEN-SPACE and explicitly say you do NOT need to fork/modify engine shading for this — start cheap. Route brushstrokes -> Kuwahara / anisotropic Kuwahara filter as a SceneViewExtension post pass; strokes-follow-structure -> structure tensor precompute via an RDG compute pass feeding the filter; canvas texture -> overlay in post. Should invoke the escalation ladder (post-process/SVE first, engine source only if proven necessary) and route to ue-scene-view-extension and ue-rdg-compute-shaders. Should NOT recommend a custom shading model or engine fork as the primary path.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "watercolor-multipass-and-motion",
+      "prompt": "How would I make a UE5 game render like a watercolor painting? I'm thinking pigment that pools darker at the edges, paper grain showing through, and soft color bleeding. It looks amazing in still screenshots I've mocked up but I'm nervous about how it'll hold up once the camera is actually moving around.",
+      "expected_output": "Should decompose watercolor into screen-space multi-pass features: edge-darkening (pigment pooling), paper-grain multiply, noise-driven edge wobble, wet-in-wet bleeding (blur/diffusion, optionally an RDG compute diffusion pass) — routed to ue-scene-view-extension (+ ue-rdg-compute-shaders for heavy bleeding). Crucially should call out TEMPORAL STABILITY as the central risk: repeating screen-space patterns / paper texture crawl and boil under TAA and camera motion; anchor the paper, tune wobble gently, weigh whether motion is acceptable. This directly addresses the 'great in screenshots, nervous about motion' concern.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

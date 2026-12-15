@@ -1,0 +1,49 @@
+# ue-mcp project config for a CCGS project.
+#
+# Copy to the project root as `ue-mcp.yml` (next to the .uproject), then run
+#   npx -y --min-release-age=0 ue-mcp@1.4.11 init --yes --project=<abs .uproject> \
+#     --clients=claude-code --pin --no-feedback --no-hook --no-skills
+# `init` keeps the keys below and fills in what it owns. Why each studio value is
+# set, and the full setup: .claude/skills/ue5-mcp/references/ue-mcp-server.md.
+# Key reference: https://ue-mcp.com/docs/config-file/ (ue-mcp 1.4.11, MIT).
+#
+# Layers (lowest first): ~/.ue-mcp/config.yml, this file, ue-mcp.{env}.yml,
+# ue-mcp.local.yml (gitignored), then UE_MCP_* env vars. Arrays replace.
+
+ue-mcp:
+  version: 1
+  contentRoots: [/Game/]
+
+  # feedback(submit) files GitHub issues on db-lyon/ue-mcp or a plugin's own
+  # repository. Coordination rule 7 (nothing goes upstream) forbids that; a tool
+  # gap is drafted with /bug-report and the user files it. Keep this entry.
+  disable: [feedback]
+
+  # UE 5.8+: Epic's toolsets appear as epic_* actions in the matching category.
+  # Older engines skip it and epic(status) reports available: false.
+  nativeTools: { enabled: true }
+
+  # micro (default, ~2.2k tokens) | lean (~20k) | full (~55k). A per-person
+  # preference: override it in ue-mcp.local.yml, not here.
+  context: { strategy: micro }
+
+  # Shadow history of every file written through ue-mcp, per-file restore, kept
+  # in Saved/UE_MCP_Bridge/shadow.git (Saved/ is gitignored). The studio's
+  # "save first, then save again" rule (/ue5-mcp §0.3), made mechanical.
+  checkpoints: on
+
+  # Per-asset locks when more than one agent session shares this editor
+  # (Parallel Task Protocol rule 5). Costs two bridge calls per mutation.
+  locking: { enabled: false, ttlSeconds: 300 }
+
+  # Never start PIE with unresolved Blueprint errors silently.
+  pie: { allowIgnoreBlueprintErrors: false }
+
+# Custom multi-step flows (https://ue-mcp.com/docs/flows/). A flow is a convenience,
+# not a gate: /ue-build stays the compile and test gate.
+tasks: {}
+flows: {}
+
+# ue-mcp npm plugins. `ue-mcp plugin install` copies a plugin's skills into
+# .claude/skills/ — move them under the owning studio skill instead (same rule as --no-skills).
+plugins: []

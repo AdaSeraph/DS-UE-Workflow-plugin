@@ -1,0 +1,954 @@
+{
+ "props": {
+  "ReferencedAssetClassKeys": "(\"External_None.7B039F194582EB6309885F833F720D06_1.0\")",
+  "ReferencedAssetClassObjects": "(\"/Script/MetasoundEngine.MetaSoundPatch'/Game/ALSR/ALS/Audio/Footsteps/MSP_Als_Footstep.MSP_Als_Footstep'\")",
+  "OutputFormat": "Stereo",
+  "AssetClassID": "52A8D16949DCC6F065964FA776C5546F",
+  "RegistryVersionMajor": "1",
+  "NumChannels": "2",
+  "SampleRate": "48000",
+  "Duration": "9999.000000",
+  "MaxDistance": "2400.000000",
+  "AttenuationSettings": "/Script/Engine.SoundAttenuation'/Game/ALSR/ALS/Audio/Footsteps/SA_Als_Footstep.SA_Als_Footstep'"
+ },
+ "subobjects": [],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep.MS_Als_Footstep",
+  "package": "/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep",
+  "class": "/Script/MetasoundEngine.MetaSoundSource"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail",
+  "node locations": "editor layout (graph positions); never compared for any graph",
+  "MemberMetadata": "the MetaSound editor's member-default UI objects; their values mirror the graph input defaults, which are compared",
+  "subobjects": "MetasoundEditorGraphMemberDefault* objects referenced by MemberMetadata (editor UI)",
+  "IDs": "variable IDs and member-node vertex IDs are assigned by the builder; members are identified by name"
+ },
+ "metasound": {
+  "class_name": "(Name=\"52A8D16949DCC6F065964FA776C5546F\")",
+  "interfaces": [
+   "(Name=\"UE.OutputFormat.Stereo\",Number=(Major=1))",
+   "(Name=\"UE.Source\",Number=(Major=1,Minor=1))",
+   "(Name=\"UE.Source.OneShot\",Number=(Major=1))"
+  ],
+  "inputs": [
+   {
+    "name": "UE.Source.OnPlay",
+    "type": "Trigger",
+    "text": "(Defaults=((Literal=(Type=Boolean,AsBoolean=(False)))),NodeID=50BA2DE742E5A142EE63D3808B33075D,Metadata=(bSerializeText=False),Name=\"UE.Source.OnPlay\",TypeName=\"Trigger\",VertexID=2AA43014412E0E1B8C1D4BB99BCDEFC0)"
+   },
+   {
+    "name": "FootstepType",
+    "type": "Int32",
+    "text": "(Defaults=((Literal=(Type=Integer,AsInteger=(0)))),NodeID=3FA3CBA94403EA83DBA2F7BD3544ADB0,Name=\"FootstepType\",TypeName=\"Int32\",VertexID=68F5C54E40B0AD4F8B897381398258AE)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "UE.OutputFormat.Stereo.Audio:1",
+    "type": "Audio",
+    "text": "(NodeID=D1DBB8484A7187D5C054D3870FF2DD78,Metadata=(bSerializeText=False),Name=\"UE.OutputFormat.Stereo.Audio:1\",TypeName=\"Audio\",VertexID=AE319EE544120374A4B54CAC7EEC6ACD)"
+   },
+   {
+    "name": "UE.OutputFormat.Stereo.Audio:0",
+    "type": "Audio",
+    "text": "(NodeID=CED070164B97BA5BE8ACD4BF334EDB4F,Metadata=(bSerializeText=False),Name=\"UE.OutputFormat.Stereo.Audio:0\",TypeName=\"Audio\",VertexID=A6BB7ADC472AAE357D58ECA8CBCD1124)"
+   },
+   {
+    "name": "UE.Source.OneShot.OnFinished",
+    "type": "Trigger",
+    "text": "(NodeID=ED8B26EF4582AA04036D5492819E5637,Metadata=(bSerializeText=False),Name=\"UE.Source.OneShot.OnFinished\",TypeName=\"Trigger\",VertexID=CAC56B2B4B7C42A4C31F82B514D4C280)"
+   }
+  ],
+  "variables": [
+   {
+    "name": "StepWaves",
+    "type": "WaveAsset:Array",
+    "literal": "(Type=UObjectArray,AsUObject=(\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_01.S_Als_Footstep_Concrete_Step_01'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_02.S_Als_Footstep_Concrete_Step_02'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_03.S_Als_Footstep_Concrete_Step_03'\"))",
+    "variable_node": "791E758340E47B7B4D1B3B98E4F2C113",
+    "mutator": "",
+    "accessors": [
+     "1C86FF70446ED76C20328DA02749E6C6"
+    ],
+    "deferred_accessors": []
+   },
+   {
+    "name": "WalkWaves",
+    "type": "WaveAsset:Array",
+    "literal": "(Type=UObjectArray,AsUObject=(\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_01.S_Als_Footstep_Concrete_Walk_01'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_02.S_Als_Footstep_Concrete_Walk_02'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_03.S_Als_Footstep_Concrete_Walk_03'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_04.S_Als_Footstep_Concrete_Walk_04'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_05.S_Als_Footstep_Concrete_Walk_05'\"))",
+    "variable_node": "D54DE90A4DED3F3EDDC7118A6C9673E1",
+    "mutator": "",
+    "accessors": [
+     "E83826C5404A2073BEE0AC96E8734EE3"
+    ],
+    "deferred_accessors": []
+   },
+   {
+    "name": "LandWaves",
+    "type": "WaveAsset:Array",
+    "literal": "(Type=UObjectArray,AsUObject=(\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_01.S_Als_Footstep_Concrete_Step_01'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_02.S_Als_Footstep_Concrete_Step_02'\"))",
+    "variable_node": "08FFA34D472CDDB4BC9FE19A7D3A5FDB",
+    "mutator": "",
+    "accessors": [
+     "D078AF534029CA1C39AB2080E4DCACD8"
+    ],
+    "deferred_accessors": []
+   }
+  ],
+  "nodes": [
+   {
+    "id": "50BA2DE742E5A142EE63D3808B33075D",
+    "kind": "Input",
+    "name": "UE.Source.OnPlay",
+    "class": "(Namespace=\"Input\",Name=\"Trigger\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "3FA3CBA94403EA83DBA2F7BD3544ADB0",
+    "kind": "Input",
+    "name": "FootstepType",
+    "class": "(Namespace=\"Input\",Name=\"Int32\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "791E758340E47B7B4D1B3B98E4F2C113",
+    "kind": "Variable",
+    "name": "WaveAsset:Array",
+    "class": "(Namespace=\"InitVariable\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "D54DE90A4DED3F3EDDC7118A6C9673E1",
+    "kind": "Variable",
+    "name": "WaveAsset:Array",
+    "class": "(Namespace=\"InitVariable\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "08FFA34D472CDDB4BC9FE19A7D3A5FDB",
+    "kind": "Variable",
+    "name": "WaveAsset:Array",
+    "class": "(Namespace=\"InitVariable\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": []
+   },
+   {
+    "id": "D078AF534029CA1C39AB2080E4DCACD8",
+    "kind": "VariableAccessor",
+    "name": "WaveAsset:Array",
+    "class": "(Namespace=\"VariableAccessor\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     272.0,
+     352.0
+    ]
+   },
+   {
+    "id": "E83826C5404A2073BEE0AC96E8734EE3",
+    "kind": "VariableAccessor",
+    "name": "WaveAsset:Array",
+    "class": "(Namespace=\"VariableAccessor\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     272.0,
+     144.0
+    ]
+   },
+   {
+    "id": "D1DBB8484A7187D5C054D3870FF2DD78",
+    "kind": "Output",
+    "name": "UE.OutputFormat.Stereo.Audio:1",
+    "class": "(Namespace=\"Output\",Name=\"Audio\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     1024.0,
+     208.0
+    ]
+   },
+   {
+    "id": "CED070164B97BA5BE8ACD4BF334EDB4F",
+    "kind": "Output",
+    "name": "UE.OutputFormat.Stereo.Audio:0",
+    "class": "(Namespace=\"Output\",Name=\"Audio\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     1024.0,
+     112.0
+    ]
+   },
+   {
+    "id": "9738BF4B42F7485D4FBAF889B0C91347",
+    "kind": "External",
+    "name": "Audio Mixer (Stereo, 3)",
+    "class": "(Namespace=\"AudioMixer\",Name=\"Audio Mixer (Stereo, 3)\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     752.0,
+     144.0
+    ]
+   },
+   {
+    "id": "1C86FF70446ED76C20328DA02749E6C6",
+    "kind": "VariableAccessor",
+    "name": "WaveAsset:Array",
+    "class": "(Namespace=\"VariableAccessor\",Name=\"WaveAsset:Array\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     272.0,
+     -160.0
+    ]
+   },
+   {
+    "id": "ED8B26EF4582AA04036D5492819E5637",
+    "kind": "Output",
+    "name": "UE.Source.OneShot.OnFinished",
+    "class": "(Namespace=\"Output\",Name=\"Trigger\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     944.0,
+     0.0
+    ]
+   },
+   {
+    "id": "D047D8F24C4F5F414BEE2094024D88EE",
+    "kind": "External",
+    "name": "Trigger Any (3)",
+    "class": "(Namespace=\"TriggerAny\",Name=\"Trigger Any (3)\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     752.0,
+     0.0
+    ]
+   },
+   {
+    "id": "3FCB316343847A90B94756BD87053804",
+    "kind": "External",
+    "name": "Trigger Select (3)",
+    "class": "(Namespace=\"UE\",Name=\"Trigger Select (3)\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "location": [
+     208.0,
+     0.0
+    ]
+   },
+   {
+    "id": "2B4DA6A14D5AA3164F88078D7E717250",
+    "kind": "External",
+    "name": "Clamp",
+    "class": "(Namespace=\"Clamp\",Name=\"Clamp\",Variant=\"Int32\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [
+     {
+      "vertex": "Max",
+      "literal": "(Type=Integer,AsInteger=(2))"
+     }
+    ],
+    "location": [
+     -32.0,
+     96.0
+    ]
+   },
+   {
+    "id": "53752D1A4F5690B2BEEBF18E6145FF86",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Trigger"
+    ],
+    "template_outputs": [
+     "Trigger"
+    ],
+    "location": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "85BCC4A845DCFAA02F20AD8294804C37",
+    "kind": "Template",
+    "name": "Input",
+    "class": "(Namespace=\"UE\",Name=\"Input\",Variant=\"Template\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [],
+    "template_inputs": [
+     "Int32"
+    ],
+    "template_outputs": [
+     "Int32"
+    ],
+    "location": [
+     -208.0,
+     96.0
+    ]
+   },
+   {
+    "id": "10357019441C03B2C9F9DD8D7453613F",
+    "kind": "External",
+    "name": "MSP_Als_Footstep",
+    "class": "(Name=\"7B039F194582EB6309885F833F720D06\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [
+     {
+      "vertex": "MinPitchShift",
+      "literal": "(Type=Float,AsFloat=(-4.000000))"
+     },
+     {
+      "vertex": "MinVolume",
+      "literal": "(Type=Float,AsFloat=(0.450000))"
+     },
+     {
+      "vertex": "MaxVolume",
+      "literal": "(Type=Float,AsFloat=(0.500000))"
+     }
+    ],
+    "location": [
+     416.0,
+     -224.0
+    ]
+   },
+   {
+    "id": "7CD472D54E5D2707127AFB8789C6475E",
+    "kind": "External",
+    "name": "MSP_Als_Footstep",
+    "class": "(Name=\"7B039F194582EB6309885F833F720D06\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [
+     {
+      "vertex": "MinPitchShift",
+      "literal": "(Type=Float,AsFloat=(-4.000000))"
+     },
+     {
+      "vertex": "MinVolume",
+      "literal": "(Type=Float,AsFloat=(0.400000))"
+     },
+     {
+      "vertex": "MaxVolume",
+      "literal": "(Type=Float,AsFloat=(0.500000))"
+     }
+    ],
+    "location": [
+     416.0,
+     32.0
+    ]
+   },
+   {
+    "id": "7BF1AC044BEE7E0BBFD1358824C2F4B5",
+    "kind": "External",
+    "name": "MSP_Als_Footstep",
+    "class": "(Name=\"7B039F194582EB6309885F833F720D06\")",
+    "major": 1,
+    "minor": 0,
+    "literals": [
+     {
+      "vertex": "MinPitchShift",
+      "literal": "(Type=Float,AsFloat=(-4.000000))"
+     },
+     {
+      "vertex": "MaxPitchShift",
+      "literal": "(Type=Float,AsFloat=(0.000000))"
+     }
+    ],
+    "location": [
+     416.0,
+     288.0
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "791E758340E47B7B4D1B3B98E4F2C113",
+    "out": "Variable",
+    "to": "1C86FF70446ED76C20328DA02749E6C6",
+    "in": "Variable"
+   },
+   {
+    "from": "D54DE90A4DED3F3EDDC7118A6C9673E1",
+    "out": "Variable",
+    "to": "E83826C5404A2073BEE0AC96E8734EE3",
+    "in": "Variable"
+   },
+   {
+    "from": "08FFA34D472CDDB4BC9FE19A7D3A5FDB",
+    "out": "Variable",
+    "to": "D078AF534029CA1C39AB2080E4DCACD8",
+    "in": "Variable"
+   },
+   {
+    "from": "9738BF4B42F7485D4FBAF889B0C91347",
+    "out": "Out R",
+    "to": "D1DBB8484A7187D5C054D3870FF2DD78",
+    "in": "UE.OutputFormat.Stereo.Audio:1"
+   },
+   {
+    "from": "9738BF4B42F7485D4FBAF889B0C91347",
+    "out": "Out L",
+    "to": "CED070164B97BA5BE8ACD4BF334EDB4F",
+    "in": "UE.OutputFormat.Stereo.Audio:0"
+   },
+   {
+    "from": "D047D8F24C4F5F414BEE2094024D88EE",
+    "out": "Out",
+    "to": "ED8B26EF4582AA04036D5492819E5637",
+    "in": "UE.Source.OneShot.OnFinished"
+   },
+   {
+    "from": "3FA3CBA94403EA83DBA2F7BD3544ADB0",
+    "out": "FootstepType",
+    "to": "85BCC4A845DCFAA02F20AD8294804C37",
+    "in": "Value"
+   },
+   {
+    "from": "2B4DA6A14D5AA3164F88078D7E717250",
+    "out": "Value",
+    "to": "3FCB316343847A90B94756BD87053804",
+    "in": "Index"
+   },
+   {
+    "from": "50BA2DE742E5A142EE63D3808B33075D",
+    "out": "UE.Source.OnPlay",
+    "to": "53752D1A4F5690B2BEEBF18E6145FF86",
+    "in": "Value"
+   },
+   {
+    "from": "85BCC4A845DCFAA02F20AD8294804C37",
+    "out": "Value",
+    "to": "2B4DA6A14D5AA3164F88078D7E717250",
+    "in": "In"
+   },
+   {
+    "from": "53752D1A4F5690B2BEEBF18E6145FF86",
+    "out": "Value",
+    "to": "3FCB316343847A90B94756BD87053804",
+    "in": "In"
+   },
+   {
+    "from": "3FCB316343847A90B94756BD87053804",
+    "out": "Out 0",
+    "to": "10357019441C03B2C9F9DD8D7453613F",
+    "in": "Play"
+   },
+   {
+    "from": "10357019441C03B2C9F9DD8D7453613F",
+    "out": "OutLeft",
+    "to": "9738BF4B42F7485D4FBAF889B0C91347",
+    "in": "In 0 L"
+   },
+   {
+    "from": "10357019441C03B2C9F9DD8D7453613F",
+    "out": "OutRight",
+    "to": "9738BF4B42F7485D4FBAF889B0C91347",
+    "in": "In 0 R"
+   },
+   {
+    "from": "10357019441C03B2C9F9DD8D7453613F",
+    "out": "OnFinished",
+    "to": "D047D8F24C4F5F414BEE2094024D88EE",
+    "in": "In 0"
+   },
+   {
+    "from": "3FCB316343847A90B94756BD87053804",
+    "out": "Out 1",
+    "to": "7CD472D54E5D2707127AFB8789C6475E",
+    "in": "Play"
+   },
+   {
+    "from": "7CD472D54E5D2707127AFB8789C6475E",
+    "out": "OutLeft",
+    "to": "9738BF4B42F7485D4FBAF889B0C91347",
+    "in": "In 1 L"
+   },
+   {
+    "from": "7CD472D54E5D2707127AFB8789C6475E",
+    "out": "OutRight",
+    "to": "9738BF4B42F7485D4FBAF889B0C91347",
+    "in": "In 1 R"
+   },
+   {
+    "from": "7CD472D54E5D2707127AFB8789C6475E",
+    "out": "OnFinished",
+    "to": "D047D8F24C4F5F414BEE2094024D88EE",
+    "in": "In 1"
+   },
+   {
+    "from": "3FCB316343847A90B94756BD87053804",
+    "out": "Out 2",
+    "to": "7BF1AC044BEE7E0BBFD1358824C2F4B5",
+    "in": "Play"
+   },
+   {
+    "from": "7BF1AC044BEE7E0BBFD1358824C2F4B5",
+    "out": "OutLeft",
+    "to": "9738BF4B42F7485D4FBAF889B0C91347",
+    "in": "In 2 L"
+   },
+   {
+    "from": "7BF1AC044BEE7E0BBFD1358824C2F4B5",
+    "out": "OutRight",
+    "to": "9738BF4B42F7485D4FBAF889B0C91347",
+    "in": "In 2 R"
+   },
+   {
+    "from": "7BF1AC044BEE7E0BBFD1358824C2F4B5",
+    "out": "OnFinished",
+    "to": "D047D8F24C4F5F414BEE2094024D88EE",
+    "in": "In 2"
+   },
+   {
+    "from": "1C86FF70446ED76C20328DA02749E6C6",
+    "out": "Value",
+    "to": "10357019441C03B2C9F9DD8D7453613F",
+    "in": "Waves"
+   },
+   {
+    "from": "E83826C5404A2073BEE0AC96E8734EE3",
+    "out": "Value",
+    "to": "7CD472D54E5D2707127AFB8789C6475E",
+    "in": "Waves"
+   },
+   {
+    "from": "D078AF534029CA1C39AB2080E4DCACD8",
+    "out": "Value",
+    "to": "7BF1AC044BEE7E0BBFD1358824C2F4B5",
+    "in": "Waves"
+   }
+  ],
+  "compare": {
+   "class_name": {
+    "Name": "52A8D16949DCC6F065964FA776C5546F"
+   },
+   "document_version": "(Number=(Minor=17))",
+   "interfaces": [
+    "UE.OutputFormat.Stereo@(1, 0)",
+    "UE.Source.OneShot@(1, 0)",
+    "UE.Source@(1, 1)"
+   ],
+   "inputs": {
+    "UE.Source.OnPlay": {
+     "Defaults": "((Literal=(Type=Boolean,AsBoolean=(False))))",
+     "Metadata": "(bSerializeText=False)",
+     "Name": "\"UE.Source.OnPlay\"",
+     "TypeName": "\"Trigger\""
+    },
+    "FootstepType": {
+     "Defaults": "((Literal=(Type=Integer,AsInteger=(0))))",
+     "Name": "\"FootstepType\"",
+     "TypeName": "\"Int32\""
+    }
+   },
+   "outputs": {
+    "UE.OutputFormat.Stereo.Audio:1": {
+     "Metadata": "(bSerializeText=False)",
+     "Name": "\"UE.OutputFormat.Stereo.Audio:1\"",
+     "TypeName": "\"Audio\""
+    },
+    "UE.OutputFormat.Stereo.Audio:0": {
+     "Metadata": "(bSerializeText=False)",
+     "Name": "\"UE.OutputFormat.Stereo.Audio:0\"",
+     "TypeName": "\"Audio\""
+    },
+    "UE.Source.OneShot.OnFinished": {
+     "Metadata": "(bSerializeText=False)",
+     "Name": "\"UE.Source.OneShot.OnFinished\"",
+     "TypeName": "\"Trigger\""
+    }
+   },
+   "variables": {
+    "StepWaves": {
+     "type": "WaveAsset:Array",
+     "literal": "(Type=UObjectArray,AsUObject=(\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_01.S_Als_Footstep_Concrete_Step_01'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_02.S_Als_Footstep_Concrete_Step_02'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_03.S_Als_Footstep_Concrete_Step_03'\"))"
+    },
+    "WalkWaves": {
+     "type": "WaveAsset:Array",
+     "literal": "(Type=UObjectArray,AsUObject=(\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_01.S_Als_Footstep_Concrete_Walk_01'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_02.S_Als_Footstep_Concrete_Walk_02'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_03.S_Als_Footstep_Concrete_Walk_03'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_04.S_Als_Footstep_Concrete_Walk_04'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_05.S_Als_Footstep_Concrete_Walk_05'\"))"
+    },
+    "LandWaves": {
+     "type": "WaveAsset:Array",
+     "literal": "(Type=UObjectArray,AsUObject=(\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_01.S_Als_Footstep_Concrete_Step_01'\",\"/Script/Engine.SoundWave'/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_02.S_Als_Footstep_Concrete_Step_02'\"))"
+    }
+   },
+   "nodes": {
+    "input:UE.Source.OnPlay": {
+     "kind": "Input",
+     "name": "UE.Source.OnPlay",
+     "class": "Input::Trigger::",
+     "version": null,
+     "inputs": [
+      "UE.Source.OnPlay:Trigger"
+     ],
+     "outputs": [
+      "UE.Source.OnPlay:Trigger"
+     ],
+     "literals": {}
+    },
+    "input:FootstepType": {
+     "kind": "Input",
+     "name": "FootstepType",
+     "class": "Input::Int32::",
+     "version": null,
+     "inputs": [
+      "FootstepType:Int32"
+     ],
+     "outputs": [
+      "FootstepType:Int32"
+     ],
+     "literals": {}
+    },
+    "variable:StepWaves": {
+     "kind": "Variable",
+     "name": "WaveAsset:Array",
+     "class": "InitVariable::WaveAsset:Array::",
+     "version": null,
+     "inputs": [],
+     "outputs": [
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "literals": {}
+    },
+    "variable:WalkWaves": {
+     "kind": "Variable",
+     "name": "WaveAsset:Array",
+     "class": "InitVariable::WaveAsset:Array::",
+     "version": null,
+     "inputs": [],
+     "outputs": [
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "literals": {}
+    },
+    "variable:LandWaves": {
+     "kind": "Variable",
+     "name": "WaveAsset:Array",
+     "class": "InitVariable::WaveAsset:Array::",
+     "version": null,
+     "inputs": [],
+     "outputs": [
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "literals": {}
+    },
+    "D078AF534029CA1C39AB2080E4DCACD8": {
+     "kind": "VariableAccessor",
+     "name": "WaveAsset:Array",
+     "class": "VariableAccessor::WaveAsset:Array::",
+     "version": null,
+     "inputs": [
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "outputs": [
+      "Value:WaveAsset:Array",
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "literals": {}
+    },
+    "E83826C5404A2073BEE0AC96E8734EE3": {
+     "kind": "VariableAccessor",
+     "name": "WaveAsset:Array",
+     "class": "VariableAccessor::WaveAsset:Array::",
+     "version": null,
+     "inputs": [
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "outputs": [
+      "Value:WaveAsset:Array",
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "literals": {}
+    },
+    "output:UE.OutputFormat.Stereo.Audio:1": {
+     "kind": "Output",
+     "name": "UE.OutputFormat.Stereo.Audio:1",
+     "class": "Output::Audio::",
+     "version": null,
+     "inputs": [
+      "UE.OutputFormat.Stereo.Audio:1:Audio"
+     ],
+     "outputs": [
+      "UE.OutputFormat.Stereo.Audio:1:Audio"
+     ],
+     "literals": {}
+    },
+    "output:UE.OutputFormat.Stereo.Audio:0": {
+     "kind": "Output",
+     "name": "UE.OutputFormat.Stereo.Audio:0",
+     "class": "Output::Audio::",
+     "version": null,
+     "inputs": [
+      "UE.OutputFormat.Stereo.Audio:0:Audio"
+     ],
+     "outputs": [
+      "UE.OutputFormat.Stereo.Audio:0:Audio"
+     ],
+     "literals": {}
+    },
+    "9738BF4B42F7485D4FBAF889B0C91347": {
+     "kind": "External",
+     "name": "Audio Mixer (Stereo, 3)",
+     "class": "AudioMixer::Audio Mixer (Stereo, 3)::",
+     "version": null,
+     "inputs": [
+      "Gain 0:Float",
+      "Gain 1:Float",
+      "Gain 2:Float",
+      "In 0 L:Audio",
+      "In 0 R:Audio",
+      "In 1 L:Audio",
+      "In 1 R:Audio",
+      "In 2 L:Audio",
+      "In 2 R:Audio"
+     ],
+     "outputs": [
+      "Out L:Audio",
+      "Out R:Audio"
+     ],
+     "literals": {}
+    },
+    "1C86FF70446ED76C20328DA02749E6C6": {
+     "kind": "VariableAccessor",
+     "name": "WaveAsset:Array",
+     "class": "VariableAccessor::WaveAsset:Array::",
+     "version": null,
+     "inputs": [
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "outputs": [
+      "Value:WaveAsset:Array",
+      "Variable:WaveAsset:Array:Variable"
+     ],
+     "literals": {}
+    },
+    "output:UE.Source.OneShot.OnFinished": {
+     "kind": "Output",
+     "name": "UE.Source.OneShot.OnFinished",
+     "class": "Output::Trigger::",
+     "version": null,
+     "inputs": [
+      "UE.Source.OneShot.OnFinished:Trigger"
+     ],
+     "outputs": [
+      "UE.Source.OneShot.OnFinished:Trigger"
+     ],
+     "literals": {}
+    },
+    "D047D8F24C4F5F414BEE2094024D88EE": {
+     "kind": "External",
+     "name": "Trigger Any (3)",
+     "class": "TriggerAny::Trigger Any (3)::",
+     "version": null,
+     "inputs": [
+      "In 0:Trigger",
+      "In 1:Trigger",
+      "In 2:Trigger"
+     ],
+     "outputs": [
+      "Out:Trigger"
+     ],
+     "literals": {}
+    },
+    "3FCB316343847A90B94756BD87053804": {
+     "kind": "External",
+     "name": "Trigger Select (3)",
+     "class": "UE::Trigger Select (3)::",
+     "version": null,
+     "inputs": [
+      "In:Trigger",
+      "Index:Int32"
+     ],
+     "outputs": [
+      "Out 0:Trigger",
+      "Out 1:Trigger",
+      "Out 2:Trigger"
+     ],
+     "literals": {}
+    },
+    "2B4DA6A14D5AA3164F88078D7E717250": {
+     "kind": "External",
+     "name": "Clamp",
+     "class": "Clamp::Clamp::Int32",
+     "version": null,
+     "inputs": [
+      "In:Int32",
+      "Max:Int32",
+      "Min:Int32"
+     ],
+     "outputs": [
+      "Value:Int32"
+     ],
+     "literals": {
+      "Max": "(Type=Integer,AsInteger=(2))"
+     }
+    },
+    "53752D1A4F5690B2BEEBF18E6145FF86": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Trigger"
+     ],
+     "outputs": [
+      "Value:Trigger"
+     ],
+     "literals": {}
+    },
+    "85BCC4A845DCFAA02F20AD8294804C37": {
+     "kind": "Template",
+     "name": "Input",
+     "class": "UE::Input::Template",
+     "version": null,
+     "inputs": [
+      "Value:Int32"
+     ],
+     "outputs": [
+      "Value:Int32"
+     ],
+     "literals": {}
+    },
+    "10357019441C03B2C9F9DD8D7453613F": {
+     "kind": "External",
+     "name": "MSP_Als_Footstep",
+     "class": "::7B039F194582EB6309885F833F720D06::",
+     "version": null,
+     "inputs": [
+      "MaxPitchShift:Float",
+      "MaxVolume:Float",
+      "MinPitchShift:Float",
+      "MinVolume:Float",
+      "Play:Trigger",
+      "Waves:WaveAsset:Array"
+     ],
+     "outputs": [
+      "OnFinished:Trigger",
+      "OutLeft:Audio",
+      "OutRight:Audio"
+     ],
+     "literals": {
+      "MinPitchShift": "(Type=Float,AsFloat=(-4.000000))",
+      "MinVolume": "(Type=Float,AsFloat=(0.450000))",
+      "MaxVolume": "(Type=Float,AsFloat=(0.500000))"
+     }
+    },
+    "7CD472D54E5D2707127AFB8789C6475E": {
+     "kind": "External",
+     "name": "MSP_Als_Footstep",
+     "class": "::7B039F194582EB6309885F833F720D06::",
+     "version": null,
+     "inputs": [
+      "MaxPitchShift:Float",
+      "MaxVolume:Float",
+      "MinPitchShift:Float",
+      "MinVolume:Float",
+      "Play:Trigger",
+      "Waves:WaveAsset:Array"
+     ],
+     "outputs": [
+      "OnFinished:Trigger",
+      "OutLeft:Audio",
+      "OutRight:Audio"
+     ],
+     "literals": {
+      "MinPitchShift": "(Type=Float,AsFloat=(-4.000000))",
+      "MinVolume": "(Type=Float,AsFloat=(0.400000))",
+      "MaxVolume": "(Type=Float,AsFloat=(0.500000))"
+     }
+    },
+    "7BF1AC044BEE7E0BBFD1358824C2F4B5": {
+     "kind": "External",
+     "name": "MSP_Als_Footstep",
+     "class": "::7B039F194582EB6309885F833F720D06::",
+     "version": null,
+     "inputs": [
+      "MaxPitchShift:Float",
+      "MaxVolume:Float",
+      "MinPitchShift:Float",
+      "MinVolume:Float",
+      "Play:Trigger",
+      "Waves:WaveAsset:Array"
+     ],
+     "outputs": [
+      "OnFinished:Trigger",
+      "OutLeft:Audio",
+      "OutRight:Audio"
+     ],
+     "literals": {
+      "MinPitchShift": "(Type=Float,AsFloat=(-4.000000))",
+      "MaxPitchShift": "(Type=Float,AsFloat=(0.000000))"
+     }
+    }
+   },
+   "edges": [
+    "10357019441C03B2C9F9DD8D7453613F.OnFinished -> D047D8F24C4F5F414BEE2094024D88EE.In 0",
+    "10357019441C03B2C9F9DD8D7453613F.OutLeft -> 9738BF4B42F7485D4FBAF889B0C91347.In 0 L",
+    "10357019441C03B2C9F9DD8D7453613F.OutRight -> 9738BF4B42F7485D4FBAF889B0C91347.In 0 R",
+    "1C86FF70446ED76C20328DA02749E6C6.Value -> 10357019441C03B2C9F9DD8D7453613F.Waves",
+    "2B4DA6A14D5AA3164F88078D7E717250.Value -> 3FCB316343847A90B94756BD87053804.Index",
+    "3FCB316343847A90B94756BD87053804.Out 0 -> 10357019441C03B2C9F9DD8D7453613F.Play",
+    "3FCB316343847A90B94756BD87053804.Out 1 -> 7CD472D54E5D2707127AFB8789C6475E.Play",
+    "3FCB316343847A90B94756BD87053804.Out 2 -> 7BF1AC044BEE7E0BBFD1358824C2F4B5.Play",
+    "53752D1A4F5690B2BEEBF18E6145FF86.Value -> 3FCB316343847A90B94756BD87053804.In",
+    "7BF1AC044BEE7E0BBFD1358824C2F4B5.OnFinished -> D047D8F24C4F5F414BEE2094024D88EE.In 2",
+    "7BF1AC044BEE7E0BBFD1358824C2F4B5.OutLeft -> 9738BF4B42F7485D4FBAF889B0C91347.In 2 L",
+    "7BF1AC044BEE7E0BBFD1358824C2F4B5.OutRight -> 9738BF4B42F7485D4FBAF889B0C91347.In 2 R",
+    "7CD472D54E5D2707127AFB8789C6475E.OnFinished -> D047D8F24C4F5F414BEE2094024D88EE.In 1",
+    "7CD472D54E5D2707127AFB8789C6475E.OutLeft -> 9738BF4B42F7485D4FBAF889B0C91347.In 1 L",
+    "7CD472D54E5D2707127AFB8789C6475E.OutRight -> 9738BF4B42F7485D4FBAF889B0C91347.In 1 R",
+    "85BCC4A845DCFAA02F20AD8294804C37.Value -> 2B4DA6A14D5AA3164F88078D7E717250.In",
+    "9738BF4B42F7485D4FBAF889B0C91347.Out L -> output:UE.OutputFormat.Stereo.Audio:0.UE.OutputFormat.Stereo.Audio:0",
+    "9738BF4B42F7485D4FBAF889B0C91347.Out R -> output:UE.OutputFormat.Stereo.Audio:1.UE.OutputFormat.Stereo.Audio:1",
+    "D047D8F24C4F5F414BEE2094024D88EE.Out -> output:UE.Source.OneShot.OnFinished.UE.Source.OneShot.OnFinished",
+    "D078AF534029CA1C39AB2080E4DCACD8.Value -> 7BF1AC044BEE7E0BBFD1358824C2F4B5.Waves",
+    "E83826C5404A2073BEE0AC96E8734EE3.Value -> 7CD472D54E5D2707127AFB8789C6475E.Waves",
+    "input:FootstepType.FootstepType -> 85BCC4A845DCFAA02F20AD8294804C37.Value",
+    "input:UE.Source.OnPlay.UE.Source.OnPlay -> 53752D1A4F5690B2BEEBF18E6145FF86.Value",
+    "variable:LandWaves.Variable -> D078AF534029CA1C39AB2080E4DCACD8.Variable",
+    "variable:StepWaves.Variable -> 1C86FF70446ED76C20328DA02749E6C6.Variable",
+    "variable:WalkWaves.Variable -> E83826C5404A2073BEE0AC96E8734EE3.Variable"
+   ]
+  }
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Audio/Footsteps/MS_Als_Footstep",
+  "disposition": "RECONSTRUCT",
+  "category": "metasound",
+  "stage": "S4",
+  "subsystem": "footsteps"
+ }
+}

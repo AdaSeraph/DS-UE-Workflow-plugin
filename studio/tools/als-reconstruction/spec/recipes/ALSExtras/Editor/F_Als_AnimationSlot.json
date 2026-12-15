@@ -1,0 +1,37 @@
+{
+ "props": {
+  "EditorData": "/Script/UnrealEd.UserDefinedStructEditorData'/Game/ALSR/ALSExtras/Editor/F_Als_AnimationSlot.F_Als_AnimationSlot:UserDefinedStructEditorData_0'",
+  "Guid": "41E81C3C4B3563DDEF6A75A6D26A4F26"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "UniqueNameId": "5",
+    "VariablesDescriptions": "((VarName=\"SlotName_2_8367346847054454A1D3E2A41AA48EFB\",VarGuid=8367346847054454A1D3E2A41AA48EFB,FriendlyName=\"SlotName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"),(VarName=\"GroupName_4_351CE9D24F8D127F203BCA96A07756BB\",VarGuid=351CE9D24F8D127F203BCA96A07756BB,FriendlyName=\"GroupName\",DefaultValue=\"None\",Category=\"name\",CurrentDefaultValue=\"None\"))",
+    "MetaData": "((\"BlueprintType\", \"true\"))",
+    "bMetaDataConverted": "True"
+   },
+   "name": "UserDefinedStructEditorData_0",
+   "class": "/Script/UnrealEd.UserDefinedStructEditorData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Editor/F_Als_AnimationSlot.F_Als_AnimationSlot",
+  "package": "/Game/ALSR/ALSExtras/Editor/F_Als_AnimationSlot",
+  "class": "/Script/CoreUObject.UserDefinedStruct"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Editor/F_Als_AnimationSlot",
+  "disposition": "RECONSTRUCT",
+  "category": "user_defined_struct",
+  "stage": "S3",
+  "subsystem": "editor"
+ }
+}

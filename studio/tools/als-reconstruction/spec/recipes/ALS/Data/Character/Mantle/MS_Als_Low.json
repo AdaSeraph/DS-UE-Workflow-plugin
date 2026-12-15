@@ -1,0 +1,26 @@
+{
+ "props": {
+  "Montage": "/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low.AM_Als_Mantle_Low'",
+  "MotionWarpingTimeRange": "(Min=0.300000,Max=0.700000)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low.MS_Als_Low",
+  "package": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low",
+  "class": "/Script/ALS.AlsMantlingSettings"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low",
+  "disposition": "RECONSTRUCT",
+  "category": "data_asset",
+  "stage": "S11",
+  "subsystem": "mantling"
+ }
+}

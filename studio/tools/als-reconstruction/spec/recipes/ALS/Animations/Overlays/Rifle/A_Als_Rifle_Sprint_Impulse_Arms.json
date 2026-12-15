@@ -1,0 +1,77 @@
+{
+ "props": {
+  "AuthoredSyncMarkers": "((MarkerName=\"Left\",Time=0.053793,Guid=AC4491AF4D6598350A77BFA3A3CC58C6),(MarkerName=\"Right\",Time=0.353976,Guid=A061A7AB423777529BAA1C82FBC0659C))",
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms.A_Als_Rifle_Sprint_Impulse_Arms:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "HandLeftIk",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.713241,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"HandLeftIk\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeft",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.283996,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeft\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3E9167FA;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmLeftLocalSpace",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.768628,B=0.214764,A=1.000000),Comment=\"\",CurveName=\"LayerArmLeftLocalSpace\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3F44C4C6;.Color.B=3E5BEAF7"
+   },
+   {
+    "name": "LayerArmRight",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.431694,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"LayerArmRight\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3EDD06F1;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "LayerArmRightLocalSpace",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.524004,A=1.000000),Comment=\"\",CurveName=\"LayerArmRightLocalSpace\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F44C4C6;.Color.G=3E361B7E"
+   },
+   {
+    "name": "LayerHandRight",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.330152,A=1.000000),Comment=\"\",CurveName=\"LayerHandRight\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EA909A1"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 19,
+   "play_length": 0.6,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms.A_Als_Rifle_Sprint_Impulse_Arms",
+  "package": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "overlay"
+ }
+}

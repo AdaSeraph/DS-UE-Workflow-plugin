@@ -1,0 +1,86 @@
+{
+ "props": {
+  "DefaultKeyMappings": "(Mappings=((Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_LookMouse.IA_Als_LookMouse'\",Key=Mouse2D),(Modifiers=(\"/Script/EnhancedInput.InputModifierSwizzleAxis'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierSwizzleAxis_4'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look'\",Key=Up),(Modifiers=(\"/Script/EnhancedInput.InputModifierNegate'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierNegate_5'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look'\",Key=Left),(Modifiers=(\"/Script/EnhancedInput.InputModifierSwizzleAxis'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierSwizzleAxis_3'\",\"/Script/EnhancedInput.InputModifierNegate'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierNegate_3'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look'\",Key=Down),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look'\",Key=Right),(Modifiers=(\"/Script/EnhancedInput.InputModifierNegate'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierNegate_2'\",\"/Script/EnhancedInput.InputModifierDeadZone'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierDeadZone_2'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Look.IA_Als_Look'\",Key=Gamepad_Right2D),(Modifiers=(\"/Script/EnhancedInput.InputModifierSwizzleAxis'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierSwizzleAxis_7'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Move.IA_Als_Move'\",Key=W),(Modifiers=(\"/Script/EnhancedInput.InputModifierNegate'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierNegate_1'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Move.IA_Als_Move'\",Key=A),(Modifiers=(\"/Script/EnhancedInput.InputModifierSwizzleAxis'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierSwizzleAxis_6'\",\"/Script/EnhancedInput.InputModifierNegate'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierNegate_0'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Move.IA_Als_Move'\",Key=S),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Move.IA_Als_Move'\",Key=D),(Modifiers=(\"/Script/EnhancedInput.InputModifierDeadZone'/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default:InputModifierDeadZone_0'\"),Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Move.IA_Als_Move'\",Key=Gamepad_Left2D),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Sprint.IA_Als_Sprint'\",Key=LeftShift),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Sprint.IA_Als_Sprint'\",Key=Gamepad_FaceButton_Right),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Walk.IA_Als_Walk'\",Key=LeftAlt),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Walk.IA_Als_Walk'\",Key=Gamepad_RightShoulder),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Crouch.IA_Als_Crouch'\",Key=LeftControl),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Crouch.IA_Als_Crouch'\",Key=Gamepad_LeftThumbstick),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Jump.IA_Als_Jump'\",Key=SpaceBar),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Jump.IA_Als_Jump'\",Key=Gamepad_FaceButton_Bottom),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Aim.IA_Als_Aim'\",Key=RightMouseButton),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Aim.IA_Als_Aim'\",Key=Gamepad_LeftShoulder),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Ragdoll.IA_Als_Ragdoll'\",Key=X),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Ragdoll.IA_Als_Ragdoll'\",Key=Gamepad_FaceButton_Left),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Roll.IA_Als_Roll'\",Key=LeftShift),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_Roll.IA_Als_Roll'\",Key=Gamepad_FaceButton_Right),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_RotationMode.IA_Als_RotationMode'\",Key=One),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_RotationMode.IA_Als_RotationMode'\",Key=Gamepad_DPad_Left),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_ViewMode.IA_Als_ViewMode'\",Key=Two),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_ViewMode.IA_Als_ViewMode'\",Key=Gamepad_DPad_Right),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_SwitchShoulder.IA_Als_SwitchShoulder'\",Key=C),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALS/Data/Input/IA_Als_SwitchShoulder.IA_Als_SwitchShoulder'\",Key=Gamepad_RightThumbstick)))",
+  "InputModeFilterOptions": "DoNotFilter",
+  "RegistrationTrackingMode": "CountRegistrations"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputModifierDeadZone_0",
+   "class": "/Script/EnhancedInput.InputModifierDeadZone"
+  },
+  {
+   "props": {},
+   "name": "InputModifierDeadZone_2",
+   "class": "/Script/EnhancedInput.InputModifierDeadZone"
+  },
+  {
+   "props": {},
+   "name": "InputModifierNegate_0",
+   "class": "/Script/EnhancedInput.InputModifierNegate"
+  },
+  {
+   "props": {},
+   "name": "InputModifierNegate_1",
+   "class": "/Script/EnhancedInput.InputModifierNegate"
+  },
+  {
+   "props": {
+    "bX": "False",
+    "bZ": "False"
+   },
+   "name": "InputModifierNegate_2",
+   "class": "/Script/EnhancedInput.InputModifierNegate"
+  },
+  {
+   "props": {},
+   "name": "InputModifierNegate_3",
+   "class": "/Script/EnhancedInput.InputModifierNegate"
+  },
+  {
+   "props": {},
+   "name": "InputModifierNegate_5",
+   "class": "/Script/EnhancedInput.InputModifierNegate"
+  },
+  {
+   "props": {},
+   "name": "InputModifierSwizzleAxis_3",
+   "class": "/Script/EnhancedInput.InputModifierSwizzleAxis"
+  },
+  {
+   "props": {},
+   "name": "InputModifierSwizzleAxis_4",
+   "class": "/Script/EnhancedInput.InputModifierSwizzleAxis"
+  },
+  {
+   "props": {},
+   "name": "InputModifierSwizzleAxis_6",
+   "class": "/Script/EnhancedInput.InputModifierSwizzleAxis"
+  },
+  {
+   "props": {},
+   "name": "InputModifierSwizzleAxis_7",
+   "class": "/Script/EnhancedInput.InputModifierSwizzleAxis"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IMC_Als_Default.IMC_Als_Default",
+  "package": "/Game/ALSR/ALS/Data/Input/IMC_Als_Default",
+  "class": "/Script/EnhancedInput.InputMappingContext"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IMC_Als_Default",
+  "disposition": "RECONSTRUCT",
+  "category": "input_mapping_context",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

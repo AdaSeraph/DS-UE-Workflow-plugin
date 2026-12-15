@@ -1,0 +1,2449 @@
+{
+ "generated_by": "scripts/pipeline/normalize_recipes.py",
+ "raw_evidence": "D:/ALSRecon/evidence/reference/raw",
+ "items": [
+  {
+   "source": "/ALS/ALSCamera/AB_Als_Camera",
+   "target": "/Game/ALSR/ALSCamera/AB_Als_Camera",
+   "recipe": "spec/recipes/ALSCamera/AB_Als_Camera.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSCamera/B_Als_CameraComponent",
+   "target": "/Game/ALSR/ALSCamera/B_Als_CameraComponent",
+   "recipe": "spec/recipes/ALSCamera/B_Als_CameraComponent.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S13",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSCamera/Data/B_Als_CameraShake_Sprint",
+   "target": "/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint",
+   "recipe": "spec/recipes/ALSCamera/Data/B_Als_CameraShake_Sprint.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S13",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSCamera/Data/CF_Als_CameraBlend_Quick",
+   "target": "/Game/ALSR/ALSCamera/Data/CF_Als_CameraBlend_Quick",
+   "recipe": "spec/recipes/ALSCamera/Data/CF_Als_CameraBlend_Quick.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSCamera/Data/CF_Als_CameraBlend_Smooth",
+   "target": "/Game/ALSR/ALSCamera/Data/CF_Als_CameraBlend_Smooth",
+   "recipe": "spec/recipes/ALSCamera/Data/CF_Als_CameraBlend_Smooth.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSCamera/Data/CS_Als_Default",
+   "target": "/Game/ALSR/ALSCamera/Data/CS_Als_Default",
+   "recipe": "spec/recipes/ALSCamera/Data/CS_Als_Default.json",
+   "mode": "create",
+   "class": "/Script/ALSCamera.AlsCameraSettings",
+   "stage": "S11",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSCamera/SK_Als_Camera",
+   "target": "/ALS/ALSCamera/SK_Als_Camera",
+   "recipe": "spec/recipes/ALSCamera/SK_Als_Camera.json",
+   "mode": "apply",
+   "class": "/Script/Engine.Skeleton",
+   "stage": "S1",
+   "subsystem": "camera"
+  },
+  {
+   "source": "/ALS/ALSExtras/AI/AIC_Als",
+   "target": "/Game/ALSR/ALSExtras/AI/AIC_Als",
+   "recipe": "spec/recipes/ALSExtras/AI/AIC_Als.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S14",
+   "subsystem": "ai"
+  },
+  {
+   "source": "/ALS/ALSExtras/AI/BB_Als",
+   "target": "/Game/ALSR/ALSExtras/AI/BB_Als",
+   "recipe": "spec/recipes/ALSExtras/AI/BB_Als.json",
+   "mode": "create",
+   "class": "/Script/AIModule.BlackboardData",
+   "stage": "S14",
+   "subsystem": "ai"
+  },
+  {
+   "source": "/ALS/ALSExtras/AI/BTT_Als_FocusPlayer",
+   "target": "/Game/ALSR/ALSExtras/AI/BTT_Als_FocusPlayer",
+   "recipe": "spec/recipes/ALSExtras/AI/BTT_Als_FocusPlayer.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S14",
+   "subsystem": "ai"
+  },
+  {
+   "source": "/ALS/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius",
+   "target": "/Game/ALSR/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius",
+   "recipe": "spec/recipes/ALSExtras/AI/BTT_Als_GetRandomLocationInRadius.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S14",
+   "subsystem": "ai"
+  },
+  {
+   "source": "/ALS/ALSExtras/AI/BT_Als",
+   "target": "/Game/ALSR/ALSExtras/AI/BT_Als",
+   "recipe": "spec/recipes/ALSExtras/AI/BT_Als.json",
+   "mode": "create",
+   "class": "/Script/AIModule.BehaviorTree",
+   "stage": "S14",
+   "subsystem": "ai"
+  },
+  {
+   "source": "/ALS/ALSExtras/AI/B_Als_AICharacter",
+   "target": "/Game/ALSR/ALSExtras/AI/B_Als_AICharacter",
+   "recipe": "spec/recipes/ALSExtras/AI/B_Als_AICharacter.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S14",
+   "subsystem": "ai"
+  },
+  {
+   "source": "/ALS/ALSExtras/Audio/Background/MS_Als_Background",
+   "target": "/Game/ALSR/ALSExtras/Audio/Background/MS_Als_Background",
+   "recipe": "spec/recipes/ALSExtras/Audio/Background/MS_Als_Background.json",
+   "mode": "create",
+   "class": "/Script/MetasoundEngine.MetaSoundSource",
+   "stage": "S4",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Core/AB_Als_PostProcessing",
+   "target": "/Game/ALSR/ALSExtras/Core/AB_Als_PostProcessing",
+   "recipe": "spec/recipes/ALSExtras/Core/AB_Als_PostProcessing.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Core/B_Als_GameMode",
+   "target": "/Game/ALSR/ALSExtras/Core/B_Als_GameMode",
+   "recipe": "spec/recipes/ALSExtras/Core/B_Als_GameMode.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S15",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Core/B_Als_PlayerController",
+   "target": "/Game/ALSR/ALSExtras/Core/B_Als_PlayerController",
+   "recipe": "spec/recipes/ALSExtras/Core/B_Als_PlayerController.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S15",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Data/Input/IA_Als_NextOverlayMode",
+   "target": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_NextOverlayMode",
+   "recipe": "spec/recipes/ALSExtras/Data/Input/IA_Als_NextOverlayMode.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Data/Input/IA_Als_OverlayModeMenu",
+   "target": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu",
+   "recipe": "spec/recipes/ALSExtras/Data/Input/IA_Als_OverlayModeMenu.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode",
+   "target": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode",
+   "recipe": "spec/recipes/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Data/Input/IA_Als_Slomo",
+   "target": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_Slomo",
+   "recipe": "spec/recipes/ALSExtras/Data/Input/IA_Als_Slomo.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Data/Input/IA_Als_ToggleUI",
+   "target": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_ToggleUI",
+   "recipe": "spec/recipes/ALSExtras/Data/Input/IA_Als_ToggleUI.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Data/Input/IMC_Als_UI",
+   "target": "/Game/ALSR/ALSExtras/Data/Input/IMC_Als_UI",
+   "recipe": "spec/recipes/ALSExtras/Data/Input/IMC_Als_UI.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputMappingContext",
+   "stage": "S12",
+   "subsystem": "ui"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/B_Als_SkeletonAssetActions",
+   "target": "/Game/ALSR/ALSExtras/Editor/B_Als_SkeletonAssetActions",
+   "recipe": "spec/recipes/ALSExtras/Editor/B_Als_SkeletonAssetActions.json",
+   "mode": "create",
+   "class": "/Script/Blutility.EditorUtilityBlueprint",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/E_Als_BoneRetargetingMode",
+   "target": "/Game/ALSR/ALSExtras/Editor/E_Als_BoneRetargetingMode",
+   "recipe": "spec/recipes/ALSExtras/Editor/E_Als_BoneRetargetingMode.json",
+   "mode": "create",
+   "class": "/Script/Engine.UserDefinedEnum",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/F_Als_AnimationSlot",
+   "target": "/Game/ALSR/ALSExtras/Editor/F_Als_AnimationSlot",
+   "recipe": "spec/recipes/ALSExtras/Editor/F_Als_AnimationSlot.json",
+   "mode": "create",
+   "class": "/Script/CoreUObject.UserDefinedStruct",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/F_Als_BlendProfile",
+   "target": "/Game/ALSR/ALSExtras/Editor/F_Als_BlendProfile",
+   "recipe": "spec/recipes/ALSExtras/Editor/F_Als_BlendProfile.json",
+   "mode": "create",
+   "class": "/Script/CoreUObject.UserDefinedStruct",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/F_Als_BoneRetargetingEntry",
+   "target": "/Game/ALSR/ALSExtras/Editor/F_Als_BoneRetargetingEntry",
+   "recipe": "spec/recipes/ALSExtras/Editor/F_Als_BoneRetargetingEntry.json",
+   "mode": "create",
+   "class": "/Script/CoreUObject.UserDefinedStruct",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/F_Als_Socket",
+   "target": "/Game/ALSR/ALSExtras/Editor/F_Als_Socket",
+   "recipe": "spec/recipes/ALSExtras/Editor/F_Als_Socket.json",
+   "mode": "create",
+   "class": "/Script/CoreUObject.UserDefinedStruct",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Editor/F_Als_VirtualBone",
+   "target": "/Game/ALSR/ALSExtras/Editor/F_Als_VirtualBone",
+   "recipe": "spec/recipes/ALSExtras/Editor/F_Als_VirtualBone.json",
+   "mode": "create",
+   "class": "/Script/CoreUObject.UserDefinedStruct",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALSExtras/Environment/B_Als_MovingObject",
+   "target": "/Game/ALSR/ALSExtras/Environment/B_Als_MovingObject",
+   "recipe": "spec/recipes/ALSExtras/Environment/B_Als_MovingObject.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S15",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Environment/B_Als_RotatingObject",
+   "target": "/Game/ALSR/ALSExtras/Environment/B_Als_RotatingObject",
+   "recipe": "spec/recipes/ALSExtras/Environment/B_Als_RotatingObject.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S15",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Environment/B_Als_StaticObject",
+   "target": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject",
+   "recipe": "spec/recipes/ALSExtras/Environment/B_Als_StaticObject.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S15",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Environment/CF_Als_MovingObject",
+   "target": "/Game/ALSR/ALSExtras/Environment/CF_Als_MovingObject",
+   "recipe": "spec/recipes/ALSExtras/Environment/CF_Als_MovingObject.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "extras"
+  },
+  {
+   "source": "/ALS/ALSExtras/Levels/L_Als_Grid",
+   "target": "/Game/ALSR/ALSExtras/Levels/L_Als_Grid",
+   "recipe": "spec/recipes/ALSExtras/Levels/L_Als_Grid.json",
+   "mode": "create",
+   "class": "/Script/Engine.World",
+   "stage": "S16",
+   "subsystem": "levels"
+  },
+  {
+   "source": "/ALS/ALSExtras/Levels/L_Als_Playground",
+   "target": "/Game/ALSR/ALSExtras/Levels/L_Als_Playground",
+   "recipe": "spec/recipes/ALSExtras/Levels/L_Als_Playground.json",
+   "mode": "create",
+   "class": "/Script/Engine.World",
+   "stage": "S16",
+   "subsystem": "levels"
+  },
+  {
+   "source": "/ALS/ALSExtras/UI/W_Als_Hud",
+   "target": "/Game/ALSR/ALSExtras/UI/W_Als_Hud",
+   "recipe": "spec/recipes/ALSExtras/UI/W_Als_Hud.json",
+   "mode": "create",
+   "class": "/Script/UMGEditor.WidgetBlueprint",
+   "stage": "S15",
+   "subsystem": "ui"
+  },
+  {
+   "source": "/ALS/ALSExtras/UI/W_Als_OverlayModeMenu",
+   "target": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeMenu",
+   "recipe": "spec/recipes/ALSExtras/UI/W_Als_OverlayModeMenu.json",
+   "mode": "create",
+   "class": "/Script/UMGEditor.WidgetBlueprint",
+   "stage": "S15",
+   "subsystem": "ui"
+  },
+  {
+   "source": "/ALS/ALSExtras/UI/W_Als_OverlayModeOption",
+   "target": "/Game/ALSR/ALSExtras/UI/W_Als_OverlayModeOption",
+   "recipe": "spec/recipes/ALSExtras/UI/W_Als_OverlayModeOption.json",
+   "mode": "create",
+   "class": "/Script/UMGEditor.WidgetBlueprint",
+   "stage": "S15",
+   "subsystem": "ui"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Back",
+   "target": "/Game/ALSR/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Back",
+   "recipe": "spec/recipes/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Back.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Front",
+   "target": "/Game/ALSR/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Front",
+   "recipe": "spec/recipes/ALS/Animations/Actions/GetUp/AM_Als_GetUp_Front.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/GetUp/A_Als_GetUp_Back",
+   "target": "/ALS/ALS/Animations/Actions/GetUp/A_Als_GetUp_Back",
+   "recipe": "spec/recipes/ALS/Animations/Actions/GetUp/A_Als_GetUp_Back.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/GetUp/A_Als_GetUp_Front",
+   "target": "/ALS/ALS/Animations/Actions/GetUp/A_Als_GetUp_Front",
+   "recipe": "spec/recipes/ALS/Animations/Actions/GetUp/A_Als_GetUp_Front.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/AM_Als_Mantle_High.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_BothArms",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_BothArms",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_BothArms.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Box",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Box",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Box.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Left",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Left",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Left.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Right",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Right",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_Right.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High",
+   "target": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_High",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/A_Als_Mantle_High.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_Low_Left",
+   "target": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_Low_Left",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/A_Als_Mantle_Low_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_Low_Right",
+   "target": "/ALS/ALS/Animations/Actions/Mantle/A_Als_Mantle_Low_Right",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Mantle/A_Als_Mantle_Low_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Roll/AM_Als_Roll",
+   "target": "/Game/ALSR/ALS/Animations/Actions/Roll/AM_Als_Roll",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Roll/AM_Als_Roll.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimMontage",
+   "stage": "S7",
+   "subsystem": "rolling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Actions/Roll/A_Als_Roll",
+   "target": "/ALS/ALS/Animations/Actions/Roll/A_Als_Roll",
+   "recipe": "spec/recipes/ALS/Animations/Actions/Roll/A_Als_Roll.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "rolling"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Fall/A_Als_Fall",
+   "target": "/ALS/ALS/Animations/Air/Fall/A_Als_Fall",
+   "recipe": "spec/recipes/ALS/Animations/Air/Fall/A_Als_Fall.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Fall/A_Als_Fall_Fast",
+   "target": "/ALS/ALS/Animations/Air/Fall/A_Als_Fall_Fast",
+   "recipe": "spec/recipes/ALS/Animations/Air/Fall/A_Als_Fall_Fast.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Fall/A_Als_Flail",
+   "target": "/ALS/ALS/Animations/Air/Fall/A_Als_Flail",
+   "recipe": "spec/recipes/ALS/Animations/Air/Fall/A_Als_Flail.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Loop",
+   "target": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Loop",
+   "recipe": "spec/recipes/ALS/Animations/Air/Jump/A_Als_Jump_Loop.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left",
+   "target": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left",
+   "recipe": "spec/recipes/ALS/Animations/Air/Jump/A_Als_Jump_Run_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Right",
+   "target": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Run_Right",
+   "recipe": "spec/recipes/ALS/Animations/Air/Jump/A_Als_Jump_Run_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Walk_Left",
+   "target": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Walk_Left",
+   "recipe": "spec/recipes/ALS/Animations/Air/Jump/A_Als_Jump_Walk_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Walk_Right",
+   "target": "/ALS/ALS/Animations/Air/Jump/A_Als_Jump_Walk_Right",
+   "recipe": "spec/recipes/ALS/Animations/Air/Jump/A_Als_Jump_Walk_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Heavy",
+   "target": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Heavy",
+   "recipe": "spec/recipes/ALS/Animations/Air/Land/A_Als_Land_Heavy.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Heavy_Additive",
+   "target": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Heavy_Additive",
+   "recipe": "spec/recipes/ALS/Animations/Air/Land/A_Als_Land_Heavy_Additive.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light",
+   "target": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light",
+   "recipe": "spec/recipes/ALS/Animations/Air/Land/A_Als_Land_Light.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light_Additive",
+   "target": "/ALS/ALS/Animations/Air/Land/A_Als_Land_Light_Additive",
+   "recipe": "spec/recipes/ALS/Animations/Air/Land/A_Als_Land_Light_Additive.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean",
+   "target": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean",
+   "recipe": "spec/recipes/ALS/Animations/Air/Lean/A_Als_Air_Lean.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Backward",
+   "target": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Air/Lean/A_Als_Air_Lean_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Forward",
+   "target": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Air/Lean/A_Als_Air_Lean_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Left",
+   "target": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Left",
+   "recipe": "spec/recipes/ALS/Animations/Air/Lean/A_Als_Air_Lean_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Right",
+   "target": "/ALS/ALS/Animations/Air/Lean/A_Als_Air_Lean_Right",
+   "recipe": "spec/recipes/ALS/Animations/Air/Lean/A_Als_Air_Lean_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Air/Lean/BS_Als_Air_Lean",
+   "target": "/Game/ALSR/ALS/Animations/Air/Lean/BS_Als_Air_Lean",
+   "recipe": "spec/recipes/ALS/Animations/Air/Lean/BS_Als_Air_Lean.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Base/A_Als_Crouch_Pose",
+   "target": "/ALS/ALS/Animations/Base/A_Als_Crouch_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Base/A_Als_Crouch_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Base/A_Als_Idle",
+   "target": "/ALS/ALS/Animations/Base/A_Als_Idle",
+   "recipe": "spec/recipes/ALS/Animations/Base/A_Als_Idle.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Base/A_Als_Stand_Pose",
+   "target": "/ALS/ALS/Animations/Base/A_Als_Stand_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Base/A_Als_Stand_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Left",
+   "target": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Left",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Right",
+   "target": "/ALS/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Right",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Acceleration/A_Als_Acceleration_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Left_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Left_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Left_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Left_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Left_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Left_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Right_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Right_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Right_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Right_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Right_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Crouch/A_Als_Crouch_Walk_Right_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean",
+   "target": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/A_Als_Lean.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/A_Als_Lean_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/A_Als_Lean_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Left",
+   "target": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Left",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/A_Als_Lean_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/A_Als_Lean_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Right",
+   "target": "/ALS/ALS/Animations/Grounded/Lean/A_Als_Lean_Right",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/A_Als_Lean_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Lean/BS_Als_Lean",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/Lean/BS_Als_Lean",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Lean/BS_Als_Lean.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint",
+   "target": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Sprint/A_Als_Sprint.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration",
+   "target": "/ALS/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/Sprint/A_Als_Sprint_Acceleration.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Forward_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Left_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Run_Right_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Left_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Backward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Backward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Forward",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose",
+   "target": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Right_Pose.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Backward",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Backward.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Forward",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Forward.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Left_Backward",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Left_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Left_Backward.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Left_Forward",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Left_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Left_Forward.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Right_Backward",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Right_Backward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Right_Backward.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Right_Forward",
+   "target": "/Game/ALSR/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Right_Forward",
+   "recipe": "spec/recipes/ALS/Animations/Grounded/WalkRun/BS_Als_WalkRun_Right_Forward.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Aim",
+   "target": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Aim",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Aim.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Aim_Crouch",
+   "target": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Aim_Crouch",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Aim_Crouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Poses_NoCurves",
+   "target": "/ALS/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Poses_NoCurves",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Binoculars/A_Als_Binoculars_Poses_NoCurves.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Aim",
+   "target": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Aim",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Bow/A_Als_Bow_Aim.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Aim_Crouch",
+   "target": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Aim_Crouch",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Bow/A_Als_Bow_Aim_Crouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Bow/A_Als_Bow_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Poses_NoCurves",
+   "target": "/ALS/ALS/Animations/Overlays/Bow/A_Als_Bow_Poses_NoCurves",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Bow/A_Als_Bow_Poses_NoCurves.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_Barrel_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_Barrel_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_Barrel_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_Box_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_Box_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_Box_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_Default_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_Default_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_Default_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_Feminine_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_Feminine_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_Feminine_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_Injured_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_Injured_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_Injured_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Other/A_Als_Masculine_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Other/A_Als_Masculine_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Other/A_Als_Masculine_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Aim",
+   "target": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Aim",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Aim.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Aim_Crouch",
+   "target": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Aim_Crouch",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Aim_Crouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Poses_NoCurves",
+   "target": "/ALS/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Poses_NoCurves",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolOneHanded/A_Als_PistolOneHanded_Poses_NoCurves.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Aim",
+   "target": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Aim",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Aim.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Aim_Crouch",
+   "target": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Aim_Crouch",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Aim_Crouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves",
+   "target": "/ALS/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/PistolTwoHanded/A_Als_PistolTwoHanded_Poses_NoCurves.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Aim",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Aim",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Aim.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Aim_Crouch",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Aim_Crouch",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Aim_Crouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Poses_NoCurves",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Poses_NoCurves",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Poses_NoCurves.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Run",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Run",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Run.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Run_Arms",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Run_Arms",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Run_Arms.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Arms",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Arms",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Arms.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms",
+   "target": "/ALS/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Rifle/A_Als_Rifle_Sprint_Impulse_Arms.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Aim",
+   "target": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Aim",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Torch/A_Als_Torch_Aim.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Aim_Crouch",
+   "target": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Aim_Crouch",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Torch/A_Als_Torch_Aim_Crouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses",
+   "target": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses_NoCurves",
+   "target": "/ALS/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses_NoCurves",
+   "recipe": "spec/recipes/ALS/Animations/Overlays/Torch/A_Als_Torch_Poses_NoCurves.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Left",
+   "target": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Left",
+   "recipe": "spec/recipes/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right",
+   "target": "/ALS/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right",
+   "recipe": "spec/recipes/ALS/Animations/RotateInPlace/A_Als_Crouch_Rotate_90_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Left",
+   "target": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Left",
+   "recipe": "spec/recipes/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right",
+   "target": "/ALS/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right",
+   "recipe": "spec/recipes/ALS/Animations/RotateInPlace/A_Als_Rotate_90_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_CrouchToStand",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_CrouchToStand.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_DynamicTransition_Left",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_DynamicTransition_Left",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Crouch_DynamicTransition_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_DynamicTransition_Right",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_DynamicTransition_Right",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Crouch_DynamicTransition_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Left",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Left",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Crouch_Transition_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_StandToCrouch",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_StandToCrouch",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_StandToCrouch.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Right",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Right",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Stand_DynamicTransition_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Stand_Transition_Left",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Stand_Transition_Left",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Stand_Transition_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Stand_Transition_Right",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Stand_Transition_Right",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Stand_Transition_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Stop_Left",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Stop_Left",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Stop_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/Transitions/A_Als_Stop_Right",
+   "target": "/ALS/ALS/Animations/Transitions/A_Als_Stop_Right",
+   "recipe": "spec/recipes/ALS/Animations/Transitions/A_Als_Stop_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_180_Left",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_180_Left",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_180_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_180_Right",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_180_Right",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_180_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_90_Left",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_90_Left",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_90_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_90_Right",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_90_Right",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Crouch_Turn_90_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_180_Left",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_180_Left",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Turn_180_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_180_Right",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_180_Right",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Turn_180_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_90_Left",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_90_Left",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Turn_90_Left.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_90_Right",
+   "target": "/ALS/ALS/Animations/TurnInPlace/A_Als_Turn_90_Right",
+   "recipe": "spec/recipes/ALS/Animations/TurnInPlace/A_Als_Turn_90_Right.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/View/A_Als_Look_Down",
+   "target": "/ALS/ALS/Animations/View/A_Als_Look_Down",
+   "recipe": "spec/recipes/ALS/Animations/View/A_Als_Look_Down.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/View/A_Als_Look_Forward",
+   "target": "/ALS/ALS/Animations/View/A_Als_Look_Forward",
+   "recipe": "spec/recipes/ALS/Animations/View/A_Als_Look_Forward.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/View/A_Als_Look_Up",
+   "target": "/ALS/ALS/Animations/View/A_Als_Look_Up",
+   "recipe": "spec/recipes/ALS/Animations/View/A_Als_Look_Up.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Animations/View/BS_Als_Look",
+   "target": "/Game/ALSR/ALS/Animations/View/BS_Als_Look",
+   "recipe": "spec/recipes/ALS/Animations/View/BS_Als_Look.json",
+   "mode": "create",
+   "class": "/Script/Engine.BlendSpace1D",
+   "stage": "S6",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Audio/Footsteps/MSP_Als_Footstep",
+   "target": "/Game/ALSR/ALS/Audio/Footsteps/MSP_Als_Footstep",
+   "recipe": "spec/recipes/ALS/Audio/Footsteps/MSP_Als_Footstep.json",
+   "mode": "create",
+   "class": "/Script/MetasoundEngine.MetaSoundPatch",
+   "stage": "S4",
+   "subsystem": "footsteps"
+  },
+  {
+   "source": "/ALS/ALS/Audio/Footsteps/MS_Als_Footstep",
+   "target": "/Game/ALSR/ALS/Audio/Footsteps/MS_Als_Footstep",
+   "recipe": "spec/recipes/ALS/Audio/Footsteps/MS_Als_Footstep.json",
+   "mode": "create",
+   "class": "/Script/MetasoundEngine.MetaSoundSource",
+   "stage": "S4",
+   "subsystem": "footsteps"
+  },
+  {
+   "source": "/ALS/ALS/Audio/Footsteps/SA_Als_Footstep",
+   "target": "/Game/ALSR/ALS/Audio/Footsteps/SA_Als_Footstep",
+   "recipe": "spec/recipes/ALS/Audio/Footsteps/SA_Als_Footstep.json",
+   "mode": "create",
+   "class": "/Script/Engine.SoundAttenuation",
+   "stage": "S4",
+   "subsystem": "footsteps"
+  },
+  {
+   "source": "/ALS/ALS/Character/AB_Als",
+   "target": "/Game/ALSR/ALS/Character/AB_Als",
+   "recipe": "spec/recipes/ALS/Character/AB_Als.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AB_Als_Monolithic",
+   "target": "/Game/ALSR/ALS/Character/AB_Als_Monolithic",
+   "recipe": "spec/recipes/ALS/Character/AB_Als_Monolithic.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/ALI_Overlay",
+   "target": "/Game/ALSR/ALS/Character/ALI_Overlay",
+   "recipe": "spec/recipes/ALS/Character/ALI_Overlay.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/AB_Als_Grounded",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Grounded",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/AB_Als_Grounded.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/AB_Als_Head",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Head",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/AB_Als_Head.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/AB_Als_Layering",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Layering",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/AB_Als_Layering.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/AB_Als_Locomotion",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Locomotion",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/AB_Als_Locomotion.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/AB_Als_Ragdolling",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/AB_Als_Ragdolling.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/AB_Als_View",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_View",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/AB_Als_View.json",
+   "mode": "create",
+   "class": "/Script/CoreUObject.ObjectRedirector",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Barrel",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Barrel",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Barrel.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Binoculars",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Binoculars",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Binoculars.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Bow",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Bow",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Bow.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Box",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Box",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Box.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Default",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Default",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Default.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Feminine",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Feminine",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Feminine.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Injured",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Injured",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Injured.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Masculine",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Masculine",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Masculine.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_PistolOneHanded",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_PistolOneHanded",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_PistolOneHanded.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_PistolTwoHanded",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_PistolTwoHanded",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_PistolTwoHanded.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Rifle",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Rifle",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Rifle.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_Torch",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Torch",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Overlays/AB_Als_Torch.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Stances/AB_Als_Crouching",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Stances/AB_Als_Crouching",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Stances/AB_Als_Crouching.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/AnimationInstances/Stances/AB_Als_Standing",
+   "target": "/Game/ALSR/ALS/Character/AnimationInstances/Stances/AB_Als_Standing",
+   "recipe": "spec/recipes/ALS/Character/AnimationInstances/Stances/AB_Als_Standing.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/B_Als_Character",
+   "target": "/Game/ALSR/ALS/Character/B_Als_Character",
+   "recipe": "spec/recipes/ALS/Character/B_Als_Character.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S14",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Character/CR_Als",
+   "target": "/Game/ALSR/ALS/Character/CR_Als",
+   "recipe": "spec/recipes/ALS/Character/CR_Als.json",
+   "mode": "create",
+   "class": "/Script/ControlRigDeveloper.ControlRigBlueprint",
+   "stage": "S8",
+   "subsystem": "control_rig"
+  },
+  {
+   "source": "/ALS/ALS/Character/SK_Als",
+   "target": "/ALS/ALS/Character/SK_Als",
+   "recipe": "spec/recipes/ALS/Character/SK_Als.json",
+   "mode": "apply",
+   "class": "/Script/Engine.Skeleton",
+   "stage": "S1",
+   "subsystem": "character_assets"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/AIS_Als_Default",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/AIS_Als_Default",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/AIS_Als_Default.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsAnimationInstanceSettings",
+   "stage": "S11",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Air/CF_Als_GroundPredictionAmount",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Air/CF_Als_GroundPredictionAmount",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Air/CF_Als_GroundPredictionAmount.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Air/CF_Als_LeanAmount_Air",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Air/CF_Als_LeanAmount_Air",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Air/CF_Als_LeanAmount_Air.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_In",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_In",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_In.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_Out",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_Out",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Blending/CF_Als_Aim_Out.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Blending/CF_Als_StanceChange",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Blending/CF_Als_StanceChange",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Blending/CF_Als_StanceChange.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_ForwardBackward",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_ForwardBackward",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_ForwardBackward.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_Left",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_Left",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_Left.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_Right",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_Right",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Grounded/CF_Als_RotationYawOffset_Right.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Run",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Run",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Run.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Walk",
+   "target": "/Game/ALSR/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Walk",
+   "recipe": "spec/recipes/ALS/Data/AnimationInstance/Grounded/CF_Als_StrideBlendAmount_Walk.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/CS_Als_Default",
+   "target": "/Game/ALSR/ALS/Data/Character/CS_Als_Default",
+   "recipe": "spec/recipes/ALS/Data/Character/CS_Als_Default.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsCharacterSettings",
+   "stage": "S11",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_High",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_High",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_High.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_High_InAir",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_High_InAir",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_High_InAir.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_Low.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low_BothHands",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low_BothHands",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_Low_BothHands.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low_Box",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low_Box",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_Low_Box.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low_Left",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low_Left",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_Low_Left.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low_Right",
+   "target": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low_Right",
+   "recipe": "spec/recipes/ALS/Data/Character/Mantle/MS_Als_Low_Right.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMantlingSettings",
+   "stage": "S11",
+   "subsystem": "mantling"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Normal.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Responsive",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Responsive",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Responsive.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Sluggish",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Sluggish",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/CF_Als_RotationInterpolationSpeed_Sluggish.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveFloat",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Normal.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveVector",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Responsive.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveVector",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Sluggish",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Sluggish",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/CV_Als_AccelerationAndDecelerationAndGroundFriction_Sluggish.json",
+   "mode": "create",
+   "class": "/Script/Engine.CurveVector",
+   "stage": "S4",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/MS_Als_Normal",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/MS_Als_Normal",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/MS_Als_Normal.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMovementSettings",
+   "stage": "S11",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/MS_Als_Responsive",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/MS_Als_Responsive",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/MS_Als_Responsive.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMovementSettings",
+   "stage": "S11",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Character/Movement/MS_Als_Sluggish",
+   "target": "/Game/ALSR/ALS/Data/Character/Movement/MS_Als_Sluggish",
+   "recipe": "spec/recipes/ALS/Data/Character/Movement/MS_Als_Sluggish.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsMovementSettings",
+   "stage": "S11",
+   "subsystem": "locomotion"
+  },
+  {
+   "source": "/ALS/ALS/Data/Footstep/FES_Als_Default",
+   "target": "/Game/ALSR/ALS/Data/Footstep/FES_Als_Default",
+   "recipe": "spec/recipes/ALS/Data/Footstep/FES_Als_Default.json",
+   "mode": "create",
+   "class": "/Script/ALS.AlsFootstepEffectsSettings",
+   "stage": "S4",
+   "subsystem": "footsteps"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Aim",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Aim",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Aim.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Crouch",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Crouch",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Crouch.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Jump",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Jump",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Jump.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Look",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Look",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Look.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_LookMouse",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_LookMouse",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_LookMouse.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Move",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Move",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Move.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Ragdoll",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Ragdoll",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Ragdoll.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "ragdoll"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Roll",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Roll",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Roll.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_RotationMode",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_RotationMode",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_RotationMode.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Sprint",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Sprint",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Sprint.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_SwitchShoulder",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_SwitchShoulder",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_SwitchShoulder.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_ViewMode",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_ViewMode",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_ViewMode.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IA_Als_Walk",
+   "target": "/Game/ALSR/ALS/Data/Input/IA_Als_Walk",
+   "recipe": "spec/recipes/ALS/Data/Input/IA_Als_Walk.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputAction",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Data/Input/IMC_Als_Default",
+   "target": "/Game/ALSR/ALS/Data/Input/IMC_Als_Default",
+   "recipe": "spec/recipes/ALS/Data/Input/IMC_Als_Default.json",
+   "mode": "create",
+   "class": "/Script/EnhancedInput.InputMappingContext",
+   "stage": "S12",
+   "subsystem": "input"
+  },
+  {
+   "source": "/ALS/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers",
+   "target": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers",
+   "recipe": "spec/recipes/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers.json",
+   "mode": "create",
+   "class": "/Script/Engine.Blueprint",
+   "stage": "S3",
+   "subsystem": "editor"
+  },
+  {
+   "source": "/ALS/ALS/OverlayObjects/Bow/AB_Als_Bow",
+   "target": "/Game/ALSR/ALS/OverlayObjects/Bow/AB_Als_Bow",
+   "recipe": "spec/recipes/ALS/OverlayObjects/Bow/AB_Als_Bow.json",
+   "mode": "create",
+   "class": "/Script/Engine.AnimBlueprint",
+   "stage": "S10",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/OverlayObjects/Bow/A_Als_Bow_Draw",
+   "target": "/ALS/ALS/OverlayObjects/Bow/A_Als_Bow_Draw",
+   "recipe": "spec/recipes/ALS/OverlayObjects/Bow/A_Als_Bow_Draw.json",
+   "mode": "apply",
+   "class": "/Script/Engine.AnimSequence",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/OverlayObjects/Bow/SK_Als_Bow",
+   "target": "/ALS/ALS/OverlayObjects/Bow/SK_Als_Bow",
+   "recipe": "spec/recipes/ALS/OverlayObjects/Bow/SK_Als_Bow.json",
+   "mode": "apply",
+   "class": "/Script/Engine.Skeleton",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/OverlayObjects/Pistol/SK_Als_Pistol",
+   "target": "/ALS/ALS/OverlayObjects/Pistol/SK_Als_Pistol",
+   "recipe": "spec/recipes/ALS/OverlayObjects/Pistol/SK_Als_Pistol.json",
+   "mode": "apply",
+   "class": "/Script/Engine.Skeleton",
+   "stage": "S1",
+   "subsystem": "overlay"
+  },
+  {
+   "source": "/ALS/ALS/OverlayObjects/Rifle/SK_Als_Rifle",
+   "target": "/ALS/ALS/OverlayObjects/Rifle/SK_Als_Rifle",
+   "recipe": "spec/recipes/ALS/OverlayObjects/Rifle/SK_Als_Rifle.json",
+   "mode": "apply",
+   "class": "/Script/Engine.Skeleton",
+   "stage": "S1",
+   "subsystem": "overlay"
+  }
+ ],
+ "no_recipe": {
+  "/ALS/ALSCamera/PA_Als_Camera": "input without ALS metadata recipe",
+  "/ALS/ALSCamera/SKM_Als_Camera": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Audio/Background/S_Als_Birds": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Audio/Background/S_Als_Wind_01": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Audio/Background/S_Als_Wind_02": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Audio/UI/S_Als_UI_Click": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/MI_Als_Landscape": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/M_Als_Grid": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/M_Als_OutlinedText": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/M_Als_SkySphere": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/M_Als_Tiles": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/M_Als_Transluent": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/T_Als_Tiles_M": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Materials/T_Als_Tiles_N": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Arch_01": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Arch_02": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Barrel": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Barrel_Broken": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Bench": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Block_1x1": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Block_2x2": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Block_3x3": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Cart": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Crate": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Crate_Broken": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Floor_1x1Km": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Floor_20x20": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Floor_2x2": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Fountain_01": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Fountain_02": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Pillar": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Rock": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Stairs_01": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Stairs_02": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Stairs_03": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_TitleBoard": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Wall_2x20": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Meshes/SM_Als_Wall_3x5": "input without ALS metadata recipe",
+  "/ALS/ALSExtras/Environment/Textures/TC_Als_WhiteLight_HDRI": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_01": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_02": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Step_03": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_01": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_02": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_03": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_04": "input without ALS metadata recipe",
+  "/ALS/ALS/Audio/Footsteps/S_Als_Footstep_Concrete_Walk_05": "input without ALS metadata recipe",
+  "/ALS/ALS/Character/MI_Als_Character": "input without ALS metadata recipe",
+  "/ALS/ALS/Character/PA_Als": "input without ALS metadata recipe",
+  "/ALS/ALS/Character/SKM_Als": "input without ALS metadata recipe",
+  "/ALS/ALS/MaterialLibrary/Footprint/M_Als_Footprint_Decal": "input without ALS metadata recipe",
+  "/ALS/ALS/MaterialLibrary/Footprint/T_Als_Footprint_M": "input without ALS metadata recipe",
+  "/ALS/ALS/MaterialLibrary/M_Als_Main": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Barrel/MI_Als_Barrel": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Barrel/SM_Als_Barrel": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Binoculars/MI_Als_Binoculars": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Binoculars/SM_Als_Binoculars": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Bow/MI_Als_Bow_01": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Bow/MI_Als_Bow_02": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Bow/MI_Als_Bow_03": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Bow/PA_Als_Bow": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Bow/SKM_Als_Bow": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Box/MI_Als_Box": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Box/SM_Als_Box": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Pistol/MI_Als_Pistol": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Pistol/PA_Als_Pistol": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Pistol/SKM_Als_Pistol": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Rifle/MI_Als_Rifle": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Rifle/PA_Als_Rifle": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Rifle/SKM_Als_Rifle": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Torch/MI_Als_Torch_01": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Torch/MI_Als_Torch_02": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Torch/MI_Als_Torch_03": "input without ALS metadata recipe",
+  "/ALS/ALS/OverlayObjects/Torch/SM_Als_Torch": "input without ALS metadata recipe"
+ }
+}

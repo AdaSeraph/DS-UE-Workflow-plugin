@@ -1,0 +1,54 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint.B_Als_CameraShake_Sprint",
+  "package": "/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Script/Engine.CameraShakeBase",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  }
+ ],
+ "class_defaults": {
+  "RootShakePattern": "/Script/EngineCameras.WaveOscillatorCameraShakePattern'/Game/ALSR/ALSCamera/Data/B_Als_CameraShake_Sprint.Default__B_Als_CameraShake_Sprint_C:WaveOscillatorCameraShakePattern_0'"
+ },
+ "class_default_subobjects": [
+  {
+   "props": {
+    "RotationAmplitudeMultiplier": "1.000000",
+    "Pitch": "(Amplitude=0.100000,Frequency=0.100000)",
+    "Yaw": "(Amplitude=0.100000,Frequency=0.100000)",
+    "Roll": "(Amplitude=0.100000,Frequency=0.100000)",
+    "Duration": "0.200000",
+    "BlendInTime": "0.100000",
+    "BlendOutTime": "0.100000"
+   },
+   "name": "WaveOscillatorCameraShakePattern_0",
+   "class": "/Script/EngineCameras.WaveOscillatorCameraShakePattern"
+  }
+ ],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSCamera/Data/B_Als_CameraShake_Sprint",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S13",
+  "subsystem": "camera"
+ },
+ "expected_compile_messages": []
+}

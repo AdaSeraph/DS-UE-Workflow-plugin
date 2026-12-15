@@ -1,0 +1,227 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/AI/BTT_Als_FocusPlayer.BTT_Als_FocusPlayer",
+  "package": "/Game/ALSR/ALSExtras/AI/BTT_Als_FocusPlayer",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Script/AIModule.BTTask_BlueprintBase",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/AIModule.BTTask_BlueprintBase'\",MemberName=\"ReceiveExecuteAI\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_1",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event ReceiveExecuteAI",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/AIModule.BTTask_BlueprintBase'\",MemberName=\"ReceiveExecuteAI\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_3.execute"
+       ]
+      },
+      {
+       "name": "OwnerController",
+       "dir": "out",
+       "type": "object<AIController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.AIController'\")",
+       "links": [
+        "K2Node_CallFunction_3.self"
+       ]
+      },
+      {
+       "name": "ControlledPawn",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberName=\"FinishExecute\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_9",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Finish Execute\nTarget is BTTask Blueprint Base",
+     "layout": {
+      "x": 480,
+      "y": -16
+     },
+     "function": "/Script/AIModule.BTTask_BlueprintBase:FinishExecute",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_3.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<BTTask_BlueprintBase>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.BTTask_BlueprintBase'\")"
+      },
+      {
+       "name": "bSuccess",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "true"
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/AIModule.AIController'\",MemberName=\"K2_SetFocus\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "SetFocus\nTarget is AIController",
+     "layout": {
+      "x": 256,
+      "y": -16
+     },
+     "function": "/Script/AIModule.AIController:K2_SetFocus",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_9.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AIController>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/AIModule.AIController'\")",
+       "links": [
+        "K2Node_Event_1.OwnerController"
+       ]
+      },
+      {
+       "name": "NewFocus",
+       "dir": "in",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "links": [
+        "K2Node_CallFunction_0.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\",MemberName=\"GetPlayerPawn\")"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Player Pawn",
+     "layout": {
+      "x": -48,
+      "y": 160
+     },
+     "function": "/Script/Engine.GameplayStatics:GetPlayerPawn",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<GameplayStatics>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'\")",
+       "default_object": "/Script/Engine.Default__GameplayStatics",
+       "hidden": true
+      },
+      {
+       "name": "WorldContextObject",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\",bIsConst=True)",
+       "hidden": true
+      },
+      {
+       "name": "PlayerIndex",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<Pawn>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Pawn'\")",
+       "links": [
+        "K2Node_CallFunction_3.NewFocus"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "NodeName": "Focus Player"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/AI/BTT_Als_FocusPlayer",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S14",
+  "subsystem": "ai"
+ },
+ "expected_compile_messages": []
+}

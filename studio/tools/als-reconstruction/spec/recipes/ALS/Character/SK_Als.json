@@ -1,0 +1,143 @@
+{
+ "props": {
+  "BoneTree": "((),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=OrientAndScale),(TranslationRetargetingMode=AnimationRelative),(TranslationRetargetingMode=AnimationRelative),(TranslationRetargetingMode=AnimationRelative),(),(),(),())",
+  "VirtualBones": "((SourceBoneName=\"root\",TargetBoneName=\"root\",VirtualBoneName=\"VB foot_root\"),(SourceBoneName=\"VB foot_root\",TargetBoneName=\"foot_l\",VirtualBoneName=\"VB foot_l\"),(SourceBoneName=\"VB foot_root\",TargetBoneName=\"foot_r\",VirtualBoneName=\"VB foot_r\"),(SourceBoneName=\"hand_l\",TargetBoneName=\"hand_r\",VirtualBoneName=\"VB hand_l_to_hand_r\"),(SourceBoneName=\"VB hand_l_to_hand_r\",TargetBoneName=\"hand_r\",VirtualBoneName=\"VB hand_r\"),(SourceBoneName=\"hand_l\",TargetBoneName=\"ik_hand_gun\",VirtualBoneName=\"VB hand_l_to_ik_hand_gun\"),(SourceBoneName=\"VB hand_l_to_ik_hand_gun\",TargetBoneName=\"hand_r\",VirtualBoneName=\"VB ik_hand_r\"),(SourceBoneName=\"hand_r\",TargetBoneName=\"hand_r\",VirtualBoneName=\"VB hand_r_to_hand_r\"),(SourceBoneName=\"VB hand_r_to_hand_r\",TargetBoneName=\"hand_l\",VirtualBoneName=\"VB hand_l\"),(SourceBoneName=\"hand_r\",TargetBoneName=\"ik_hand_gun\",VirtualBoneName=\"VB hand_r_to_ik_hand_gun\"),(SourceBoneName=\"VB hand_r_to_ik_hand_gun\",TargetBoneName=\"hand_l\",VirtualBoneName=\"VB ik_hand_l\"))",
+  "SlotGroups": "((SlotNames=(\"DefaultSlot\")),(GroupName=\"Grounded\",SlotNames=(\"Transition\",\"TurnInPlaceStanding\",\"TurnInPlaceCrouching\")),(GroupName=\"Locomotion\",SlotNames=(\"PostLocomotion\")),(GroupName=\"Layer\",SlotNames=(\"Head\",\"ArmLeft\",\"ArmRight\",\"Spine\",\"Pelvis\",\"Legs\",\"Curves\")))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "CurveMetaData": "((\"PoseAiming\", ()),(\"AllowTransitions\", ()),(\"FeetCrossing\", ()),(\"FootLeftIk\", ()),(\"FootLeftLock\", ()),(\"FootPlanted\", ()),(\"FootRightIk\", ()),(\"FootRightLock\", ()),(\"FootstepSoundBlock\", ()),(\"GroundPredictionBlock\", ()),(\"HandLeftIk\", ()),(\"HandRightIk\", ()),(\"HipsDirectionLock\", ()),(\"LayerArmLeft\", ()),(\"LayerArmLeftAdditive\", ()),(\"LayerArmLeftLocalSpace\", ()),(\"LayerArmLeftSlot\", ()),(\"LayerArmRight\", ()),(\"LayerArmRightAdditive\", ()),(\"LayerArmRightLocalSpace\", ()),(\"LayerArmRightSlot\", ()),(\"LayerHandLeft\", ()),(\"LayerHandRight\", ()),(\"LayerHead\", ()),(\"LayerHeadAdditive\", ()),(\"LayerHeadSlot\", ()),(\"LayerLegs\", ()),(\"LayerLegsSlot\", ()),(\"LayerPelvis\", ()),(\"LayerPelvisSlot\", ()),(\"LayerSpine\", ()),(\"LayerSpineAdditive\", ()),(\"LayerSpineSlot\", ()),(\"PoseCrouching\", ()),(\"PoseGait\", ()),(\"PoseGrounded\", ()),(\"PoseInAir\", ()),(\"PoseMoving\", ()),(\"PoseStanding\", ()),(\"RotationYawOffset\", ()),(\"RotationYawSpeed\", ()),(\"SprintBlock\", ()),(\"ViewBlock\", ()))"
+   },
+   "name": "AnimCurveMetaData_0",
+   "class": "/Script/Engine.AnimCurveMetaData"
+  },
+  {
+   "props": {
+    "OwningSkeleton": "/Script/Engine.Skeleton'/ALS/ALS/Character/SK_Als.SK_Als'",
+    "ProfileEntries": "((BoneReference=(BoneName=\"thigh_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"calf_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"calf_twist_01_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"foot_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"ball_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"thigh_twist_01_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"thigh_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"calf_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"calf_twist_01_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"foot_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"ball_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"thigh_twist_01_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"ik_foot_root\"),BlendScale=2.000000),(BoneReference=(BoneName=\"ik_foot_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"ik_foot_r\"),BlendScale=2.000000),(BoneReference=(BoneName=\"VB foot_root\"),BlendScale=2.000000),(BoneReference=(BoneName=\"VB foot_l\"),BlendScale=2.000000),(BoneReference=(BoneName=\"VB foot_r\"),BlendScale=2.000000))"
+   },
+   "name": "MoveDirectionChange",
+   "class": "/Script/Engine.BlendProfile"
+  },
+  {
+   "props": {
+    "OwningSkeleton": "/Script/Engine.Skeleton'/ALS/ALS/Character/SK_Als.SK_Als'",
+    "ProfileEntries": "((BoneReference=(BoneName=\"thigh_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"calf_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"calf_twist_01_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"foot_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"ball_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"thigh_twist_01_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"thigh_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"calf_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"calf_twist_01_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"foot_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"ball_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"thigh_twist_01_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"ik_foot_root\"),BlendScale=5.000000),(BoneReference=(BoneName=\"ik_foot_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"ik_foot_r\"),BlendScale=5.000000),(BoneReference=(BoneName=\"VB foot_root\"),BlendScale=5.000000),(BoneReference=(BoneName=\"VB foot_l\"),BlendScale=5.000000),(BoneReference=(BoneName=\"VB foot_r\"),BlendScale=5.000000))"
+   },
+   "name": "QuickFeetBlend",
+   "class": "/Script/Engine.BlendProfile"
+  },
+  {
+   "props": {
+    "SocketName": "FirstPersonCamera",
+    "BoneName": "head",
+    "RelativeLocation": "(X=4.000000,Y=14.000000,Z=0.000000)"
+   },
+   "name": "SkeletalMeshSocket_0",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "ThirdPersonTraceShoulderRight",
+    "BoneName": "head",
+    "RelativeLocation": "(X=5.000000,Y=0.000000,Z=20.000000)"
+   },
+   "name": "SkeletalMeshSocket_1",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "ThirdPersonTraceShoulderLeft",
+    "BoneName": "head",
+    "RelativeLocation": "(X=5.000000,Y=0.000000,Z=-20.000000)"
+   },
+   "name": "SkeletalMeshSocket_2",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Torch",
+    "BoneName": "hand_l",
+    "RelativeLocation": "(X=9.581688,Y=-4.931816,Z=-0.954782)",
+    "RelativeRotation": "(Pitch=0.289183,Yaw=77.045349,Roll=-156.016541)"
+   },
+   "name": "SkeletalMeshSocket_3",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Bow",
+    "BoneName": "hand_l",
+    "RelativeLocation": "(X=11.129478,Y=-5.627399,Z=-0.136222)",
+    "RelativeRotation": "(Pitch=3.352277,Yaw=85.594276,Roll=-165.360550)"
+   },
+   "name": "SkeletalMeshSocket_4",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Barrel",
+    "BoneName": "hand_l",
+    "RelativeLocation": "(X=11.606541,Y=-24.229429,Z=17.824009)",
+    "RelativeRotation": "(Pitch=-4.600481,Yaw=95.569862,Roll=156.588394)"
+   },
+   "name": "SkeletalMeshSocket_5",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Pistol",
+    "BoneName": "hand_r",
+    "RelativeLocation": "(X=-9.007588,Y=3.988942,Z=0.839997)",
+    "RelativeRotation": "(Pitch=2.516972,Yaw=72.806717,Roll=7.717446)"
+   },
+   "name": "SkeletalMeshSocket_6",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Rifle",
+    "BoneName": "hand_r",
+    "RelativeLocation": "(X=-10.147070,Y=5.234151,Z=-0.669373)",
+    "RelativeRotation": "(Pitch=1.144740,Yaw=78.189949,Roll=3.937074)"
+   },
+   "name": "SkeletalMeshSocket_7",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Box",
+    "BoneName": "hand_r",
+    "RelativeLocation": "(X=-6.314744,Y=28.029291,Z=-3.316494)",
+    "RelativeRotation": "(Pitch=-8.383278,Yaw=77.155762,Roll=-63.526642)"
+   },
+   "name": "SkeletalMeshSocket_8",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  },
+  {
+   "props": {
+    "SocketName": "Binoculars",
+    "BoneName": "hand_r",
+    "RelativeLocation": "(X=-15.331554,Y=14.619777,Z=1.091224)",
+    "RelativeRotation": "(Pitch=6.955905,Yaw=119.168175,Roll=120.391899)"
+   },
+   "name": "SkeletalMeshSocket_9",
+   "class": "/Script/Engine.SkeletalMeshSocket"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/ALS/ALS/Character/SK_Als.SK_Als",
+  "package": "/ALS/ALS/Character/SK_Als",
+  "class": "/Script/Engine.Skeleton"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Character/SK_Als",
+  "disposition": "ALLOWED_INPUT",
+  "category": "skeleton",
+  "stage": "S1",
+  "subsystem": "character_assets"
+ }
+}

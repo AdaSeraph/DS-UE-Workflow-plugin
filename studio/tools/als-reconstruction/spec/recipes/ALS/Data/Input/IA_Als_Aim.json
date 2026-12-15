@@ -1,0 +1,37 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[8365C42840BA9936FFB390B4BE84F9AE]\", \"9023CED84B06CC7784FD39B1247A4B91\", \"Aim\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerPressed'/Game/ALSR/ALS/Data/Input/IA_Als_Aim.IA_Als_Aim:InputTriggerPressed_0'\",\"/Script/EnhancedInput.InputTriggerReleased'/Game/ALSR/ALS/Data/Input/IA_Als_Aim.IA_Als_Aim:InputTriggerReleased_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerPressed_0",
+   "class": "/Script/EnhancedInput.InputTriggerPressed"
+  },
+  {
+   "props": {},
+   "name": "InputTriggerReleased_0",
+   "class": "/Script/EnhancedInput.InputTriggerReleased"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Aim.IA_Als_Aim",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Aim",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Aim",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

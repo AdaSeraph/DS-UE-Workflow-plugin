@@ -1,0 +1,8 @@
+.upstream-snapshot/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+.venv/
+.test-out.txt

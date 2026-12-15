@@ -1,0 +1,42 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers.B_Als_AnimationModifier_FootSyncMarkers",
+  "package": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Script/AnimationModifierLibrary.FootstepAnimEventsModifier",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  }
+ ],
+ "class_defaults": {
+  "SampleRate": "120",
+  "GroundThreshold": "1.500000",
+  "FootDefinitions": "((FootBoneName=\"ball_l\",bShouldGenerateSyncMarkers=True,SyncMarkerName=\"Left\",SyncMarkerDetectionTechnique=FootBoneReachesGround,FootstepNotifyDetectionTechnique=FootBoneReachesGround),(FootBoneName=\"ball_r\",bShouldGenerateSyncMarkers=True,SyncMarkerName=\"Right\",SyncMarkerDetectionTechnique=FootBoneReachesGround,FootstepNotifyDetectionTechnique=FootBoneReachesGround))",
+  "RevisionGuid": "050B506444B6DED388A6DBAD503AA2A6"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S3",
+  "subsystem": "editor"
+ },
+ "expected_compile_messages": []
+}

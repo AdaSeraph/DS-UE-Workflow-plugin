@@ -1,0 +1,1320 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied",
+  "package": "/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied",
+  "class": "/Script/Engine.AnimBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/ALS.AlsLinkedAnimationInstance",
+  "blueprint_type": "BPTYPE_Normal",
+  "target_skeleton": "/ALS/ALS/Character/SK_Als.SK_Als",
+  "preview_mesh": "None",
+  "is_template": false
+ },
+ "props": {
+  "Groups": "((Name=\"Secondary Motion\"))",
+  "bEnableLinkedAnimLayerInstanceSharing": "True"
+ },
+ "variables": [],
+ "interfaces": [
+  {
+   "class": "/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay_C",
+   "graphs": [
+    {
+     "name": "Overlay",
+     "role": "interface",
+     "class": "/Script/AnimGraph.AnimationGraph",
+     "schema": "/Script/AnimGraph.AnimationGraphSchema",
+     "props": {
+      "BlendOptions": "(BlendInTime=0.200000,BlendOutTime=0.200000)",
+      "bAllowDeletion": "False"
+     },
+     "nodes": [
+      {
+       "props": {
+        "Node": "(LayerGroup=\"Default Shared Group\")",
+        "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_Root_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_Root",
+       "title": "Output Pose\nOverlay",
+       "layout": {
+        "x": 0,
+        "y": 0
+       },
+       "pins": [
+        {
+         "name": "Result",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AlsAnimGraphNode_GameplayTagsBlend_0.Pose"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(CurveValues=(0.000000,0.000000),CurveNames=(\"LayerArmLeft\",\"LayerArmRight\"))",
+        "ShowPinForProperties": "((PropertyName=\"SourcePose\",PropertyFriendlyName=\"Source Pose\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"CurveMap\",PropertyFriendlyName=\"Curve Map\",CategoryName=\"ModifyCurve\",bCanToggleVisibility=True),(PropertyName=\"CurveValues\",PropertyFriendlyName=\"Curve Values\",CategoryName=\"ModifyCurve\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",CategoryName=\"ModifyCurve\",bCanToggleVisibility=True),(PropertyName=\"ApplyMode\",PropertyFriendlyName=\"Apply Mode\",CategoryName=\"ModifyCurve\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_ModifyCurve_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_ModifyCurve_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_ModifyCurve",
+       "title": "Modify Curve",
+       "layout": {
+        "x": -608,
+        "y": 288
+       },
+       "pins": [
+        {
+         "name": "SourcePose",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_UseCachedPose_0.Pose"
+         ]
+        },
+        {
+         "name": "CurveValues_0",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "3.000000"
+        },
+        {
+         "name": "CurveValues_1",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "3.000000"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AlsAnimGraphNode_GameplayTagsBlend_0.BlendPose_3"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Tags=((TagName=\"Als.LocomotionAction.Mantling\"),(TagName=\"Als.LocomotionAction.GettingUp\"),(TagName=\"Als.LocomotionAction.Rolling\")),BlendPose=((),(),(),()),BlendTime=(0.100000,0.100000,0.100000,0.100000),BlendType=Linear)",
+        "ShowPinForProperties": "((PropertyName=\"BlendPose\",PropertyFriendlyName=\"Blend Pose\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"BlendTime\",PropertyFriendlyName=\"Blend Time\",CategoryName=\"Config\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"TransitionType\",PropertyFriendlyName=\"Transition Type\",CategoryName=\"Config\"),(PropertyName=\"BlendType\",PropertyFriendlyName=\"Blend Type\",CategoryName=\"BlendType\"),(PropertyName=\"ChildUpateMode\",PropertyFriendlyName=\"Child Upate Mode\",CategoryName=\"Option\"),(PropertyName=\"CustomBlendCurve\",PropertyFriendlyName=\"Custom Blend Curve\",CategoryName=\"BlendType\"),(PropertyName=\"BlendProfile\",PropertyFriendlyName=\"Blend Profile\",CategoryName=\"BlendType\"),(PropertyName=\"ActiveTag\",PropertyFriendlyName=\"Active Tag\",CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Tags\",PropertyFriendlyName=\"Tags\",CategoryName=\"Settings\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AlsAnimGraphNode_GameplayTagsBlend_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {
+          "PropertyBindings": "((\"ActiveTag\", (PinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\"),PromotedPinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\"),PropertyName=\"ActiveTag\",PathAsText=\"GetParent.LocomotionAction\",PropertyPath=(\"GetParent\",\"LocomotionAction\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+         },
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AlsAnimGraphNode_GameplayTagsBlend_0",
+       "class": "/Script/ALSEditor.AlsAnimGraphNode_GameplayTagsBlend",
+       "title": "Blend Poses by Gameplay Tag",
+       "layout": {
+        "x": -336,
+        "y": 64
+       },
+       "pins": [
+        {
+         "name": "BlendPose_0",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_UseCachedPose_1.Pose"
+         ]
+        },
+        {
+         "name": "BlendPose_1",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_UseCachedPose_2.Pose"
+         ]
+        },
+        {
+         "name": "BlendPose_2",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_ModifyCurve_1.Pose"
+         ]
+        },
+        {
+         "name": "BlendPose_3",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_ModifyCurve_0.Pose"
+         ]
+        },
+        {
+         "name": "BlendTime_0",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.300000"
+        },
+        {
+         "name": "BlendTime_1",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.100000"
+        },
+        {
+         "name": "BlendTime_2",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.0"
+        },
+        {
+         "name": "BlendTime_3",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.100000"
+        },
+        {
+         "name": "ActiveTag",
+         "dir": "in",
+         "type": "struct<GameplayTag>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+         "default": "(TagName=\"\")"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_Root_0.Result"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "SaveCachedPoseNode": "/Script/AnimGraph.AnimGraphNode_SaveCachedPose'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SaveCachedPose_1'",
+        "NameOfCache": "Hands Tied",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_UseCachedPose_1.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_UseCachedPose_1",
+       "class": "/Script/AnimGraph.AnimGraphNode_UseCachedPose",
+       "title": "Use cached pose 'Hands Tied'",
+       "layout": {
+        "x": -608,
+        "y": -80
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AlsAnimGraphNode_GameplayTagsBlend_0.BlendPose_0"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "SaveCachedPoseNode": "/Script/AnimGraph.AnimGraphNode_SaveCachedPose'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SaveCachedPose_1'",
+        "NameOfCache": "Hands Tied",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_UseCachedPose_2.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_UseCachedPose_2",
+       "class": "/Script/AnimGraph.AnimGraphNode_UseCachedPose",
+       "title": "Use cached pose 'Hands Tied'",
+       "layout": {
+        "x": -608,
+        "y": 16
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AlsAnimGraphNode_GameplayTagsBlend_0.BlendPose_1"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "SaveCachedPoseNode": "/Script/AnimGraph.AnimGraphNode_SaveCachedPose'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SaveCachedPose_1'",
+        "NameOfCache": "Hands Tied",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_UseCachedPose_3.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_UseCachedPose_3",
+       "class": "/Script/AnimGraph.AnimGraphNode_UseCachedPose",
+       "title": "Use cached pose 'Hands Tied'",
+       "layout": {
+        "x": -896,
+        "y": 112
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_ModifyCurve_1.SourcePose"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "SaveCachedPoseNode": "/Script/AnimGraph.AnimGraphNode_SaveCachedPose'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SaveCachedPose_1'",
+        "NameOfCache": "Hands Tied",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_UseCachedPose_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_UseCachedPose_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_UseCachedPose",
+       "title": "Use cached pose 'Hands Tied'",
+       "layout": {
+        "x": -896,
+        "y": 288
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_ModifyCurve_0.SourcePose"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(CurveValues=(0.000000,0.000000),CurveNames=(\"LayerArmLeft\",\"LayerArmRight\"))",
+        "ShowPinForProperties": "((PropertyName=\"SourcePose\",PropertyFriendlyName=\"Source Pose\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"CurveMap\",PropertyFriendlyName=\"Curve Map\",CategoryName=\"ModifyCurve\",bCanToggleVisibility=True),(PropertyName=\"CurveValues\",PropertyFriendlyName=\"Curve Values\",CategoryName=\"ModifyCurve\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",CategoryName=\"ModifyCurve\",bCanToggleVisibility=True),(PropertyName=\"ApplyMode\",PropertyFriendlyName=\"Apply Mode\",CategoryName=\"ModifyCurve\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_ModifyCurve_1.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_ModifyCurve_1",
+       "class": "/Script/AnimGraph.AnimGraphNode_ModifyCurve",
+       "title": "Modify Curve",
+       "layout": {
+        "x": -608,
+        "y": 112
+       },
+       "pins": [
+        {
+         "name": "SourcePose",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_UseCachedPose_3.Pose"
+         ]
+        },
+        {
+         "name": "CurveValues_0",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "3.000000"
+        },
+        {
+         "name": "CurveValues_1",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "3.000000"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AlsAnimGraphNode_GameplayTagsBlend_0.BlendPose_2"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(AlphaBoolBlend=(BlendOption=Linear))",
+        "ShowPinForProperties": "((PropertyName=\"Base\",PropertyFriendlyName=\"Base\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"Additive\",PropertyFriendlyName=\"Additive\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",CategoryName=\"Alpha\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Alpha\"),(PropertyName=\"LODThreshold\",PropertyFriendlyName=\"LOD Threshold\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ApplyAdditive:LODThreshold\", \"Max LOD that this node is allowed to run\\nFor example if you have LODThreshold to be 2, it will run until LOD 2 (based on 0 index)\\nwhen the component LOD becomes 3, it will stop update/evaluate\\ncurrently transition would be issue and that has to be re-visited\"),CategoryName=\"Performance\"),(PropertyName=\"AlphaBoolBlend\",PropertyFriendlyName=\"Blend Settings\",CategoryName=\"Alpha\"),(PropertyName=\"AlphaCurveName\",PropertyFriendlyName=\"Alpha Curve Name\",CategoryName=\"Alpha\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBiasClamp\",PropertyFriendlyName=\"Alpha Scale Bias Clamp\",CategoryName=\"Alpha\"),(PropertyName=\"AlphaInputType\",PropertyFriendlyName=\"Alpha Input Type\",CategoryName=\"Alpha\"),(PropertyName=\"bAlphaBoolEnabled\",PropertyFriendlyName=\"bEnabled\",CategoryName=\"Alpha\",bShowPin=True,bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_ApplyAdditive_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_ApplyAdditive_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_ApplyAdditive",
+       "title": "Apply Additive",
+       "layout": {
+        "x": -208,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "Base",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "K2Node_Knot_7.OutputPin"
+         ]
+        },
+        {
+         "name": "Additive",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_SequencePlayer_0.Pose"
+         ]
+        },
+        {
+         "name": "Alpha",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.500000"
+        },
+        {
+         "name": "AlphaCurveName",
+         "dir": "in",
+         "type": "name",
+         "type_text": "(PinCategory=\"name\")",
+         "default": "None",
+         "hidden": true
+        },
+        {
+         "name": "bAlphaBoolEnabled",
+         "dir": "in",
+         "type": "bool",
+         "type_text": "(PinCategory=\"bool\")",
+         "default": "True",
+         "hidden": true
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_SaveCachedPose_1.Pose"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "BlendNode": "(AlphaBoolBlend=(BlendOption=Linear))",
+        "ShowPinForProperties": "((PropertyName=\"A\",PropertyFriendlyName=\"A\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"B\",PropertyFriendlyName=\"B\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"AlphaInputType\",PropertyFriendlyName=\"Alpha Input Type\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:AlphaInputType\", \"The data type used to control the alpha blending between the A and B poses.\\n              Note: Changing this value will disconnect alpha input pins.\"),CategoryName=\"Settings\"),(PropertyName=\"bAlphaBoolEnabled\",PropertyFriendlyName=\"bEnabled\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bAlphaBoolEnabled\", \"The boolean value that controls the alpha blending when the alpha input type is set to \\'Bool\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bResetChildOnActivation\",PropertyFriendlyName=\"Reset Child on Activation\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bResetChildOnActivation\", \"This reinitializes child pose when re-activated. For example, when active child changes\"),CategoryName=\"Option\"),(PropertyName=\"bAlwaysUpdateChildren\",PropertyFriendlyName=\"Always Update Children\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bAlwaysUpdateChildren\", \"Always update children, regardless of whether or not that child has weight.\"),CategoryName=\"Option\",bCanToggleVisibility=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:Alpha\", \"The float value that controls the alpha blending when the alpha input type is set to \\'Float\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Settings\"),(PropertyName=\"AlphaBoolBlend\",PropertyFriendlyName=\"Blend Settings\",CategoryName=\"Settings\"),(PropertyName=\"AlphaCurveName\",PropertyFriendlyName=\"Alpha Curve Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:AlphaCurveName\", \"The animation curve that controls the alpha blending when the alpha input type is set to \\'Curve\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBiasClamp\",PropertyFriendlyName=\"Alpha Scale Bias Clamp\",CategoryName=\"Settings\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_TwoWayBlend_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {
+          "PropertyBindings": "((\"Alpha\", (PinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PropertyName=\"Alpha\",PathAsText=\"GetParent.PoseState.GaitWalkingAmount\",PropertyPath=(\"GetParent\",\"PoseState\",\"GaitWalkingAmount\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+         },
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_TwoWayBlend_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_TwoWayBlend",
+       "title": "Two Way Blend",
+       "layout": {
+        "x": -2160,
+        "y": -448
+       },
+       "pins": [
+        {
+         "name": "A",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_SequenceEvaluator_8.Pose"
+         ]
+        },
+        {
+         "name": "B",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_SequenceEvaluator_2.Pose"
+         ]
+        },
+        {
+         "name": "bAlphaBoolEnabled",
+         "dir": "in",
+         "type": "bool",
+         "type_text": "(PinCategory=\"bool\")",
+         "default": "True",
+         "hidden": true
+        },
+        {
+         "name": "Alpha",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.000000"
+        },
+        {
+         "name": "AlphaCurveName",
+         "dir": "in",
+         "type": "name",
+         "type_text": "(PinCategory=\"name\")",
+         "default": "None",
+         "hidden": true
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_MultiWayBlend_2.Poses_0"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "BlendNode": "(AlphaBoolBlend=(BlendOption=Linear))",
+        "ShowPinForProperties": "((PropertyName=\"A\",PropertyFriendlyName=\"A\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"B\",PropertyFriendlyName=\"B\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"AlphaInputType\",PropertyFriendlyName=\"Alpha Input Type\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:AlphaInputType\", \"The data type used to control the alpha blending between the A and B poses.\\n              Note: Changing this value will disconnect alpha input pins.\"),CategoryName=\"Settings\"),(PropertyName=\"bAlphaBoolEnabled\",PropertyFriendlyName=\"bEnabled\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bAlphaBoolEnabled\", \"The boolean value that controls the alpha blending when the alpha input type is set to \\'Bool\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bResetChildOnActivation\",PropertyFriendlyName=\"Reset Child on Activation\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bResetChildOnActivation\", \"This reinitializes child pose when re-activated. For example, when active child changes\"),CategoryName=\"Option\"),(PropertyName=\"bAlwaysUpdateChildren\",PropertyFriendlyName=\"Always Update Children\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bAlwaysUpdateChildren\", \"Always update children, regardless of whether or not that child has weight.\"),CategoryName=\"Option\",bCanToggleVisibility=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:Alpha\", \"The float value that controls the alpha blending when the alpha input type is set to \\'Float\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Settings\"),(PropertyName=\"AlphaBoolBlend\",PropertyFriendlyName=\"Blend Settings\",CategoryName=\"Settings\"),(PropertyName=\"AlphaCurveName\",PropertyFriendlyName=\"Alpha Curve Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:AlphaCurveName\", \"The animation curve that controls the alpha blending when the alpha input type is set to \\'Curve\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBiasClamp\",PropertyFriendlyName=\"Alpha Scale Bias Clamp\",CategoryName=\"Settings\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_TwoWayBlend_3.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {
+          "PropertyBindings": "((\"Alpha\", (PinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PropertyName=\"Alpha\",PathAsText=\"GetParent.PoseState.InAirAmount\",PropertyPath=(\"GetParent\",\"PoseState\",\"InAirAmount\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+         },
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_TwoWayBlend_3",
+       "class": "/Script/AnimGraph.AnimGraphNode_TwoWayBlend",
+       "title": "Two Way Blend",
+       "layout": {
+        "x": -832,
+        "y": -480
+       },
+       "pins": [
+        {
+         "name": "A",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "K2Node_Knot_5.OutputPin"
+         ]
+        },
+        {
+         "name": "B",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_2.Pose"
+         ]
+        },
+        {
+         "name": "bAlphaBoolEnabled",
+         "dir": "in",
+         "type": "bool",
+         "type_text": "(PinCategory=\"bool\")",
+         "default": "True",
+         "hidden": true
+        },
+        {
+         "name": "Alpha",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.000000"
+        },
+        {
+         "name": "AlphaCurveName",
+         "dir": "in",
+         "type": "name",
+         "type_text": "(PinCategory=\"name\")",
+         "default": "None",
+         "hidden": true
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "K2Node_Knot_6.InputPin"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "BlendNode": "(AlphaBoolBlend=(BlendOption=Linear),AlphaScaleBiasClamp=(bInterpResult=True,InterpSpeedIncreasing=20.000000,InterpSpeedDecreasing=5.000000))",
+        "ShowPinForProperties": "((PropertyName=\"A\",PropertyFriendlyName=\"A\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"B\",PropertyFriendlyName=\"B\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"AlphaInputType\",PropertyFriendlyName=\"Alpha Input Type\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:AlphaInputType\", \"The data type used to control the alpha blending between the A and B poses.\\n              Note: Changing this value will disconnect alpha input pins.\"),CategoryName=\"Settings\"),(PropertyName=\"bAlphaBoolEnabled\",PropertyFriendlyName=\"bEnabled\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bAlphaBoolEnabled\", \"The boolean value that controls the alpha blending when the alpha input type is set to \\'Bool\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bResetChildOnActivation\",PropertyFriendlyName=\"Reset Child on Activation\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bResetChildOnActivation\", \"This reinitializes child pose when re-activated. For example, when active child changes\"),CategoryName=\"Option\"),(PropertyName=\"bAlwaysUpdateChildren\",PropertyFriendlyName=\"Always Update Children\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:bAlwaysUpdateChildren\", \"Always update children, regardless of whether or not that child has weight.\"),CategoryName=\"Option\",bCanToggleVisibility=True),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:Alpha\", \"The float value that controls the alpha blending when the alpha input type is set to \\'Float\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Settings\"),(PropertyName=\"AlphaBoolBlend\",PropertyFriendlyName=\"Blend Settings\",CategoryName=\"Settings\"),(PropertyName=\"AlphaCurveName\",PropertyFriendlyName=\"Alpha Curve Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_TwoWayBlend:AlphaCurveName\", \"The animation curve that controls the alpha blending when the alpha input type is set to \\'Curve\\'\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBiasClamp\",PropertyFriendlyName=\"Alpha Scale Bias Clamp\",CategoryName=\"Settings\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_TwoWayBlend_2.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {
+          "PropertyBindings": "((\"Alpha\", (PinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PropertyName=\"Alpha\",PathAsText=\"GetParent.InAirState.GroundPredictionAmount\",PropertyPath=(\"GetParent\",\"InAirState\",\"GroundPredictionAmount\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+         },
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_TwoWayBlend_2",
+       "class": "/Script/AnimGraph.AnimGraphNode_TwoWayBlend",
+       "title": "Two Way Blend",
+       "layout": {
+        "x": -1168,
+        "y": -400
+       },
+       "pins": [
+        {
+         "name": "A",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_SequenceEvaluator_4.Pose"
+         ]
+        },
+        {
+         "name": "B",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_SequenceEvaluator_5.Pose"
+         ]
+        },
+        {
+         "name": "bAlphaBoolEnabled",
+         "dir": "in",
+         "type": "bool",
+         "type_text": "(PinCategory=\"bool\")",
+         "default": "True",
+         "hidden": true
+        },
+        {
+         "name": "Alpha",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.000000"
+        },
+        {
+         "name": "AlphaCurveName",
+         "dir": "in",
+         "type": "name",
+         "type_text": "(PinCategory=\"name\")",
+         "default": "None",
+         "hidden": true
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_3.B"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses.A_Als_HandsTied_Poses'\",bUseExplicitFrame=True)",
+        "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SequenceEvaluator_8.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SequenceEvaluator_8",
+       "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+       "title": "A_Als_HandsTied_Poses\nSequence Evaluator (by frame)",
+       "layout": {
+        "x": -2448,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "ExplicitFrame",
+         "dir": "in",
+         "type": "int",
+         "type_text": "(PinCategory=\"int\")",
+         "default": "0"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_0.A"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses.A_Als_HandsTied_Poses'\",bUseExplicitFrame=True,ExplicitFrame=1)",
+        "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SequenceEvaluator_2.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SequenceEvaluator_2",
+       "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+       "title": "A_Als_HandsTied_Poses\nSequence Evaluator (by frame)",
+       "layout": {
+        "x": -2448,
+        "y": -384
+       },
+       "pins": [
+        {
+         "name": "ExplicitFrame",
+         "dir": "in",
+         "type": "int",
+         "type_text": "(PinCategory=\"int\")",
+         "default": "1"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_0.B"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses.A_Als_HandsTied_Poses'\",bUseExplicitFrame=True,ExplicitFrame=2)",
+        "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SequenceEvaluator_6.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SequenceEvaluator_6",
+       "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+       "title": "A_Als_HandsTied_Poses\nSequence Evaluator (by frame)",
+       "layout": {
+        "x": -2112,
+        "y": -272
+       },
+       "pins": [
+        {
+         "name": "ExplicitFrame",
+         "dir": "in",
+         "type": "int",
+         "type_text": "(PinCategory=\"int\")",
+         "default": "2"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_MultiWayBlend_2.Poses_1"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses.A_Als_HandsTied_Poses'\",bUseExplicitFrame=True,ExplicitFrame=1)",
+        "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SequenceEvaluator_4.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SequenceEvaluator_4",
+       "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+       "title": "A_Als_HandsTied_Poses\nSequence Evaluator (by frame)",
+       "layout": {
+        "x": -1456,
+        "y": -464
+       },
+       "pins": [
+        {
+         "name": "ExplicitFrame",
+         "dir": "in",
+         "type": "int",
+         "type_text": "(PinCategory=\"int\")",
+         "default": "1"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_2.A"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Overlays/Other/A_Als_HandsTied_Poses.A_Als_HandsTied_Poses'\",bUseExplicitFrame=True)",
+        "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SequenceEvaluator_5.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SequenceEvaluator_5",
+       "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+       "title": "A_Als_HandsTied_Poses\nSequence Evaluator (by frame)",
+       "layout": {
+        "x": -1456,
+        "y": -336
+       },
+       "pins": [
+        {
+         "name": "ExplicitFrame",
+         "dir": "in",
+         "type": "int",
+         "type_text": "(PinCategory=\"int\")",
+         "default": "0"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_2.B"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "bCommentBubbleVisible_InDetailsPanel": "False",
+        "NodeComment": "Grounded."
+       },
+       "id": "EdGraphNode_Comment_0",
+       "class": "/Script/UnrealEd.EdGraphNode_Comment",
+       "title": "Grounded.",
+       "comment": "Grounded.",
+       "layout": {
+        "x": -2480,
+        "y": -576,
+        "w": 976,
+        "h": 448
+       },
+       "pins": []
+      },
+      {
+       "props": {
+        "bCommentBubbleVisible_InDetailsPanel": "False",
+        "NodeComment": "In air."
+       },
+       "id": "EdGraphNode_Comment_1",
+       "class": "/Script/UnrealEd.EdGraphNode_Comment",
+       "title": "In air.",
+       "comment": "In air.",
+       "layout": {
+        "x": -1488,
+        "y": -576,
+        "w": 976,
+        "h": 368
+       },
+       "pins": []
+      },
+      {
+       "props": {
+        "bCommentBubbleVisible_InDetailsPanel": "False",
+        "NodeComment": "Secondary motion."
+       },
+       "id": "EdGraphNode_Comment_2",
+       "class": "/Script/UnrealEd.EdGraphNode_Comment",
+       "title": "Secondary motion.",
+       "comment": "Secondary motion.",
+       "layout": {
+        "x": -496,
+        "y": -576,
+        "w": 480,
+        "h": 256
+       },
+       "pins": []
+      },
+      {
+       "props": {
+        "Node": "(GroupName=\"Secondary Motion\",Method=SyncGroup,Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Base/A_Als_Idle.A_Als_Idle'\")",
+        "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"bOverridePositionWhenJoiningSyncGroupAsLeader\",PropertyFriendlyName=\"Override Position when Joining Sync Group as Leader\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bOverridePositionWhenJoiningSyncGroupAsLeader\", \"When enabled, acting as the leader, and using marker-based sync, this asset player will not sync to the previous leader\\'s sync position when joining a sync group and before becoming the leader but instead force everyone else to match its position.\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:Sequence\", \"The animation sequence asset to play\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"PlayRateBasis\",PropertyFriendlyName=\"Play Rate Basis\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:PlayRateBasis\", \"The Basis in which the PlayRate is expressed in. This is used to rescale PlayRate inputs.\\nFor example a Basis of 100 means that the PlayRate input will be divided by 100.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"PlayRate\",PropertyFriendlyName=\"Play Rate\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:PlayRate\", \"The play rate multiplier. Can be negative, which will cause the animation to play in reverse.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"PlayRateScaleBiasClampConstants\",PropertyFriendlyName=\"PlayRateScaleBiasClamp\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:PlayRateScaleBiasClampConstants\", \"Additional scaling, offsetting and clamping of PlayRate input.\\nPerformed after PlayRateBasis.\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:StartPosition\", \"The start position between 0 and the length of the sequence to use when initializing. When looping, play will still jump back to the beginning when reaching the end.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bLoopAnimation\",PropertyFriendlyName=\"Loop Animation\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bLoopAnimation\", \"Should the animation loop back to the start when it reaches the end?\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bStartFromMatchingPose\",PropertyFriendlyName=\"Start from Matching Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bStartFromMatchingPose\", \"Use pose matching to choose the start position. Requires PoseSearch plugin.\"),CategoryName=\"PoseMatching\",bCanToggleVisibility=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SequencePlayer_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SequencePlayer_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_SequencePlayer",
+       "title": "A_Als_Idle\nSequence Player\nSync group Secondary Motion",
+       "layout": {
+        "x": -464,
+        "y": -464
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_ApplyAdditive_0.Additive"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {},
+       "id": "K2Node_Knot_4",
+       "class": "/Script/BlueprintGraph.K2Node_Knot",
+       "title": "Reroute Node",
+       "layout": {
+        "x": -1456,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "InputPin",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_MultiWayBlend_2.Pose"
+         ]
+        },
+        {
+         "name": "OutputPin",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "K2Node_Knot_5.InputPin"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {},
+       "id": "K2Node_Knot_5",
+       "class": "/Script/BlueprintGraph.K2Node_Knot",
+       "title": "Reroute Node",
+       "layout": {
+        "x": -928,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "InputPin",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "K2Node_Knot_4.OutputPin"
+         ]
+        },
+        {
+         "name": "OutputPin",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_3.A"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {},
+       "id": "K2Node_Knot_6",
+       "class": "/Script/BlueprintGraph.K2Node_Knot",
+       "title": "Reroute Node",
+       "layout": {
+        "x": -464,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "InputPin",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_3.Pose"
+         ]
+        },
+        {
+         "name": "OutputPin",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "K2Node_Knot_7.InputPin"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {},
+       "id": "K2Node_Knot_7",
+       "class": "/Script/BlueprintGraph.K2Node_Knot",
+       "title": "Reroute Node",
+       "layout": {
+        "x": -304,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "InputPin",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "K2Node_Knot_6.OutputPin"
+         ]
+        },
+        {
+         "name": "OutputPin",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_ApplyAdditive_0.Base"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Node": "(Poses=((),()),DesiredAlphas=(0.000000,0.000000))",
+        "ShowPinForProperties": "((PropertyName=\"Poses\",PropertyFriendlyName=\"Poses\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"DesiredAlphas\",PropertyFriendlyName=\"Desired Alphas\",CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Settings\"),(PropertyName=\"bAdditiveNode\",PropertyFriendlyName=\"Additive Node\",CategoryName=\"Settings\"),(PropertyName=\"bNormalizeAlpha\",PropertyFriendlyName=\"Normalize Alpha\",CategoryName=\"Settings\"))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_MultiWayBlend_2.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {
+          "PropertyBindings": "((\"DesiredAlphas_0\", (PinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PropertyName=\"DesiredAlphas_0\",ArrayIndex=0,PathAsText=\"GetParent.PoseState.StandingAmount\",PropertyPath=(\"GetParent\",\"PoseState\",\"StandingAmount\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)),(\"DesiredAlphas_1\", (PinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PropertyName=\"DesiredAlphas_1\",ArrayIndex=1,PathAsText=\"GetParent.PoseState.CrouchingAmount\",PropertyPath=(\"GetParent\",\"PoseState\",\"CrouchingAmount\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+         },
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_MultiWayBlend_2",
+       "class": "/Script/AnimGraph.AnimGraphNode_MultiWayBlend",
+       "title": "Blend Multi",
+       "layout": {
+        "x": -1824,
+        "y": -368
+       },
+       "pins": [
+        {
+         "name": "Poses_0",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_TwoWayBlend_0.Pose"
+         ]
+        },
+        {
+         "name": "Poses_1",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_SequenceEvaluator_6.Pose"
+         ]
+        },
+        {
+         "name": "DesiredAlphas_0",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.0"
+        },
+        {
+         "name": "DesiredAlphas_1",
+         "dir": "in",
+         "type": "real:float",
+         "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+         "default": "0.0"
+        },
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "K2Node_Knot_4.InputPin"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "CacheName": "Hands Tied",
+        "ShowPinForProperties": "((PropertyName=\"Pose\",PropertyFriendlyName=\"Pose\",CategoryName=\"Links\",bShowPin=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:Overlay.AnimGraphNode_SaveCachedPose_1.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_SaveCachedPose_1",
+       "class": "/Script/AnimGraph.AnimGraphNode_SaveCachedPose",
+       "title": "Save cached pose 'Hands Tied'",
+       "layout": {
+        "x": 0,
+        "y": -512
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_ApplyAdditive_0.Pose"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "AnimGraph",
+   "role": "function",
+   "class": "/Script/AnimGraph.AnimationGraph",
+   "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "Node": "(LayerGroup=\"\")",
+      "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:AnimGraph.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Root_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "title": "Output Pose\nAnimGraph",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "Result",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedAnimLayer_0.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Interface=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay_C'\",Layer=\"Overlay\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay_C'\",MemberName=\"Overlay\")",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"Layer\",PropertyFriendlyName=\"Layer\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimLayer:Layer\", \"The layer in the interface to use\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied.AB_Als_HandsTied:AnimGraph.AnimGraphNode_LinkedAnimLayer_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimLayer_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimLayer",
+     "title": "ALI_Overlay - Overlay\nLinked Anim Layer",
+     "layout": {
+      "x": -192,
+      "y": 48
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Root_0.Result"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {},
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Character/AnimationInstances/Overlays/AB_Als_HandsTied",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_blueprint",
+  "stage": "S10",
+  "subsystem": "overlay"
+ },
+ "expected_compile_messages": []
+}

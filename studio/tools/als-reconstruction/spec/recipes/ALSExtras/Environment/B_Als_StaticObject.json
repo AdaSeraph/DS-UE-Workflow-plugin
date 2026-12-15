@@ -1,0 +1,1218 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject",
+  "package": "/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Script/Engine.Actor",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [
+  {
+   "name": "Mesh",
+   "type": "object<StaticMesh>",
+   "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMesh'\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Mesh",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "/Script/Engine.StaticMesh'/ALS/ALSExtras/Environment/Meshes/SM_Als_Block_1x1.SM_Als_Block_1x1'"
+  },
+  {
+   "name": "Material",
+   "type": "object<MaterialInterface>",
+   "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MaterialInterface'\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Material",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "/Script/Engine.Material'/ALS/ALSExtras/Environment/Materials/M_Als_Tiles.M_Als_Tiles'"
+  },
+  {
+   "name": "TopColorA",
+   "type": "struct<LinearColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Top Color A",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)"
+  },
+  {
+   "name": "TopColorB",
+   "type": "struct<LinearColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Top Color B",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)"
+  },
+  {
+   "name": "SideColorA",
+   "type": "struct<LinearColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Side Color A",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(R=1.000000,G=1.000000,B=1.000000,A=1.000000)"
+  },
+  {
+   "name": "SideColorB",
+   "type": "struct<LinearColor>",
+   "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Side Color B",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true"
+   },
+   "default": "(R=1.000000,G=1.000000,B=1.000000,A=1.000000)"
+  },
+  {
+   "name": "Tiling",
+   "type": "real:double",
+   "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+   "category": "Settings|Static Object",
+   "friendly_name": "Tiling",
+   "property_flags": "21",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true",
+    "ClampMin": "0"
+   },
+   "default": "1.000000"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "UserConstructionScript",
+   "role": "function",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\",MemberName=\"UserConstructionScript\")"
+     },
+     "id": "K2Node_FunctionEntry_0",
+     "class": "/Script/BlueprintGraph.K2Node_FunctionEntry",
+     "title": "Construction Script",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_14.execute"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\",MemberName=\"SetVectorParameterValueOnMaterials\")"
+     },
+     "id": "K2Node_CallFunction_7",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Vector Parameter Value on Materials\nTarget is Mesh Component",
+     "layout": {
+      "x": 1168,
+      "y": -16
+     },
+     "function": "/Script/Engine.MeshComponent:SetVectorParameterValueOnMaterials",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_2.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_4.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<MeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\")",
+       "links": [
+        "K2Node_VariableGet_9.StaticMesh"
+       ]
+      },
+      {
+       "name": "ParameterName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\",bIsConst=True)",
+       "default": "TopColorB"
+      },
+      {
+       "name": "ParameterValue",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\",bIsConst=True)",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_12.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\",MemberName=\"SetVectorParameterValueOnMaterials\")"
+     },
+     "id": "K2Node_CallFunction_4",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Vector Parameter Value on Materials\nTarget is Mesh Component",
+     "layout": {
+      "x": 1536,
+      "y": -16
+     },
+     "function": "/Script/Engine.MeshComponent:SetVectorParameterValueOnMaterials",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_7.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_3.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<MeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\")",
+       "links": [
+        "K2Node_VariableGet_10.StaticMesh"
+       ]
+      },
+      {
+       "name": "ParameterName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\",bIsConst=True)",
+       "default": "SideColorA"
+      },
+      {
+       "name": "ParameterValue",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\",bIsConst=True)",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_13.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\",MemberName=\"SetVectorParameterValueOnMaterials\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Vector Parameter Value on Materials\nTarget is Mesh Component",
+     "layout": {
+      "x": 1904,
+      "y": -16
+     },
+     "function": "/Script/Engine.MeshComponent:SetVectorParameterValueOnMaterials",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_4.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_6.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<MeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\")",
+       "links": [
+        "K2Node_VariableGet_11.StaticMesh"
+       ]
+      },
+      {
+       "name": "ParameterName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\",bIsConst=True)",
+       "default": "SideColorB"
+      },
+      {
+       "name": "ParameterValue",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\",bIsConst=True)",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_10.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\",MemberName=\"SetScalarParameterValueOnMaterials\")"
+     },
+     "id": "K2Node_CallFunction_6",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Scalar Parameter Value on Materials\nTarget is Mesh Component",
+     "layout": {
+      "x": 2272,
+      "y": -16
+     },
+     "function": "/Script/Engine.MeshComponent:SetScalarParameterValueOnMaterials",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_3.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<MeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\")",
+       "links": [
+        "K2Node_VariableGet_12.StaticMesh"
+       ]
+      },
+      {
+       "name": "ParameterName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\",bIsConst=True)",
+       "default": "Tiling"
+      },
+      {
+       "name": "ParameterValue",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\",bIsConst=True)",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableGet_6.Tiling"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\",MemberName=\"SetVectorParameterValueOnMaterials\")"
+     },
+     "id": "K2Node_CallFunction_2",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Vector Parameter Value on Materials\nTarget is Mesh Component",
+     "layout": {
+      "x": 800,
+      "y": -16
+     },
+     "function": "/Script/Engine.MeshComponent:SetVectorParameterValueOnMaterials",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_7.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<MeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MeshComponent'\")",
+       "links": [
+        "K2Node_VariableGet_8.StaticMesh"
+       ]
+      },
+      {
+       "name": "ParameterName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\",bIsConst=True)",
+       "default": "TopColorA"
+      },
+      {
+       "name": "ParameterValue",
+       "dir": "in",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\",bIsConst=True)",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_11.ReturnValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"TopColorA\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_3",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get TopColorA",
+     "layout": {
+      "x": 448,
+      "y": -80
+     },
+     "pins": [
+      {
+       "name": "TopColorA",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_CallFunction_11.InLinearColor"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Conv_LinearColorToVector\")"
+     },
+     "id": "K2Node_CallFunction_11",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "To Vector (LinearColor)",
+     "layout": {
+      "x": 624,
+      "y": -80
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Conv_LinearColorToVector",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "InLinearColor",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_VariableGet_3.TopColorA"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_2.ParameterValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"TopColorB\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_4",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get TopColorB",
+     "layout": {
+      "x": 816,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "TopColorB",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_CallFunction_12.InLinearColor"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Conv_LinearColorToVector\")"
+     },
+     "id": "K2Node_CallFunction_12",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "To Vector (LinearColor)",
+     "layout": {
+      "x": 992,
+      "y": 272
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Conv_LinearColorToVector",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "InLinearColor",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_VariableGet_4.TopColorB"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_7.ParameterValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SideColorA\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_5",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get SideColorA",
+     "layout": {
+      "x": 1184,
+      "y": -80
+     },
+     "pins": [
+      {
+       "name": "SideColorA",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_CallFunction_13.InLinearColor"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Conv_LinearColorToVector\")"
+     },
+     "id": "K2Node_CallFunction_13",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "To Vector (LinearColor)",
+     "layout": {
+      "x": 1360,
+      "y": -80
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Conv_LinearColorToVector",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "InLinearColor",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_VariableGet_5.SideColorA"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_4.ParameterValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"SideColorB\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_2",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get SideColorB",
+     "layout": {
+      "x": 1552,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "SideColorB",
+       "dir": "out",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_CallFunction_10.InLinearColor"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\",MemberName=\"Conv_LinearColorToVector\")"
+     },
+     "id": "K2Node_CallFunction_10",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "To Vector (LinearColor)",
+     "layout": {
+      "x": 1728,
+      "y": 272
+     },
+     "function": "/Script/Engine.KismetMathLibrary:Conv_LinearColorToVector",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<KismetMathLibrary>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'\")",
+       "default_object": "/Script/Engine.Default__KismetMathLibrary",
+       "hidden": true
+      },
+      {
+       "name": "InLinearColor",
+       "dir": "in",
+       "type": "struct<LinearColor>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'\")",
+       "links": [
+        "K2Node_VariableGet_2.SideColorB"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "struct<Vector>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'\")",
+       "default": "0, 0, 0",
+       "links": [
+        "K2Node_CallFunction_3.ParameterValue"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"Tiling\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_6",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Tiling",
+     "layout": {
+      "x": 2096,
+      "y": 272
+     },
+     "pins": [
+      {
+       "name": "Tiling",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_6.ParameterValue"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_8",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 624,
+      "y": -144
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_2.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_9",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 992,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_7.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_10",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 1360,
+      "y": -144
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_4.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_11",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 1728,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_3.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_12",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 2096,
+      "y": 208
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_6.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_14",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 64,
+      "y": 96
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_14.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\",MemberName=\"SetStaticMesh\")"
+     },
+     "id": "K2Node_CallFunction_14",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Static Mesh\nTarget is Static Mesh Component",
+     "layout": {
+      "x": 240,
+      "y": -16
+     },
+     "function": "/Script/Engine.StaticMeshComponent:SetStaticMesh",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_FunctionEntry_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_0.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_VariableGet_14.StaticMesh"
+       ]
+      },
+      {
+       "name": "NewMesh",
+       "dir": "in",
+       "type": "object<StaticMesh>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMesh'\")",
+       "links": [
+        "K2Node_VariableGet_18.Mesh"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "false"
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"Mesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_18",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Mesh",
+     "layout": {
+      "x": 64,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "Mesh",
+       "dir": "out",
+       "type": "object<StaticMesh>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMesh'\")",
+       "links": [
+        "K2Node_CallFunction_14.NewMesh"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"StaticMesh\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_1",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get StaticMesh",
+     "layout": {
+      "x": 352,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "StaticMesh",
+       "dir": "out",
+       "type": "object<StaticMeshComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'\")",
+       "links": [
+        "K2Node_CallFunction_0.self"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'\",MemberName=\"SetMaterial\")"
+     },
+     "id": "K2Node_CallFunction_0",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Set Material\nTarget is Primitive Component",
+     "layout": {
+      "x": 528,
+      "y": -16
+     },
+     "function": "/Script/Engine.PrimitiveComponent:SetMaterial",
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_14.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_CallFunction_2.execute"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<PrimitiveComponent>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'\")",
+       "links": [
+        "K2Node_VariableGet_1.StaticMesh"
+       ]
+      },
+      {
+       "name": "ElementIndex",
+       "dir": "in",
+       "type": "int",
+       "type_text": "(PinCategory=\"int\")",
+       "default": "0"
+      },
+      {
+       "name": "Material",
+       "dir": "in",
+       "type": "object<MaterialInterface>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MaterialInterface'\")",
+       "links": [
+        "K2Node_VariableGet_0.Material"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"Material\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableGet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableGet",
+     "title": "Get Material",
+     "layout": {
+      "x": 352,
+      "y": 224
+     },
+     "pins": [
+      {
+       "name": "Material",
+       "dir": "out",
+       "type": "object<MaterialInterface>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.MaterialInterface'\")",
+       "links": [
+        "K2Node_CallFunction_0.Material"
+       ]
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<B_Als_StaticObject_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Environment/B_Als_StaticObject.B_Als_StaticObject_C'\")",
+       "hidden": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "ActorLabel": "BP_ObjectBuilder-1"
+ },
+ "components": [
+  {
+   "variable": "DefaultSceneRoot",
+   "class": "/Script/Engine.SceneComponent",
+   "parent_component": "None",
+   "parent_owner_class": "None",
+   "parent_is_native": false,
+   "attach_to_name": "None",
+   "children": [
+    "StaticMesh"
+   ],
+   "template": {
+    "props": {
+     "bVisualizeComponent": "True",
+     "Mobility": "Static"
+    }
+   }
+  },
+  {
+   "variable": "StaticMesh",
+   "class": "/Script/Engine.StaticMeshComponent",
+   "parent_component": "None",
+   "parent_owner_class": "None",
+   "parent_is_native": false,
+   "attach_to_name": "None",
+   "children": [],
+   "template": {
+    "props": {
+     "StaticMesh": "/Script/Engine.StaticMesh'/ALS/ALSExtras/Environment/Meshes/SM_Als_Block_3x3.SM_Als_Block_3x3'",
+     "BodyInstance": "(ObjectType=ECC_WorldStatic,CollisionProfileName=\"BlockAll\")",
+     "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889",
+     "Mobility": "Static"
+    }
+   }
+  }
+ ],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Environment/B_Als_StaticObject",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S15",
+  "subsystem": "extras"
+ },
+ "expected_compile_messages": []
+}

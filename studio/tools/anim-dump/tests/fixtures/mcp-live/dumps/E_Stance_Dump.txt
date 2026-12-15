@@ -1,0 +1,6 @@
+=== Enum: E_Stance (UserDefinedEnum) ===
+
+=== Enumerators ===
+  0 = Stand  (NewEnumerator0)
+  1 = Crouch  (NewEnumerator1)
+  2 = Prone  (NewEnumerator6)

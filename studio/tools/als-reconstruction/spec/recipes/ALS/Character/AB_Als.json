@@ -1,0 +1,1037 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Character/AB_Als.AB_Als",
+  "package": "/Game/ALSR/ALS/Character/AB_Als",
+  "class": "/Script/Engine.AnimBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/ALS.AlsAnimationInstance",
+  "blueprint_type": "BPTYPE_Normal",
+  "target_skeleton": "/ALS/ALS/Character/SK_Als.SK_Als",
+  "preview_mesh": "/ALS/ALS/Character/SKM_Als.SKM_Als",
+  "is_template": false
+ },
+ "props": {
+  "Groups": "((Name=\"Locomotion\"),(Name=\"Run Start\"),(Name=\"Pivot 1\"),(Name=\"Pivot 2\"),(Name=\"Fall\"),(Name=\"Jump\"),(Name=\"Flail\"),(Name=\"Land\"),(Name=\"SecondaryMotion\"),(Name=\"IdleAdditive\"),(Name=\"Landing\"),(Name=\"Falling\"),(Name=\"Movement\"),(Name=\"Pivot\"),(Name=\"Idle Additive\"),(Name=\"Secondary Motion\"))",
+  "bEnableLinkedAnimLayerInstanceSharing": "True"
+ },
+ "variables": [],
+ "interfaces": [
+  {
+   "class": "/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay_C",
+   "graphs": [
+    {
+     "name": "Overlay",
+     "role": "interface",
+     "class": "/Script/AnimGraph.AnimationGraph",
+     "schema": "/Script/AnimGraph.AnimationGraphSchema",
+     "props": {
+      "bAllowDeletion": "False"
+     },
+     "nodes": [
+      {
+       "props": {
+        "Node": "(LayerGroup=\"Default Shared Group\")",
+        "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:Overlay.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_Root_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_Root",
+       "title": "Output Pose\nOverlay",
+       "layout": {
+        "x": 0,
+        "y": 0
+       },
+       "pins": [
+        {
+         "name": "Result",
+         "dir": "in",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "default": "(LinkID=-1,SourceLinkID=-1)",
+         "links": [
+          "AnimGraphNode_LocalRefPose_0.Pose"
+         ]
+        }
+       ]
+      },
+      {
+       "props": {
+        "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:Overlay.AnimGraphNode_LocalRefPose_0.AnimGraphNodeBinding_Base_0'"
+       },
+       "subobjects": [
+        {
+         "props": {},
+         "name": "AnimGraphNodeBinding_Base_0",
+         "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+        }
+       ],
+       "id": "AnimGraphNode_LocalRefPose_0",
+       "class": "/Script/AnimGraph.AnimGraphNode_LocalRefPose",
+       "title": "Local Space Ref Pose",
+       "layout": {
+        "x": -224,
+        "y": 64
+       },
+       "pins": [
+        {
+         "name": "Pose",
+         "dir": "out",
+         "type": "struct<PoseLink>",
+         "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+         "links": [
+          "AnimGraphNode_Root_0.Result"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "AnimGraph",
+   "role": "function",
+   "class": "/Script/AnimGraph.AnimationGraph",
+   "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "Node": "(LayerGroup=\"\")",
+      "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Root_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "title": "Output Pose\nAnimGraph",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "Result",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_4.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "CommentColor": "(R=1.000000,G=0.290000,B=0.350000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Control Rig."
+     },
+     "id": "EdGraphNode_Comment_15",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Control Rig.",
+     "comment": "Control Rig.",
+     "layout": {
+      "x": -592,
+      "y": -16,
+      "w": 304,
+      "h": 288
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.170000,G=1.000000,B=0.330000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Layering."
+     },
+     "id": "EdGraphNode_Comment_31",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Layering.",
+     "comment": "Layering.",
+     "layout": {
+      "x": -1104,
+      "y": -16,
+      "w": 256,
+      "h": 224
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "CommentColor": "(R=1.000000,G=0.250000,B=0.250000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Important!\r\n\r\nThe layout of each animation blueprint should ideally be determined by the specific needs of each project. Therefore, it is most likely necessary to modify parts of this animation blueprint and linked animation blueprints to meet your project's specific needs."
+     },
+     "id": "EdGraphNode_Comment_6",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Important!\r\n\r\nThe layout of each animation blueprint should ideally be determined by the specific needs of each project. Therefore, it is most likely necessary to modify parts of this animation blueprint and linked animation blueprints to meet your project's specific needs.",
+     "comment": "Important!\r\n\r\nThe layout of each animation blueprint should ideally be determined by the specific needs of each project. Therefore, it is most likely necessary to modify parts of this animation blueprint and linked animation blueprints to meet your project's specific needs.",
+     "layout": {
+      "x": -832,
+      "y": -224,
+      "w": 816,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "CommentColor": "(R=1.000000,G=0.830000,B=0.280000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "CommentDepth": "-2",
+      "NodeComment": "Head."
+     },
+     "id": "EdGraphNode_Comment_23",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Head.",
+     "comment": "Head.",
+     "layout": {
+      "x": -832,
+      "y": -16,
+      "w": 224,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.210000,G=0.770000,B=1.000000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Ragdolling."
+     },
+     "id": "EdGraphNode_Comment_1",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Ragdolling.",
+     "comment": "Ragdolling.",
+     "layout": {
+      "x": -272,
+      "y": -16,
+      "w": 256,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_4.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Ragdolling"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_4",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Ragdolling\nLinked Anim Graph",
+     "layout": {
+      "x": -240,
+      "y": 48
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Root_0.Result"
+       ]
+      },
+      {
+       "name": "Ragdolling Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_ControlRig_0.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Head.AB_Als_Head_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Head.AB_Als_Head_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_1.AnimGraphNodeBinding_Base_0'",
+      "Tag": "View"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_1",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Head\nLinked Anim Graph",
+     "layout": {
+      "x": -800,
+      "y": 48
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_ControlRig_0.Source"
+       ]
+      },
+      {
+       "name": "View Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_0.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Interface=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay_C'\",Layer=\"Overlay\",InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/Overlays/AB_Als_Default.AB_Als_Default_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/ALI_Overlay.ALI_Overlay_C'\",MemberName=\"Overlay\")",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"Layer\",PropertyFriendlyName=\"Layer\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimLayer:Layer\", \"The layer in the interface to use\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimLayer_1.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Overlay"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimLayer_1",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimLayer",
+     "title": "ALI_Overlay - Overlay\nLinked Anim Layer",
+     "layout": {
+      "x": -1520,
+      "y": 160
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Inertialization_1.Source"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(bResetOnBecomingRelevant=True)",
+      "ShowPinForProperties": "((PropertyName=\"Source\",PropertyFriendlyName=\"Source\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"DefaultBlendProfile\",PropertyFriendlyName=\"Default Blend Profile\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Inertialization:DefaultBlendProfile\", \"Optional default blend profile to use when no blend profile is supplied with the inertialization request\"),CategoryName=\"BlendProfile\"),(PropertyName=\"FilteredCurves\",PropertyFriendlyName=\"Filtered Curves\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Inertialization:FilteredCurves\", \"List of curves that should not use inertial blending. These curves will instantly change when inertialization begins.\"),CategoryName=\"Filter\"),(PropertyName=\"FilteredBones\",PropertyFriendlyName=\"Filtered Bones\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Inertialization:FilteredBones\", \"List of bones that should not use inertial blending. These bones will change instantly when the animation switches.\"),CategoryName=\"Filter\"),(PropertyName=\"bResetOnBecomingRelevant\",PropertyFriendlyName=\"Reset on Becoming Relevant\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Inertialization:bResetOnBecomingRelevant\", \"Clear any active blends if we just became relevant, to avoid carrying over undesired blends.\"),CategoryName=\"Blending\"),(PropertyName=\"bForwardRequestsThroughSkippedCachedPoseNodes\",PropertyFriendlyName=\"Forward Requests Through Skipped Cached Pose Nodes\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Inertialization:bForwardRequestsThroughSkippedCachedPoseNodes\", \"When enabled this option will forward inertialization requests through any downstream UseCachedPose nodes which\\nhave had their update skipped (e.g. because they have already been updated in another location). This can be\\nuseful in the case where the same cached pose is used in multiple places, and having an inertialization request\\nthat goes with it caught in only one of those places would create popping.\"),CategoryName=\"Requests\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_Inertialization_1.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Inertialization_1",
+     "class": "/Script/AnimGraph.AnimGraphNode_Inertialization",
+     "title": "Inertialization",
+     "layout": {
+      "x": -1296,
+      "y": 176
+     },
+     "pins": [
+      {
+       "name": "Source",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedAnimLayer_1.Pose"
+       ]
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_0.Overlay Input"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(ControlRigAssetReference=(BlueprintRigClass=\"/Script/ControlRig.ControlRigBlueprintGeneratedClass'/Game/ALSR/ALS/Character/CR_Als.CR_Als_C'\"),AlphaInputType=Bool,AlphaBoolBlend=(BlendOption=Linear),bResetInputPoseToInitial=False)",
+      "CustomPinProperties": "((PropertyName=\"RigInput\",bShowPin=True,bCanToggleVisibility=True,bIsOverrideEnabled=False))",
+      "ShowPinForProperties": "((PropertyName=\"Source\",PropertyFriendlyName=\"Source\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"bResetInputPoseToInitial\",PropertyFriendlyName=\"Reset Input Pose to Initial\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:bResetInputPoseToInitial\", \"If this is checked the rig\\'s pose needs to be reset to its initial\\nprior to evaluating the rig.\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"bTransferInputPose\",PropertyFriendlyName=\"Transfer Input Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:bTransferInputPose\", \"If this is checked the bone pose coming from the AnimBP will be\\ntransferred into the Control Rig.\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"bTransferInputCurves\",PropertyFriendlyName=\"Transfer Input Curves\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:bTransferInputCurves\", \"If this is checked the curves coming from the AnimBP will be\\ntransferred into the Control Rig.\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"bTransferPoseInGlobalSpace\",PropertyFriendlyName=\"Transfer Pose in Global Space\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:bTransferPoseInGlobalSpace\", \"Transferring the pose in global space guarantees a global pose match,\\nwhile transferring in local space ensures a match of the local transforms.\\nIn general transforms only differ if the hierarchy topology differs\\nbetween the Control Rig and the skeleton used in the AnimBP.\\nNote: Turning this off can potentially improve performance.\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"InputBonesToTransfer\",PropertyFriendlyName=\"Input Bones to Transfer\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:InputBonesToTransfer\", \"An inclusive list of bones to transfer as part\\nof the input pose transfer phase.\\nIf this list is empty all bones will be transferred.\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"OutputBonesToTransfer\",PropertyFriendlyName=\"Output Bones to Transfer\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:OutputBonesToTransfer\", \"An inclusive list of bones to transfer as part\\nof the output pose transfer phase.\\nIf this list is empty all bones will be transferred.\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"AssetUserData\",PropertyFriendlyName=\"Asset User Data\",CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"EventQueue\",PropertyFriendlyName=\"Event Queue\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRigBase:EventQueue\", \"The customized event queue to run\"),CategoryName=\"Settings\",bIsMarkedForAdvancedDisplay=True),(PropertyName=\"ControlRigAssetReference\",PropertyFriendlyName=\"Control Rig Asset Reference\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRig:ControlRigAssetReference\", \"The class to use for the rig.\"),CategoryName=\"ControlRig\"),(PropertyName=\"Alpha\",PropertyFriendlyName=\"Alpha\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRig:Alpha\", \"alpha value handler\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaInputType\",PropertyFriendlyName=\"Alpha Input Type\",CategoryName=\"Settings\"),(PropertyName=\"bAlphaBoolEnabled\",PropertyFriendlyName=\"bEnabled\",CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bSetRefPoseFromSkeleton\",PropertyFriendlyName=\"Set Initial Transforms From Mesh\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRig:bSetRefPoseFromSkeleton\", \"Override the initial transforms with those taken from the mesh component\"),CategoryName=\"Settings\"),(PropertyName=\"AlphaScaleBias\",PropertyFriendlyName=\"Alpha Scale Bias\",CategoryName=\"Settings\"),(PropertyName=\"AlphaBoolBlend\",PropertyFriendlyName=\"Blend Settings\",CategoryName=\"Settings\"),(PropertyName=\"AlphaCurveName\",PropertyFriendlyName=\"Alpha Curve Name\",CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"AlphaScaleBiasClamp\",PropertyFriendlyName=\"Alpha Scale Bias Clamp\",CategoryName=\"Settings\"),(PropertyName=\"LODThreshold\",PropertyFriendlyName=\"LOD Threshold\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_ControlRig:LODThreshold\", \"Max LOD that this node is allowed to run\\nFor example if you have LODThreshold to be 2, it will run until LOD 2 (based on 0 index)\\nwhen the component LOD becomes 3, it will stop update/evaluate\\ncurrently transition would be issue and that has to be re-visited\"),CategoryName=\"Performance\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_ControlRig_0.AnimGraphNodeBinding_Base_0'",
+      "Tag": "ControlRig"
+     },
+     "subobjects": [
+      {
+       "props": {
+        "PropertyBindings": "((\"__CustomProperty_RigInput_5514524F4EEAC42C19CD349EA6F99E36\", (PropertyName=\"__CustomProperty_RigInput_5514524F4EEAC42C19CD349EA6F99E36\",PathAsText=\"GetControlRigInput\",PropertyPath=(\"GetControlRigInput\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),Type=Function,bIsBound=True)))"
+       },
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_ControlRig_0",
+     "class": "/Script/ControlRigDeveloper.AnimGraphNode_ControlRig",
+     "title": "Control Rig",
+     "layout": {
+      "x": -560,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "Source",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_1.Pose"
+       ]
+      },
+      {
+       "name": "Alpha",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.000000",
+       "hidden": true
+      },
+      {
+       "name": "bAlphaBoolEnabled",
+       "dir": "in",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "default": "True"
+      },
+      {
+       "name": "AlphaCurveName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "hidden": true
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_4.Ragdolling Input"
+       ]
+      },
+      {
+       "name": "RigInput",
+       "dir": "in",
+       "type": "struct<AlsControlRigInput>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/ALS.AlsControlRigInput'\")",
+       "default": "(bUseHandIkBones=False,bUseFootIkBones=False,bFootTransformsValid=False,VelocityBlendForwardAmount=0.000000,VelocityBlendBackwardAmount=0.000000,SpineYawAngle=0.000000,PelvisOffsetAmount=0.000000,FootLeftLocation=(X=0.000000,Y=0.000000,Z=0.000000),FootLeftRotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),FootRightLocation=(X=0.000000,Y=0.000000,Z=0.000000),FootRightRotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000))"
+      }
+     ]
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Grounded."
+     },
+     "id": "EdGraphNode_Comment_4",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Grounded.",
+     "comment": "Grounded.",
+     "layout": {
+      "x": -2032,
+      "y": -112,
+      "w": 432,
+      "h": 224
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Locomotion."
+     },
+     "id": "EdGraphNode_Comment_2",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Locomotion.",
+     "comment": "Locomotion.",
+     "layout": {
+      "x": -1584,
+      "y": -112,
+      "w": 464,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False"
+     },
+     "id": "EdGraphNode_Comment_11",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "",
+     "layout": {
+      "x": -2464,
+      "y": -32,
+      "w": 48,
+      "h": 48
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False"
+     },
+     "id": "EdGraphNode_Comment_21",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "",
+     "layout": {
+      "x": -2400,
+      "y": -208,
+      "w": 48,
+      "h": 400
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False"
+     },
+     "id": "EdGraphNode_Comment_27",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "",
+     "layout": {
+      "x": -2336,
+      "y": -208,
+      "w": 48,
+      "h": 48
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False"
+     },
+     "id": "EdGraphNode_Comment_28",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "",
+     "layout": {
+      "x": -2336,
+      "y": 144,
+      "w": 48,
+      "h": 48
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "Node": "(SlotName=\"PostLocomotion\")",
+      "ShowPinForProperties": "((PropertyName=\"Source\",PropertyFriendlyName=\"Source\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Slot:Source\", \"The source input, passed thru to the output unless a montage or slot animation is currently playing\"),CategoryName=\"Links\",bShowPin=True),(PropertyName=\"SlotName\",PropertyFriendlyName=\"Slot Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Slot:SlotName\", \"The name of this slot, exposed to gameplay code, etc...\"),CategoryName=\"Settings\",bPropertyIsCustomized=True),(PropertyName=\"bAlwaysUpdateSourcePose\",PropertyFriendlyName=\"Always Update Source Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Slot:bAlwaysUpdateSourcePose\", \"Whether we should continue to update the source pose regardless of whether it would be used.\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_Slot_3.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Slot_3",
+     "class": "/Script/AnimGraph.AnimGraphNode_Slot",
+     "title": "Slot 'PostLocomotion'\nGroup 'Locomotion'",
+     "layout": {
+      "x": -1328,
+      "y": -48
+     },
+     "pins": [
+      {
+       "name": "Source",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_5.Pose"
+       ]
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_0.Locomotion Input"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(SlotName=\"Transition\")",
+      "ShowPinForProperties": "((PropertyName=\"Source\",PropertyFriendlyName=\"Source\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Slot:Source\", \"The source input, passed thru to the output unless a montage or slot animation is currently playing\"),CategoryName=\"Links\",bShowPin=True),(PropertyName=\"SlotName\",PropertyFriendlyName=\"Slot Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Slot:SlotName\", \"The name of this slot, exposed to gameplay code, etc...\"),CategoryName=\"Settings\",bPropertyIsCustomized=True),(PropertyName=\"bAlwaysUpdateSourcePose\",PropertyFriendlyName=\"Always Update Source Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_Slot:bAlwaysUpdateSourcePose\", \"Whether we should continue to update the source pose regardless of whether it would be used.\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_Slot_1.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Slot_1",
+     "class": "/Script/AnimGraph.AnimGraphNode_Slot",
+     "title": "Slot 'Transition'\nGroup 'Grounded'",
+     "layout": {
+      "x": -1776,
+      "y": -48
+     },
+     "pins": [
+      {
+       "name": "Source",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_6.Pose"
+       ]
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_5.Grounded Input"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "CommentDepth": "-2",
+      "NodeComment": "Standing."
+     },
+     "id": "EdGraphNode_Comment_8",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Standing.",
+     "comment": "Standing.",
+     "layout": {
+      "x": -2272,
+      "y": -208,
+      "w": 224,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "CommentDepth": "-2",
+      "NodeComment": "Crouching."
+     },
+     "id": "EdGraphNode_Comment_3",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Crouching.",
+     "comment": "Crouching.",
+     "layout": {
+      "x": -2272,
+      "y": 0,
+      "w": 224,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Locomotion.AB_Als_Locomotion_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Locomotion.AB_Als_Locomotion_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_5.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Locomotion"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_5",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Locomotion\nLinked Anim Graph",
+     "layout": {
+      "x": -1552,
+      "y": -48
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Slot_3.Source"
+       ]
+      },
+      {
+       "name": "Grounded Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Slot_1.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Grounded.AB_Als_Grounded_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Grounded.AB_Als_Grounded_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_6.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Grounded"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_6",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Grounded\nLinked Anim Graph",
+     "layout": {
+      "x": -2000,
+      "y": -48
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Slot_1.Source"
+       ]
+      },
+      {
+       "name": "Standing Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_7.Pose"
+       ]
+      },
+      {
+       "name": "Crouching Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_2.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/Stances/AB_Als_Standing.AB_Als_Standing_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/Stances/AB_Als_Standing.AB_Als_Standing_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_7.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Standing"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_7",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Standing\nLinked Anim Graph",
+     "layout": {
+      "x": -2240,
+      "y": -144
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_6.Standing Input"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/Stances/AB_Als_Crouching.AB_Als_Crouching_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/Stances/AB_Als_Crouching.AB_Als_Crouching_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_2.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Crouching"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_2",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Crouching\nLinked Anim Graph",
+     "layout": {
+      "x": -2240,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_6.Crouching Input"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "CommentColor": "(R=0.180000,G=0.600000,B=0.900000,A=1.000000)",
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Overlay."
+     },
+     "id": "EdGraphNode_Comment_5",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Overlay.",
+     "comment": "Overlay.",
+     "layout": {
+      "x": -1552,
+      "y": 96,
+      "w": 432,
+      "h": 192
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Additive transition animations are injected here."
+     },
+     "id": "EdGraphNode_Comment_0",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Additive transition animations are injected here.",
+     "comment": "Additive transition animations are injected here.",
+     "layout": {
+      "x": -1888,
+      "y": -272,
+      "w": 368,
+      "h": 80
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "This slot should be used for full body actions like dodges, climbs, rolls, etc."
+     },
+     "id": "EdGraphNode_Comment_12",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "This slot should be used for full body actions like dodges, climbs, rolls, etc.",
+     "comment": "This slot should be used for full body actions like dodges, climbs, rolls, etc.",
+     "layout": {
+      "x": -1456,
+      "y": -272,
+      "w": 448,
+      "h": 80
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False"
+     },
+     "id": "EdGraphNode_Comment_10",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "",
+     "layout": {
+      "x": -1264,
+      "y": -176,
+      "w": 48,
+      "h": 48
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False"
+     },
+     "id": "EdGraphNode_Comment_18",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "",
+     "layout": {
+      "x": -1728,
+      "y": -176,
+      "w": 48,
+      "h": 48
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "bCommentBubbleVisible_InDetailsPanel": "False",
+      "NodeComment": "Each stance can have its own linked animation layer. Cached poses are then inserted into the grounded linked animation layer."
+     },
+     "id": "EdGraphNode_Comment_36",
+     "class": "/Script/UnrealEd.EdGraphNode_Comment",
+     "title": "Each stance can have its own linked animation layer. Cached poses are then inserted into the grounded linked animation layer.",
+     "comment": "Each stance can have its own linked animation layer. Cached poses are then inserted into the grounded linked animation layer.",
+     "layout": {
+      "x": -2880,
+      "y": -64,
+      "w": 400,
+      "h": 128
+     },
+     "pins": []
+    },
+    {
+     "props": {
+      "Node": "(InstanceClass=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Layering.AB_Als_Layering_C'\")",
+      "FunctionReference": "(MemberParent=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Layering.AB_Als_Layering_C'\",MemberName=\"AnimGraph\")",
+      "CustomPinProperties": "((PropertyName=\"Character\",PropertyFriendlyName=\"Character\",CategoryName=\"State\",bCanToggleVisibility=True))",
+      "ShowPinForProperties": "((PropertyName=\"InstanceClass\",PropertyFriendlyName=\"Instance Class\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:InstanceClass\", \"The class spawned for this linked instance\"),CategoryName=\"Settings\"),(PropertyName=\"bReceiveNotifiesFromLinkedInstances\",PropertyFriendlyName=\"Receive Notifies from Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bReceiveNotifiesFromLinkedInstances\", \"Whether named notifies will be received by this linked instance from other instances (outer or other linked instances)\"),CategoryName=\"Settings\"),(PropertyName=\"bPropagateNotifiesToLinkedInstances\",PropertyFriendlyName=\"Propagate Notifies to Linked Instances\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedAnimGraph:bPropagateNotifiesToLinkedInstances\", \"Whether named notifies will be propagated from this linked instance to other instances (outer or other linked instances)\"),CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AB_Als.AB_Als:AnimGraph.AnimGraphNode_LinkedAnimGraph_0.AnimGraphNodeBinding_Base_0'",
+      "Tag": "Layering"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedAnimGraph_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedAnimGraph",
+     "title": "AB_Als_Layering\nLinked Anim Graph",
+     "layout": {
+      "x": -1072,
+      "y": 48
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_LinkedAnimGraph_1.View Input"
+       ]
+      },
+      {
+       "name": "Locomotion Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Slot_3.Pose"
+       ]
+      },
+      {
+       "name": "Overlay Input",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Inertialization_1.Pose"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {
+  "Settings": "/Script/ALS.AlsAnimationInstanceSettings'/Game/ALSR/ALS/Data/AnimationInstance/AIS_Als_Default.AIS_Als_Default'"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Character/AB_Als",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_blueprint",
+  "stage": "S10",
+  "subsystem": "locomotion"
+ },
+ "expected_compile_messages": []
+}

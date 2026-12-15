@@ -1,0 +1,417 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/OverlayObjects/Bow/AB_Als_Bow.AB_Als_Bow",
+  "package": "/Game/ALSR/ALS/OverlayObjects/Bow/AB_Als_Bow",
+  "class": "/Script/Engine.AnimBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/Engine.AnimInstance",
+  "blueprint_type": "BPTYPE_Normal",
+  "target_skeleton": "/ALS/ALS/OverlayObjects/Bow/SK_Als_Bow.SK_Als_Bow",
+  "preview_mesh": "/ALS/ALS/OverlayObjects/Bow/SKM_Als_Bow.SKM_Als_Bow",
+  "is_template": false
+ },
+ "props": {},
+ "variables": [
+  {
+   "name": "DrawAmount",
+   "type": "real:double",
+   "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+   "category": "State",
+   "friendly_name": "Draw Amount",
+   "property_flags": "8197",
+   "rep_notify": "None",
+   "replication_condition": "COND_None",
+   "description_default": "",
+   "metadata": {
+    "MultiLine": "true",
+    "ClampMin": "0",
+    "ClampMax": "1"
+   },
+   "default": "0.000000"
+  }
+ ],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "EventReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.AnimInstance'\",MemberName=\"BlueprintUpdateAnimation\")",
+      "bOverrideFunction": "True"
+     },
+     "id": "K2Node_Event_1",
+     "class": "/Script/BlueprintGraph.K2Node_Event",
+     "title": "Event BlueprintUpdateAnimation",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "user_pins": [],
+     "pins": [
+      {
+       "name": "OutputDelegate",
+       "dir": "out",
+       "type": "delegate",
+       "type_text": "(PinCategory=\"delegate\",PinSubCategoryMemberReference=(MemberParent=\"/Script/CoreUObject.Class'/Script/Engine.AnimInstance'\",MemberName=\"BlueprintUpdateAnimation\"))"
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_0.execute"
+       ]
+      },
+      {
+       "name": "DeltaTimeX",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0"
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberName=\"GetOwningActor\",bSelfContext=True)"
+     },
+     "id": "K2Node_CallFunction_2",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Owning Actor\nTarget is Anim Instance",
+     "layout": {
+      "x": 32,
+      "y": 128
+     },
+     "function": "/Script/Engine.AnimInstance:GetOwningActor",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AnimInstance>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.AnimInstance'\")"
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "object<Actor>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Actor'\")",
+       "links": [
+        "K2Node_DynamicCast_0.Object"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\",MemberName=\"GetAnimationCurveValueFromCharacter\")"
+     },
+     "id": "K2Node_CallFunction_1",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Get Animation Curve Value from Character",
+     "layout": {
+      "x": 592,
+      "y": 96
+     },
+     "function": "/Script/ALS.AlsUtility:GetAnimationCurveValueFromCharacter",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsUtility>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsUtility'\")",
+       "default_object": "/Script/ALS.Default__AlsUtility",
+       "hidden": true
+      },
+      {
+       "name": "Character",
+       "dir": "in",
+       "type": "object<Character>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Character'\",bIsConst=True)",
+       "links": [
+        "K2Node_DynamicCast_0.AsCharacter"
+       ]
+      },
+      {
+       "name": "CurveName",
+       "dir": "in",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_3.ReturnValue"
+       ]
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_VariableSet_0.DrawAmount"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "TargetType": "/Script/CoreUObject.Class'/Script/Engine.Character'",
+      "PureState": "Impure"
+     },
+     "id": "K2Node_DynamicCast_0",
+     "class": "/Script/BlueprintGraph.K2Node_DynamicCast",
+     "title": "Cast To Character",
+     "layout": {
+      "x": 320,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_Event_1.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_VariableSet_0.execute"
+       ]
+      },
+      {
+       "name": "CastFailed",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "Object",
+       "dir": "in",
+       "type": "object<Object>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/CoreUObject.Object'\")",
+       "links": [
+        "K2Node_CallFunction_2.ReturnValue"
+       ]
+      },
+      {
+       "name": "AsCharacter",
+       "dir": "out",
+       "type": "object<Character>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/Engine.Character'\")",
+       "links": [
+        "K2Node_CallFunction_1.Character"
+       ]
+      },
+      {
+       "name": "bSuccess",
+       "dir": "out",
+       "type": "bool",
+       "type_text": "(PinCategory=\"bool\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "VariableReference": "(MemberName=\"DrawAmount\",bSelfContext=True)"
+     },
+     "id": "K2Node_VariableSet_0",
+     "class": "/Script/BlueprintGraph.K2Node_VariableSet",
+     "title": "Set DrawAmount",
+     "layout": {
+      "x": 960,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "execute",
+       "dir": "in",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")",
+       "links": [
+        "K2Node_DynamicCast_0.then"
+       ]
+      },
+      {
+       "name": "then",
+       "dir": "out",
+       "type": "exec",
+       "type_text": "(PinCategory=\"exec\")"
+      },
+      {
+       "name": "DrawAmount",
+       "dir": "in",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0",
+       "links": [
+        "K2Node_CallFunction_1.ReturnValue"
+       ]
+      },
+      {
+       "name": "Output_Get",
+       "dir": "out",
+       "type": "real:double",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"double\")",
+       "default": "0.0"
+      },
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AB_Als_Bow_C>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALS/OverlayObjects/Bow/AB_Als_Bow.AB_Als_Bow_C'\")",
+       "hidden": true
+      }
+     ]
+    },
+    {
+     "props": {
+      "bDefaultsToPureFunc": "True",
+      "FunctionReference": "(MemberParent=\"/Script/CoreUObject.Class'/Script/ALS.AlsConstants'\",MemberName=\"PoseAimingCurveName\")"
+     },
+     "id": "K2Node_CallFunction_3",
+     "class": "/Script/BlueprintGraph.K2Node_CallFunction",
+     "title": "Pose Aiming Curve Name",
+     "layout": {
+      "x": 320,
+      "y": 160
+     },
+     "function": "/Script/ALS.AlsConstants:PoseAimingCurveName",
+     "pins": [
+      {
+       "name": "self",
+       "dir": "in",
+       "type": "object<AlsConstants>",
+       "type_text": "(PinCategory=\"object\",PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/ALS.AlsConstants'\")",
+       "default_object": "/Script/ALS.Default__AlsConstants",
+       "hidden": true
+      },
+      {
+       "name": "ReturnValue",
+       "dir": "out",
+       "type": "name",
+       "type_text": "(PinCategory=\"name\")",
+       "default": "None",
+       "links": [
+        "K2Node_CallFunction_1.CurveName"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AnimGraph",
+   "role": "function",
+   "class": "/Script/AnimGraph.AnimationGraph",
+   "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "Node": "(LayerGroup=\"\")",
+      "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/OverlayObjects/Bow/AB_Als_Bow.AB_Als_Bow:AnimGraph.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Root_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "title": "Output Pose\nAnimGraph",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "Result",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_SequenceEvaluator_0.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/OverlayObjects/Bow/A_Als_Bow_Draw.A_Als_Bow_Draw'\")",
+      "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:Sequence\", \"The animation sequence asset to evaluate\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ExplicitTime\",PropertyFriendlyName=\"Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitTime\", \"The time at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"bUseExplicitFrame\",PropertyFriendlyName=\"Use Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bUseExplicitFrame\", \"Whether to use ExplicitFrame (true) or ExplicitTime (false) when evaluating the associated sequence\"),CategoryName=\"Settings\"),(PropertyName=\"ExplicitFrame\",PropertyFriendlyName=\"Explicit Frame\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ExplicitFrame\", \"The frame at which to evaluate the associated sequence\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bShouldLoop\",PropertyFriendlyName=\"Should Loop\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bShouldLoop\", \"This only works if bTeleportToExplicitTime is false OR this node is set to use SyncGroup\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bTeleportToExplicitTime\",PropertyFriendlyName=\"Teleport to Explicit Time\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:bTeleportToExplicitTime\", \"If true, teleport to explicit time, does NOT advance time (does not trigger notifies, does not extract Root Motion, etc.)\\n      If false, will advance time (will trigger notifies, extract root motion if applicable, etc.)\\n      Note: using a sync group forces advancing time regardless of what this option is set to.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"ReinitializationBehavior\",PropertyFriendlyName=\"Reinitialization Behavior\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:ReinitializationBehavior\", \"What to do when SequenceEvaluator is reinitialized\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequenceEvaluator:StartPosition\", \"The start up position, it only applies when ReinitializationBehavior == StartPosition. Only used when bTeleportToExplicitTime is false.\"),CategoryName=\"Settings\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/OverlayObjects/Bow/AB_Als_Bow.AB_Als_Bow:AnimGraph.AnimGraphNode_SequenceEvaluator_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {
+        "PropertyBindings": "((\"ExplicitTime\", (PinType=(PinCategory=\"real\",PinSubCategory=\"double\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"double\"),PropertyName=\"ExplicitTime\",PathAsText=\"Draw Amount\",PropertyPath=(\"DrawAmount\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True,bIsPromotion=True)))"
+       },
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_SequenceEvaluator_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_SequenceEvaluator",
+     "title": "A_Als_Bow_Draw\nSequence Evaluator (by time)",
+     "layout": {
+      "x": -304,
+      "y": 48
+     },
+     "pins": [
+      {
+       "name": "ExplicitTime",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.000000"
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Root_0.Result"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {},
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/OverlayObjects/Bow/AB_Als_Bow",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_blueprint",
+  "stage": "S10",
+  "subsystem": "overlay"
+ },
+ "expected_compile_messages": []
+}

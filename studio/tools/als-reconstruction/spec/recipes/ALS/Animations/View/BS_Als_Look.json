@@ -1,0 +1,42 @@
+{
+ "props": {
+  "Skeleton": "/Script/Engine.Skeleton'/ALS/ALS/Character/SK_Als.SK_Als'",
+  "bContainsRotationOffsetMeshSpaceSamples": "True",
+  "bLoop": "False",
+  "PreviewBasePose": "/Script/Engine.AnimSequence'/ALS/ALS/Animations/Base/A_Als_Stand_Pose.A_Als_Stand_Pose'",
+  "SampleData": "((Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/View/A_Als_Look_Forward.A_Als_Look_Forward'\"),(Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/View/A_Als_Look_Down.A_Als_Look_Down'\",SampleValue=(X=-90.000000,Y=0.000000,Z=0.000000)),(Animation=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/View/A_Als_Look_Up.A_Als_Look_Up'\",SampleValue=(X=90.000000,Y=0.000000,Z=0.000000)))",
+  "BlendParameters[0]": "(DisplayName=\"Pitch Angle\",Min=-90.000000,Max=90.000000)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Animations/View/BS_Als_Look.BS_Als_Look",
+  "package": "/Game/ALSR/ALS/Animations/View/BS_Als_Look",
+  "class": "/Script/Engine.BlendSpace1D"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "derived": {
+  "compared": [
+   "AnimLength",
+   "BlendSpaceData",
+   "GridSamples",
+   "SampleIndexWithMarkers"
+  ],
+  "props": {
+   "AnimLength": "1.000000",
+   "BlendSpaceData": "(Segments=((SampleIndices[0]=1,SampleIndices[1]=0,Vertices[1]=0.500000),(SampleIndices[0]=0,SampleIndices[1]=2,Vertices[0]=0.500000,Vertices[1]=1.000000)))"
+  }
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Animations/View/BS_Als_Look",
+  "disposition": "RECONSTRUCT",
+  "category": "blend_space",
+  "stage": "S6",
+  "subsystem": "locomotion"
+ }
+}

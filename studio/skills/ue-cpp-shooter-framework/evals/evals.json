@@ -1,0 +1,31 @@
+{
+  "skill_name": "ue-cpp-shooter-framework",
+  "evals": [
+    {
+      "id": 8,
+      "prompt": "Building a third-person shooter in C++ (no GAS). I want aim-down-sights that smoothly zooms the FOV, a dynamic crosshair that spreads when I move/jump and tightens when I aim, and firing with spread. How should I structure the character and weapon classes, and what's the crosshair spread math?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "ADS interpolates FOV each tick (FInterpTo) instead of snapping",
+        "Crosshair spread is a sum of independent, separately-interpolated factors (velocity, in-air, aim, firing)",
+        "Splits responsibilities: character orchestrates, AWeapon owns ammo/fire/reload",
+        "Exposes tuning values as EditAnywhere UPROPERTYs (C++ logic, Blueprint tuning)",
+        "Firing traces are jittered by the crosshair spread multiplier so accuracy matches the reticle"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "For my C++ TPS I want enemy AI with behavior trees that patrol, investigate the player's last known spot, fight, and retreat at low health, plus an aggro system based on how close the player gets and a stun mechanic. How do I lay out the enemy and AI controller classes, and split logic between the behavior tree and C++?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Uses an AEnemyController (AAIController) running a Behavior Tree over a Blackboard",
+        "Models the tactical states Patrol / Investigate / Combat / Retreat",
+        "Adds a proximity-based aggro system that gates the combat branch via a Blackboard key",
+        "Puts decisions in the behavior tree and mechanics (movement, montages, damage, stun) in C++",
+        "Describes stun as an interrupt (hit-react montage) that briefly pauses the tree"
+      ],
+      "files": []
+    }
+  ]
+}

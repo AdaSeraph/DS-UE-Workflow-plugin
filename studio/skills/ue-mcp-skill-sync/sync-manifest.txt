@@ -1,0 +1,27 @@
+# sync-manifest.txt — 默认要推进 UE 编辑器的本地 skill 清单
+#
+# 格式：<本地 skill 目录名>  ->  <编辑器内 AgentSkill 资产名>
+# 编辑器资产落在 /Game/Skills/<资产名>，类路径为 /Game/Skills/<资产名>.<资产名>_C
+#
+# ⚠️ 方向是单向的：.claude/skills/ 是源，Content/Skills/ 是生成物。
+#    移植到新工程时只搬 .claude/，Content/Skills/ 由新工程的编辑器重新生成。
+#    详见 SKILL.md §6。
+#
+# 只列「编辑器内 agent 真的用得上」的知识型 skill。
+# 工作流型 skill（/dev-story、/gate-check 之类）不推——它们依赖 Claude Code 侧的
+# 文档树与工具，搬进编辑器只会产生死链。
+#
+# 用户没指定同步范围时以本表为准；用户指定了就以用户的为准。
+
+ue-gasp-rebuild               -> GASP_RebuildOrder
+ue-toolset-authoring          -> UE_ToolsetAuthoring
+ue-gasp-data-contracts        -> GASP_DataContracts
+ue-gasp-mover-pipeline        -> GASP_MoverPipeline
+ue-gasp-motion-matching-data  -> GASP_MotionMatchingData
+ue-gasp-animgraph-warping     -> GASP_AnimGraphWarping
+ue-uasset-forensics           -> GASP_AssetForensics
+
+# 候选（默认不推，需要时手动加）：
+#   ue5-mcp                -> UE5_MCP_FieldManual      # MCP 陷阱手册，编辑器内 agent 也会碰 MCP
+#   ue-animation-system    -> UE_AnimationSystem
+#   ue-character-movement  -> UE_CharacterMovement

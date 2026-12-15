@@ -1,0 +1,42 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSCamera/B_Als_CameraComponent.B_Als_CameraComponent",
+  "package": "/Game/ALSR/ALSCamera/B_Als_CameraComponent",
+  "class": "/Script/Engine.Blueprint"
+ },
+ "create": {
+  "parent_class": "/Script/ALSCamera.AlsCameraComponent",
+  "blueprint_type": "BPTYPE_Normal"
+ },
+ "props": {},
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  }
+ ],
+ "class_defaults": {
+  "Settings": "/Script/ALSCamera.AlsCameraSettings'/Game/ALSR/ALSCamera/Data/CS_Als_Default.CS_Als_Default'",
+  "AnimClass": "/Script/Engine.AnimBlueprintGeneratedClass'/Game/ALSR/ALSCamera/AB_Als_Camera.AB_Als_Camera_C'",
+  "SkeletalMesh": "/Script/Engine.SkeletalMesh'/ALS/ALSCamera/SKM_Als_Camera.SKM_Als_Camera'",
+  "SkinnedAsset": "/Script/Engine.SkeletalMesh'/ALS/ALSCamera/SKM_Als_Camera.SKM_Als_Camera'"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSCamera/B_Als_CameraComponent",
+  "disposition": "RECONSTRUCT",
+  "category": "blueprint",
+  "stage": "S13",
+  "subsystem": "camera"
+ },
+ "expected_compile_messages": []
+}

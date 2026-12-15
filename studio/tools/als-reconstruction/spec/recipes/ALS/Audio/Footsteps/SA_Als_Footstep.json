@@ -1,0 +1,25 @@
+{
+ "props": {
+  "Attenuation": "(DistanceAlgorithm=Logarithmic,FalloffDistance=2000.000000)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Audio/Footsteps/SA_Als_Footstep.SA_Als_Footstep",
+  "package": "/Game/ALSR/ALS/Audio/Footsteps/SA_Als_Footstep",
+  "class": "/Script/Engine.SoundAttenuation"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Audio/Footsteps/SA_Als_Footstep",
+  "disposition": "RECONSTRUCT",
+  "category": "sound_attenuation",
+  "stage": "S4",
+  "subsystem": "footsteps"
+ }
+}

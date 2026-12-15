@@ -1,0 +1,26 @@
+{
+ "props": {
+  "Montage": "/Script/Engine.AnimMontage'/Game/ALSR/ALS/Animations/Actions/Mantle/AM_Als_Mantle_Low_BothArms.AM_Als_Mantle_Low_BothArms'",
+  "MotionWarpingTimeRange": "(Min=0.300000,Max=0.700000)"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low_BothHands.MS_Als_Low_BothHands",
+  "package": "/Game/ALSR/ALS/Data/Character/Mantle/MS_Als_Low_BothHands",
+  "class": "/Script/ALS.AlsMantlingSettings"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Character/Mantle/MS_Als_Low_BothHands",
+  "disposition": "RECONSTRUCT",
+  "category": "data_asset",
+  "stage": "S11",
+  "subsystem": "mantling"
+ }
+}

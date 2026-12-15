@@ -1,0 +1,16 @@
+## Get_Gait
+(fn Get_Gait ()
+  (return "NewEnumerator1"))
+
+## Get_MMBlendTime
+(fn Get_MMBlendTime ()
+  (switch Utilities|FlowControl|Switch|SwitchonE_MovementMode (Variables|States|GetMovementMode)
+    (:NewEnumerator4
+      (return 0.5))
+    (:NewEnumerator6)))
+
+## Other
+(fn Other ()
+  (bind x "NewEnumerator5")
+  (bind y "NewEnumerator0")
+  (bind z "NewEnumerator9"))

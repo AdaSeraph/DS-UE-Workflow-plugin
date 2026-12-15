@@ -1,0 +1,30 @@
+{
+  "skill_name": "ue-procedural-terrain-animation",
+  "evals": [
+    {
+      "id": 10,
+      "prompt": "I want my character to automatically get a bridge generated across gaps, a ladder up walls, and steps on steep slopes at runtime, instead of me hand-placing all that. I'm thinking line traces to detect the terrain and splines to build the geometry. How would I architect this as a single reusable component in C++?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Encapsulates everything in one Blueprint-spawnable UActorComponent you drop on an actor",
+        "Uses line traces plus averaged surface normals to classify abyss/wall/steep-slope",
+        "Dispatches to separate handlers for gap (bridge), wall (zigzag), and slope (ramp) that emit spline points",
+        "Spawns a spline actor class and populates its USplineComponent with the computed world points",
+        "Exposes tunables (detection range, zigzag width/height step, max slope angle) as EditAnywhere properties"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "I have a runtime spline that generates a bridge over a chasm in UE5, but my AI won't walk across it — it keeps pathing around. And sometimes the character falls through the bridge. How do I make procedurally generated traversal geometry actually walkable and navigable?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Says the spline meshes need real collision so the character can stand on them (fixes falling through)",
+        "Says to mark the generated geometry nav-relevant and rebuild/patch the navmesh in that region so AI paths over it",
+        "Mentions runtime navmesh generation or nav modifiers for dynamically created geometry",
+        "Notes to finalize collision after any grow-in / animation of the structure"
+      ],
+      "files": []
+    }
+  ]
+}

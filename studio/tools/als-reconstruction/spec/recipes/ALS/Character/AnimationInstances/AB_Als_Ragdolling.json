@@ -1,0 +1,349 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling",
+  "package": "/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling",
+  "class": "/Script/Engine.AnimBlueprint"
+ },
+ "create": {
+  "parent_class": "/Script/ALS.AlsLinkedAnimationInstance",
+  "blueprint_type": "BPTYPE_Normal",
+  "target_skeleton": "/ALS/ALS/Character/SK_Als.SK_Als",
+  "preview_mesh": "None",
+  "is_template": false
+ },
+ "props": {
+  "Groups": "((Name=\"Secondary Motion\"),(Name=\"Movement\"))",
+  "bEnableLinkedAnimLayerInstanceSharing": "True"
+ },
+ "variables": [],
+ "interfaces": [],
+ "graphs": [
+  {
+   "name": "EventGraph",
+   "role": "ubergraph",
+   "class": "/Script/Engine.EdGraph",
+   "schema": "/Script/BlueprintGraph.EdGraphSchema_K2",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": []
+  },
+  {
+   "name": "AnimGraph",
+   "role": "function",
+   "class": "/Script/AnimGraph.AnimationGraph",
+   "schema": "/Script/AnimGraph.AnimationGraphSchema",
+   "props": {
+    "bAllowDeletion": "False"
+   },
+   "nodes": [
+    {
+     "props": {
+      "Node": "(LayerGroup=\"\")",
+      "ShowPinForProperties": "((PropertyName=\"Result\",PropertyFriendlyName=\"Result\",CategoryName=\"Links\",bShowPin=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling:AnimGraph.AnimGraphNode_Root_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_Root_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_Root",
+     "title": "Output Pose\nAnimGraph",
+     "layout": {
+      "x": 0,
+      "y": 0
+     },
+     "pins": [
+      {
+       "name": "Result",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AlsAnimGraphNode_GameplayTagsBlend_0.Pose"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Name=\"Ragdolling Input\")",
+      "ShowPinForProperties": "((PropertyName=\"Name\",PropertyFriendlyName=\"Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_LinkedInputPose:Name\", \"The name of this linked input pose node\\'s pose, used to identify the input of this graph.\"),CategoryName=\"Inputs\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling:AnimGraph.AnimGraphNode_LinkedInputPose_9.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {},
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_LinkedInputPose_9",
+     "class": "/Script/AnimGraph.AnimGraphNode_LinkedInputPose",
+     "title": "Input Pose\nRagdolling Input",
+     "layout": {
+      "x": -528,
+      "y": 16
+     },
+     "pins": [
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AlsAnimGraphNode_GameplayTagsBlend_0.BlendPose_0"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Tags=((TagName=\"Als.LocomotionAction.Ragdolling\")),BlendPose=((),()),BlendTime=(0.100000,0.100000),BlendType=Linear)",
+      "ShowPinForProperties": "((PropertyName=\"BlendPose\",PropertyFriendlyName=\"Blend Pose\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"BlendTime\",PropertyFriendlyName=\"Blend Time\",CategoryName=\"Config\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"TransitionType\",PropertyFriendlyName=\"Transition Type\",CategoryName=\"Config\"),(PropertyName=\"BlendType\",PropertyFriendlyName=\"Blend Type\",CategoryName=\"BlendType\"),(PropertyName=\"ChildUpateMode\",PropertyFriendlyName=\"Child Upate Mode\",CategoryName=\"Option\"),(PropertyName=\"CustomBlendCurve\",PropertyFriendlyName=\"Custom Blend Curve\",CategoryName=\"BlendType\"),(PropertyName=\"BlendProfile\",PropertyFriendlyName=\"Blend Profile\",CategoryName=\"BlendType\"),(PropertyName=\"ActiveTag\",PropertyFriendlyName=\"Active Tag\",CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Tags\",PropertyFriendlyName=\"Tags\",CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling:AnimGraph.AlsAnimGraphNode_GameplayTagsBlend_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {
+        "PropertyBindings": "((\"ActiveTag\", (PinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\"),PromotedPinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\"),PropertyName=\"ActiveTag\",PathAsText=\"GetParent.LocomotionAction\",PropertyPath=(\"GetParent\",\"LocomotionAction\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+       },
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AlsAnimGraphNode_GameplayTagsBlend_0",
+     "class": "/Script/ALSEditor.AlsAnimGraphNode_GameplayTagsBlend",
+     "title": "Blend Poses by Gameplay Tag",
+     "layout": {
+      "x": -336,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "BlendPose_0",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_LinkedInputPose_9.Pose"
+       ]
+      },
+      {
+       "name": "BlendPose_1",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AlsAnimGraphNode_GameplayTagsBlend_1.Pose"
+       ]
+      },
+      {
+       "name": "BlendTime_0",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.400000"
+      },
+      {
+       "name": "BlendTime_1",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.500000"
+      },
+      {
+       "name": "ActiveTag",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "default": "(TagName=\"\")"
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_Root_0.Result"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Tags=((TagName=\"Als.LocomotionAction.Ragdolling\")),BlendPose=((),()),BlendTime=(0.100000,0.100000),BlendType=Linear)",
+      "ShowPinForProperties": "((PropertyName=\"BlendPose\",PropertyFriendlyName=\"Blend Pose\",CategoryName=\"Links\",bShowPin=True),(PropertyName=\"BlendTime\",PropertyFriendlyName=\"Blend Time\",CategoryName=\"Config\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"TransitionType\",PropertyFriendlyName=\"Transition Type\",CategoryName=\"Config\"),(PropertyName=\"BlendType\",PropertyFriendlyName=\"Blend Type\",CategoryName=\"BlendType\"),(PropertyName=\"ChildUpateMode\",PropertyFriendlyName=\"Child Upate Mode\",CategoryName=\"Option\"),(PropertyName=\"CustomBlendCurve\",PropertyFriendlyName=\"Custom Blend Curve\",CategoryName=\"BlendType\"),(PropertyName=\"BlendProfile\",PropertyFriendlyName=\"Blend Profile\",CategoryName=\"BlendType\"),(PropertyName=\"ActiveTag\",PropertyFriendlyName=\"Active Tag\",CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Tags\",PropertyFriendlyName=\"Tags\",CategoryName=\"Settings\"))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling:AnimGraph.AlsAnimGraphNode_GameplayTagsBlend_1.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {
+        "PropertyBindings": "((\"ActiveTag\", (PinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\"),PromotedPinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\"),PropertyName=\"ActiveTag\",PathAsText=\"GetParent.LocomotionAction\",PropertyPath=(\"GetParent\",\"LocomotionAction\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+       },
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AlsAnimGraphNode_GameplayTagsBlend_1",
+     "class": "/Script/ALSEditor.AlsAnimGraphNode_GameplayTagsBlend",
+     "title": "Blend Poses by Gameplay Tag",
+     "layout": {
+      "x": -672,
+      "y": 128
+     },
+     "pins": [
+      {
+       "name": "BlendPose_0",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "default": "(LinkID=-1,SourceLinkID=-1)",
+       "links": [
+        "AnimGraphNode_PoseSnapshot_0.Pose"
+       ]
+      },
+      {
+       "name": "BlendPose_1",
+       "dir": "in",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AnimGraphNode_SequencePlayer_0.Pose"
+       ]
+      },
+      {
+       "name": "BlendTime_0",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.000000"
+      },
+      {
+       "name": "BlendTime_1",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "0.0"
+      },
+      {
+       "name": "ActiveTag",
+       "dir": "in",
+       "type": "struct<GameplayTag>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/GameplayTags.GameplayTag'\")",
+       "default": "(TagName=\"\")"
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AlsAnimGraphNode_GameplayTagsBlend_0.BlendPose_1"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Sequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Air/Fall/A_Als_Flail.A_Als_Flail'\")",
+      "ShowPinForProperties": "((PropertyName=\"BlendWeight\",PropertyFriendlyName=\"Blend Weight\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:BlendWeight\", \"Last encountered blendweight for this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"InternalTimeAccumulator\",PropertyFriendlyName=\"Internal Time Accumulator\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_AssetPlayerBase:InternalTimeAccumulator\", \"Accumulated time used to reference the asset in this node\"),CategoryName=\"DoNotEdit\"),(PropertyName=\"GroupName\",PropertyFriendlyName=\"Group Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:GroupName\", \"The group name that we synchronize with (NAME_None if it is not part of any group).\"),CategoryName=\"Sync\"),(PropertyName=\"GroupRole\",PropertyFriendlyName=\"Group Role\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:GroupRole\", \"The role this node can assume within the group (ignored if GroupName is not set)\"),CategoryName=\"Sync\"),(PropertyName=\"bOverridePositionWhenJoiningSyncGroupAsLeader\",PropertyFriendlyName=\"Override Position when Joining Sync Group as Leader\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bOverridePositionWhenJoiningSyncGroupAsLeader\", \"When enabled, acting as the leader, and using marker-based sync, this asset player will not sync to the previous leader\\'s sync position when joining a sync group and before becoming the leader but instead force everyone else to match its position.\"),CategoryName=\"Sync\"),(PropertyName=\"Method\",PropertyFriendlyName=\"Method\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:Method\", \"How this node will synchronize with other animations.\"),CategoryName=\"Sync\"),(PropertyName=\"bIgnoreForRelevancyTest\",PropertyFriendlyName=\"Ignore for Relevancy Test\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bIgnoreForRelevancyTest\", \"If true, \\\"Relevant anim\\\" nodes that look for the highest weighted animation in a state will ignore this node\"),CategoryName=\"Relevancy\",bCanToggleVisibility=True),(PropertyName=\"Sequence\",PropertyFriendlyName=\"Sequence\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:Sequence\", \"The animation sequence asset to play\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"PlayRateBasis\",PropertyFriendlyName=\"Play Rate Basis\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:PlayRateBasis\", \"The Basis in which the PlayRate is expressed in. This is used to rescale PlayRate inputs.\\nFor example a Basis of 100 means that the PlayRate input will be divided by 100.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"PlayRate\",PropertyFriendlyName=\"Play Rate\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:PlayRate\", \"The play rate multiplier. Can be negative, which will cause the animation to play in reverse.\"),CategoryName=\"Settings\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"PlayRateScaleBiasClampConstants\",PropertyFriendlyName=\"PlayRateScaleBiasClamp\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:PlayRateScaleBiasClampConstants\", \"Additional scaling, offsetting and clamping of PlayRate input.\\nPerformed after PlayRateBasis.\"),CategoryName=\"Settings\"),(PropertyName=\"StartPosition\",PropertyFriendlyName=\"Start Position\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:StartPosition\", \"The start position between 0 and the length of the sequence to use when initializing. When looping, play will still jump back to the beginning when reaching the end.\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bLoopAnimation\",PropertyFriendlyName=\"Loop Animation\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bLoopAnimation\", \"Should the animation loop back to the start when it reaches the end?\"),CategoryName=\"Settings\",bCanToggleVisibility=True),(PropertyName=\"bStartFromMatchingPose\",PropertyFriendlyName=\"Start from Matching Pose\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_SequencePlayer:bStartFromMatchingPose\", \"Use pose matching to choose the start position. Requires PoseSearch plugin.\"),CategoryName=\"PoseMatching\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling:AnimGraph.AnimGraphNode_SequencePlayer_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {
+        "PropertyBindings": "((\"PlayRate\", (PinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PromotedPinType=(PinCategory=\"real\",PinSubCategory=\"float\"),PropertyName=\"PlayRate\",PathAsText=\"GetParent.RagdollingState.FlailPlayRate\",PropertyPath=(\"GetParent\",\"RagdollingState\",\"FlailPlayRate\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+       },
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_SequencePlayer_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_SequencePlayer",
+     "title": "A_Als_Flail\nSequence Player",
+     "layout": {
+      "x": -1056,
+      "y": 192
+     },
+     "pins": [
+      {
+       "name": "PlayRate",
+       "dir": "in",
+       "type": "real:float",
+       "type_text": "(PinCategory=\"real\",PinSubCategory=\"float\")",
+       "default": "1.000000"
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AlsAnimGraphNode_GameplayTagsBlend_1.BlendPose_1"
+       ]
+      }
+     ]
+    },
+    {
+     "props": {
+      "Node": "(Mode=SnapshotPin)",
+      "ShowPinForProperties": "((PropertyName=\"SnapshotName\",PropertyFriendlyName=\"Snapshot Name\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_PoseSnapshot:SnapshotName\", \"The name of the snapshot previously stored with SavePoseSnapshot\"),CategoryName=\"Snapshot\",bCanToggleVisibility=True),(PropertyName=\"Snapshot\",PropertyFriendlyName=\"Snapshot\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_PoseSnapshot:Snapshot\", \"Snapshot to use. This should be populated at first by calling SnapshotPose\"),CategoryName=\"Snapshot\",bShowPin=True,bCanToggleVisibility=True),(PropertyName=\"Mode\",PropertyFriendlyName=\"Mode\",PropertyTooltip=NSLOCTEXT(\"UObjectToolTips\", \"AnimNode_PoseSnapshot:Mode\", \"How to access the snapshot\"),CategoryName=\"Snapshot\",bCanToggleVisibility=True))",
+      "Binding": "/Script/AnimGraph.AnimGraphNodeBinding_Base'/Game/ALSR/ALS/Character/AnimationInstances/AB_Als_Ragdolling.AB_Als_Ragdolling:AnimGraph.AnimGraphNode_PoseSnapshot_0.AnimGraphNodeBinding_Base_0'"
+     },
+     "subobjects": [
+      {
+       "props": {
+        "PropertyBindings": "((\"Snapshot\", (PinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseSnapshot'\"),PromotedPinType=(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseSnapshot'\"),PropertyName=\"Snapshot\",PathAsText=\"GetParent.RagdollingState.FinalRagdollPose\",PropertyPath=(\"GetParent\",\"RagdollingState\",\"FinalRagdollPose\"),CompiledContext=NSLOCTEXT(\"UObjectDisplayNames\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Thread Safe\"),CompiledContextDesc=NSLOCTEXT(\"UObjectToolTips\", \"EAnimPropertyAccessCallSite.WorkerThread_Unbatched\", \"Access is made on a worker thread in the anim graph or in a BP function\"),bIsBound=True)))"
+       },
+       "name": "AnimGraphNodeBinding_Base_0",
+       "class": "/Script/AnimGraph.AnimGraphNodeBinding_Base"
+      }
+     ],
+     "id": "AnimGraphNode_PoseSnapshot_0",
+     "class": "/Script/AnimGraph.AnimGraphNode_PoseSnapshot",
+     "title": "Pose Snapshot",
+     "layout": {
+      "x": -1024,
+      "y": 64
+     },
+     "pins": [
+      {
+       "name": "Snapshot",
+       "dir": "in",
+       "type": "struct<PoseSnapshot>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseSnapshot'\")",
+       "default": "(LocalTransforms=,BoneNames=,SkeletalMeshName=\"\",SnapshotName=\"\",bIsValid=False)"
+      },
+      {
+       "name": "Pose",
+       "dir": "out",
+       "type": "struct<PoseLink>",
+       "type_text": "(PinCategory=\"struct\",PinSubCategoryObject=\"/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'\")",
+       "links": [
+        "AlsAnimGraphNode_GameplayTagsBlend_1.BlendPose_0"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "class_defaults": {},
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Character/AnimationInstances/AB_Als_Ragdolling",
+  "disposition": "RECONSTRUCT",
+  "category": "anim_blueprint",
+  "stage": "S10",
+  "subsystem": "ragdoll"
+ },
+ "expected_compile_messages": []
+}

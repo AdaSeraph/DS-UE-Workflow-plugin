@@ -1,0 +1,26 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[5EF4FDA7434843510544759ACFDA17F5]\", \"33DE093D4EE98D6837F3518AD01EBB74\", \"Move\")",
+  "ValueType": "Axis2D"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALS/Data/Input/IA_Als_Move.IA_Als_Move",
+  "package": "/Game/ALSR/ALS/Data/Input/IA_Als_Move",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALS/Data/Input/IA_Als_Move",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "input"
+ }
+}

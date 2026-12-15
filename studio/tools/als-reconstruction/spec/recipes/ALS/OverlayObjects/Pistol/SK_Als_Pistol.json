@@ -1,0 +1,26 @@
+{
+ "props": {
+  "BoneTree": "((),(),(),(),(),())"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "AnimCurveMetaData_0",
+   "class": "/Script/Engine.AnimCurveMetaData"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/ALS/ALS/OverlayObjects/Pistol/SK_Als_Pistol.SK_Als_Pistol",
+  "package": "/ALS/ALS/OverlayObjects/Pistol/SK_Als_Pistol",
+  "class": "/Script/Engine.Skeleton"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/OverlayObjects/Pistol/SK_Als_Pistol",
+  "disposition": "ALLOWED_INPUT",
+  "category": "skeleton",
+  "stage": "S1",
+  "subsystem": "overlay"
+ }
+}

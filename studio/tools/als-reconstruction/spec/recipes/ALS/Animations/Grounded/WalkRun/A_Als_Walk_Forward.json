@@ -1,0 +1,83 @@
+{
+ "props": {
+  "Notifies@exact": "[0].EndLink.LinkValue=3E088888;[0].SegmentLength=3F911111;[0].LinkValue=3E088888;[1].EndLink.LinkValue=3F333332;[1].SegmentLength=3F911111;[1].LinkValue=3F333332",
+  "bLoop": "True",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.133333),bTriggerOnDedicatedServer=False,Guid=CBE687624B18DDEE6180D7BFB74340BF,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.133333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=0.700000),bTriggerOnDedicatedServer=False,Guid=7AB40C244DAF53BCFC93E490D95E8639,SegmentIndex=0,SegmentLength=1.133333,LinkValue=0.700000,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundType": "WalkRun"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "subobjects": [
+    {
+     "props": {},
+     "name": "B_Als_AnimationModifier_FootSyncMarkers_C_0",
+     "class": "/Game/ALSR/ALS/Editor/B_Als_AnimationModifier_FootSyncMarkers.B_Als_AnimationModifier_FootSyncMarkers_C",
+     "applied": true
+    }
+   ],
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData"
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "FootPlanted",
+    "keys": 9,
+    "curve_text": "(FloatCurve=(Keys=((Value=-0.250000,LeaveTangent=0.000000),(Time=0.100000,Value=-0.250000,LeaveTangent=-22.500002),(Time=0.133333,Value=-1.000000),(Time=0.400000,Value=-1.000000,LeaveTangent=37.500000),(Time=0.433333,Value=0.250000,LeaveTangent=-0.000000),(Time=0.666667,Value=0.250000,LeaveTangent=22.500004),(Time=0.700000,Value=1.000000,LeaveTangent=-0.000000),(Time=0.966667,Value=1.000000,LeaveTangent=-37.500000),(Time=1.000000,Value=-0.250000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.500926,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootPlanted\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Value=BE7FFFFE;.FloatCurve.Keys[0].LeaveTangent=34200000;.FloatCurve.Keys[1].Value=BE7FFFFD;.FloatCurve.Keys[2].Time=3E088889;.FloatCurve.Keys[4].Time=3EDDDDDE;.FloatCurve.Keys[4].Value=3E800001;.FloatCurve.Keys[4].LeaveTangent=B4092493;.FloatCurve.Keys[5].Time=3F2AAAAB;.FloatCurve.Keys[6].Value=3F800001;.FloatCurve.Keys[6].LeaveTangent=B4F00000;.FloatCurve.Keys[7].Time=3F777777;.FloatCurve.Keys[8].Value=BE7FFFFE;.Color.R=3F003CB8;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   },
+   {
+    "name": "PoseGait",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.177839,G=0.450156,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"PoseGait\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E361B7E;.Color.G=3EE67ACB;.Color.B=3F44C4C6"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 35,
+   "play_length": 1.1333333333333333,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward.A_Als_Walk_Forward",
+  "package": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "expected_modifier_output": {
+  "sync_markers": "((MarkerName=\"Left\",Time=0.083333,TrackIndex=1,Guid=E8A8B1774BEDD26540AB28A0F6981550),(MarkerName=\"Right\",Time=0.650000,TrackIndex=1,Guid=B60C92114F9125E5ADC800BCFFDC30DE))",
+  "sync_markers_exact": "[0].Time=3DAAAAAB;[1].Time=3F266667",
+  "notify_track": "FootSyncMarkers"
+ },
+ "source": {
+  "package": "/ALS/ALS/Animations/Grounded/WalkRun/A_Als_Walk_Forward",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

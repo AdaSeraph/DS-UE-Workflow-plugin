@@ -1,0 +1,60 @@
+area,subsystem,modules,plugin,headers,skill
+Core,Containers / strings / math,Core,,Containers/Array.h;Containers/Map.h;Containers/UnrealString.h;Math/Vector.h;Misc/Paths.h,ue-cpp-foundations
+Core,Logging and assertions,Core,,Logging/LogMacros.h;Misc/AssertionMacros.h,ue-testing-debugging
+Core,Delegates,Core,,Delegates/Delegate.h;Delegates/DelegateCombinations.h,ue-cpp-foundations
+Core,Threads / tasks,Core,,HAL/Runnable.h;HAL/RunnableThread.h;Async/Async.h;Async/ParallelFor.h;Tasks/Task.h,ue-async-threading
+Core,Module interface,Core,,Modules/ModuleManager.h;Modules/ModuleInterface.h,ue-module-build-system
+CoreUObject,UObject / reflection / GC,CoreUObject,,UObject/Object.h;UObject/ObjectMacros.h;UObject/UnrealType.h;UObject/GCObject.h;UObject/StrongObjectPtr.h;UObject/SoftObjectPtr.h,ue-cpp-foundations
+CoreUObject,Packages and saving,CoreUObject,,UObject/Package.h;UObject/SavePackage.h;UObject/SoftObjectPath.h,ue-serialization-savegames
+Engine,Engine / world / level,Engine,,Engine/Engine.h;Engine/World.h;Engine/Level.h;Engine/LevelStreaming.h;Engine/GameInstance.h,ue-gameplay-framework
+Engine,Gameplay framework,Engine,,GameFramework/Actor.h;GameFramework/Pawn.h;GameFramework/Character.h;GameFramework/PlayerController.h;GameFramework/GameModeBase.h;GameFramework/GameStateBase.h;GameFramework/PlayerState.h,ue-gameplay-framework
+Engine,Components,Engine,,Components/ActorComponent.h;Components/SceneComponent.h;Components/StaticMeshComponent.h;Components/SkeletalMeshComponent.h;Components/CapsuleComponent.h,ue-actor-component-architecture
+Engine,Subsystems,Engine,,Subsystems/GameInstanceSubsystem.h;Subsystems/WorldSubsystem.h;Subsystems/LocalPlayerSubsystem.h;Subsystems/EngineSubsystem.h,ue-cpp-foundations
+Engine,Character movement,Engine,,GameFramework/CharacterMovementComponent.h;GameFramework/ProjectileMovementComponent.h,ue-character-movement
+Engine,Collision queries,Engine,,Engine/HitResult.h;CollisionQueryParams.h;Engine/EngineTypes.h,ue-physics-collision
+Engine,Timers,Engine,,TimerManager.h;Engine/TimerHandle.h,ue-gameplay-framework
+Engine,Data assets / tables,Engine,,Engine/DataAsset.h;Engine/DataTable.h;Engine/CurveTable.h;Engine/AssetManager.h;Engine/StreamableManager.h,ue-data-assets-tables
+Engine,Save games,Engine,,GameFramework/SaveGame.h;Kismet/GameplayStatics.h,ue-save-game-system
+Engine,Blueprint function libraries,Engine,,Kismet/BlueprintFunctionLibrary.h;Kismet/KismetMathLibrary.h;Kismet/KismetSystemLibrary.h;Kismet/BlueprintAsyncActionBase.h,ue-k2node-custom-nodes
+Engine,Materials,Engine,,Materials/Material.h;Materials/MaterialInstanceConstant.h;Materials/MaterialInstanceDynamic.h;Materials/MaterialExpression.h,ue-materials-rendering
+Engine,Animation runtime,Engine,,Animation/AnimInstance.h;Animation/AnimMontage.h;Animation/AnimSequence.h;Animation/BlendSpace.h;Animation/AnimNotifies/AnimNotify.h,ue-animation-system
+Engine,Audio components,Engine,,Components/AudioComponent.h;Sound/SoundBase.h;Sound/SoundCue.h;Sound/SoundAttenuation.h,ue-audio-system
+Engine,Debug drawing,Engine,,DrawDebugHelpers.h,ue-testing-debugging
+Engine,Networking (replication API),Engine,,Net/UnrealNetwork.h;Engine/NetDriver.h;Engine/NetConnection.h;Engine/ActorChannel.h,ue-network-replication
+Engine,Camera,Engine,,Camera/PlayerCameraManager.h;Camera/CameraComponent.h;GameFramework/SpringArmComponent.h,ue-gameplay-cameras
+Engine,Level sequences (runtime),LevelSequence;MovieScene,,LevelSequence.h;LevelSequenceActor.h;MovieScene.h,ue-sequencer-cinematics
+Rendering,Shaders / RDG,RenderCore;Renderer;RHI,,RenderGraphBuilder.h;GlobalShader.h;ShaderParameterStruct.h;RHICommandList.h,ue-rdg-compute-shaders
+Rendering,Scene view extensions,Engine;Renderer,,SceneViewExtension.h,ue-scene-view-extension
+UI,UMG,UMG;Slate;SlateCore,,Blueprint/UserWidget.h;Components/TextBlock.h;Components/Button.h;Blueprint/WidgetTree.h,ue-ui-umg-slate
+UI,Slate,Slate;SlateCore,,Widgets/SCompoundWidget.h;Widgets/DeclarativeSyntaxSupport.h;Framework/Application/SlateApplication.h,ue-ui-umg-slate
+UI,Common UI,CommonUI,CommonUI,CommonActivatableWidget.h;CommonUserWidget.h;Widgets/CommonActivatableWidgetContainer.h,ue-lyra-ui
+Input,Enhanced Input,EnhancedInput,EnhancedInput,EnhancedInputComponent.h;EnhancedInputSubsystems.h;InputAction.h;InputMappingContext.h,ue-input-system
+Gameplay,Gameplay Ability System,GameplayAbilities;GameplayTags;GameplayTasks,GameplayAbilities,AbilitySystemComponent.h;AbilitySystemInterface.h;Abilities/GameplayAbility.h;GameplayEffect.h;AttributeSet.h,ue-gameplay-abilities
+Gameplay,Gameplay Tags,GameplayTags,,GameplayTagContainer.h;GameplayTagsManager.h;NativeGameplayTags.h,ue-gameplay-abilities
+Gameplay,Game Features / modular gameplay,GameFeatures;ModularGameplay,GameFeatures;ModularGameplay,GameFeaturesSubsystem.h;GameFeatureAction.h;Components/GameFrameworkComponentManager.h,ue-game-features
+Gameplay,State Tree,StateTreeModule;GameplayStateTreeModule,StateTree;GameplayStateTree,StateTreeTaskBase.h;StateTreeExecutionContext.h;Components/StateTreeComponent.h,ue-state-trees
+Gameplay,Mass Entity,MassEntity;MassCommon;MassSpawner,MassGameplay,MassEntityManager.h;MassProcessor.h;MassEntityQuery.h,ue-mass-entity
+AI,AI / behavior trees / perception / EQS,AIModule;NavigationSystem,,AIController.h;BehaviorTree/BehaviorTree.h;BehaviorTree/BTTaskNode.h;Perception/AIPerceptionComponent.h;EnvironmentQuery/EnvQuery.h;NavigationSystem.h,ue-ai-navigation
+Animation,Motion Matching / Pose Search,PoseSearch,PoseSearch,PoseSearch/PoseSearchDatabase.h;PoseSearch/PoseSearchSchema.h,ue-gasp-motion-matching-data
+Animation,Chooser,Chooser,Chooser,Chooser.h,ue-gasp-motion-matching-data
+Animation,IK Rig / retargeting,IKRig;IKRigEditor,IKRig,Rig/IKRigDefinition.h;Retargeter/IKRetargeter.h,ue-animation-system
+Animation,Control Rig,ControlRig,ControlRig,ControlRig.h,ue-animation-system
+Animation,Mover,Mover,Mover,MoverComponent.h,ue-gasp-mover-pipeline
+VFX,Niagara,Niagara;NiagaraCore,Niagara,NiagaraComponent.h;NiagaraSystem.h;NiagaraFunctionLibrary.h;NiagaraDataInterface.h,ue-niagara-effects
+Audio,MetaSound,MetasoundEngine;MetasoundFrontend,Metasound,MetasoundSource.h,ue-audio-system
+World,World Partition / streaming,Engine,,WorldPartition/WorldPartition.h;WorldPartition/DataLayer/DataLayerManager.h;Engine/LevelStreamingDynamic.h,ue-world-level-streaming
+World,Procedural Content Generation,PCG,PCG,PCGComponent.h;PCGGraph.h;PCGSettings.h,ue-procedural-generation
+World,Geometry Script / procedural mesh,GeometryScriptingCore;ProceduralMeshComponent,GeometryScripting;ProceduralMeshComponent,ProceduralMeshComponent.h,ue-procedural-generation
+Physics,Chaos physics,PhysicsCore;Chaos,,PhysicsEngine/BodyInstance.h;PhysicsEngine/PhysicsHandleComponent.h,ue-physics-collision
+Online,Online subsystems / Common User,OnlineSubsystem;OnlineSubsystemUtils;CommonUser,OnlineSubsystem;OnlineSubsystemUtils;CommonUser (Lyra sample plugin),OnlineSubsystem.h;Interfaces/OnlineSessionInterface.h;CommonUserSubsystem.h;CommonSessionSubsystem.h,ue-common-user-online
+Online,HTTP / JSON / WebSockets,HTTP;Json;JsonUtilities;WebSockets,,HttpModule.h;Interfaces/IHttpRequest.h;Dom/JsonObject.h;JsonObjectConverter.h;WebSocketsModule.h,ue-http-json
+Editor,Editor core,UnrealEd,,Editor.h;Editor/EditorEngine.h;ScopedTransaction.h;Subsystems/AssetEditorSubsystem.h,ue-editor-tools
+Editor,Blueprint editing,UnrealEd;Kismet;BlueprintGraph;KismetCompiler,,Kismet2/BlueprintEditorUtils.h;Kismet2/KismetEditorUtilities.h;K2Node_CallFunction.h;EdGraphSchema_K2.h,ue-editor-tools
+Editor,Material editing,MaterialEditor,,MaterialEditingLibrary.h,ue-editor-tools
+Editor,Niagara editing,NiagaraEditor,Niagara,NiagaraEditorUtilities.h;ViewModels/Stack/NiagaraStackGraphUtilities.h,ue-editor-tools
+Editor,Anim graph editing,AnimGraph;AnimationBlueprintLibrary,,AnimGraphNode_Base.h;AnimGraphNode_StateMachine.h;AnimationBlueprintLibrary.h,ue-editor-tools
+Editor,Editor scripting utilities,EditorScriptingUtilities,EditorScriptingUtilities,EditorAssetLibrary.h,ue-editor-tools
+Editor,Asset tools / registry,AssetTools;AssetRegistry,,AssetToolsModule.h;IAssetTools.h;AssetRegistry/AssetRegistryModule.h;AssetRegistry/IAssetRegistry.h,ue-editor-tools
+Editor,Detail customization,PropertyEditor,,IDetailCustomization.h;DetailLayoutBuilder.h;PropertyHandle.h,ue-editor-tools
+Editor,Tool menus,ToolMenus,,ToolMenus.h,ue-editor-tools
+Testing,Automation tests,Core;AutomationController,,Misc/AutomationTest.h,ue-testing-debugging

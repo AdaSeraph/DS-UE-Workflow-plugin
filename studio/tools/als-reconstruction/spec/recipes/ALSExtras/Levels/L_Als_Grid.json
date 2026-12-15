@@ -1,0 +1,318 @@
+{
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Levels/L_Als_Grid.L_Als_Grid",
+  "package": "/Game/ALSR/ALSExtras/Levels/L_Als_Grid",
+  "class": "/Script/Engine.World"
+ },
+ "mode": "create",
+ "level": {
+  "use_external_actors": true,
+  "use_actor_folders": true,
+  "actors": [
+   {
+    "name": "WorldSettings",
+    "class": "/Script/Engine.WorldSettings",
+    "role": "world_settings",
+    "label": "WorldSettings-1",
+    "folder_path": "None",
+    "root_component": "None",
+    "external": false,
+    "subobjects": [
+     {
+      "props": {
+       "bCreateOnClient": "True",
+       "bAutoSpawnMissingNavData": "True",
+       "NavigationSystemClass": "/Script/NavigationSystem.NavigationSystemV1"
+      },
+      "name": "NavigationSystemModuleConfig_0",
+      "class": "/Script/NavigationSystem.NavigationSystemModuleConfig"
+     }
+    ],
+    "props": {
+     "bForceNoPrecomputedLighting": "True",
+     "DefaultGameMode": "/Script/Engine.BlueprintGeneratedClass'/Game/ALSR/ALSExtras/Core/B_Als_GameMode.B_Als_GameMode_C'",
+     "BookmarkArray": "(None,None,None,None,None,None,None,None,None,None)"
+    },
+    "components": []
+   },
+   {
+    "name": "Brush_0",
+    "class": "/Script/Engine.Brush",
+    "role": "default_brush",
+    "label": "Brush",
+    "folder_path": "None",
+    "root_component": "BrushComponent0",
+    "external": false,
+    "props": {
+     "bNotForClientOrServer": "True",
+     "bHidden": "False",
+     "SpawnCollisionHandlingMethod": "AlwaysSpawn"
+    },
+    "components": [
+     {
+      "name": "BrushComponent0",
+      "class": "/Script/Engine.BrushComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {}
+     }
+    ]
+   },
+   {
+    "name": "PostProcessVolume_0",
+    "class": "/Script/Engine.PostProcessVolume",
+    "role": "actor",
+    "label": "PostProcessVolume",
+    "folder_path": "Lighting",
+    "root_component": "BrushComponent0",
+    "external": true,
+    "props": {
+     "Settings": "(bOverride_AutoExposureMinBrightness=True,bOverride_AutoExposureMaxBrightness=True,bOverride_AutoExposureBias=True,bOverride_VignetteIntensity=True,bOverride_MotionBlurAmount=True,AutoExposureBias=0.000000,AutoExposureMinBrightness=1.000000,AutoExposureMaxBrightness=1.000000,VignetteIntensity=0.850000,MotionBlurAmount=0.000000)",
+     "bUnbound": "True",
+     "BrushType": "Brush_Add",
+     "bHidden": "False",
+     "bIsSpatiallyLoaded": "False"
+    },
+    "components": [
+     {
+      "name": "BrushComponent0",
+      "class": "/Script/Engine.BrushComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {
+       "BodyInstance": "(MaxAngularVelocity=3599.999756)",
+       "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889"
+      }
+     }
+    ],
+    "brush_builder": {
+     "name": "CubeBuilder_1",
+     "class": "/Script/UnrealEd.CubeBuilder",
+     "props": {
+      "Layer": "Cube"
+     }
+    }
+   },
+   {
+    "name": "Floor_1km_UAID_54BF6414A059E22F01_1377059568",
+    "class": "/Script/Engine.StaticMeshActor",
+    "role": "actor",
+    "label": "Floor",
+    "folder_path": "Environment",
+    "root_component": "StaticMeshComponent0",
+    "external": true,
+    "props": {},
+    "components": [
+     {
+      "name": "StaticMeshComponent0",
+      "class": "/Script/Engine.StaticMeshComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {
+       "StaticMesh": "/Script/Engine.StaticMesh'/ALS/ALSExtras/Environment/Meshes/SM_Als_Floor_1x1Km.SM_Als_Floor_1x1Km'",
+       "bUseDefaultCollision": "False",
+       "OverrideMaterials": "(\"/Script/Engine.Material'/ALS/ALSExtras/Environment/Materials/M_Als_Grid.M_Als_Grid'\")",
+       "CastShadow": "False",
+       "BodyInstance": "(CollisionProfileName=\"Custom\",CollisionResponses=(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"Visibility\",Response=ECR_Ignore))))",
+       "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889"
+      }
+     }
+    ]
+   },
+   {
+    "name": "SkyLight_UAID_94B86D58D760376601_1800671552",
+    "class": "/Script/Engine.SkyLight",
+    "role": "actor",
+    "label": "SkyLight",
+    "folder_path": "Lighting",
+    "root_component": "SkyLightComponent0",
+    "external": true,
+    "props": {},
+    "components": [
+     {
+      "name": "SkyLightComponent0",
+      "class": "/Script/Engine.SkyLightComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {
+       "SourceType": "SLS_SpecifiedCubemap",
+       "Cubemap": "/Script/Engine.TextureCube'/ALS/ALSExtras/Environment/Textures/TC_Als_WhiteLight_HDRI.TC_Als_WhiteLight_HDRI'",
+       "Intensity": "2.000000"
+      }
+     },
+     {
+      "name": "Sprite",
+      "class": "/Script/Engine.BillboardComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {}
+     }
+    ]
+   },
+   {
+    "name": "PlayerStart_0",
+    "class": "/Script/Engine.PlayerStart",
+    "role": "actor",
+    "label": "PlayerStart",
+    "folder_path": "None",
+    "root_component": "CollisionCapsule",
+    "external": true,
+    "props": {},
+    "components": [
+     {
+      "name": "Arrow",
+      "class": "/Script/Engine.ArrowComponent",
+      "creation": "Native",
+      "attach_parent": "/Game/ALSR/ALSExtras/Levels/L_Als_Grid.L_Als_Grid:PersistentLevel.PlayerStart_0.CollisionCapsule",
+      "attach_socket": "None",
+      "props": {}
+     },
+     {
+      "name": "CollisionCapsule",
+      "class": "/Script/Engine.CapsuleComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {
+       "AreaClass": "/Script/CoreUObject.Class'/Script/NavigationSystem.NavArea_Obstacle'",
+       "bUseSystemDefaultObstacleAreaClass": "False",
+       "AreaClassOverride": "/Script/CoreUObject.Class'/Script/NavigationSystem.NavArea_Obstacle'",
+       "BodyInstance": "(bInterpolateWhenSubStepping=False)",
+       "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889",
+       "RelativeLocation": "(X=0.000000,Y=0.000000,Z=92.000000)"
+      }
+     },
+     {
+      "name": "Sprite",
+      "class": "/Script/Engine.BillboardComponent",
+      "creation": "Native",
+      "attach_parent": "/Game/ALSR/ALSExtras/Levels/L_Als_Grid.L_Als_Grid:PersistentLevel.PlayerStart_0.CollisionCapsule",
+      "attach_socket": "None",
+      "props": {}
+     },
+     {
+      "name": "Sprite2",
+      "class": "/Script/Engine.BillboardComponent",
+      "creation": "Native",
+      "attach_parent": "/Game/ALSR/ALSExtras/Levels/L_Als_Grid.L_Als_Grid:PersistentLevel.PlayerStart_0.CollisionCapsule",
+      "attach_socket": "None",
+      "props": {}
+     }
+    ]
+   },
+   {
+    "name": "Sphere_UAID_54BF6414A059E22F01_1377058567",
+    "class": "/Script/Engine.StaticMeshActor",
+    "role": "actor",
+    "label": "SkySphere",
+    "folder_path": "Lighting",
+    "root_component": "StaticMeshComponent0",
+    "external": true,
+    "props": {},
+    "components": [
+     {
+      "name": "StaticMeshComponent0",
+      "class": "/Script/Engine.StaticMeshComponent",
+      "creation": "Native",
+      "attach_parent": "None",
+      "attach_socket": "None",
+      "props": {
+       "StaticMesh": "/Script/Engine.StaticMesh'/Engine/BasicShapes/Sphere.Sphere'",
+       "bUseDefaultCollision": "False",
+       "OverrideMaterials": "(\"/Script/Engine.Material'/ALS/ALSExtras/Environment/Materials/M_Als_SkySphere.M_Als_SkySphere'\")",
+       "CastShadow": "False",
+       "BodyInstance": "(CollisionEnabled=NoCollision,CollisionProfileName=\"NoCollision\",CollisionResponses=(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore))))",
+       "BodyInstance@exact": ".SolverAsyncDeltaTime=3C888889",
+       "RelativeScale3D": "(X=1000.000000,Y=1000.000000,Z=1000.000000)"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "not_rebuilt": {
+  "brush geometry (generated by the brush builder)": [
+   "Brush_0.Brush",
+   "Brush_0.BrushComponent",
+   "Brush_0.BrushComponent0.Brush",
+   "PostProcessVolume_0.Brush",
+   "PostProcessVolume_0.BrushBuilder",
+   "PostProcessVolume_0.BrushComponent",
+   "PostProcessVolume_0.BrushComponent0.Brush",
+   "PostProcessVolume_0.BrushComponent0.BrushBodySetup",
+   "PostProcessVolume_0.CubeBuilder_1.Polys",
+   "PostProcessVolume_0.CubeBuilder_1.Vertices"
+  ],
+  "build output (texture streaming, lighting, derived data, mesh import bookkeeping)": [
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.StaticMeshComponent0.MaterialStreamingRelativeBoxes",
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.StaticMeshComponent0.StaticMeshDerivedDataKey",
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.StaticMeshComponent0.StaticMeshImportVersion",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.SkyLightComponent0.LightGuid",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.SkyLightComponent0.OriginalLightGuid",
+   "Sphere_UAID_54BF6414A059E22F01_1377058567.StaticMeshComponent0.MaterialStreamingRelativeBoxes",
+   "Sphere_UAID_54BF6414A059E22F01_1377058567.StaticMeshComponent0.StaticMeshDerivedDataKey"
+  ],
+  "component subobjects created at construction (dynamic materials, body setups)": [
+   "PostProcessVolume_0.BrushComponent0.BodySetup_0"
+  ],
+  "construction bookkeeping (the class and its construction script set it)": [
+   "Brush_0.RootComponent",
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.RootComponent",
+   "PlayerStart_0.RootComponent",
+   "PostProcessVolume_0.RootComponent",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.RootComponent",
+   "Sphere_UAID_54BF6414A059E22F01_1377058567.RootComponent"
+  ],
+  "level subobjects that are not actors (BSP model, folders, level script Blueprint object)": [
+   "ActorFolder_UID_855FD813-4834217E-60CD9AB2-A2861BDA",
+   "ActorFolder_UID_C20046E6-42D23734-8A8BBDAC-83EB64FB",
+   "Brush",
+   "Model_0",
+   "Polys_1",
+   "Polys_2"
+  ],
+  "recorded as recipe fields (label, folder, attachment, creation)": [
+   "Brush_0.ActorLabel",
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.ActorLabel",
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.FolderGuid",
+   "PlayerStart_0.ActorLabel",
+   "PlayerStart_0.Arrow.AttachParent",
+   "PlayerStart_0.Sprite.AttachParent",
+   "PlayerStart_0.Sprite2.AttachParent",
+   "PostProcessVolume_0.ActorLabel",
+   "PostProcessVolume_0.FolderGuid",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.ActorLabel",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.FolderGuid",
+   "Sphere_UAID_54BF6414A059E22F01_1377058567.ActorLabel",
+   "Sphere_UAID_54BF6414A059E22F01_1377058567.FolderGuid",
+   "WorldSettings.ActorLabel"
+  ],
+  "references to the actor's own components/subobjects (construction output)": [
+   "Floor_1km_UAID_54BF6414A059E22F01_1377059568.StaticMeshComponent",
+   "PlayerStart_0.ArrowComponent",
+   "PlayerStart_0.BadSprite",
+   "PlayerStart_0.CapsuleComponent",
+   "PlayerStart_0.GoodSprite",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.LightComponent",
+   "SkyLight_UAID_94B86D58D760376601_1800671552.SpriteComponent",
+   "Sphere_UAID_54BF6414A059E22F01_1377058567.StaticMeshComponent",
+   "WorldSettings.NavigationSystemConfig"
+  ],
+  "subobjects the editor derives (brush models/polys, dynamic materials)": [
+   "PostProcessVolume_0.Model_0"
+  ]
+ },
+ "source": {
+  "package": "/ALS/ALSExtras/Levels/L_Als_Grid",
+  "disposition": "RECONSTRUCT",
+  "category": "level",
+  "stage": "S16",
+  "subsystem": "levels"
+ }
+}

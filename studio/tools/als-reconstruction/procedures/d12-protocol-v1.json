@@ -1,0 +1,158 @@
+{
+ "version": 1,
+ "deviation": "D-12",
+ "decided_by": "user directive 2026-10-03 (part A: matched inputs; part B: client smoothing under controlled network conditions)",
+ "frozen_before_evaluation": "this file is hashed into <eval root>/MANIFEST.json before the first evaluation run; a change needs a new version and a new evaluation set",
+ "script": {
+  "path": "tools/als-reconstruction/scripts/acceptance/d12_protocol.py",
+  "sha256": "92e72719366da95732494b969d5b4038262504dbdd04ac4a80917903eda8a059"
+ },
+ "feed": {
+  "path": "tools/als-reconstruction/spec/d12/feed-A.json",
+  "sha256": "e52911ca47f689ce5791e4fa62923cc914c9a68103d04958c1ce99c4aa9b34f1"
+ },
+ "environment": {
+  "engine": "UE 5.8.3",
+  "play": "Play In Editor, fixed step 1/60 s (FApp fixed delta time)",
+  "bridge": "ALSAgentBridge with track fields rr / vt and op proxy_feed",
+  "map": "/ALS/ALSExtras/Levels/L_Als_Grid"
+ },
+ "sessions": {
+  "definition": "one editor process lifetime of each project; both editors are stopped (stop_editor.py) and relaunched (launch_editor.py) between sessions",
+  "count": 3,
+  "runs_per_session": {
+   "A": 3,
+   "B0": 3,
+   "B60": 3
+  },
+  "order_within_session": [
+   "A reference",
+   "A target",
+   "B0 reference",
+   "B0 target",
+   "B60 reference",
+   "B60 target"
+  ],
+  "concurrency": "one play session at a time on the machine; no other editor work during a session"
+ },
+ "part_A": {
+  "scenario": "scenario_A: Matched inputs: the proxy (spawned at the feed's start, simulated-proxy role) receives sample k of spec/d12/feed-A.json at frame 10 + k for every even k. The player stands at (-800, -500) looking 15 degrees left of the proxy's path, so the proxy is on screen (rendered: its pose and curves are evaluated every frame) and not behind the player. The proxy is observed every 10 frames and every character is tracked every frame.",
+  "observations": "proxy observed every 10 frames from 20 to 340 (33 observations: pose of all bones, curves, ALS state, animation instance state, blend spaces); every character tracked every frame",
+  "validity": "no run issues; 33 observations; proxy pose evaluated (rendered, or a tick option that ticks the pose) on every frame 20..340",
+  "comparison": "runtime_tests.compare with the runtime gate tolerances fixed before this protocol (location 1 cm, pose 0.1 cm / 0.1 deg per bone, curves and blend weights 1e-3, discrete states exact) plus the tracked proxy mesh transform on every frame (1 cm, 0.1 deg)",
+  "min_valid_runs_per_side": 6,
+  "pass": "every valid target run has 0 differences against every valid reference run, and the target runs have 0 differences among themselves",
+  "inconclusive": "fewer valid runs than required, or reference runs differing among themselves (matched-input determinism not achieved)"
+ },
+ "part_B": {
+  "conditions": {
+   "B0": "no network emulation (PIE loopback)",
+   "B60": "editor network emulation (LevelEditorPlaySettings.NetworkEmulationSettings): 60 ms fixed latency on outgoing packets of server and client (EmulationTarget Any), 0 % loss"
+  },
+  "scenario": "scenario_B: Listen server + one client on L_Als_Grid (server player S spawns at (0, 0), client player C at (0, -60), both facing +X). The client looks 15 degrees left of +X the whole first phase, so S stays on the client's screen. Simulated-proxy phase: S runs forward 120 frames (100-219), stops; at 260 S's view turns 90 degrees (S turns in place); settle until 465. Owning-client phase: at 470 C's view turns 90 degrees (C turns in place); C runs forward 120 frames (580-699), stops; settle until 800. Every character in both worlds is tracked every frame from 95 to 800.",
+  "pairs": {
+   "simulated_proxy": "client world: the server player's character (ROLE_SimulatedProxy) vs the server world's own character (ROLE_Authority, locally controlled)",
+   "owning_client": "client world: the client player's character (ROLE_AutonomousProxy) vs its server copy (ROLE_Authority, not locally controlled)"
+  },
+  "transform": "mesh component world location (XY) and yaw: what is drawn",
+  "windows": {
+   "simulated_proxy": {
+    "active": [
+     100,
+     380
+    ],
+    "settle": [
+     380,
+     465
+    ]
+   },
+   "owning_client": {
+    "active": [
+     470,
+     700
+    ],
+    "settle": [
+     700,
+     800
+    ]
+   }
+  },
+  "alignment": "signed lag k in [-30, 30] frames minimising the mean XY distance client[f] vs server[f-k] over active-window frames where the server moves more than 0.5 cm per frame",
+  "metrics": {
+   "lag_frames": "the alignment lag (positive: the client shows the past)",
+   "err_pos_raw_p95_cm, err_pos_aligned_p95_cm": "95th percentile XY distance over the active window, same frame / aligned frame",
+   "err_yaw_raw_p95_deg, err_yaw_aligned_p95_deg": "95th percentile absolute yaw difference over the active window, same frame / aligned frame",
+   "convergence_frames": "frames from the authoritative (server-side) character coming to rest (per-frame change <= 0.01 cm and 0.01 deg from then on) until the client stays within 0.5 cm and 0.5 deg of it to the end of the settle window; never: censored at the window end",
+   "persistent_pos_cm, persistent_yaw_deg": "mean same-frame error over the last 40 frames of the settle window",
+   "snaps, snap_max_cm, snap_max_deg": "frames where the client-side per-frame change exceeds the aligned server-side change by more than 5.0 cm or 5.0 deg (a visible jump the authoritative motion does not explain); the largest such excess"
+  },
+  "validity": "per run and pair: every frame of the windows tracked on both sides; the pose evaluated on both sides on every such frame (an unrendered ALS proxy keeps stale curves, and its RotationYawSpeed curve keeps turning it: development finding); the authoritative character at rest before the persistent frames; no run issues. Invalid runs are reported and excluded",
+  "min_valid_runs_per_side": 6,
+  "rule": "per condition, pair and metric with margin M: |median(target) - median(reference)| <= M; for every metric except lag_frames also max(target) <= max(reference) + M",
+  "margins": {
+   "B0": {
+    "simulated_proxy": {
+     "lag_frames": 1.0,
+     "err_pos_raw_p95_cm": 0.5,
+     "err_pos_aligned_p95_cm": 0.6247759999999971,
+     "err_yaw_raw_p95_deg": 2.3359279999999956,
+     "err_yaw_aligned_p95_deg": 1.6344809999999939,
+     "convergence_frames": 2.0,
+     "persistent_pos_cm": 0.5,
+     "persistent_yaw_deg": 0.5,
+     "snaps": 1.0,
+     "snap_max_cm": 0.5,
+     "snap_max_deg": 0.5
+    },
+    "owning_client": {
+     "lag_frames": 1.0,
+     "err_pos_raw_p95_cm": 0.5,
+     "err_pos_aligned_p95_cm": 0.5,
+     "err_yaw_raw_p95_deg": 0.5,
+     "err_yaw_aligned_p95_deg": 0.5,
+     "convergence_frames": 2.0,
+     "persistent_pos_cm": 0.5,
+     "persistent_yaw_deg": 0.5,
+     "snaps": 1.0,
+     "snap_max_cm": 0.5,
+     "snap_max_deg": 0.5
+    }
+   },
+   "B60": {
+    "simulated_proxy": {
+     "lag_frames": 1.0,
+     "err_pos_raw_p95_cm": 0.8680570000000216,
+     "err_pos_aligned_p95_cm": 0.5130172646969946,
+     "err_yaw_raw_p95_deg": 1.1742160000000013,
+     "err_yaw_aligned_p95_deg": 1.6344809999999939,
+     "convergence_frames": 2.0,
+     "persistent_pos_cm": 0.5,
+     "persistent_yaw_deg": 0.5,
+     "snaps": 1.0,
+     "snap_max_cm": 0.5,
+     "snap_max_deg": 0.5
+    },
+    "owning_client": {
+     "lag_frames": 1.0,
+     "err_pos_raw_p95_cm": 0.5,
+     "err_pos_aligned_p95_cm": 0.5,
+     "err_yaw_raw_p95_deg": 0.5,
+     "err_yaw_aligned_p95_deg": 0.5,
+     "convergence_frames": 2.0,
+     "persistent_pos_cm": 0.5,
+     "persistent_yaw_deg": 0.5,
+     "snaps": 1.0,
+     "snap_max_cm": 2.2075389454824403,
+     "snap_max_deg": 0.5
+    }
+   }
+  },
+  "margin_justification": "M = max(floor, range of the metric over all reference-only development runs: 2 sessions x 3 runs per condition). Floors (declared in d12_protocol.FLOORS before any target run of part B): {\"lag_frames\": 1.0, \"err_pos_raw_p95_cm\": 0.5, \"err_pos_aligned_p95_cm\": 0.5, \"err_yaw_raw_p95_deg\": 0.5, \"err_yaw_aligned_p95_deg\": 0.5, \"convergence_frames\": 2.0, \"persistent_pos_cm\": 0.5, \"persistent_yaw_deg\": 0.5, \"snaps\": 1.0, \"snap_max_cm\": 0.5, \"snap_max_deg\": 0.5}",
+  "pass": "every (condition, pair) PASS; a (condition, pair) with fewer valid runs than required on either side is INCONCLUSIVE; FAIL outranks INCONCLUSIVE outranks PASS"
+ },
+ "verdict": "D-12 protocol PASS only when part A and part B both PASS; FAIL if either fails; otherwise INCONCLUSIVE (reported as a limitation, never as equivalence)",
+ "development_evidence": {
+  "root": "D:/ALSRecon/evidence/deviations/D-12/development/dev",
+  "calibration_sha256": "ea1ce342a5f3af2e4fe1784758aac89d57ecde0a7148926bd9ee999d57f58033"
+ }
+}

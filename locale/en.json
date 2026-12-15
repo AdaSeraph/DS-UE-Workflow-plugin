@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "UE Studio workflow",
+    "description": "Turns DSH into an Unreal Engine 5 game studio. Start a new session with the UE Studio preset to use 162 / skills and 49 role agents that can be delegated by name. A bundled runtime supplies the studio's CLI helpers, templates, docs, and Unreal MCP extension installer; the bundle registers one shell variable and one prompt section and makes no network connection by default. Unreal MCP servers stay off until you enable them in Plugins. Claude-specific hooks, per-skill tool allowlists, model tiers, and agent memory are not migrated; Unreal-side MCP extensions remain Unreal plugins installed by the studio setup skill.",
+    "detail": "docs/DETAIL.md"
+  }
+}

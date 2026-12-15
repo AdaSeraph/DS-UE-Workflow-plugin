@@ -1,0 +1,29 @@
+{
+  "skill_name": "ue-gasp-multiplayer-replication",
+  "evals": [
+    {
+      "id": 4,
+      "prompt": "I put the Game Animation Sample into a multiplayer project. On the host everything looks great but on the client the other players' vault and mantle animations are broken/frozen and they walk shakily. How do I make GASP replicate properly?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Explains GASP shipped single-player and motion matching needs its input context, not just transform, synced",
+        "Recommends transform smoothing (Smooth Sync plugin or ENetworkSmoothingMode::Exponential) to fix shaky proxies",
+        "Says traversal actions (vault/mantle) must be server-driven / replicated (or GAS-activated), not owner-only",
+        "Mentions forcing montage blend out (BP_NotifyState_MontageBlendOut Force Blend Out) so montages don't freeze on proxies"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "In my networked GASP game the aim offset is wrong on simulated proxies — the upper body doesn't point where the other player is aiming. And montages sometimes get stuck and the character T-poses on clients. What do I change?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Says to compute the aim offset from GetBaseAimRotation() (replicated) instead of the control rotation",
+        "Explains simulated proxies have no owning controller so control rotation is wrong for them",
+        "Recommends BP_NotifyState_MontageBlendOut Blend Out Conditions = Force Blend Out to stop stuck montages / T-pose",
+        "References the ABP_SandboxCharacter AO value logic and simulated-proxy behavior"
+      ],
+      "files": []
+    }
+  ]
+}

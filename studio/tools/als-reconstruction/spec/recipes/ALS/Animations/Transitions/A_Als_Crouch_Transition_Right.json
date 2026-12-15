@@ -1,0 +1,89 @@
+{
+ "props": {
+  "AdditiveAnimType": "AAT_RotationOffsetMeshSpace",
+  "RefPoseType": "ABPT_AnimFrame",
+  "RefPoseSeq": "/Script/Engine.AnimSequence'/ALS/ALS/Animations/Base/A_Als_Stand_Pose.A_Als_Stand_Pose'",
+  "Notifies@exact": "[0].EndLink.LinkValue=3F555555;[0].SegmentLength=40155555;[0].LinkValue=3F555555;[1].EndLink.LinkValue=3FAEEEEF;[1].SegmentLength=40155555;[1].LinkValue=3FAEEEEF",
+  "AssetUserData": "(\"/Script/AnimationModifiers.AnimationModifiersAssetUserData'/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.A_Als_Crouch_Transition_Right:AnimationModifiersAssetUserData_0'\")",
+  "AnimNotifyTracks": "((TrackName=\"1\",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000)))",
+  "Notifies": "((TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.A_Als_Crouch_Transition_Right:BMAnimNotifyFootstep_0'\",EndLink=(LinkValue=0.833333),bTriggerOnDedicatedServer=False,Guid=454617184DD9BA510EEA7CAA5BDBA94D,SegmentIndex=0,SegmentLength=2.333333,LinkValue=0.833333,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.A_Als_Crouch_Transition_Right'\"),(TriggerWeightThreshold=0.300000,NotifyName=\"BMAnimNotifyFootstep\",Notify=\"/Script/ALS.AlsAnimNotify_FootstepEffects'/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.A_Als_Crouch_Transition_Right:BMAnimNotifyFootstep_1'\",EndLink=(LinkValue=1.366667),bTriggerOnDedicatedServer=False,Guid=E8EDA29F4AD2F76ED93B5DBA32C3DF15,SegmentIndex=0,SegmentLength=2.333333,LinkValue=1.366667,LinkedSequence=\"/Script/Engine.AnimSequence'/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.A_Als_Crouch_Transition_Right'\"))"
+ },
+ "subobjects": [
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "FootBone": "Right",
+    "SoundVolumeMultiplier": "0.350000",
+    "bIgnoreFootstepSoundBlockCurve": "True",
+    "bSpawnDecal": "False",
+    "bSpawnParticleSystem": "False"
+   },
+   "name": "BMAnimNotifyFootstep_0",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {
+    "FootstepEffectsSettings": "/Script/ALS.AlsFootstepEffectsSettings'/Game/ALSR/ALS/Data/Footstep/FES_Als_Default.FES_Als_Default'",
+    "SoundVolumeMultiplier": "0.350000",
+    "bIgnoreFootstepSoundBlockCurve": "True"
+   },
+   "name": "BMAnimNotifyFootstep_1",
+   "class": "/Script/ALS.AlsAnimNotify_FootstepEffects"
+  },
+  {
+   "props": {},
+   "name": "AnimationModifiersAssetUserData_0",
+   "class": "/Script/AnimationModifiers.AnimationModifiersAssetUserData",
+   "subobjects": []
+  }
+ ],
+ "format": "alsr/1",
+ "animation_data": {
+  "float_curves": [
+   {
+    "name": "AllowTransitions",
+    "keys": 3,
+    "curve_text": "(FloatCurve=(Keys=((Value=-1.000000),(Time=1.300000,Value=-1.000000,LeaveTangent=29.999996),(Time=1.333333,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.722472,G=0.177839,B=0.768628,A=1.000000),Comment=\"\",CurveName=\"AllowTransitions\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[2].Time=3FAAAAAB;.FloatCurve.Keys[2].Value=B3CCCCCD;.Color.R=3F38F3F5;.Color.G=3E361B7E;.Color.B=3F44C4C6"
+   },
+   {
+    "name": "FootLeftLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.833333,Value=-0.000000),(Time=1.266667,Value=-1.000000),(Time=1.300000,Value=-1.000000,LeaveTangent=29.999996),(Time=1.333333,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.357845,A=1.000000),Comment=\"\",CurveName=\"FootLeftLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3F555555;.FloatCurve.Keys[0].Value=B3CCCCCD;.FloatCurve.Keys[1].Time=3FA22222;.FloatCurve.Keys[3].Time=3FAAAAAB;.FloatCurve.Keys[3].Value=B3CCCCCD;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EB7376E"
+   },
+   {
+    "name": "FootRightLock",
+    "keys": 4,
+    "curve_text": "(FloatCurve=(Keys=((InterpMode=RCIM_Cubic,TangentMode=RCTM_User,Time=0.333333,Value=-0.000000),(Time=0.733333,Value=-1.000000),(Time=0.766667,Value=-1.000000,LeaveTangent=29.999996),(Time=0.800000,Value=-0.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.768628,G=0.177839,B=0.371691,A=1.000000),Comment=\"\",CurveName=\"FootRightLock\",CurveTypeFlags=4)",
+    "curve_exact": ".FloatCurve.Keys[0].Time=3EAAAAAB;.FloatCurve.Keys[0].Value=B3CCCCCD;.FloatCurve.Keys[1].Time=3F3BBBBC;.FloatCurve.Keys[2].Time=3F444444;.FloatCurve.Keys[3].Value=B3CCCCCD;.Color.R=3F44C4C6;.Color.G=3E361B7E;.Color.B=3EBE4E55"
+   },
+   {
+    "name": "FootstepSoundBlock",
+    "keys": 1,
+    "curve_text": "(FloatCurve=(Keys=((Value=1.000000)),DefaultValue=340282346638528859811704183484516925440.000000,PreInfinityExtrap=RCCE_Constant,PostInfinityExtrap=RCCE_Constant),Color=(R=0.293228,G=0.768628,B=0.177839,A=1.000000),Comment=\"\",CurveName=\"FootstepSoundBlock\",CurveTypeFlags=20)",
+    "curve_exact": ".Color.R=3E9621EB;.Color.G=3F44C4C6;.Color.B=3E361B7E"
+   }
+  ],
+  "transform_curves": [],
+  "input_info": {
+   "frame_rate": "30 fps",
+   "number_of_keys": 71,
+   "play_length": 2.3333333333333335,
+   "bone_tracks": 68
+  }
+ },
+ "asset": {
+  "path": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right.A_Als_Crouch_Transition_Right",
+  "package": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right",
+  "class": "/Script/Engine.AnimSequence"
+ },
+ "mode": "apply",
+ "source": {
+  "package": "/ALS/ALS/Animations/Transitions/A_Als_Crouch_Transition_Right",
+  "disposition": "ALLOWED_INPUT",
+  "category": "anim_sequence",
+  "stage": "S1",
+  "subsystem": "locomotion"
+ }
+}

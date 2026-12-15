@@ -1,0 +1,36 @@
+=== AnimBP: ABP_Character ===
+Skeleton: SK_Mannequin
+Parent Class: UMyAnimInstance
+Graphs: AnimGraph
+
+=== AnimGraph (pose chain from Root) ===
+Output Pose (Root)
+  \-- Control Rig
+    \-- Blend Poses by bool (bUseUpperBody) (True Blend Time=0.100000, False Blend Time=0.100000)
+      \-- [True Pose]
+      \-- Layered blend per bone
+        \-- [Base]
+        \-- Slot: UpperBodySlot
+      \-- [False Pose]
+      \-- State Machine: MovementSM
+
+  === State Machine: MovementSM ===
+  Entry -> Idle
+  States: Idle, Start, Move, Stop,
+  Transitions:
+    Idle -> Start: bHasMovementInput [Inert 0.20s] P1
+    Start -> Move: MovementState == EMovementState::Moving [Std 0.20s] P1
+    Move -> Stop: !bHasMovementInput && Speed < 10.000000 [Std 0.15s] P1
+    Stop -> Idle: (automatic) [AutoRule] [Std 0.10s] P1
+
+  --- State: Idle ---
+    State Result
+      \-- Sequence Player (Sequence=Idle_Anim)
+
+  --- State: Move ---
+    State Result
+      \-- Sequence Player (Sequence=Jog_Fwd)
+
+=== Variables ===
+  Speed: float (Default: 0.0)
+  bHasMovementInput: bool

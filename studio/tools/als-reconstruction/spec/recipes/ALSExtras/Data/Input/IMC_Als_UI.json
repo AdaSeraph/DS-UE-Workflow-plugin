@@ -1,0 +1,27 @@
+{
+ "props": {
+  "DefaultKeyMappings": "(Mappings=((Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu.IA_Als_OverlayModeMenu'\",Key=Q),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_NextOverlayMode.IA_Als_NextOverlayMode'\",Key=MouseScrollUp),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode.IA_Als_PreviousOverlayMode'\",Key=MouseScrollDown),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_ToggleUI.IA_Als_ToggleUI'\",Key=Tab),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_Slomo.IA_Als_Slomo'\",Key=Z),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode.IA_Als_PreviousOverlayMode'\",Key=Gamepad_DPad_Down),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_NextOverlayMode.IA_Als_NextOverlayMode'\",Key=Gamepad_DPad_Up),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_OverlayModeMenu.IA_Als_OverlayModeMenu'\",Key=Gamepad_FaceButton_Top),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_ToggleUI.IA_Als_ToggleUI'\",Key=Gamepad_Special_Left),(Action=\"/Script/EnhancedInput.InputAction'/Game/ALSR/ALSExtras/Data/Input/IA_Als_Slomo.IA_Als_Slomo'\",Key=Gamepad_Special_Right)))",
+  "InputModeFilterOptions": "DoNotFilter",
+  "RegistrationTrackingMode": "CountRegistrations"
+ },
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Data/Input/IMC_Als_UI.IMC_Als_UI",
+  "package": "/Game/ALSR/ALSExtras/Data/Input/IMC_Als_UI",
+  "class": "/Script/EnhancedInput.InputMappingContext"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "subobjects": [],
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Data/Input/IMC_Als_UI",
+  "disposition": "RECONSTRUCT",
+  "category": "input_mapping_context",
+  "stage": "S12",
+  "subsystem": "ui"
+ }
+}

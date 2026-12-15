@@ -1,0 +1,30 @@
+{
+  "skill_name": "ue-rpg-fullstack-architecture",
+  "evals": [
+    {
+      "id": 6,
+      "prompt": "I'm planning a third-person open-world action RPG in UE5. I want to use GAS for skills/attributes, State Trees for AI and player state, motion matching plus motion warping for animation, and a modern MVVM/CommonUI front end. How should these systems fit together, and in what order should I build them?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Makes GAS the single source of truth for rules/attributes (no duplicate health variables)",
+        "Uses State Trees for both player state and AI decisions",
+        "Keeps UI decoupled: MVVM view models bind to GAS/state, widgets never mutate gameplay directly",
+        "Recommends a build order starting with the GAS foundation before UI/warping",
+        "Uses motion warping to align ability montages to targets on top of motion matching"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I have an existing UE5 RPG using ALS for locomotion and I want to migrate to motion matching, and eventually keep the door open for UAF (Unreal Animation Framework). How do I structure the animation layer so I can swap the locomotion tech without rewriting all my gameplay/GAS code?",
+      "expected_output": "Expert UE guidance consistent with the skill",
+      "assertions": [
+        "Recommends treating locomotion tech as a replaceable core behind a stable interface",
+        "Says gameplay should talk to animation through a contract (layer interfaces / warp targets / movement intent), not specific AnimBP nodes",
+        "Lays out the ALS -> Motion Matching -> UAF progression as phases",
+        "Notes this decoupling is what lets you migrate without rewriting gameplay/GAS"
+      ],
+      "files": []
+    }
+  ]
+}

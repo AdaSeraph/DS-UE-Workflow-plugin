@@ -1,0 +1,32 @@
+{
+ "props": {
+  "ActionDescription": "NSLOCTEXT(\"[0D6B61E94F6AA7FB5CB0BB9A23D0E512]\", \"5117C348419928751B9DF7AD65384F6B\", \"Previous Overlay Mode\")",
+  "Triggers": "(\"/Script/EnhancedInput.InputTriggerDown'/Game/ALSR/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode.IA_Als_PreviousOverlayMode:InputTriggerDown_0'\")"
+ },
+ "subobjects": [
+  {
+   "props": {},
+   "name": "InputTriggerDown_0",
+   "class": "/Script/EnhancedInput.InputTriggerDown"
+  }
+ ],
+ "format": "alsr/1",
+ "asset": {
+  "path": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode.IA_Als_PreviousOverlayMode",
+  "package": "/Game/ALSR/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode",
+  "class": "/Script/EnhancedInput.InputAction"
+ },
+ "not_compared": {
+  "AssetImportData": "import bookkeeping (source file paths)",
+  "PackageMetaData": "editor package metadata",
+  "ThumbnailInfo": "editor thumbnail"
+ },
+ "mode": "create",
+ "source": {
+  "package": "/ALS/ALSExtras/Data/Input/IA_Als_PreviousOverlayMode",
+  "disposition": "RECONSTRUCT",
+  "category": "input_action",
+  "stage": "S12",
+  "subsystem": "extras"
+ }
+}
