@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "UE Studio workflow",
+    "zh": "UE Studio 工作流"
+  },
+  "description": {
+    "en": "Unreal Engine 5 game-studio workflow for DSH: 162 skills, 49 role agents, optional Unreal MCP, and Unreal MCP extension tooling.",
+    "zh": "面向 DSH 的 Unreal Engine 5 游戏工作室工作流：162 个技能、49 个角色代理、可选的 Unreal MCP 和 Unreal MCP 扩展工具。"
+  },
+  "plugins": [
+    {
+      "name": "@adaseraph/dsh-ue-studio",
+      "title": {
+        "en": "UE Studio workflow",
+        "zh": "UE Studio 工作流"
+      },
+      "description": {
+        "en": "Unreal Engine 5 game-studio workflow for DSH: 162 skills, 49 role agents, optional Unreal MCP, and Unreal MCP extension tooling.",
+        "zh": "面向 DSH 的 Unreal Engine 5 游戏工作室工作流：162 个技能、49 个角色代理、可选的 Unreal MCP 和 Unreal MCP 扩展工具。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlVFIFN0dWRpbyB3b3JrZmxvdyI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgMTggMTgpIj4KICAgIDxwYXRoIGQ9Ik02IDguNSBMMzAuNSA1IEwzMS41IDExLjUgTDcgMTUgWiIgZmlsbD0iIzFlM2E4YSIvPgogICAgPHBhdGggZD0iTTExIDcuMyBMMTMuNSAxMC44IEwxNi44IDYuOCBMMTQuMyA2LjEgWiIgZmlsbD0iI2Y4ZmFmYyIvPgogICAgPHBhdGggZD0iTTE5LjUgNS42IEwyMiA5LjEgTDI1LjMgNS4xIEwyMi44IDUuNCBaIiBmaWxsPSIjZjhmYWZjIi8+CiAgICA8cGF0aCBkPSJNMjcuNSA0LjggTDMwIDguMyBMMzEgNi4yIEwzMC40IDQuOCBaIiBmaWxsPSIjZjhmYWZjIi8+CiAgICA8cmVjdCB4PSI2LjIiIHk9IjEzIiB3aWR0aD0iMjQuNSIgaGVpZ2h0PSIxNiIgcng9IjIuNiIgZmlsbD0iI2U4ZjFmZiIgc3Ryb2tlPSIjMWUzYThhIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPHBhdGggZD0iTTE0IDE3LjIgTDE0IDI1LjIgTDIyIDIxLjIgWiIgZmlsbD0iI2Y1OWUwYiIvPgogIDwvZz4KPC9zdmc+Cg==",
+      "author": "AdaSeraph",
+      "homepage": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin#readme",
+      "repository": {
+        "url": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797328646,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin",
+            "commit": "b9ff38837cd511dad406d798a28ef532da5ccdef"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.2"
+          }
+        }
+      ]
+    }
+  ]
+}
