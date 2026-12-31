@@ -92,7 +92,7 @@ tree) and uses `tarfile` `filter="data"` when available:
      `dom-serializer@3.2.0`; no `node_modules/`).
    - `tools/mcp/` — rewritten `setup-mcp.sh`, `install-studio-mcp.sh`,
      `lib/mcp-json.mjs`, pure-stdlib `lib/dsh-mcp-config.mjs`, `README.md`, and
-     65-check offline `tests/test-setup-mcp.sh`.
+     93-check offline `tests/test-setup-mcp.sh`.
 6. **Finalization (`scripts/build.py`)**
    - `_adapt_skills_index_json()` — DSH paths and clean descriptions.
    - `_adapt_workflow_skill_map()` — updates the `animloco` MCP channel row to

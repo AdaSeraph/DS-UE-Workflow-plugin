@@ -27,7 +27,7 @@
 - Added `als-agent-bridge` (`http://127.0.0.1:8012/mcp`, `disabled: true`) to
   `cordis.patch.yml` alongside `unreal-mcp` (:8000) and `animloco` (:8017);
   rewrote `studio/tools/mcp/setup-mcp.sh` and added pure-stdlib
-  `lib/dsh-mcp-config.mjs` (`dsh-config --format yaml|json`) with 65 offline
+  `lib/dsh-mcp-config.mjs` (`dsh-config --format yaml|json`) with 93 offline
   checks.
 - Added structured `## DSH Runtime Constraints` to all 52 role presets, repaired
   `als-reconstruct` YAML frontmatter and `anim-blueprint-architect`'s invalid

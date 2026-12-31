@@ -32,7 +32,7 @@ info() { printf '        %s\n' "$1"; }
 list() { while read -r l; do [ -n "$l" ] && printf '          %s\n' "$l"; done; }
 want() { [ "$SECTION" = all ] || [ "$SECTION" = "$1" ]; }
 
-SKILLS=$(find skills -name SKILL.md 2>/dev/null | sort)
+SKILLS=$(find skills -name SKILL.md 2>/dev/null | LC_ALL=C sort)
 NSKILLS=$(printf '%s\n' "$SKILLS" | grep -c 'SKILL.md' || true)
 SELF='studio-doctor'
 
@@ -130,7 +130,7 @@ if want deadpaths; then
       NEW=$((NEW+1))
     done < <(grep -oE '`[^`]+`' "$f" 2>/dev/null | tr -d '`' \
              | grep -E '\.(md|json|ini|cs|uproject|usf|ush)$' \
-             | grep -v '[][<>*? ]' | grep '/' | sort -u)
+             | grep -v '[][<>*? ]' | grep '/' | LC_ALL=C sort -u)
   done
   if [ "$NEW" -eq 0 ]; then
     pass "no new unresolved path references"
@@ -468,7 +468,7 @@ if want wiring; then
         # handoff). pipeline/universal tiers may not name studio agents (skill-portability.md).
         # Read from the files, not the map's Agents column — a stale column must not mask it.
         if [ "$tier" = studio ]; then
-          gates=$(grep -rhoE 'director-gates/[a-z0-9-]+\.md' "skills/$n" 2>/dev/null | sort -u | sed 's|^|docs/|' | while read -r g; do [ -f "$g" ] && printf '%s\n' "$g"; done)
+          gates=$(grep -rhoE 'director-gates/[a-z0-9-]+\.md' "skills/$n" 2>/dev/null | LC_ALL=C sort -u | sed 's|^|docs/|' | while read -r g; do [ -f "$g" ] && printf '%s\n' "$g"; done)
           # shellcheck disable=SC2086
           grep -rqE "\`$own\`|(subagent_type|role):? *$own([^a-z0-9-]|\$)" "skills/$n" $gates 2>/dev/null || NOCALL="$NOCALL $n->$own"
         fi

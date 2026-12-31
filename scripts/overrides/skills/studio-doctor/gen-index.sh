@@ -11,7 +11,7 @@ cd "$STUDIO_ROOT" || exit 2
 command -v node >/dev/null || { echo "node not found — required for JSON escaping"; exit 2; }
 
 OUT="$STUDIO_ROOT/docs/skills-index.json"
-find skills -name SKILL.md | sort | node -e '
+find skills -name SKILL.md | LC_ALL=C sort | node -e '
 const fs = require("fs");
 let buf = ""; process.stdin.on("data", d => buf += d).on("end", () => {
   const files = buf.split(/\r?\n/).filter(Boolean);

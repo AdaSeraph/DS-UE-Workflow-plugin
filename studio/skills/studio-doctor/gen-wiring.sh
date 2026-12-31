@@ -32,11 +32,11 @@ named_agents() {
   local d="$STUDIO_ROOT/skills/$1" g
   {
     find "$d" -name '*.md' -exec cat {} +
-    for g in $(grep -rhoE 'director-gates/[a-z0-9-]+\.md' "$d" 2>/dev/null | sort -u); do
+    for g in $(grep -rhoE 'director-gates/[a-z0-9-]+\.md' "$d" 2>/dev/null | LC_ALL=C sort -u); do
       [ -f "$STUDIO_ROOT/docs/$g" ] && cat "$STUDIO_ROOT/docs/$g"
     done
   } | grep -oE '`[a-z][a-z0-9-]*`|subagent_type:? *[a-z][a-z0-9-]*|role:? *[a-z][a-z0-9-]*' \
-    | sed -E 's/`//g; s/^(subagent_type|role):? *//' | sort -u \
+    | sed -E 's/`//g; s/^(subagent_type|role):? *//' | LC_ALL=C sort -u \
     | while read -r a; do is_agent "$a" && printf '%s\n' "$a"; done
 }
 
@@ -59,7 +59,7 @@ while IFS=$'\t' read -r id toks ags; do
           printf '%s\n' "${rel%%/*}"
         done >> "$TMP/mcp.$id.raw"
   done
-  sort -u "$TMP/mcp.$id.raw" > "$TMP/mcp.$id"
+  LC_ALL=C sort -u "$TMP/mcp.$id.raw" > "$TMP/mcp.$id"
 done < "$TMP/mcp"
 
 # ── 1. Rewrite the map ───────────────────────────────────────────────────────
@@ -89,8 +89,8 @@ done < "$MAP"
 for f in "$STUDIO_ROOT"/agents/*.md; do
   [ -f "$f" ] || continue
   a=$(basename "$f" .md)
-  own=$(awk -F'\t' -v a="$a" '$2==a {print $1}' "$TMP/rows" | sort)
-  rou=$(awk -F'\t' -v a="$a" '$2!=a { n=split($3,x," "); for(i=1;i<=n;i++) if(x[i]==a) print $1 }' "$TMP/rows" | sort)
+  own=$(awk -F'\t' -v a="$a" '$2==a {print $1}' "$TMP/rows" | LC_ALL=C sort)
+  rou=$(awk -F'\t' -v a="$a" '$2!=a { n=split($3,x," "); for(i=1;i<=n;i++) if(x[i]==a) print $1 }' "$TMP/rows" | LC_ALL=C sort)
   mch=(); while IFS=$'\t' read -r id _ ags; do case " $ags " in *" $a "*) mch+=("$id") ;; esac; done < "$TMP/mcp"
   {
     printf '## Studio Commands\n\n'

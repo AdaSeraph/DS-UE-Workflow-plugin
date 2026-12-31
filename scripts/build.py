@@ -994,6 +994,7 @@ def _regenerate_skills_index_json(skill_names: list[str]) -> int:
         raise SystemExit(f"gen-index.sh missing: {gen_index}")
     env = os.environ.copy()
     env["DSH_UE_STUDIO_ROOT"] = str(STUDIO)
+    env["LC_ALL"] = "C"
     r = subprocess.run(["bash", str(gen_index)], env=env, capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"gen-index.sh failed (rc={r.returncode}): {(r.stdout + r.stderr).strip()}")
@@ -1021,6 +1022,7 @@ def _sync_agent_wiring() -> dict[str, dict]:
         raise SystemExit(f"gen-wiring.sh missing: {gen_wiring}")
     env = os.environ.copy()
     env["DSH_UE_STUDIO_ROOT"] = str(STUDIO)
+    env["LC_ALL"] = "C"
     r = subprocess.run(["bash", str(gen_wiring)], env=env, capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"gen-wiring.sh failed (rc={r.returncode}): {(r.stdout + r.stderr).strip()}")
