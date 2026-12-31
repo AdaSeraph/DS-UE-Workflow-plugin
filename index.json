@@ -28,11 +28,11 @@
       "versions": [
         {
           "version": "2.0.0",
-          "publishTimestamp": 1798712069,
+          "publishTimestamp": 1798713885,
           "source": {
             "type": "git",
             "url": "https://github.com/AdaSeraph/DS-UE-Workflow-plugin",
-            "commit": "09510fe2481207136af4549b2d06fe70f22cf69d"
+            "commit": "2b3ce1a02d4e9160df9edc79514b2921d54ecf1f"
           },
           "engines": {
             "dsh": "^0.3.0-rc.2"
