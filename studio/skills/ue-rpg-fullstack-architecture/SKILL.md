@@ -38,7 +38,7 @@ system, hand off to its focused skill (linked throughout and at the end).
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Establish which of these pillars already exist
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Establish which of these pillars already exist
 in the project (GAS, State Trees, Motion Matching/Warping, CommonUI/MVVM) and which are
 greenfield, plus the UE version and whether this is a solo/portfolio scope or a team.
 

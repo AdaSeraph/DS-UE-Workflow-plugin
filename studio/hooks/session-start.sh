@@ -1,37 +1,39 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
 # DeepSeek Harness SessionStart hook: Load project context at session start
-# Outputs context information that Claude sees when a session begins
+# Outputs context information shown when a session begins
 #
 # Input schema (SessionStart): stdin IS supplied -- VERIFIED, not asserted.
 # Observed on real harness events as a single line of JSON with session_id,
@@ -52,7 +54,7 @@ fi
 # again with source `compact`, and PostCompact output never reaches the
 # conversation, so a checkpoint seen after /compact came from this script.
 
-echo "=== DeepSeek Harness Game Studios — Session Context ==="
+echo "=== DSH UE Studio — Session Context ==="
 
 # Current branch
 BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
@@ -75,8 +77,8 @@ fi
 # returns empty for a rigor-only project, which would leave the banner showing a
 # stale `lean`.
 REVIEW_MODE=""
-if [ -f "project.yaml" ] && [ -f "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
-    source $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh
+if [ -f "project.yaml" ] && [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
+    source "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh"
     REVIEW_MODE=$(resolve_setting modes.review_mode 2>/dev/null | cut -f1)
 fi
 if [ -z "$REVIEW_MODE" ] && [ -f "production/review-mode.txt" ]; then
@@ -94,9 +96,9 @@ echo "Review mode: $REVIEW_MODE"
 # Schema validation — surface invalid enum values in
 # project.yaml and project.local.yaml so typos like `automation: chaotic`
 # surface at session start rather than failing inside a skill.
-if [ -f "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
+if [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
     if ! type validate_yaml_enum >/dev/null 2>&1; then
-        source $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh
+        source "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh"
     fi
     # Hard-error guard: project.local.yaml requires a project.yaml base
     if ! BASE_ERR=$(validate_local_yaml_base 2>&1); then
@@ -125,8 +127,8 @@ fi
 # One line when a newer release is out. It reads a cache that a background job
 # refreshes at most once a day, so this hook makes no network call and never
 # waits for one. `updates.check: false` turns it off (effects-map.md).
-if [ -f $DSH_UE_STUDIO_ROOT/hooks/update-check.sh ]; then
-    . $DSH_UE_STUDIO_ROOT/hooks/update-check.sh
+if [ -f "$DSH_STUDIO_ROOT/hooks/update-check.sh" ]; then
+    . "$DSH_STUDIO_ROOT/hooks/update-check.sh"
     UPDATE_LINE=$(update_check_notice 2>/dev/null)
     if [ -n "$UPDATE_LINE" ]; then
         echo ""
@@ -143,7 +145,7 @@ fi
 # Warn, never reconcile. Only /gate-check should change a stage (on a PASS, or
 # a CONCERNS whose risks you accepted), so a hook that "helpfully" rewrote the
 # mirror would be advancing a phase gate nobody passed. Helpers emit
-# observations, never verdicts ($DSH_UE_STUDIO_ROOT/STUDIO.md).
+# observations, never verdicts (AGENTS.md).
 STAGE_YAML=""
 STAGE_TXT=""
 if [ -f "project.yaml" ] && command -v get_yaml_key >/dev/null 2>&1; then
@@ -180,8 +182,8 @@ fi
 # Fixed, as bug-stats.sh counts them. Counting the files themselves reported
 # every closed bug as open.
 BUG_OPEN=""
-if [ -f $DSH_UE_STUDIO_ROOT/scripts/bug-stats.sh ]; then
-    BUG_OPEN=$(bash $DSH_UE_STUDIO_ROOT/scripts/bug-stats.sh --root . tests/playtest production 2>/dev/null \
+if [ -f "$DSH_STUDIO_ROOT/scripts/bug-stats.sh" ]; then
+    BUG_OPEN=$(bash "$DSH_STUDIO_ROOT/scripts/bug-stats.sh" --root "$PROJECT_ROOT" tests/playtest production 2>/dev/null \
                | awk -F'\t' '$1 == "open" { print $2 }')
 fi
 if [ -n "$BUG_OPEN" ] && [ "$BUG_OPEN" -gt 0 ]; then
@@ -197,8 +199,8 @@ fi
 #
 # Sourcing here is defensive: the two source sites above are both conditional,
 # so by this point the function may or may not exist.
-if [ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && ! command -v resolve_code_root >/dev/null 2>&1; then
-    . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+if [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && ! command -v resolve_code_root >/dev/null 2>&1; then
+    . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
 fi
 if command -v resolve_code_root >/dev/null 2>&1; then
     CODE_ROOT=$(resolve_code_root 2>/dev/null | cut -f1)
@@ -222,15 +224,15 @@ if [ -n "$CODE_ROOT" ] && [ -d "$CODE_ROOT" ]; then
 fi
 
 # --- engine reference vs configured engine -----------------------------------
-# /setup-engine is the only thing that rewrites $DSH_UE_STUDIO_ROOT/STUDIO.md's ENGINE-REFERENCE-IMPORT
+# /setup-engine is the only thing that rewrites AGENTS.md's ENGINE-REFERENCE-IMPORT
 # line. Edit engine.name in project.yaml by hand and the import keeps loading the
 # previous engine's reference as project instructions -- every session, silently.
-# An OBSERVATION, never an action ($DSH_UE_STUDIO_ROOT/STUDIO.md): it reports, the user decides.
+# An OBSERVATION, never an action (AGENTS.md): it reports, the user decides.
 # Printed BEFORE the session state: hook output past 10,000 characters is cut
 # to a preview, so a warning below a long checkpoint could be lost.
-if [ -f project.yaml ] && [ -f $DSH_UE_STUDIO_ROOT/STUDIO.md ]; then
-    ERI=$(grep -m1 -E '^@$DSH_UE_STUDIO_ROOT/engine-reference/[a-z]+/VERSION\.md' $DSH_UE_STUDIO_ROOT/STUDIO.md 2>/dev/null \
-          | sed -n 's|^@$DSH_UE_STUDIO_ROOT/engine-reference/\([a-z]*\)/VERSION\.md.*|\1|p')
+if [ -f project.yaml ] && [ -f AGENTS.md ]; then
+    ERI=$(grep -m1 -E '^@(<STUDIO>|docs)/engine-reference/[a-z]+/VERSION\.md' AGENTS.md 2>/dev/null \
+          | sed -nE 's#^@(<STUDIO>|docs)/engine-reference/([a-z]*)/VERSION\.md.*#\2#p')
     # engine.name, not the first `name:` line: `project.name: Marrow` above the
     # engine block read as engine "marrow" and warned on a correct project. The
     # first word only, so "Unreal Engine 5" is the unreal reference folder.
@@ -242,7 +244,7 @@ if [ -f project.yaml ] && [ -f $DSH_UE_STUDIO_ROOT/STUDIO.md ]; then
         echo ""
         echo "!! ENGINE REFERENCE MISMATCH"
         echo "   project.yaml engine.name : $CFG"
-        echo "   $DSH_UE_STUDIO_ROOT/STUDIO.md imports        : $DSH_UE_STUDIO_ROOT/engine-reference/$ERI/VERSION.md"
+        echo "   AGENTS.md imports        : <STUDIO>/engine-reference/$ERI/VERSION.md"
         echo "   Every session is loading the $ERI reference on a $CFG project."
         echo "   Fix: re-run /setup-engine, or edit the ENGINE-REFERENCE-IMPORT line."
     fi
@@ -261,8 +263,8 @@ fi
 # whose absence the user cannot notice. Show the state unless we positively
 # determined the flag is off.
 STATE_FILE="production/session-state/active.md"
-if [ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && ! command -v session_state_enabled >/dev/null 2>&1; then
-    . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh
+if [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && ! command -v session_state_enabled >/dev/null 2>&1; then
+    . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh"
 fi
 if [ -f "$STATE_FILE" ] && { ! command -v session_state_enabled >/dev/null 2>&1 || session_state_enabled; }; then
     echo ""
@@ -271,7 +273,7 @@ if [ -f "$STATE_FILE" ] && { ! command -v session_state_enabled >/dev/null 2>&1 
     echo "Read this file to recover context and continue where you left off."
     echo ""
     # The CHECKPOINT region, as the schema in
-    # $DSH_UE_STUDIO_ROOT/docs/templates/session-state.md defines it.
+    # "$DSH_STUDIO_ROOT/docs/templates/session-state.md" defines it.
     #
     # Previewing `tail -20` here while pre-compact took `head -100` put two
     # consumers on opposite ends of one file, so which slice you got
@@ -305,7 +307,7 @@ if [ -f "$STATE_FILE" ] && { ! command -v session_state_enabled >/dev/null 2>&1 
         echo "      Not previewing it: without the closing marker the checkpoint"
         echo "      cannot be told from the narrative, and everything to the end"
         echo "      of the file would be shown as if it were recoverable state."
-        echo "      Re-create from $DSH_UE_STUDIO_ROOT/docs/templates/session-state.md."
+        echo "      Re-create from "$DSH_STUDIO_ROOT/docs/templates/session-state.md.""
         echo "  ... ($TOTAL_LINES total lines — read the full file to continue)"
     elif [ -n "$CHECKPOINT" ]; then
         # active.md is gitignored, so it stays put when you switch branches and
@@ -324,7 +326,7 @@ if [ -f "$STATE_FILE" ] && { ! command -v session_state_enabled >/dev/null 2>&1 
         # Capped at 25 lines / 3,000 characters. DeepSeek Harness keeps 10,000
         # characters of hook output and shows only a 2,000-character preview
         # past that, so an uncapped checkpoint could cut itself -- and anything
-        # printed after it -- out of what Claude sees.
+        # printed after it -- out of what the agent sees.
         echo "Checkpoint:"
         printf '%s\n' "$CHECKPOINT" | awk '
             { n++; c += length($0) + 1 }
@@ -339,14 +341,14 @@ if [ -f "$STATE_FILE" ] && { ! command -v session_state_enabled >/dev/null 2>&1 
         echo "Quick summary (first 20 lines — no CHECKPOINT block in this file):"
         head -20 "$STATE_FILE" 2>/dev/null
         echo "  ... ($TOTAL_LINES total lines — read the full file to continue)"
-        echo "  NOTE: re-create from $DSH_UE_STUDIO_ROOT/docs/templates/session-state.md so"
+        echo "  NOTE: re-create from "$DSH_STUDIO_ROOT/docs/templates/session-state.md" so"
         echo "        recovery reads a bounded checkpoint instead of a slice."
     fi
-    # Rotation is an OBSERVATION, never an action: helpers in $DSH_UE_STUDIO_ROOT/scripts/
-    # emit observations, never verdicts ($DSH_UE_STUDIO_ROOT/STUDIO.md). The user decides.
+    # Rotation is an OBSERVATION, never an action: helpers in <STUDIO>/scripts/
+    # emit observations, never verdicts (AGENTS.md). The user decides.
     if [ "${TOTAL_LINES:-0}" -gt 200 ] 2>/dev/null; then
         echo "  Note: $TOTAL_LINES lines. Narrative can be rotated into"
-        echo "        production/session-logs/ — bash $DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh"
+        echo "        production/session-logs/ — bash "$DSH_STUDIO_ROOT/scripts/rotate-session-state.sh""
     fi
     echo "=== END SESSION STATE PREVIEW ==="
 fi

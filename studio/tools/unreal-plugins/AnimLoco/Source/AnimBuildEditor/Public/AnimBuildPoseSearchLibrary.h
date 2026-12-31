@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "PoseSearch/PoseSearchDatabase.h"
+#include "PoseSearch/PoseSearchFeatureChannel_Curve.h"
 #include "AnimBuildPoseSearchLibrary.generated.h"
 
 class USkeleton;
@@ -16,12 +17,31 @@ class ANIMBUILDEDITOR_API UAnimBuildPoseSearchLibrary : public UBlueprintFunctio
 	GENERATED_BODY()
 
 public:
-	/**
-	 * Creates a schema asset for a skeleton. The editor factory only creates one after a skeleton-picker dialog,
+	/** Creates a schema asset for a skeleton. The editor factory only creates one after a skeleton-picker dialog,
 	 * which an unattended editor answers with cancel. Returns the existing asset if the path is taken.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "AnimBuild|PoseSearch")
 	static UPoseSearchSchema* CreateSchemaAsset(const FString& PackagePath, const FString& AssetName, USkeleton* Skeleton);
+
+	/**
+	 * Adds a UPoseSearchFeatureChannel_Curve to Schema and finalizes the schema
+	 * so FinalizedChannels and SchemaCardinality are rebuilt before saving.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "AnimBuild|PoseSearch")
+	static UPoseSearchFeatureChannel_Curve* AddSchemaCurveChannel(
+		UPoseSearchSchema* Schema,
+		FName CurveName,
+		float Weight = 1.0f,
+		float SampleTimeOffset = 0.0f,
+		bool bUseCharacterPose = false,
+		FName NormalizationGroup = NAME_None);
+
+	/**
+	 * Clears channels from Schema (all channels when ChannelClass is null, or only channels
+	 * matching ChannelClass) and finalizes the schema. Returns how many channels were removed.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "AnimBuild|PoseSearch")
+	static int32 ClearSchemaChannels(UPoseSearchSchema* Schema, UClass* ChannelClass = nullptr);
 
 	/** Creates a database asset bound to a schema (same dialog problem as the schema factory). */
 	UFUNCTION(BlueprintCallable, Category = "AnimBuild|PoseSearch")

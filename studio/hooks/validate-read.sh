@@ -1,18 +1,38 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Same precedence as validate-write.sh (see there for why): a cwd that is a
-# project root wins, then CLAUDE_PROJECT_DIR, then this script's location.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness PreToolUse hook: refuses a whole-file Read (no offset, no limit)
+# DSH standalone PreToolUse guardrail: refuses a whole-file Read (no offset, no limit)
 # of a design doc over the size bar, and answers with the doc's headings by
 # line, so the retry reads the section it needs. One refused read costs a turn;
 # the read it stops can cost tens of thousands of tokens, and a ranged read
@@ -20,11 +40,11 @@ fi
 # docs/architecture/, production/session-state/; the bar is
 # features.read_guard_kb (40 KB); features.read_guard: off turns it off.
 #
-# The logic is `$DSH_UE_STUDIO_ROOT/scripts/read-guard.sh check`, its helper twin; this
-# hook reads the payload through `$DSH_UE_STUDIO_ROOT/scripts/hook-input.sh` and calls it.
+# The logic is `"$DSH_STUDIO_ROOT/scripts/read-guard.sh" check`, its helper twin; this
+# hook reads the payload through `"$DSH_STUDIO_ROOT/scripts/hook-input.sh"` and calls it.
 #
 # Exit behavior:
-#   exit 2 = the read is refused; stderr goes to Claude
+#   exit 2 = the read is refused; stderr goes to the agent
 #   exit 0 = every other read, and every case where the guard cannot run
 #            (a missing helper is named; the read goes ahead)
 #
@@ -70,22 +90,22 @@ case "$_VR_P" in
   *) exit 0 ;;
 esac
 
-[ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+[ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
 vr_warn() {
   if command -v hook_warn >/dev/null 2>&1; then hook_warn PreToolUse "$1"
   else printf '%s\n' "$1" >&2; fi
   exit 0
 }
-[ -f $DSH_UE_STUDIO_ROOT/scripts/hook-input.sh ] || vr_warn "Read guard skipped: the helper $DSH_UE_STUDIO_ROOT/scripts/hook-input.sh is missing, so the read goes ahead unchecked."
+[ -f "$DSH_STUDIO_ROOT/scripts/hook-input.sh" ] || vr_warn "Read guard skipped: the helper "$DSH_STUDIO_ROOT/scripts/hook-input.sh" is missing, so the read goes ahead unchecked."
 
-_VR_IN=$(printf '%s' "$INPUT" | bash $DSH_UE_STUDIO_ROOT/scripts/hook-input.sh --root . 2>/dev/null)
+_VR_IN=$(printf '%s' "$INPUT" | bash "$DSH_STUDIO_ROOT/scripts/hook-input.sh" --root "$PROJECT_ROOT" 2>/dev/null)
 vr_row() { printf '%s\n' "$_VR_IN" | awk -F '\t' -v k="$1" '$1 == k { print $2; exit }'; }
 [ "$(vr_row tool)" = Read ] || exit 0
 [ "$(vr_row where)" = inside ] || exit 0
 _VR_PATH=$(vr_row path)
-[ -f $DSH_UE_STUDIO_ROOT/scripts/read-guard.sh ] || vr_warn "Read guard skipped: the helper $DSH_UE_STUDIO_ROOT/scripts/read-guard.sh is missing, so the read of $_VR_PATH goes ahead unchecked."
+[ -f "$DSH_STUDIO_ROOT/scripts/read-guard.sh" ] || vr_warn "Read guard skipped: the helper "$DSH_STUDIO_ROOT/scripts/read-guard.sh" is missing, so the read of $_VR_PATH goes ahead unchecked."
 
-_VR_OUT=$(bash $DSH_UE_STUDIO_ROOT/scripts/read-guard.sh --root . check "$_VR_PATH" --bounded "$(vr_row bounded)" 2>/dev/null)
+_VR_OUT=$(bash "$DSH_STUDIO_ROOT/scripts/read-guard.sh" --root "$PROJECT_ROOT" check "$_VR_PATH" --bounded "$(vr_row bounded)" 2>/dev/null)
 _VR_LARGE=$(printf '%s\n' "$_VR_OUT" | awk -F '\t' '$1 == "LARGE"')
 [ -n "$_VR_LARGE" ] || exit 0
 
@@ -93,7 +113,7 @@ _VR_KB=$(printf '%s\n' "$_VR_LARGE" | awk -F '\t' '{ printf "%d KB", int(($3 + 1
 _VR_BAR=$(printf '%s\n' "$_VR_LARGE" | awk -F '\t' '{ printf "%d KB", int($4 / 1024) }')
 # At most this many headings: past it the list costs what the read would.
 _VR_MAX=40
-_VR_HEADS=$(bash $DSH_UE_STUDIO_ROOT/scripts/read-guard.sh --root . sections "$_VR_PATH" 2>/dev/null \
+_VR_HEADS=$(bash "$DSH_STUDIO_ROOT/scripts/read-guard.sh" --root "$PROJECT_ROOT" sections "$_VR_PATH" 2>/dev/null \
   | VR_MAX="$_VR_MAX" VR_PATH="$_VR_PATH" awk -F '\t' '
       { n++; if (n <= ENVIRON["VR_MAX"]) printf "%5s  %s\n", $1, $2 }
       END {

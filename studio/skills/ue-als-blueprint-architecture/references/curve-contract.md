@@ -1,0 +1,7 @@
+# ALS curve contract
+
+The common ALS curve set includes gait weight (`Weight_Gait`), base-pose selectors (`BasePose_N`, `BasePose_CLF`), transition enablement (`Enable_Transition`), rotation amount (`RotationAmount`), foot locks (`FootLock_L`, `FootLock_R`), layering weights (`Layering_Legs`, `Layering_Pelvis`, `Layering_Spine`, `Layering_Arm_L/R`, `Layering_Hand_L/R`), hand IK enablement (`Enable_HandIK_L`, `Enable_HandIK_R`), and mantle position correction (`PositionCorrectionCurve` `XY`/`Z` alphas). A project may add channels, but a missing channel is reported in the manifest and never silently synthesized as a constant.
+
+**Cross-Skeleton Import Rule**: Never import raw FBX animations from an incompatible rest-pose skeleton (e.g. UEFN `M_Neutral_Slide_*`) directly onto an ALS skeleton (`SKM_AnimMan`), which distorts leg poses (`Z ~500 cm` spikes). Always import onto a transient matching source skeleton and run a clean-room `IKRig` / `IKRetargeter` batch pass (`RetargetAnimSequencesCleanRoom` in `GetTransientPackage()`) to generate clean target `AnimSequence`s before baking curves.
+
+**Two-Handed vs One-Handed HandIK Contract**: Only drive `LeftHandIK` (`HandIK_Left` target socket + `JointTarget` pole vector) when `Enable_HandIK_L > 0.5` (`Rifle`, `Pistol2H`, `Barrel`). Keep `Enable_HandIK_L == 0` on one-handed overlays (`Pistol1H`, `Torch`, `Binoculars`, `Box`) and drive `HandIK_R` / bow draw pose on `Bow`, avoiding `hand_l` wrist kinking or `30 Hz+` jitter.

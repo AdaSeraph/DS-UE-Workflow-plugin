@@ -4,7 +4,7 @@ description: Localization pipeline — find hardcoded strings, extract string ta
 user-invocable: true
 metadata:
   argument-hint: '[scan|extract|validate|status|brief|cultural-review|vo-pipeline|rtl-check|freeze|qa]'
-  allowed-tools: Read, Glob, Grep, Write, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/localize/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/localize [scan|extract|validate|status|brief|cultural-review|vo-pipeline|rtl-check|freeze|qa]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation
@@ -45,7 +45,7 @@ If no subcommand is provided, output usage and stop. Verdict: **FAIL** — missi
 
 ---
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -359,7 +359,7 @@ Pre-Freeze Checklist
 [ ] Marketing strings (store description, achievements) are final
 ```
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - Prompt: "Call string freeze now? This writes `production/localization/freeze-status.md` (Status: ACTIVE) and locks the source table."
 - Options: `[A] Yes — call string freeze now` / `[B] No — I still have strings to add`
 

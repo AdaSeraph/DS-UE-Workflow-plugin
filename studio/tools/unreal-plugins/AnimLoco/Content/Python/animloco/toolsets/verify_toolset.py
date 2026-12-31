@@ -175,7 +175,7 @@ class AnimLocoVerifyTools(unreal.ToolsetDefinition):
     @staticmethod
     def diff_against_distill_golden(
         asset_path: str,
-        distill_project_dir: str = "D:/AnmationBP/_distill/GASPALS"
+        distill_project_dir: str = ""
     ) -> str:
         """L6: Structural diff of a live AnimBlueprint, Blueprint, or ChooserTable against a golden snapshot using dump_diff.
 
@@ -186,18 +186,26 @@ class AnimLocoVerifyTools(unreal.ToolsetDefinition):
 
         Args:
             asset_path: Content path to the AnimBlueprint, Blueprint, or ChooserTable.
-            distill_project_dir: Direct path to a golden .txt/.json file OR path to a _distill/<Project> directory.
+            distill_project_dir: Direct path to a golden .txt/.json file OR path to a snapshot directory (defaults to ANIMLOCO_GOLDEN_DIR env var if omitted).
 
         Returns:
             JSON string reporting diff_mode, structural diff_lines, missing/extra graphs, and honest verdict ("DONE" / "PARTIAL" / "DIFF_FOUND").
         """
+        base_dir = (distill_project_dir or os.environ.get("ANIMLOCO_GOLDEN_DIR", "")).strip()
+        if not base_dir:
+            return envelope(
+                "AnimLocoVerifyTools.diff_against_distill_golden",
+                {"error": "distill_project_dir is required (pass a golden file or directory, or set ANIMLOCO_GOLDEN_DIR)"},
+                ok=False,
+                asset=asset_path,
+            )
+
         asset = unreal.load_asset(asset_path)
         if not asset:
             return envelope("AnimLocoVerifyTools.diff_against_distill_golden", {"error": f"Could not load asset: {asset_path}"}, ok=False)
 
         pkg = asset_path.split(".")[0].strip("/")
         short_name = pkg.rsplit("/", 1)[-1]
-        base_dir = distill_project_dir if distill_project_dir else "D:/AnmationBP/_distill/GASPALS"
 
         # Resolve golden file path
         golden_file = ""
@@ -461,4 +469,198 @@ class AnimLocoVerifyTools(unreal.ToolsetDefinition):
             },
             ok=(verdict != "FAIL"),
             warnings=issues or None,
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_zero_crutches(generated_root: str = "/Game/_AnimBuild") -> str:
+        """T7 Hard Gate: Assert zero private AnimBuild runtime parents and zero AnimGraphNode_AnimBuild* nodes under /Game/_AnimBuild/**."""
+        from animloco.core import gate_audit
+        from animloco.toolsets._helpers import get_ready_asset_registry
+
+        ar = get_ready_asset_registry()
+        root = generated_root.rstrip("/")
+        checked = []
+        violations = []
+        for ad in ar.get_assets_by_path(root, recursive=True):
+            cls_name = str(ad.asset_class_path.asset_name)
+            if cls_name not in ("Blueprint", "AnimBlueprint", "WidgetBlueprint", "EditorUtilityWidgetBlueprint"):
+                continue
+            pkg = f"{ad.package_name}.{ad.asset_name}"
+            bp = unreal.load_asset(pkg)
+            if not bp:
+                continue
+            parent_name = ""
+            try:
+                pcls = bp.get_editor_property("parent_class")
+                parent_name = pcls.get_path_name() if pcls else ""
+            except Exception:
+                parent_name = str(ad.get_tag_value("ParentClass") or "")
+            node_classes = []
+            try:
+                node_classes = sorted({str(n.get_class().get_name()) for n in unreal.AnimBuildGraphLibrary.list_graph_nodes(bp)})
+            except Exception:
+                pass
+            rec = gate_audit.audit_generated_blueprint_record({
+                "asset": str(ad.package_name),
+                "parent_class": parent_name,
+                "node_classes": node_classes,
+            })
+            checked.append(rec)
+            if rec["status"] == "FAIL":
+                violations.append(rec)
+
+        passed = len(violations) == 0
+        return envelope(
+            "AnimLocoVerifyTools.audit_zero_crutches",
+            {
+                "status": "PASS" if passed else "FAIL",
+                "checked_count": len(checked),
+                "violation_count": len(violations),
+                "violations": violations,
+            },
+            ok=passed,
+            asset=root,
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def compile_all_project_blueprints(roots: list[str] | None = None) -> str:
+        """T7 Hard Gate: Force-load and compile every Blueprint / AnimBlueprint / WidgetBlueprint across all mounted project roots."""
+        from animloco.toolsets._helpers import get_ready_asset_registry
+
+        ar = get_ready_asset_registry()
+        bp_classes = ("Blueprint", "AnimBlueprint", "WidgetBlueprint", "EditorUtilityWidgetBlueprint")
+        if roots:
+            scan_roots = list(roots)
+        else:
+            excluded = {"Engine", "Script", "Temp", "Memory", "Developer", "Interchange"}
+            discovered: set[str] = {"/Game"}
+            try:
+                for sub in ar.get_sub_paths("/", False) or []:
+                    mount = str(sub).strip("/")
+                    if mount and mount not in excluded:
+                        discovered.add(f"/{mount}")
+            except Exception:
+                pass
+            scan_roots = sorted(discovered)
+        error_blueprints = []
+        compiled_count = 0
+        seen = set()
+
+        for root in scan_roots:
+            for ad in ar.get_assets_by_path(root, recursive=True):
+                cls_name = str(ad.asset_class_path.asset_name)
+                if cls_name not in bp_classes:
+                    continue
+                obj_path = f"{ad.package_name}.{ad.asset_name}"
+                if obj_path in seen:
+                    continue
+                seen.add(obj_path)
+                compiled_count += 1
+                try:
+                    raw = unreal.AnimBuildGraphLibrary.compile_blueprint_with_report_to_json(obj_path)
+                    rep = json.loads(raw)
+                    if not rep.get("ok", False):
+                        error_blueprints.append({"asset": obj_path, "class": cls_name, "report": rep})
+                except Exception as exc:
+                    error_blueprints.append({"asset": obj_path, "class": cls_name, "error": str(exc)})
+
+        passed = len(error_blueprints) == 0
+        return envelope(
+            "AnimLocoVerifyTools.compile_all_project_blueprints",
+            {
+                "status": "PASS" if passed else "FAIL",
+                "roots": scan_roots,
+                "compiled_count": compiled_count,
+                "error_count": len(error_blueprints),
+                "error_blueprints": error_blueprints,
+            },
+            ok=passed,
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_dependency_firewall(generated_root: str = "/Game/_AnimBuild") -> str:
+        """T7 Hard Gate: Recursive AssetRegistry audit proving 0 references from /Game/_AnimBuild/** to source Blueprint/Chooser/PSD/BlendSpace assets."""
+        from animloco.core import gate_audit
+        from animloco.toolsets._helpers import get_ready_asset_registry
+
+        ar = get_ready_asset_registry()
+        root = generated_root.rstrip("/")
+        opts = unreal.AssetRegistryDependencyOptions()
+        opts.set_editor_property("include_soft_package_references", True)
+        opts.set_editor_property("include_hard_package_references", True)
+
+        edges = []
+        visited = set()
+        queue = [str(ad.package_name) for ad in ar.get_assets_by_path(root, recursive=True)]
+        while queue:
+            pkg = queue.pop(0)
+            if pkg in visited:
+                continue
+            visited.add(pkg)
+            deps = ar.get_dependencies(pkg, opts) or []
+            for d in deps:
+                dep_pkg = str(d)
+                if dep_pkg.startswith("/Script/") or dep_pkg.startswith("/Engine/"):
+                    continue
+                dep_assets = ar.get_assets_by_package_name(dep_pkg) or []
+                dep_cls = str(dep_assets[0].asset_class_path.asset_name) if dep_assets else ""
+                edges.append({"source": pkg, "dependency": dep_pkg, "dependency_class": dep_cls})
+                if dep_pkg.startswith(root + "/") and dep_pkg not in visited:
+                    queue.append(dep_pkg)
+
+        result = gate_audit.audit_dependency_firewall(edges, generated_root=root + "/")
+        passed = result["status"] == "PASS"
+        return envelope("AnimLocoVerifyTools.audit_dependency_firewall", result, ok=passed, asset=root)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_cold_boot_log(log_path: str) -> str:
+        """T7 Hard Gate: Scan a UE Editor Saved/Logs/*.log file for zero LoadErrors, zero Blueprint compile failures, and zero LogBlueprint: Error lines."""
+        from animloco.core import gate_audit
+
+        if not os.path.isfile(log_path):
+            return envelope("AnimLocoVerifyTools.audit_cold_boot_log", {"status": "UNTESTED", "error": f"Log file not found: {log_path}"}, ok=False)
+        with open(log_path, "r", encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        result = gate_audit.audit_cold_boot_log(text)
+        return envelope("AnimLocoVerifyTools.audit_cold_boot_log", result, ok=(result["status"] == "PASS"), asset=log_path)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def simulate_mouse_delta(delta_x: float, delta_y: float, player_index: int = 0) -> str:
+        """T7: Inject MouseX / MouseY axis deltas into the active PIE PlayerController via AnimBuildInputTestLibrary."""
+        pie_worlds = list(unreal.EditorLevelLibrary.get_pie_worlds(False) or [])
+        if not pie_worlds:
+            return envelope("AnimLocoVerifyTools.simulate_mouse_delta", {"error": "No active PIE world"}, ok=False)
+        pc = unreal.GameplayStatics.get_player_controller(pie_worlds[0], int(player_index))
+        if not pc:
+            return envelope("AnimLocoVerifyTools.simulate_mouse_delta", {"error": f"PlayerController[{player_index}] not found"}, ok=False)
+        ok = bool(unreal.AnimBuildInputTestLibrary.simulate_mouse_delta(pc, float(delta_x), float(delta_y)))
+        return envelope("AnimLocoVerifyTools.simulate_mouse_delta", {"delta_x": float(delta_x), "delta_y": float(delta_y), "handled": ok}, ok=ok)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def inject_key(key_name: str, pressed: bool = True, player_index: int = 0) -> str:
+        """T7: Inject a key press/release into the active PIE PlayerController via AnimBuildGraphLibrary::InjectKey."""
+        pie_worlds = list(unreal.EditorLevelLibrary.get_pie_worlds(False) or [])
+        if not pie_worlds:
+            return envelope("AnimLocoVerifyTools.inject_key", {"error": "No active PIE world"}, ok=False)
+        pc = unreal.GameplayStatics.get_player_controller(pie_worlds[0], int(player_index))
+        if not pc:
+            return envelope("AnimLocoVerifyTools.inject_key", {"error": f"PlayerController[{player_index}] not found"}, ok=False)
+        ok = bool(unreal.AnimBuildGraphLibrary.inject_key(pc, key_name, bool(pressed)))
+        return envelope("AnimLocoVerifyTools.inject_key", {"key": key_name, "pressed": bool(pressed), "handled": ok}, ok=ok)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def set_play_net_mode(net_mode: int = 0, num_clients: int = 1) -> str:
+        """T7: Configure PIE play net mode (0=Standalone, 1=ListenServer, 2=Client) and client count for replication tests."""
+        prev = [int(x) for x in unreal.AnimBuildGraphLibrary.set_play_net_mode(int(net_mode), int(num_clients))]
+        return envelope(
+            "AnimLocoVerifyTools.set_play_net_mode",
+            {"net_mode": int(net_mode), "num_clients": int(num_clients), "previous": prev},
+            ok=True,
         )

@@ -147,27 +147,20 @@ Plugins/VibeUE/BuildAndLaunchGame.sh --engine /path/to/UE5 --map /Game/Maps/MyMa
 Then **Edit → Plugins** → enable **VibeUE** and restart. Its services, tools, and skills now register
 onto the same endpoint, alongside the engine's own.
 
-### Step 3 — Connect your agent
+### Step 3 — Connect your agent (DSH)
 
-Two console commands from the editor (open the console with `` ` ``):
+VibeUE registers onto Epic's `ModelContextProtocol` endpoint (`http://127.0.0.1:8000/mcp` by default).
 
-**1. Write the MCP server config** (`.mcp.json` at the project root):
+**1. Enable the DSH MCP server row** (`ue-studio-mcp-unreal` in `cordis.patch.yml`, disabled by default),
+or generate a custom-port / proxy configuration with:
+```bash
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config --format yaml --channels epic,vibeue
 ```
-ModelContextProtocol.GenerateClientConfig ClaudeCode
-```
-(supports `ClaudeCode`, `Cursor`, `VSCode`, `Gemini`, `Codex`, or `All`.)
 
-**2. Write VibeUE's agent guide** so the assistant uses the efficient patterns:
-```
-VibeUE.GenerateAgentConfig ClaudeCode
-```
-This writes the guide to the correct file for your agent — `<STUDIO>/STUDIO.md` (DeepSeek Harness), `GEMINI.md`
-(Gemini), `AGENTS.md` (Codex / Hermes / Cursor), or `.github/copilot-instructions.md` (Copilot) — or pass
-`All` to write <STUDIO>/STUDIO.md + GEMINI.md + AGENTS.md at once. It resolves the plugin location
-automatically, so it works whether VibeUE was installed from **FAB** or **Git**. The guide goes in a
-managed block, so re-run any time to refresh without disturbing your own notes. Pass `import` to link
-the guide with a one-line `@import` instead of copying it (DeepSeek Harness / Gemini only — other agents
-don't resolve imports, so they always get a copy).
+**2. Agent guidance in DSH:** this studio already ships VibeUE's usage guidance under
+`skills/ue5-mcp/references/vibeue.md`. Do **not** run `VibeUE.GenerateAgentConfig` inside a DSH
+project — it writes a managed block into a legacy instruction file (`CLAUDE.md`) instead of DSH's
+`AGENTS.md`.
 
 > The MCP server is loopback-only with no authentication — same-machine use only (per Epic's docs).
 

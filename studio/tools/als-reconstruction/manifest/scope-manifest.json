@@ -12667,7 +12667,7 @@
     "class": "Landscape"
    },
    "notes": "Landscape: the height samples are a declared data input; the landscape actor, its edit layer, components and settings are rebuilt (bridge.level landscape import).",
-   "scope_decision": "2026-10-02: raw landscape height samples may be declared as input data (inputs/extracted-inputs.json: origin, dimensions, precision, coordinate/scale interpretation, hash). The Landscape objects and configuration are reconstructed; no source Landscape asset or level package is copied. Weightmaps and other landscape data are audited separately (.claude/skills/als-reconstruct/references/landscape-audit.md).",
+   "scope_decision": "2026-10-02: raw landscape height samples may be declared as input data (inputs/extracted-inputs.json: origin, dimensions, precision, coordinate/scale interpretation, hash). The Landscape objects and configuration are reconstructed; no source Landscape asset or level package is copied. Weightmaps and other landscape data are audited separately (skills/als-reconstruct/references/landscape-audit.md).",
    "subsystem": "levels",
    "hard_deps": [
     "/ALS/ALSExtras/Environment/Materials/MI_Als_Landscape",

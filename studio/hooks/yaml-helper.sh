@@ -61,14 +61,14 @@
 #     Append a decision-log entry to production/session-logs/decision-log.md.
 #     Creates the file and directory if absent. Used by skills in
 #     autonomous mode to record decisions that would otherwise have
-#     been AskUserQuestion prompts.
+#     been ask_user_question prompts.
 #
 # Python fallback chain: python -> python3 -> py
 # Parses a YAML subset: nested maps + scalar leaves + arrays + comments
 # + quoted strings. PyYAML is NOT required.
 #
 # Usage:
-#   source $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh
+#   source "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh"
 #   review_mode=$(get_yaml_key "$_YH_ROOT/project.yaml" modes.review_mode)
 #   if [ -z "$review_mode" ]; then
 #     # fall back to legacy .txt
@@ -444,7 +444,7 @@ PYEOF
 # PRECEDENCE IS LOAD-BEARING, in this order:
 #   1. cwd holds project.yaml         -> cwd
 #   2. cwd holds project.local.yaml   -> cwd
-#   3. CLAUDE_PROJECT_DIR has a base  -> that directory
+#   3. DSH_PROJECT_DIR has a base  -> that directory
 #   4. nothing found                  -> cwd (unchanged behaviour)
 #
 # AN UPWARD WALK WAS IMPLEMENTED AND REMOVED, and the reason is worth keeping.
@@ -461,12 +461,12 @@ PYEOF
 # rule 4 leaves an unconfigured directory reading its own legacy files, which is
 # exactly what a project without project.yaml should do.
 #
-# CLAUDE_PROJECT_DIR is populated in both the hook environment and the
+# DSH_PROJECT_DIR is populated in both the hook environment and the
 # skill-bootstrap environment, so rule 3 covers every way this framework
 # actually invokes the helper.
 #
 # 1 and 2 come FIRST deliberately. A project nested inside another one must read
-# ITSELF, and an ambient CLAUDE_PROJECT_DIR would otherwise point it at the
+# ITSELF, and an ambient DSH_PROJECT_DIR would otherwise point it at the
 # outer tree. Rule 2 covers the case that is easiest to lose: a directory with a
 # project.local.yaml and deliberately NO base must still raise the hard error
 # for a missing base. Without it, an upward walk finds an ancestor's
@@ -479,8 +479,8 @@ _yaml_helper_set_root() {
   _YH_ROOT="."
   [ -f "$_YH_ROOT/project.yaml" ] && return 0
   [ -f "$_YH_ROOT/project.local.yaml" ] && return 0
-  if [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -f "$CLAUDE_PROJECT_DIR/project.yaml" ]; then
-    _YH_ROOT="$CLAUDE_PROJECT_DIR"; return 0
+  if [ -n "${DSH_PROJECT_DIR:-}" ] && [ -f "$DSH_PROJECT_DIR/project.yaml" ]; then
+    _YH_ROOT="$DSH_PROJECT_DIR"; return 0
   fi
   return 0
 }
@@ -779,7 +779,7 @@ EOF
 #   DEFAULT IS `on`. A default of `off` would contradict practice: every project
 #   runs with the pipeline active --
 #   and `production/session-state/active.md` is the documented recovery
-#   checkpoint that `$DSH_UE_STUDIO_ROOT/docs/context-management.md` tells users to rely on.
+#   checkpoint that "$DSH_UE_STUDIO_ROOT/docs/context-management.md" tells users to rely on.
 #   Shipping `off` as the default would have silently removed crash recovery,
 #   the session archive and the subagent spawn tally from every existing
 #   project. Users who want the checkpoint preview's tokens back (at most ~750
@@ -1420,14 +1420,14 @@ resolve_setting() {
 #   source: engine.name | <legacy path> | detected | unset
 #   exit:   always 0
 #
-# WHY THIS EXISTS. `$DSH_UE_STUDIO_ROOT/docs/directory-structure.md` is explicit that the
+# WHY THIS EXISTS. "$DSH_UE_STUDIO_ROOT/docs/directory-structure.md" is explicit that the
 # code root is not a style preference but a hard toolchain constraint:
 # UnrealBuildTool discovers modules under `Source/` and builds nothing else.
 #
 # Every hook that filtered staged or on-disk files with a literal path the
 # project does not use matched NOTHING — and matching nothing is
 # indistinguishable from scanning cleanly. That is the exact row
-# `$DSH_UE_STUDIO_ROOT/rules/skill-authoring.md` records for `/security-audit`
+# `"$DSH_UE_STUDIO_ROOT/rules/skill-authoring.md" records for `/security-audit`
 # ("greps anchored to the wrong root returned zero hits, and zero hits read as
 # clean"), reproduced in four more places.
 #
@@ -1458,7 +1458,7 @@ resolve_code_root() {
   #    project.yaml existed, and workflow-catalog's `engine-setup` step still
   #    accepts it as an `any_of` alternative — so a v1.0 project that never
   #    migrated resolves rather than falling through to "unset".
-  legacy="$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md"
+  legacy="$_YH_ROOT/docs/technical-preferences.md"
   if [ -z "$ename" ] && [ -f "$legacy" ]; then
     ename=$(grep -iE '^[[:space:]]*[-*]?[[:space:]]*\*{0,2}Engine\*{0,2}[[:space:]]*:' "$legacy" 2>/dev/null \
             | head -1 | sed 's/.*://' | tr -d '\r' \
@@ -1466,7 +1466,7 @@ resolve_code_root() {
     case "$ename" in
       *"[TO BE CONFIGURED]"*|"["*) ename="" ;;
     esac
-    [ -n "$ename" ] && src="$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md"
+    [ -n "$ename" ] && src="docs/technical-preferences.md"
   fi
 
   case "$(printf '%s' "$ename" | tr '[:upper:]' '[:lower:]')" in
@@ -1575,7 +1575,7 @@ sys.stdout.buffer.write("\n".join(cur.keys()).encode('utf-8'))
 PYEOF
 }
 
-# Emit the resolved-config block a skill reads instead of re-deriving anything.
+# Emit the resolved project config a skill reads instead of re-deriving anything.
 #
 #   resolve_config [<system>]
 #
@@ -1717,7 +1717,7 @@ EOF
     if [ -n "$ename" ]; then
       echo "engine: $ename${eversion:+ $eversion} (project.yaml)"
     else
-      echo "engine: unset (fall back to $DSH_UE_STUDIO_ROOT/docs/technical-preferences.md)"
+      echo "engine: unset (fall back to docs/technical-preferences.md)"
     fi
   fi
 
@@ -1856,14 +1856,14 @@ EOF
   # _rc_tp <label>: a `- **Label**: value` line of the legacy
   # technical-preferences.md; its `[TO BE CONFIGURED]` placeholder is unset.
   _rc_tp() {
-    local f="$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md"
+    local f="$_YH_ROOT/docs/technical-preferences.md"
     [ -f "$f" ] || return 0
     awk -v lbl="**$1**:" '{ gsub(/\r/, "") }
       index($0, lbl) { v = substr($0, index($0, lbl) + length(lbl))
         sub(/^[ \t]+/, "", v); sub(/[ \t]+$/, "", v)
         if (v !~ /TO BE CONFIGURED/) print v; exit }' "$f"
   }
-  local tp_src="$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md"
+  local tp_src="docs/technical-preferences.md"
 
   # gate_level: the gate level per story type, as coding-standards.md's table
   # defines it: testing.strict.<type> (project.local.yaml, then project.yaml),
@@ -2061,9 +2061,9 @@ EOF
 #   hook_warn <PreToolUse|PostToolUse> "<message>"
 #
 # A hook that writes a warning to stderr and exits 0 is writing to the debug
-# log: DeepSeek Harness shows that text to neither the user nor Claude. Hook JSON on
+# log: stdout JSON carries advisory messages to both the user and the agent. Hook JSON on
 # stdout reaches both -- systemMessage is shown to the user, additionalContext
-# is given to Claude next to the tool result. It sets no permissionDecision:
+# is given to the agent next to the tool result. It sets no permissionDecision:
 # "allow" would skip the user's permission prompt. stdout must hold ONLY this
 # object, so call it once, as the hook's last output, then exit 0.
 #
@@ -2080,17 +2080,17 @@ hook_warn() {
 
 # --- Direct execution: the skill-bootstrap entry point -----------------------
 #
-#   bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys a,b
+#   bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys a,b
 #
-# Skills cannot `source` this file in their `` !`cmd` `` bootstrap line. Claude
+# Skills cannot `source` this file in their DSH preflight block. the agent
 # Code permission-checks every injected command before the skill renders, and
 # outside auto mode anything short of "allow" ABORTS the whole invocation --
-# see $DSH_UE_STUDIO_ROOT/docs/config-resolution.md. A `${VAR:-x}` or
+# see "$DSH_UE_STUDIO_ROOT/docs/config-resolution.md." A `${VAR:-x}` or
 # `$( )` in the command fails that check as "Contains expansion" and no grant can
 # approve it; a `source … && resolve_config` compound needs every part approved.
-# `${CLAUDE_SKILL_DIR}` is substituted as text before the check, so one plain
+# `"$DSH_UE_STUDIO_ROOT"` points to the studio tree, so one plain
 # `bash <path> resolve_config …` call is approvable by the matching grant in the
-# skill's own `allowed-tools`. That is also what lets a Bash-less agent preload
+# skill's own `metadata.allowed-tools`. That is also what lets a Bash-less agent preload
 # the skill.
 #
 # resolve_config is what the bootstrap line runs. A short list of read-only
@@ -2098,40 +2098,64 @@ hook_warn() {
 # one through the Bash tool with a narrow grant. Every name added here widens
 # what a skill grant can reach, so only read-only lookups belong in that list.
 #
-# ROOT. Run from a subdirectory, the skill shell's cwd has no project.yaml and
-# $CLAUDE_PROJECT_DIR is the launch directory, not the repo root, so
-# rules 1-3 of _yaml_helper_set_root all miss. This file's own location is the
-# one anchor that cannot drift: hooks/ sits two levels below the root. It only
-# fills CLAUDE_PROJECT_DIR when that has no project.yaml, so rules 1-2 (cwd
-# first, for nested projects) keep their precedence.
+# ROOT. Run in DSH, this script lives inside the plugin bundle, so its own
+# directory is NEVER the user's project root. Pass --project-root <dir>, set
+# DSH_PROJECT_DIR, or invoke from a project root holding project.yaml.
 #
 # resolve_config, and a usage error, ALWAYS exit 0: a non-zero exit from an
 # injected command aborts the skill. The lookups exit with their function's
 # status (2 when the project root cannot be found), which is why none of them
 # belongs in an injected line.
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+  _yh_arg_root=""
+  _yh_args=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --project-root)
+        if [ $# -ge 2 ]; then
+          _yh_arg_root="$2"; shift 2
+        else
+          echo "yaml-helper.sh: --project-root requires a directory argument" >&2
+          echo "yaml-helper.sh: usage: bash yaml-helper.sh [--project-root DIR] resolve_config [--keys k1,k2,...] [<system>]" >&2
+          exit 0
+        fi ;;
+      --project-root=*)
+        _yh_arg_root="${1#--project-root=}"; shift ;;
+      *) _yh_args+=("$1"); shift ;;
+    esac
+  done
+  if [ ${#_yh_args[@]} -gt 0 ]; then set -- "${_yh_args[@]}"; else set --; fi
+  if [ -n "$_yh_arg_root" ]; then
+    if [ ! -d "$_yh_arg_root" ]; then
+      echo "yaml-helper.sh: --project-root directory not found: $_yh_arg_root" >&2
+      exit 2
+    fi
+    _yh_explicit_root="$(cd "$_yh_arg_root" 2>/dev/null && pwd)"
+    DSH_PROJECT_DIR="$_yh_explicit_root"
+    export DSH_PROJECT_DIR
+  elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+    _yh_explicit_root="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
+  else
+    _yh_explicit_root=""
+  fi
   case "${1:-}" in
     resolve_config)
       shift
-      if [ -z "${CLAUDE_PROJECT_DIR:-}" ] || [ ! -f "$CLAUDE_PROJECT_DIR/project.yaml" ]; then
-        _yh_self_root=$(cd "$(dirname "$0")/../.." 2>/dev/null && pwd)
-        [ -n "$_yh_self_root" ] && CLAUDE_PROJECT_DIR="$_yh_self_root"
+      # Honor explicit --project-root (or DSH_PROJECT_DIR) even when cwd holds project.yaml.
+      if [ -n "$_yh_explicit_root" ]; then
+        cd "$_yh_explicit_root" || { echo "yaml-helper.sh: cannot enter project root $_yh_explicit_root" >&2; exit 2; }
       fi
       resolve_config "$@"
       ;;
     resolve_setting|get_yaml_key|get_effective_yaml_key|validate_yaml_enum|validate_enum_value|is_locally_overridable)
-      # Read-only lookups, run as `bash <path>/yaml-helper.sh <function> <args>`,
-      # so a skill can pre-approve them with one narrow grant. A `(cd ... && source
-      # ... && fn)` call matches no specific grant. Runs from the
-      # project root, as that form did, so project.yaml arguments resolve from a
-      # subfolder too; keeps the function's exit status (validate_enum_value and
-      # is_locally_overridable answer with it). is_locally_overridable also
-      # prints its 0 or 1: a caller that appends `; echo $?` to see it builds a
-      # compound command that no grant approves.
       _yh_fn="$1"; shift
-      _yh_self_root=$(cd "$(dirname "$0")/../.." 2>/dev/null && pwd)
-      if [ -z "$_yh_self_root" ] || ! cd "$_yh_self_root"; then
-        echo "yaml-helper.sh: cannot find the project root from $0" >&2
+      if [ -n "$_yh_explicit_root" ]; then
+        _yh_target_root="$_yh_explicit_root"
+      else
+        _yh_target_root="$PWD"
+      fi
+      if ! cd "$_yh_target_root"; then
+        echo "yaml-helper.sh: cannot enter project root $_yh_target_root" >&2
         exit 2
       fi
       "$_yh_fn" "$@"
@@ -2140,8 +2164,8 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
       exit "$_yh_rc"
       ;;
     *)
-      echo "yaml-helper.sh: usage: bash yaml-helper.sh resolve_config [--keys k1,k2,...] [<system>]"
-      echo "                       bash yaml-helper.sh resolve_setting|get_yaml_key|get_effective_yaml_key|validate_yaml_enum|validate_enum_value|is_locally_overridable <args>"
+      echo "yaml-helper.sh: usage: bash yaml-helper.sh [--project-root DIR] resolve_config [--keys k1,k2,...] [<system>]"
+      echo "                       bash yaml-helper.sh [--project-root DIR] resolve_setting|get_yaml_key|get_effective_yaml_key|validate_yaml_enum|validate_enum_value|is_locally_overridable <args>"
       ;;
   esac
   exit 0

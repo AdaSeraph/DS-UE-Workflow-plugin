@@ -1,7 +1,6 @@
-# DeepSeek Harness Game Studios -- Game Studio Agent Architecture
+# UE Studio — Game Studio Agent Architecture
 
-Indie game development in **Unreal Engine 5** managed through 49 coordinated
-DeepSeek Harness subagents. Each agent owns a specific domain, enforcing separation of
+Indie game development in **Unreal Engine 5** managed through 52 coordinated DSH role presets and 169 skills. Each agent owns a specific domain, enforcing separation of
 concerns and quality.
 
 ## Technology Stack
@@ -16,8 +15,8 @@ concerns and quality.
 > `unreal-specialist` leads five UE sub-specialists, `technical-artist` leads five render
 > sub-specialists (materials, render plugins, render pipeline, Niagara, PCG),
 > `technical-director` leads two pipeline sub-specialists (asset pipeline, pipeline
-> plugins), and 81 Unreal knowledge skills
-> (`/ue-*`) are routed to owning agents by `<STUDIO>/docs/ue-skill-map.md`.
+> plugins), and 85 Unreal knowledge skills
+> (84 `/ue-*` + `/ue5-mcp`) are routed to owning agents by `<STUDIO>/docs/ue-skill-map.md`.
 > **Skills are model-invoked:** the skill catalog is available in this preset and
 > in each role preset. Load a skill with the `skill` tool, or invoke it as
 > `/name`, when the work matches.
@@ -69,16 +68,16 @@ after it runs `project.yaml` holds the real values.
 Every task follows: **Question -> Options -> Decision -> Draft -> Approval**
 
 - Agents MUST ask "May I write this to [filepath]?" before using Write/Edit tools
-  (exempt: `active.md` appends, agent memory, a subagent's new file at the path
-  its orchestrating skill named; see `<STUDIO>/rules/agent-memory.md`)
+  (exempt: `active.md` appends, workspace notes in `production/`, and a subagent's
+  new file at the path its orchestrating skill named; see `<STUDIO>/rules/agent-memory.md`)
 - Agents MUST show drafts or summaries before requesting approval
 - Multi-file changes require explicit approval for the full changeset
 - No commits without user instruction
 - A skipped or dismissed question is not an answer: act on nothing, re-ask in
   plain text and wait
-- DSH permissions and approvals govern tool use. Claude Code hooks and deny
-  rules are not active in this port; use DSH's permission settings when you
-  need enforcement.
+- DSH permissions and approvals govern tool use. Upstream host `settings.json` and
+  `statusline.sh` are removed in v2.0.0; guardrail scripts under
+  `"$DSH_UE_STUDIO_ROOT/hooks/"` run as standalone CLI checks.
 
 See `<STUDIO>/workflow-docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 
@@ -97,7 +96,7 @@ elsewhere in the repo, so they are restated here rather than lost:
 
 - **`production/session-state/active.md` is the session checkpoint.** The file is
   the memory, not the conversation. Read it first after any compaction, crash, or
-  `/clear`.
+  session reset.
 - **Helpers in `<STUDIO>/scripts/` emit observations, never verdicts.** A script
   that scores or judges will eventually contradict a mode or override it cannot
   see. (Cited by `artifact-check.sh` and `adr-dep-graph.sh`.)

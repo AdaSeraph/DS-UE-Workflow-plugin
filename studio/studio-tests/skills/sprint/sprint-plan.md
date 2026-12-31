@@ -12,7 +12,7 @@ highest `sprint-NNN.md` in the listing and presents a draft with Must Have /
 Should Have / Nice to Have task tables and a Carryover from Previous Sprint table
 (every not-Complete story of the previous sprint, listed there only) before any
 write, and prepares `production/sprint-status.yaml` alongside it. The review
-mode comes from the injected config block, `--review` overriding it for one run;
+mode comes from the injected resolved project config, `--review` overriding it for one run;
 the skill never asks for one and never writes `modes.review_mode` or
 `production/review-mode.txt`. In full review mode the PR-SPRINT producer gate
 reviews the draft; in lean and solo modes the gate is skipped with a note. A QA
@@ -51,7 +51,7 @@ REALISTIC.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -104,7 +104,7 @@ Fixture defaults.
 **Input:** `/sprint-plan new`
 
 **Expected behavior:**
-1. Phase 0 takes the review mode from the injected config block — with nothing
+1. Phase 0 takes the review mode from the injected resolved project config — with nothing
    configured, the `modes.rigor` value — and asks no review-depth question
 2. Phase 1's glob returns nothing; skill outputs "No stories found under
    `production/epics/`. Run `/create-stories` first (at `standard`/`full`,
@@ -134,14 +134,14 @@ Fixture defaults.
 **Expected behavior:**
 1. Skill drafts the sprint with all 8 stories and presents it
 2. PR-SPRINT runs; producer returns CONCERNS
-3. Skill asks via `AskUserQuestion`: "Producer flagged concerns with this sprint
+3. Skill asks via `ask_user_question`: "Producer flagged concerns with this sprint
    plan. How do you want to proceed?" with [A] Proceed as planned,
    [B] Adjust scope, [C] Extend the sprint timeline
 4. User selects [B]; skill revises the story list and re-presents the plan
 5. Skill asks "May I write" for the revised plan; writes on approval
 
 **Assertions:**
-- [ ] CONCERNS from PR-SPRINT surfaces through `AskUserQuestion` ([A] Proceed / [B] Adjust scope / [C] Extend timeline) before any write
+- [ ] CONCERNS from PR-SPRINT surfaces through `ask_user_question` ([A] Proceed / [B] Adjust scope / [C] Extend timeline) before any write
 - [ ] On [B], the revised plan is re-presented before write approval
 - [ ] The revised sprint (not the original) is written, and `production/sprint-status.yaml` lists the revised stories
 - [ ] Verdict is COMPLETE after revision and write
@@ -160,12 +160,12 @@ Fixture defaults.
 **Input:** `/sprint-plan new`
 
 **Expected behavior:**
-1. Skill reads `review_mode` from the injected config block — `lean` — and asks
+1. Skill reads `review_mode` from the injected resolved project config — `lean` — and asks
    no review-depth question
 2. Skill drafts the sprint and presents it
 3. PR-SPRINT is skipped; output notes "PR-SPRINT skipped — Lean mode."
 4. The QA plan check still runs: skill states "This sprint has no QA plan …" and
-   asks via `AskUserQuestion` with [A] Run /qa-plan sprint now and
+   asks via `ask_user_question` with [A] Run /qa-plan sprint now and
    [B] Skip for now
 5. User selects [A]; skill asks for direct approval of the write
 6. User approves; both files are written; verdict COMPLETE

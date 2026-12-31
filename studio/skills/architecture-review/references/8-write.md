@@ -13,7 +13,7 @@
 - Reflexion Log Update
 - Session State Update
 
-Use `AskUserQuestion` for the write approval:
+Use `ask_user_question` for the write approval:
 - "Review complete. What would you like to write?"
   - [A] Write all three files — review report (`docs/architecture/architecture-review-[date].md`), traceability index (`docs/architecture/requirements-traceability.md`), TR registry (`docs/architecture/tr-registry.yaml`)
   - [B] Write review report only — `docs/architecture/architecture-review-[date].md`
@@ -43,7 +43,7 @@ before this run edited them records the old content, and the next run reads
 this run's own edit as `CHANGED`.
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/review-receipts.sh hash docs/architecture/adr-*.md design/gdd/*.md docs/architecture/tr-registry.yaml docs/architecture/architecture.md $DSH_UE_STUDIO_ROOT/engine-reference/[engine]/*.md $DSH_UE_STUDIO_ROOT/engine-reference/[engine]/modules/*.md project.yaml $DSH_UE_STUDIO_ROOT/docs/technical-preferences.md docs/consistency-failures.md $DSH_UE_STUDIO_ROOT/skills/architecture-review/SKILL.md $DSH_UE_STUDIO_ROOT/skills/architecture-review/references/*.md
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/review-receipts.sh" hash docs/architecture/adr-*.md design/gdd/*.md docs/architecture/tr-registry.yaml docs/architecture/architecture.md "$DSH_UE_STUDIO_ROOT/engine-reference/"[engine]/*.md "$DSH_UE_STUDIO_ROOT/engine-reference/"[engine]/modules/*.md project.yaml "$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md" docs/consistency-failures.md "$DSH_UE_STUDIO_ROOT/skills/architecture-review/SKILL.md" "$DSH_UE_STUDIO_ROOT/skills/architecture-review/references/*.md"
 ```
 
 It is the same list as Phase 1a's check, with `[engine]` filled in the same way.
@@ -53,7 +53,7 @@ header, where the Phase 7 template shows them.
 
 ### RTM Output (rtm mode only)
 
-For `rtm` mode, use `AskUserQuestion`:
+For `rtm` mode, use `ask_user_question`:
 - "May I write the full Requirements Traceability Matrix?"
   - [A] Yes — write to `docs/architecture/requirements-traceability.md`
   - [B] Not yet — show me the full RTM data first, then ask again

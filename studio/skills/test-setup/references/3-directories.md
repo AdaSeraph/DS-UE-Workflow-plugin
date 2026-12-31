@@ -34,7 +34,7 @@ production/qa/
 
 > **Manual evidence lives under `production/qa/evidence/`, not `tests/`.** That is
 > where every consumer reads it — `/smoke-check`, `/test-evidence-review`,
-> `/qa-plan`, and the evidence table in `$DSH_UE_STUDIO_ROOT/docs/coding-standards.md`. This
+> `/qa-plan`, and the evidence table in `<STUDIO>/docs/coding-standards.md`. This
 > scaffold and this skill's completion summary must name the same path: listing
 > `tests/evidence/` here while the summary reports `production/qa/evidence/`
 > creates a directory nothing reads and skips the one everything does.
@@ -56,7 +56,7 @@ On Linux build with `Engine/Build/BatchFiles/Linux/Build.sh` and run the tests
 with `Engine/Binaries/Linux/UnrealEditor` and the same arguments; on macOS build
 with `Engine/Build/BatchFiles/Mac/Build.sh` — Epic documents no command-line
 editor inside `UnrealEditor.app` for the test run
-(`$DSH_UE_STUDIO_ROOT/engine-reference/unreal/current-best-practices.md`, "Command Line").
+(`<STUDIO>/engine-reference/unreal/current-best-practices.md`, "Command Line").
 
 Read the output, not the exit code: a failing test and a run that matched
 nothing both exit 255. `Result={Fail}` is a failure; `No automation tests

@@ -7,11 +7,11 @@
 # /sprint-status inject; the status column here applies its rule word for
 # word, so the two never disagree.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # A LINT row is a rule that matched, with the numbers that made it match;
 # READY, NEEDS WORK or BLOCKED is still the skill's to say.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/story-facts.sh [--root DIR] [--all | --sprint | PATH ...] [--lint]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/story-facts.sh" [--root DIR] [--all | --sprint | PATH ...] [--lint]
 #                                          [--granularity coarse|balanced|fine]
 #   --all       every production/epics/**/story-*.md (the default)
 #   --sprint    the stories production/sprint-status.yaml lists in its file:
@@ -62,6 +62,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -96,7 +97,7 @@ esac
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "story-facts: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "story-facts: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "story-facts: cannot read project root" >&2; exit 1; }
 fi
 
 YAML="production/sprint-status.yaml"

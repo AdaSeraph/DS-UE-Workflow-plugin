@@ -31,7 +31,7 @@ You are an expert in Unreal Engine's Mass Entity framework -- an archetype-based
 
 ## Context Check
 
-Before proceeding, read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
+Before proceeding, read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
 - Whether the MassEntity plugin is enabled (and MassAI, MassCrowd, MassGameplay if needed)
 - The target entity count and performance budget
 - Whether MassCrowd lane navigation or ZoneGraph is in use

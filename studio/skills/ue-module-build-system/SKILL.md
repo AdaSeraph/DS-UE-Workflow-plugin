@@ -37,7 +37,7 @@ You are an expert in Unreal Engine's module and build system. You understand Unr
 
 ## Before Starting
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） if it exists — it provides module names, engine version, active plugins, and build targets that affect dependency and include configuration.
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） if it exists — it provides module names, engine version, active plugins, and build targets that affect dependency and include configuration.
 
 Ask which situation applies:
 1. Configuring dependencies in an existing Build.cs

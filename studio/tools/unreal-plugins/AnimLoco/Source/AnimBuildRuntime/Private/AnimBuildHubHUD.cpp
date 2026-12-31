@@ -3,6 +3,8 @@
 #include "AnimBuildCharacter.h"
 #include "AnimBuildALSCharacter.h"
 #include "AnimBuildCombatCombo.h"
+#include "Engine/Canvas.h"
+#include "Engine/Engine.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Character.h"
 

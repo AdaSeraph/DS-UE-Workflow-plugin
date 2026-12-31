@@ -1,7 +1,7 @@
 # Studio supplement to benui's dictionary (yaml/). Not upstream data.
 #
 # Names in the UE 5.8 specifier list at
-# .claude/skills/ue-cpp-foundations/references/quodsoler-5.8/property-specifiers.md
+# skills/ue-cpp-foundations/references/quodsoler-5.8/property-specifiers.md
 # (quodsoler 2.0, which states it was read from the UC::/UP::/UF::/US::/UI::/UM::
 # enums in ObjectMacros.h) that benui's YAML lacks. Computed 2026-11-02 by diffing
 # the two; UNVERIFIED here like the rest. check_specifiers.py loads this after yaml/.

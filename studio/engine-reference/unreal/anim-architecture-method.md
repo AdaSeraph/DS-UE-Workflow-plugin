@@ -18,7 +18,7 @@ The validation gate records compile, native graph node audit, traversal context 
 >
 > **验收标准.** 给一个资产包（任意骨架：人、动物、机械；动画含移动、跳跃、翻滚、滑铲、战斗等）
 > → 产出清单 → 选定每层实现 → 分阶段搭建 → 每阶段可自动检查 → 最后在 PIE 里跑、留截图。
-> 工具：[`<STUDIO>/tools/anim-build/`](../../../tools/anim-build/README.md)。
+> 工具：[`<STUDIO>/tools/anim-build/`](<STUDIO>/tools/anim-build/README.md)。
 >
 > 机制为什么这样设计见 [`gasp/principles.md`](gasp/principles.md)；本文只讲**怎么拆、怎么选、怎么验**。
 
@@ -73,7 +73,7 @@ The validation gate records compile, native graph node audit, traversal context 
 | 混合：主体 MM，局部状态机（如 GASP 实验状态机） | Chooser 先分，再分别走 MM / 状态机 |
 
 **MM 的数据门槛**是硬条件，不是调参问题：覆盖不足时 MM 只能拿最近的片段硬凑，表现为方向错、僵硬
-（[`ue-gasp-rebuild`](../../../.claude/skills/ue-gasp-rebuild/SKILL.md) §0）。L1 的缺口表直接决定 L3 能不能选 MM。
+（[`ue-gasp-rebuild`](<STUDIO>/skills/ue-gasp-rebuild/SKILL.md) §0）。L1 的缺口表直接决定 L3 能不能选 MM。
 
 ### L4 后处理
 
@@ -146,7 +146,7 @@ GASP 的 UserDefinedEnum 内部名与显示顺序不一致（`NewEnumerator4` = 
 蒸馏过程用到的做法与动画无关，换到别的系统（库存、AI、技能）也一样：
 
 1. **读运行中的实物，不读描述.** 资产在编辑器里怎么接的，以 MCP 读图 / 导出为准；README 和教程只作线索。
-2. **三路互证.** 同一事实至少两种来源：图 DSL、BlueprintDumpTool 导出、CDO 默认值；任何一路都有盲区（[`<STUDIO>/tools/anim-dump/mcp-live/README.md`](../../../tools/anim-dump/mcp-live/README.md)）。
+2. **三路互证.** 同一事实至少两种来源：图 DSL、BlueprintDumpTool 导出、CDO 默认值；任何一路都有盲区（[`<STUDIO>/tools/anim-dump/mcp-live/README.md`](<STUDIO>/tools/anim-dump/mcp-live/README.md)）。
 3. **只读.** 学习阶段不保存任何资产（`auto_save: false`，检查被写的包为 0）。
 4. **按层拆，按契约连.** 先找出层与层之间传什么数据，再看每层有几种实现；实现可以换，契约要稳定。
 5. **记来源、记缺口.** 每条结论带工程、提交和文件位置；没验证的单独列出（[`anim-distill-merge.md`](anim-distill-merge.md) §7）。
@@ -164,7 +164,7 @@ GASP 的 `IsolatedExamples/Locomotor`：`CR_Walker` 驱动 4 足机甲 `SKM_Mech
 | 其他 | `StepHeight` 100、`FootCollisionGlobalScale` 5、`BobOffset` 20、`LeadAmount` 5、PBIK `Iterations` 20 | — |
 
 即：程序化步态这条路，L0 画像产出的就是 Rig 要填的骨骼；剩下的是步态参数，按体型调。
-同一套画像在 UE5 Manny、UEFN Mannequin 上也给出正确的腿 / 手臂 / 脊柱 / 头（[`<STUDIO>/tools/anim-build/README.md`](../../../tools/anim-build/README.md)）。
+同一套画像在 UE5 Manny、UEFN Mannequin 上也给出正确的腿 / 手臂 / 脊柱 / 头（[`<STUDIO>/tools/anim-build/README.md`](<STUDIO>/tools/anim-build/README.md)）。
 
 ### 3.7 资产角色：名字优先，运动兜底
 
@@ -248,7 +248,7 @@ L1 也要改：带 `Layering_*` 曲线的片段是 Overlay 姿势，不是 locom
 5.2–5.4 cm、副手 IK 误差恒为 3.4 cm（它的 IK 目标不是 Overlay 里两手的距离，是一个固定偏差）。判据阈值据此定：手臂
 0.10 × 盆骨高（9.3 cm），副手 IK 0.055 × 盆骨高（5.1 cm，参考值 × 1.5；原来的 0.04 只比参考值宽 0.3 cm）；拿同一录像
 按 Rifle Ready / Aim 判都 FAIL。参考角色自身在这条路线上有 0–13 次盆骨跳变，那是 GASPALS 的，不改连续性阈值。
-复现命令与设置参考角色 Overlay 的方法（类默认值、运行后恢复、不保存）见 [`<STUDIO>/tools/anim-build/README.md`](../../../tools/anim-build/README.md)。
+复现命令与设置参考角色 Overlay 的方法（类默认值、运行后恢复、不保存）见 [`<STUDIO>/tools/anim-build/README.md`](<STUDIO>/tools/anim-build/README.md)。
 
 - 战斗：近战攻击已接入并验证（蒙太奇 + Slot，原地与带根运动两类，2026-11-05）；输入 / GAS 能力、连招、受击方的
   对位播放（`_V` 对齐到攻击者）、闪避、格挡尚未做。
@@ -260,7 +260,7 @@ L1 也要改：带 `Layering_*` 曲线的片段是 Overlay 姿势，不是 locom
 ## 7. ALS 分支：状态机 + 循环混合（2026-11-06 PIE 验证）
 
 **参考**：ALS-Community（`ALSV4_CPP`，MIT）的 C++ 与内容，宿主 `ALSV4Host`（UE 5.8.4）；ALS-Refactored 的同名函数用作对照
-（`RefreshStandingMovement`、`RefreshLayering`）。工具：`<STUDIO>/tools/anim-build/build/build_als.py`（[`README`](../../../tools/anim-build/README.md)）。
+（`RefreshStandingMovement`、`RefreshLayering`）。工具：`<STUDIO>/tools/anim-build/build/build_als.py`（[`README`](<STUDIO>/tools/anim-build/README.md)）。
 
 ### 7.1 ALS 落到七层上
 

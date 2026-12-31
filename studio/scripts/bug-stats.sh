@@ -7,12 +7,12 @@
 # /bug-triage, /team-qa, /day-one-patch, /regression-suite and /team-release,
 # and the session-start note's open-bug count.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # Whether an open S2 fails a gate, which statuses a skill treats as open, and
 # when a bug is "old" stay in the skill: every status is counted as written,
 # so a skill with a different rule can still apply it.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/bug-stats.sh [--root DIR] [--today YYYY-MM-DD] [DIR ...]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/bug-stats.sh" [--root DIR] [--today YYYY-MM-DD] [DIR ...]
 #   DIR         folders to search for bug files at any depth, relative to the
 #               root or absolute; default production/qa/bugs/, one level
 #               (where /bug-report writes)
@@ -54,6 +54,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -86,7 +87,7 @@ esac
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "bug-stats: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "bug-stats: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "bug-stats: cannot read project root" >&2; exit 1; }
 fi
 
 # BUG-<number>.md: -iname keeps a lowercase bug-0003.md, the digit keeps out

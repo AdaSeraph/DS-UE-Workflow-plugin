@@ -31,7 +31,7 @@ Tokens: `{{PREFIX}}` (class prefix, e.g. `MG`), `{{MODULE}}` (game module), `{{M
 (`<MODULE uppercase>_API`). Render with:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/skills/lyra-bootstrap/render-template.sh --project <dir> --module <Module> --prefix <Prefix> --stage <n>
+bash "$DSH_UE_STUDIO_ROOT/skills/lyra-bootstrap/render-template.sh" --project <dir> --module <Module> --prefix <Prefix> --stage <n>
 ```
 
 The renderer never overwrites: an existing identical file is `present`, a differing one is

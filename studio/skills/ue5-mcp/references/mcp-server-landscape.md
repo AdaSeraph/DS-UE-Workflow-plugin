@@ -53,7 +53,7 @@ is an alternative a project can choose with an ADR; none is wired in.
    template, deny rule and SessionStart check.
 3. **Another server** only through an ADR that names the gap neither channel covers. Then apply
    the same rules as §0.3 and §0b.4: one server per project by default, **feedback / telemetry
-   off**, no committed `.mcp.json`, coordination rule 7 (nothing goes upstream), and the security
+   off**, no committed local MCP config, coordination rule 7 (nothing goes upstream), and the security
    notes below.
 4. **Reading a Blueprint / AnimBP / Chooser Table as text** (document, port, rebuild-and-verify)
    is a separate question from which server drives the editor: `references/blueprint-distillation.md`
@@ -67,7 +67,7 @@ is an alternative a project can choose with an ADR; none is wired in.
 | Server | What a connection can do | Studio stance |
 |---|---|---|
 | Epic | Every enabled toolset, `execute_python` when available; loopback, no auth | §0.3 safety rules; `references/epic-server-operations.md` § Security |
-| VibeUE | Everything Epic's endpoint can, plus `execute_python_code` (full `unreal.*`), **network tools**: `deep_research` (DuckDuckGo, `r.jina.ai`, OpenStreetMap Nominatim), `terrain_data` (vibeue.com API key), the Fab catalogue client | Call a network tool only when the user asked for that lookup; never send project content to it. Do not run `VibeUE.GenerateAgentConfig` (it writes a managed block into `<STUDIO>/STUDIO.md`) |
+| VibeUE | Everything Epic's endpoint can, plus `execute_python_code` (full `unreal.*`), **network tools**: `deep_research` (DuckDuckGo, `r.jina.ai`, OpenStreetMap Nominatim), `terrain_data` (vibeue.com API key), the Fab catalogue client | Call a network tool only when the user asked for that lookup; never send project content to it. Do not run `VibeUE.GenerateAgentConfig` (it writes a managed block into legacy `CLAUDE.md` instead of DSH `AGENTS.md`) |
 | EngineWire | One tool, 400+ actions; capability token; consent grants for deletes; path allowlist | Keep the token out of git (`Saved/` is ignored); do not enable **Allow Non Loopback** |
 | Monolith | Every namespace's writes (Blueprint, material, Niagara, animation, GAS, UI, level sequences, mesh, config), UBT builds, live PIE driving; auto-updater (off by default, SHA256-checked) swaps the plugin on exit | Reachable from the LAN while the editor runs: firewall TCP 9316 to loopback or untick **MCP Server Enabled**; leave **Auto Update Enabled** off |
 | mcp-unreal | Remote Control API (property writes, function calls on any object) + plugin routes + headless builds | The RC API is reachable by anything on the machine while enabled; do not expose it |

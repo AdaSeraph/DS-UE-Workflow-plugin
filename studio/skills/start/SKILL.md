@@ -4,7 +4,7 @@ description: Guides a first-time user through onboarding and picks the right wor
 user-invocable: true
 metadata:
   argument-hint: '[no arguments]'
-  allowed-tools: Read, Glob, Grep, AskUserQuestion, Agent, Bash(bash .claude/scripts/project-state.sh*), Bash(bash .claude/scripts/set-stage.sh *), Bash(bash .claude/scripts/config-set.sh *)
+  allowed-tools: Read, Glob, Grep, ask_user_question, Agent, Bash(bash "<STUDIO>/scripts/project-state.sh"*), Bash(bash "<STUDIO>/scripts/set-stage.sh" *), Bash(bash "<STUDIO>/scripts/config-set.sh" *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill

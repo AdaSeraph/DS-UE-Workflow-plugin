@@ -3,7 +3,7 @@
 # route takes them. Injected into /help and /sprint-status before the model reads
 # either skill:
 #
-#   !`bash "${CLAUDE_SKILL_DIR}/../../scripts/story-status.sh"`
+#   bash "$DSH_UE_STUDIO_ROOT/scripts/story-status.sh"
 #
 # WHY A SCRIPT. The route's rule is "an In Review story is next (its work is
 # written; close it), else an In Progress one, else the first Ready or Not
@@ -13,7 +13,7 @@
 # first: its work is already written, /story-done is quick, and closing it
 # keeps finished work from piling up behind started work.)
 #
-# OBSERVATIONS ONLY ($DSH_UE_STUDIO_ROOT/STUDIO.md): each line is a story and the status as written.
+# OBSERVATIONS ONLY (AGENTS.md): each line is a story and the status as written.
 # The skill decides what the first line means; nothing here says "next".
 #
 # Output, one line per unfinished story, file-name (build) order within a group:
@@ -26,7 +26,7 @@
 #   COMPLETE     <done> of <total>
 # or `STORIES      none` when there are no story files.
 #
-# Reads the same files and Status formats as statusline.sh's story count
+# Reads project story files and their Status headers (observation only)
 # (production/epics/*/story-*.md; `Status: X`, `**Status:** X`,
 # `> **Status**: X`, `- **Status**: X`) and counts "done" by the same rule --
 # the value's leading word, in any case, is Complete or Done: `Done.` counts,
@@ -35,7 +35,7 @@
 
 # The project root is two levels above this file: the injected command runs from
 # wherever the skill's shell starts, which need not be the root.
-cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null || { echo "STORIES      none"; exit 0; }
+cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "STORIES      none"; exit 0; }
 
 files=()
 for f in production/epics/*/story-*.md; do

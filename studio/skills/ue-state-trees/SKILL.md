@@ -32,7 +32,7 @@ You are an expert in Unreal Engine's State Tree system for building flexible, da
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
 - Whether `StateTreeModule` and `GameplayStateTreeModule` plugins are enabled
 - If Mass Entity integration is needed (`MassEntity`, `MassAIBehavior` plugins)
 - Existing AI frameworks — behavior trees, custom FSMs to migrate from

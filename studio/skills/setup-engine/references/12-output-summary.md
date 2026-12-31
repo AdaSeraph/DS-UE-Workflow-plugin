@@ -15,13 +15,13 @@ Lyra baseline:   [route A — Lyra Starter Game | route B — written by /lyra-b
 Lyra source:     [template <ver> (matches pin | gap to <pin>) · reference <path> (<ver>) | reference none — template only]
 Knowledge Risk:  [LOW/MEDIUM/HIGH]
 Reference Docs:  [created/updated/skipped]
-$DSH_UE_STUDIO_ROOT/STUDIO.md:       [updated]
+"$DSH_UE_STUDIO_ROOT/STUDIO.md":       [updated]
 Tech Prefs:      [created/updated]
 project.yaml:    [created/updated]
 Agent Config:    [verified]
 
 Next Steps:
-1. Review $DSH_UE_STUDIO_ROOT/engine-reference/unreal/VERSION.md
+1. Review "$DSH_UE_STUDIO_ROOT/engine-reference/unreal/VERSION.md"
 ```
 
 Then print **one** Next-Steps list, matching the resolved `workflow` tier:
@@ -48,7 +48,7 @@ Then one optional line, whatever the tier — editor automation is opt-in and no
 configured until the user runs it:
 
 ```
-Optional: drive the editor over MCP — bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh (Epic's server on 5.8+, ue-mcp on 5.4–5.8)
+Optional: drive the editor over MCP — bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" (Epic's server on 5.8+, ue-mcp on 5.4–5.8)
 ```
 
 Verdict: **COMPLETE** — engine pinned and reference docs populated.

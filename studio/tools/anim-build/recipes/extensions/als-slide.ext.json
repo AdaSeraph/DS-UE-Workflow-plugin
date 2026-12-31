@@ -1,0 +1,150 @@
+{
+  "schema": "animloco.extension/1",
+  "name": "als-slide",
+  "version": "1.0.0",
+  "architecture": "als",
+  "description": "Official ALS-standard capability extension injecting a pure external Slide animation into the native Grounded state machine with bidirectional compound boolean transition ASTs and an engine-native ActorComponent (BPC_ALS_SlideAction).",
+  "clips": [
+    "@clip(role=slide)",
+    "@clip(role=slide_start)",
+    "@clip(role=slide_loop)",
+    "@clip(role=slide_exit)"
+  ],
+  "curve_baking": {
+    "tool": "bake_kinematic_curves_and_sync_markers",
+    "generated_curves": [
+      "Enable_Transition",
+      "Slide_CapsuleHalfHeight",
+      "Slide_GroundFriction",
+      "Weight_Gait",
+      "BasePose_CLF",
+      "BasePose_N"
+    ],
+    "blend_in_ratio": 0.20,
+    "blend_out_ratio": 0.20,
+    "create_montage_variant": true,
+    "montage_slot": "BaseLayer",
+    "blend_in_time_sec": 0.08,
+    "blend_out_time_sec": 0.22
+  },
+  "state_machine_injection": {
+    "target_state_machine": "Grounded",
+    "state_name": "Slide",
+    "pose_source": "slide_sequence_player",
+    "loop": false,
+    "crossfade_enter_sec": 0.10,
+    "crossfade_exit_crouch_sec": 0.22,
+    "crossfade_exit_air_sec": 0.10,
+    "transitions": [
+      {
+        "from": "Moving",
+        "to": "Slide",
+        "crossfade_duration": 0.52,
+        "priority_order": 0,
+        "bidirectional": false,
+        "rule": {
+          "kind": "and",
+          "children": [
+            {"type": "bool", "variable": "bIsSliding"},
+            {"type": "compare", "variable": "Speed", "op": ">=", "value": 300.0}
+          ]
+        }
+      },
+      {
+        "from": "Slide",
+        "to": "CrouchMoving",
+        "crossfade_duration": 0.22,
+        "priority_order": 1,
+        "bidirectional": false,
+        "rule": {
+          "kind": "and",
+          "children": [
+            {"type": "not", "child": {"type": "bool", "variable": "bIsSliding"}},
+            {"type": "bool", "variable": "bIsCrouched"},
+            {"type": "bool", "variable": "bShouldMove"}
+          ]
+        }
+      },
+      {
+        "from": "Slide",
+        "to": "CrouchIdle",
+        "crossfade_duration": 0.22,
+        "priority_order": 2,
+        "bidirectional": false,
+        "rule": {
+          "kind": "and",
+          "children": [
+            {"type": "not", "child": {"type": "bool", "variable": "bIsSliding"}},
+            {"type": "bool", "variable": "bIsCrouched"},
+            {"type": "not", "child": {"type": "bool", "variable": "bShouldMove"}}
+          ]
+        }
+      },
+      {
+        "from": "Slide",
+        "to": "Idle",
+        "crossfade_duration": 0.28,
+        "priority_order": 3,
+        "bidirectional": false,
+        "rule": {
+          "kind": "and",
+          "children": [
+            {"type": "not", "child": {"type": "bool", "variable": "bIsSliding"}},
+            {"type": "not", "child": {"type": "bool", "variable": "bIsCrouched"}},
+            {"type": "not", "child": {"type": "bool", "variable": "bShouldMove"}}
+          ]
+        }
+      },
+      {
+        "from": "Slide",
+        "to": "Moving",
+        "crossfade_duration": 0.26,
+        "priority_order": 1,
+        "bidirectional": false,
+        "rule": {
+          "kind": "and",
+          "children": [
+            {"type": "not", "child": {"type": "bool", "variable": "bIsSliding"}},
+            {"type": "not", "child": {"type": "bool", "variable": "bIsCrouched"}},
+            {"type": "bool", "variable": "bShouldMove"}
+          ]
+        }
+      }
+    ]
+  },
+  "component": {
+    "name": "BPC_ALS_SlideAction",
+    "parent_class": "engine_actor_component",
+    "trigger_keys": ["LeftAlt"],
+    "alternate_trigger_rule": "sprint_only",
+    "parameters": {
+      "min_entry_speed_cm_s": 420.0,
+      "exit_speed_threshold_cm_s": 170.0,
+      "standing_half_height_cm": 90.0,
+      "slide_half_height_ratio": 0.55,
+      "capsule_interp_speed": 32.0,
+      "normal_ground_friction": 8.0,
+      "slide_ground_friction": 0.35,
+      "normal_braking_deceleration": 2048.0,
+      "slide_braking_deceleration": 380.0,
+      "entry_impulse_speed_boost": 60.0,
+      "slope_boost_accel_cm_s2": 520.0,
+      "slope_min_normal_z_cos": 0.99,
+      "max_slide_duration_sec": 1.35,
+      "min_slide_duration_sec": 0.35,
+      "ceiling_clearance_check": true,
+      "ceiling_extra_margin_cm": 4.0,
+      "jump_cancels_slide": true
+    },
+    "exit_behaviors": {
+      "speed_below_threshold": "transition_to_crouch_or_stand_if_ceiling_clear",
+      "ceiling_blocked": "remain_crouched",
+      "jump_pressed": "cancel_slide_to_stand_or_crouch_without_jump"
+    }
+  },
+  "morphology_overrides": {
+    "biped": {"enabled": true, "half_height_ratio": 0.55},
+    "quadruped": {"enabled": false, "alternative": "pounce_skid"},
+    "aquatic_limbless": {"enabled": false, "alternative": "burst_dash"}
+  }
+}

@@ -47,7 +47,7 @@ chosen approach.]
 | **Domain** | [Physics / Rendering / UI / Audio / Navigation / Animation / Networking / Core / Input] |
 | **Layer** | [Foundation / Core / Feature / Presentation] |
 | **Knowledge Risk** | [LOW / MEDIUM / HIGH — from VERSION.md] |
-| **References Consulted** | [List engine-reference docs read, e.g. `$DSH_UE_STUDIO_ROOT/engine-reference/unreal/modules/physics.md`, any `/ue-*` knowledge skill consulted, plus any headers read via `/learn-engine-api`] |
+| **References Consulted** | [List engine-reference docs read, e.g. `<STUDIO>/engine-reference/unreal/modules/physics.md`, any `/ue-*` knowledge skill consulted, plus any headers read via `/learn-engine-api`] |
 | **Post-Cutoff APIs Used** | [Any APIs from post-LLM-cutoff versions this decision depends on, or "None"] |
 | **Verification Required** | [Specific behaviours to test before shipping, or "None"] |
 
@@ -204,7 +204,7 @@ branch and render like a clean result.
 
 Only the warning block itself is conditional; the check always reports.
 
-5. **Write approval** — Use `AskUserQuestion`:
+5. **Write approval** — Use `ask_user_question`:
 
 If GDD sync issues were found:
 - "ADR draft is complete. How would you like to proceed?"
@@ -247,7 +247,7 @@ Registry candidates from this ADR:
 
 **BLOCKING — do not write to `docs/registry/architecture.yaml` without explicit user approval.**
 
-Ask using `AskUserQuestion`:
+Ask using `ask_user_question`:
 - "May I update `docs/registry/architecture.yaml` with these [N] new stances?"
   - Options: "Yes — update the registry", "Not yet — I want to review the candidates", "Skip registry update"
 

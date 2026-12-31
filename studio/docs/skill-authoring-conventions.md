@@ -16,12 +16,12 @@
 skill reaches the work」）：主会话和每个 agent 都靠 `description` 判断该不该加载某个 skill。
 所以 `description` 是**检索入口**，不是简介：
 
-- **不写 `disable-model-invocation: true`。** 写了，Claude 就看不到这条 skill 的描述，永远
+- **不写 `disable-model-invocation: true`。** 写了，代理就看不到这条 skill 的描述，永远
   不会自动加载它。需要人把关的副作用放进 skill 正文的审批步骤（"May I write"、方案审批），
   而不是关掉自动调用。
 - **≤ 320 字符，触发词打头。** 格式：一句话管什么 + `Triggers on <英文关键词>` +
   `中文触发：<关键词/分隔>` + 可选一句边界（`X → ue-y`）。DeepSeek Harness 把所有 skill 的
-  描述塞进一个按上下文比例计算的清单预算（`<STUDIO>/settings.json` 的
+  描述塞进一个按上下文比例计算的清单预算（DSH 通过 `dsh-skill-filesystem` 加载清单；上游 `settings.json` 已移除，原
   `skillListingBudgetFraction`）；**超预算时它会静默丢掉最少用的那些 skill 的描述**，
   只剩名字——几乎不会再被自动选中。158 条 skill × 320 字符是这个预算的设计上限。
 - **详细的适用条件写进正文 `## Activation`**（§2），不要堆在 description 里。
@@ -116,7 +116,7 @@ provenance）。**为什么值得抄**：库里 145 条 skill 里已有外部 ve
 `universal` 需要工程上下文时用这段自足式写法，**不要**指名任何模板私有文件：
 
 ```markdown
-Read the project context（工程自带的 `$DSH_UE_STUDIO_ROOT/STUDIO.md` / `AGENTS.md` 及其引用链；
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；
 没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine: <本技能需要的那几项>
 ```
 
@@ -272,7 +272,7 @@ void ADoor::BeginPlay()
 ## 6. 检查现状 Auditing
 
 ```bash
-cd $DSH_UE_STUDIO_ROOT/skills
+cd "$DSH_UE_STUDIO_ROOT/skills"
 # 缺 Verification Checklist 的
 grep -L "## Verification Checklist" ue-*/SKILL.md
 # 缺 Activation 的

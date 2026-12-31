@@ -7,20 +7,20 @@
 # Replaces the by-hand reading of checks 1-7 over a skill's SKILL.md and its
 # references/, the counting that goes wrong across 74 skills.
 #
-# OBSERVATIONS, NEVER VERDICTS ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/"). It
+# OBSERVATIONS, NEVER VERDICTS (AGENTS.md, "Helpers in scripts/"). It
 # prints what it found, check by check, and nothing here is a PASS, WARN or
 # FAIL: whether three phase headings are enough, whether `HIGH` in a skill is a
 # severity or a word, whether a hint matches its modes, and the one verdict the
 # skill reports (COMPLIANT, WARNINGS, NON-COMPLIANT, NOT ASSESSED) stay with
 # /skill-test. The rows hold the numbers and words those calls need.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/skill-lint.sh <name>|all [--root DIR]
-#   <name>      one skill, the folder name under $DSH_UE_STUDIO_ROOT/skills/
-#   all         every folder under $DSH_UE_STUDIO_ROOT/skills/ that holds a SKILL.md
-#   --root DIR  the project; defaults to the repo this script is in
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/skill-lint.sh" <name>|all [--root DIR]
+#   <name>      one skill, the folder name under skills/
+#   all         every folder under skills/ that holds a SKILL.md
+#   --root DIR  the project; defaults to DSH_PROJECT_DIR or cwd (never plugin root)
 #   -h, --help  this text
 #
-# Output: TSV. First `skills <n> $DSH_UE_STUDIO_ROOT/skills`, then for each skill
+# Output: TSV. First `skills <n> skills`, then for each skill
 #   skill   <name>  files=<SKILL.md + references read>  lines=<n>
 #   check1  <name>  frontmatter=<ok|missing|unclosed|bad@LINE>  missing=<list|->  name=<match|mismatch:<v>|absent>
 #   check2  <name>  phases=<distinct numbered phase headings>  h2=<distinct ## headings>  h2_total=<all of them>
@@ -40,8 +40,8 @@
 #   - headings are `## ` lines outside fenced code; a numbered phase is
 #     `## Phase N...` or `## N.`; each heading text counts once, so a phase
 #     repeated across SKILL.md and a reference file is one
-#   - frontmatter is SKILL.md's, between the first two `---` lines; fields are
-#     top-level `key:` lines
+#   - frontmatter is SKILL.md's, between the first two `---` lines; reads both
+#     top-level `key:` lines and nested `metadata:` keys (DSH layout)
 #   - verdict words are whole uppercase words from /skill-test check 3's three
 #     lists, in SKILL.md and references together
 #   - the Check 4 phrases are matched ignoring case; ask_write_lines counts lines
@@ -49,7 +49,7 @@
 #   - the last section is the last `## ` heading of SKILL.md and the text after
 #     it; skills_named lists the /names in it that are skill folders
 #
-# Exit codes: 0 done; 1 cannot read the root or find $DSH_UE_STUDIO_ROOT/skills; 2 usage
+# Exit codes: 0 done; 1 cannot read the root or find skills; 2 usage
 # error; 3 no such skill. Reads only; never prompts.
 #
 # bash 3.2 and BWK awk safe, no Python.
@@ -76,13 +76,13 @@ case "$WHICH" in */*|*\\*|.*) usage "'$WHICH' is not a skill folder name" ;; esa
 
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "skill-lint: cannot read root $ROOT_ARG" >&2; exit 1; }
-else
-  cd "$HERE/../.." 2>/dev/null || { echo "skill-lint: cannot reach the repo root" >&2; exit 1; }
+elif [ -n "${DSH_PROJECT_DIR:-}" ]; then
+  cd "$DSH_PROJECT_DIR" 2>/dev/null || { echo "skill-lint: cannot read root $DSH_PROJECT_DIR" >&2; exit 1; }
 fi
-SK="$DSH_UE_STUDIO_ROOT/skills"
+SK="skills"
 [ -d "$SK" ] || { echo "skill-lint: no $SK folder under $(pwd)" >&2; exit 1; }
 
-# Every folder under $DSH_UE_STUDIO_ROOT/skills/, so skills_named can tell a skill from a path.
+# Every folder under skills/, so skills_named can tell a skill from a path.
 NAMES="|"
 for d in "$SK"/*/; do
   [ -d "$d" ] || continue
@@ -195,7 +195,7 @@ EOF
     printf "check7\t%s\thint=%s\targs_section=%s\n", cur, hint, (argsh == "" ? "-" : argsh "@" argsat)
   }
   function scan(path, isskill,    l, ll, n, infm, infence, key, v, h, sec, p, nmx, rc, started, nm2, cut, curkey, x) {
-    n = 0; infm = 0; infence = 0; started = 0; curkey = ""
+    n = 0; infm = 0; infence = 0; started = 0; curkey = ""; cursub = ""; metaind = 0
     while ((rc = (getline l < path)) > 0) {
       n++; nlines++
       sub(/\r$/, "", l)
@@ -213,12 +213,26 @@ EOF
         if (l == "---") { infm = 0; fmstate = (fmstate == "bad" ? "bad" : "ok"); continue }
         if (trim(l) == "" || substr(trim(l), 1, 1) == "#") continue
         if (substr(l, 1, 1) == " " || substr(l, 1, 1) == "\t" || substr(l, 1, 2) == "- ") {
-          if (curkey != "") fmv[curkey] = fmv[curkey] " " trim(l)
+          match(l, /^[ \t]*/); lind = RLENGTH
+          if (curkey == "metadata" && (metaind == 0 || lind == metaind) && match(l, /^[ \t]+[A-Za-z][A-Za-z0-9_-]*:/)) {
+            if (metaind == 0) metaind = lind
+            subline = trim(l)
+            sp = index(subline, ":")
+            subkey = substr(subline, 1, sp - 1); sub(/[ \t]+$/, "", subkey)
+            subval = trim(substr(subline, sp + 1))
+            if (!(subkey in fmv)) fmv[subkey] = subval
+            cursub = subkey
+          } else if (curkey == "metadata" && cursub != "") {
+            fmv[cursub] = fmv[cursub] " " trim(l)
+          } else if (curkey != "") {
+            fmv[curkey] = fmv[curkey] " " trim(l)
+          }
           continue
         }
         p = index(l, ":")
         if (p < 2 || substr(l, 1, 1) == "#") { if (fmstate != "bad") { badline = n; fmstate = "bad" } ; continue }
         curkey = substr(l, 1, p - 1); sub(/[ \t]+$/, "", curkey)
+        cursub = ""; metaind = 0
         fmv[curkey] = trim(substr(l, p + 1))
         continue
       }

@@ -4,7 +4,7 @@ description: 'Launch readiness across every department: code, content, store, ma
 user-invocable: true
 metadata:
   argument-hint: '[launch-date or ''dry-run'']'
-  allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/launch-checklist/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, ask_user_question, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,14 +13,14 @@ metadata:
 
 > **DSH invocation:** `/launch-checklist [launch-date or 'dry-run']`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys rigor,workflow,project.stage,cert_tier,automation
 > ```
 
 **Automation mode**: Resolve `modes.automation` (`project.local.yaml` →
-`project.yaml` → default `collaborative`). Every `AskUserQuestion` call and
+`project.yaml` → default `collaborative`). Every `ask_user_question` call and
 every file write follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
@@ -72,7 +72,7 @@ ratings, of which ~140 are unassessable.
 
 > **Confirm before running when auto-loaded**: this skill auto-loads like every other skill
 > (auto-invoke mode, `<STUDIO>/docs/ue-skill-map.md`). If the user did not type `/launch-checklist`,
-> first ask — with `AskUserQuestion` — whether they want the full launch-readiness checklist, and stop if they do not.
+> first ask — with `ask_user_question` — whether they want the full launch-readiness checklist, and stop if they do not.
 > No step below runs on context matching alone.
 
 ## Phase 1: Parse Arguments
@@ -205,7 +205,7 @@ Generated: [Date]
 
 ### Platform Certification
 
-**Emit ONLY the block matching `platform.cert_tier`** (resolved in the resolved-config block at the top of this skill — see
+**Emit ONLY the block matching `platform.cert_tier`** (resolved in the DSH preflight output at the top of this skill — see
 the `platform.cert_tier` rule above). Do not emit this section's other blocks, and
 do not fall back to emitting all of them.
 
@@ -366,7 +366,7 @@ of them stays unconfirmed and the Overall Status can only be NOT ASSESSED, so as
 
 For each of the seven sections, collect the items no scan or file settled (the
 Phase 3 counts and anything read in Phase 2 are not asked again) and ask **one
-`AskUserQuestion` per section**, listing those items numbered. Each item's
+`ask_user_question` per section**, listing those items numbered. Each item's
 answer is **yes / no / not yet / N/A**. Options: `Yes — all of them` /
 `Not yet — none of them` / `N/A — this section does not apply` /
 `Some differ — I'll answer per item` (the user then gives each numbered item its

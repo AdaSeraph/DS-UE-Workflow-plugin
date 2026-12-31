@@ -5,8 +5,8 @@ Usage: py -3 identity_check.py <out json> [--expect-head=<sha>] [--ref-port=8011
                                [--target=D:/ALSRecon/ALSRTarget] [--reference=D:/ALSRecon/ALSRReference]
 
 Records:
-- git: HEAD and the status of the delivery paths (tools/als-reconstruction, .claude/skills/als-reconstruct,
-  .claude/agents/als-reconstruction-engineer.md); a dirty delivery path means the working tree is not HEAD.
+- git: HEAD and the status of the delivery paths (tools/als-reconstruction, skills/als-reconstruct,
+  agents/als-reconstruction-engineer.md); a dirty delivery path means the working tree is not HEAD.
 - bridge source identity (first 16 hex of the sha256 over `find . -type f | sort | xargs sha256sum`, as
   d12_protocol.bridge_identity) of the delivery source and of each project's installed copy.
 - loaded bridge, per editor (ALSBridgeAssetToolset.GetBridgeInfo): module file, its sha256 (a loaded DLL is locked on
@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 
 from d12_protocol import bridge_identity  # noqa: E402
 
-DELIVERY_PATHS = ['tools/als-reconstruction', '.claude/skills/als-reconstruct', '.claude/agents/als-reconstruction-engineer.md']
+DELIVERY_PATHS = ['tools/als-reconstruction', 'skills/als-reconstruct', 'agents/als-reconstruction-engineer.md']
 
 
 def file_sha(path):

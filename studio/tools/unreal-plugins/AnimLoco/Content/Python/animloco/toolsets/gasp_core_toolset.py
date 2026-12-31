@@ -272,16 +272,64 @@ class AnimLocoBlueprintK2Tools(unreal.ToolsetDefinition):
             components = _json_list(components_json, "components_json")
         except (ValueError, json.JSONDecodeError) as exc:
             return envelope(f"{_TOOL_PREFIX}.manage_scs_components", {"error": str(exc)}, ok=False, asset=asset_path)
+
+        def _item_request(comp: Any) -> dict[str, Any]:
+            c = comp if isinstance(comp, Mapping) else {}
+            req: dict[str, Any] = {
+                "blueprint": asset_path,
+                "name": str(c.get("name", "") or ""),
+                "component_class": str(c.get("class", c.get("component_class", "")) or ""),
+                "parent": str(c.get("parent", "") or ""),
+                "attach_socket": str(c.get("attach_socket", c.get("socket", "")) or ""),
+                "components": components,
+                "target_path": asset_path,
+                "dry_run": bool(dry_run),
+                "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS,
+            }
+            for opt_key in ("action", "properties", "relative_location", "relative_rotation", "relative_scale", "op"):
+                if opt_key in c:
+                    req[opt_key] = c[opt_key]
+            return req
+
+        if len(components) > 1 and _has_editor_bridge():
+            root_problem = _root_error(asset_path, allowed_roots)
+            if root_problem:
+                return envelope(f"{_TOOL_PREFIX}.manage_scs_components", {"error": root_problem}, ok=False, asset=asset_path)
+            item_results: list[Any] = []
+            all_ok = True
+            last_guard: dict[str, Any] | None = None
+            for comp in components:
+                req = _item_request(comp)
+                try:
+                    raw = _bridge("manage_scs_components", json.dumps(req, ensure_ascii=False))
+                    parsed = _json_result(raw, {})
+                    if not isinstance(parsed, Mapping):
+                        parsed = {"result": parsed}
+                    rmap = dict(parsed)
+                    g = _json_result(rmap.pop("guard", None), None)
+                    if isinstance(g, Mapping):
+                        last_guard = dict(g)
+                    item_ok = bool(rmap.pop("ok", True))
+                    if not item_ok:
+                        all_ok = False
+                    item_results.append({"name": req["name"], "attach_socket": req["attach_socket"], "ok": item_ok, **rmap})
+                except Exception as exc:
+                    all_ok = False
+                    item_results.append({"name": req["name"], "attach_socket": req["attach_socket"], "ok": False, "error": str(exc)})
+            return envelope(
+                f"{_TOOL_PREFIX}.manage_scs_components",
+                {"components_requested": len(components), "results": item_results},
+                ok=all_ok,
+                asset=asset_path,
+                guard=last_guard,
+            )
+
+        first_req = _item_request(components[0] if components else {})
         return _guarded_call(
             f"{_TOOL_PREFIX}.manage_scs_components", asset_path, dry_run, allowed_roots,
             "manage_scs_components", (asset_path, components),
-            request={"blueprint": asset_path,
-                     "name": (components[0].get("name", "") if components and isinstance(components[0], Mapping) else ""),
-                     "component_class": (components[0].get("class", components[0].get("component_class", "")) if components and isinstance(components[0], Mapping) else ""),
-                     "parent": (components[0].get("parent", "") if components and isinstance(components[0], Mapping) else ""),
-                     "components": components, "target_path": asset_path,
-                     "dry_run": bool(dry_run), "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
-            data={"components_requested": len(components)},
+            request=first_req,
+            data={"components_requested": len(components), "attach_socket": first_req.get("attach_socket", "")},
         )
 
     @toolset_registry.tool_call
@@ -525,6 +573,163 @@ class AnimLocoBlueprintK2Tools(unreal.ToolsetDefinition):
                   "construction_nodes": len(construction_nodes), "forward_solve_nodes": len(forward_nodes),
                   "links": len(links), "proxy_bones": len(proxy_bones),
                   "required_units": ["RigUnit_Locomotor", "RigUnit_PBIK"]},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def set_anim_node_function_binding(asset_path: str, graph_name: str, node_id: str,
+                                       binding_slot: str, function_name: str,
+                                       dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.set_anim_node_function_binding", asset_path, dry_run, allowed_roots,
+            "set_anim_node_function_binding", (),
+            request={"blueprint": asset_path, "graph": graph_name, "node_id": node_id,
+                     "binding_slot": binding_slot, "function_name": function_name,
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def bind_property_access_path(asset_path: str, graph_name: str, node_id: str,
+                                  property_name: str, property_path: str,
+                                  is_function: bool = False, is_promotion: bool = False,
+                                  dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.bind_property_access_path", asset_path, dry_run, allowed_roots,
+            "bind_property_access_path", (),
+            request={"blueprint": asset_path, "graph": graph_name, "node_id": node_id,
+                     "property_name": property_name, "property_path": property_path,
+                     "is_function": bool(is_function), "is_promotion": bool(is_promotion),
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def add_input_key_event_node(asset_path: str, key: str, graph_name: str = "EventGraph",
+                                 x: int = 0, y: int = 0, consume_input: bool = False,
+                                 override_parent: bool = True,
+                                 dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.add_input_key_event_node", asset_path, dry_run, allowed_roots,
+            "add_input_key_event_node", (),
+            request={"blueprint": asset_path, "graph": graph_name, "key": key,
+                     "x": int(x), "y": int(y), "consume_input": bool(consume_input),
+                     "override_parent": bool(override_parent),
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def get_node_bound_graph_info(asset_path: str, graph_name: str, node_id: str) -> str:
+        return _read_call(
+            f"{_TOOL_PREFIX}.get_node_bound_graph_info", asset_path,
+            "get_node_bound_graph_info",
+            {"blueprint": asset_path, "graph": graph_name, "node_id": node_id}, detail="full",
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def add_k2_call_function_node(asset_path: str, graph_name: str, class_path: str, function_name: str,
+                                  x: int = 0, y: int = 0, pin_defaults_json: str = "{}",
+                                  dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        try:
+            pin_defaults = _json_object(pin_defaults_json, "pin_defaults_json")
+        except (ValueError, json.JSONDecodeError) as exc:
+            return envelope(f"{_TOOL_PREFIX}.add_k2_call_function_node", {"error": str(exc)}, ok=False, asset=asset_path)
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.add_k2_call_function_node", asset_path, dry_run, allowed_roots,
+            "add_k2_call_function_node", (),
+            request={"blueprint": asset_path, "graph": graph_name, "class_path": class_path,
+                     "function_name": function_name, "x": int(x), "y": int(y),
+                     "pin_defaults": pin_defaults,
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def add_k2_variable_node(asset_path: str, graph_name: str, variable: str, is_set: bool = False,
+                             class_path: str = "", x: int = 0, y: int = 0, pin_defaults_json: str = "{}",
+                             dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        try:
+            pin_defaults = _json_object(pin_defaults_json, "pin_defaults_json")
+        except (ValueError, json.JSONDecodeError) as exc:
+            return envelope(f"{_TOOL_PREFIX}.add_k2_variable_node", {"error": str(exc)}, ok=False, asset=asset_path)
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.add_k2_variable_node", asset_path, dry_run, allowed_roots,
+            "add_k2_variable_node", (),
+            request={"blueprint": asset_path, "graph": graph_name, "variable": variable,
+                     "class_path": class_path, "is_set": bool(is_set), "x": int(x), "y": int(y),
+                     "pin_defaults": pin_defaults,
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def split_k2_pin(asset_path: str, graph_name: str, node_id: str, pin_name: str,
+                     dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.split_k2_pin", asset_path, dry_run, allowed_roots,
+            "split_k2_pin", (),
+            request={"blueprint": asset_path, "graph": graph_name, "node_id": node_id, "pin_name": pin_name,
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def add_k2_break_struct_node(asset_path: str, graph_name: str, struct_path: str,
+                                 x: int = 0, y: int = 0,
+                                 dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.add_k2_break_struct_node", asset_path, dry_run, allowed_roots,
+            "add_k2_break_struct_node", (),
+            request={"blueprint": asset_path, "graph": graph_name, "struct_path": struct_path,
+                     "x": int(x), "y": int(y),
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def configure_k2_function_signature(asset_path: str, graph_name: str,
+                                        thread_safe: bool | None = None, pure: bool | None = None,
+                                        const_function: bool | None = None, param_flags_json: str = "{}",
+                                        dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        try:
+            param_flags = _json_object(param_flags_json, "param_flags_json")
+        except (ValueError, json.JSONDecodeError) as exc:
+            return envelope(f"{_TOOL_PREFIX}.configure_k2_function_signature", {"error": str(exc)}, ok=False, asset=asset_path)
+        req: dict[str, Any] = {
+            "blueprint": asset_path, "graph": graph_name, "param_flags": param_flags,
+            "target_path": asset_path, "dry_run": bool(dry_run),
+            "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS,
+        }
+        if thread_safe is not None:
+            req["thread_safe"] = bool(thread_safe)
+        if pure is not None:
+            req["pure"] = bool(pure)
+        if const_function is not None:
+            req["const_function"] = bool(const_function)
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.configure_k2_function_signature", asset_path, dry_run, allowed_roots,
+            "configure_k2_function_signature", (), request=req,
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def set_anim_node_tag(asset_path: str, graph_name: str, node_id: str, tag: str,
+                          dry_run: bool = True, allowed_roots: list[str] | None = None) -> str:
+        return _guarded_call(
+            f"{_TOOL_PREFIX}.set_anim_node_tag", asset_path, dry_run, allowed_roots,
+            "set_anim_node_tag", (),
+            request={"blueprint": asset_path, "graph": graph_name, "node_id": node_id, "tag": tag,
+                     "target_path": asset_path, "dry_run": bool(dry_run),
+                     "allowed_roots": allowed_roots or DEFAULT_ALLOWED_ROOTS},
         )
 
 

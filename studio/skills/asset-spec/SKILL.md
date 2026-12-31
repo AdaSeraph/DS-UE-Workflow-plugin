@@ -4,7 +4,7 @@ description: Per-asset visual specs plus AI generation prompts from GDDs and cha
 user-invocable: true
 metadata:
   argument-hint: '[system:<name> | level:<name> | character:<name>] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/asset-spec/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/asset-spec [system:<name> | level:<name> | character:<name>] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,automation
@@ -24,7 +24,7 @@ metadata:
 
 
 If no argument is provided, check whether `design/assets/entity-inventory.md` exists:
-- If it exists: read it, find the first entity or screen with status "Needed" but no spec file yet, and use `AskUserQuestion`:
+- If it exists: read it, find the first entity or screen with status "Needed" but no spec file yet, and use `ask_user_question`:
   - Prompt: "The next unspecced item is **[name]**. Generate specs for it?"
   - Options: `[A] Yes — spec [name]` / `[B] Pick a different item` / `[C] Stop here`
 - If no entity inventory: check `design/assets/asset-manifest.md`. If manifest exists, same flow above but reading from manifest.
@@ -32,7 +32,7 @@ If no argument is provided, check whether `design/assets/entity-inventory.md` ex
 
 ---
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt). **Note**: actually invoking an external image
 generator (calling an image API) always prompts regardless of
@@ -83,7 +83,7 @@ Other
 For each item, note the source doc it was found in.
 
 ### Step 3 — Present and collaborate
-Present the full proposed inventory to the user in conversation. Then use `AskUserQuestion`:
+Present the full proposed inventory to the user in conversation. Then use `ask_user_question`:
 - Prompt: "I found **[N] visual entities and [N] UI screens** across your GDDs and art bible. Review the list — what's missing, what's not needed?"
 - Options:
   - `[A] Looks good — save this inventory`
@@ -186,10 +186,10 @@ content mode) and Read those ranges with offset and limit.
 ### Source doc reads (by target type):
 - **system**: Read `design/gdd/[target-name].md`. Extract the **Visual/Audio Requirements** section. If it doesn't exist or reads `[To be designed]`:
   > "The Visual/Audio section of `design/gdd/[target-name].md` is empty. Either run `/design-system [target-name]` to complete the GDD, or describe the visual needs manually."
-  Use `AskUserQuestion`: `[A] Describe needs manually` / `[B] Stop — complete the GDD first`
+  Use `ask_user_question`: `[A] Describe needs manually` / `[B] Stop — complete the GDD first`
 - **level**: Read `design/levels/[target-name].md`. Extract art requirements, asset list, VFX needs, and the art-director's production concept specs from Step 4.
 - **character** or **entity**: Read `design/narrative/characters/[target-name].md` or search `design/narrative/` and `design/assets/entity-inventory.md` for a matching entry. Extract visual description, role, and any specified distinguishing features.
-  - **If no source doc exists**: do not fail. Instead, use `AskUserQuestion`:
+  - **If no source doc exists**: do not fail. Instead, use `ask_user_question`:
     - Prompt: "No profile found for **[name]**. Describe it briefly — a sentence or two is enough."
     - Options: `[A] Describe it now` / `[B] Skip this entity` / `[C] Stop here`
     - If [A]: the user's description becomes the source. Brief answers produce concise specs; detailed answers produce detailed specs. Accept whatever level of detail the user provides and work from it.
@@ -226,7 +226,7 @@ Group assets into categories:
 - **Audio** — SFX, music tracks, ambient loops *(note: audio specs are descriptions only — no generation prompts)*
 - **3D Assets** — meshes, materials (if applicable per engine)
 
-Present the full identified list to the user. Use `AskUserQuestion`:
+Present the full identified list to the user. Use `ask_user_question`:
 - Prompt: "I identified [N] assets across [N] categories for **[target]**. Review before speccing:"
 - Show the grouped list in conversation text first
 - Options: `[A] Proceed — spec all of these` / `[B] Remove some assets` / `[C] Add assets I didn't catch` / `[D] Adjust categories`
@@ -298,7 +298,7 @@ Combine the agent outputs into a draft spec per asset. Present all specs in conv
 **Status:** Needed
 ```
 
-After presenting all specs, use `AskUserQuestion`:
+After presenting all specs, use `ask_user_question`:
 - Prompt: "Asset specs for **[target]** — [N] assets. Review complete?"
 - Options: `[A] Approve all — write to file` / `[B] Revise a specific asset` / `[C] Regenerate with different direction`
 
@@ -360,7 +360,7 @@ Ask: "May I update `design/assets/asset-manifest.md`?"
 
 ## Phase 6: Close
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - Prompt: "Asset specs complete for **[target]**. What's next?"
 - Options:
   - `[A] Spec another system — /asset-spec system:[next-system]`

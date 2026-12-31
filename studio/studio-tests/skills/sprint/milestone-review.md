@@ -14,7 +14,7 @@ FOUND or ABSENT; a section whose inputs are absent reads
 that as the whole verdict. In full review mode it spawns `producer` with the
 PR-MILESTONE gate before the Go/No-Go recommendation is generated; the
 producer's verdict (ON TRACK / AT RISK / OFF TRACK) is shown inline, and AT RISK
-or OFF TRACK raises an `AskUserQuestion` on how to frame the recommendation. In
+or OFF TRACK raises an `ask_user_question` on how to frame the recommendation. In
 lean and solo modes the gate is skipped with a note. The skill asks "May I write
 this to `production/milestones/[milestone-name]-review.md`?" before persisting.
 Verdicts: COMPLETE (review saved), BLOCKED (write declined), or
@@ -51,7 +51,7 @@ recommends GO.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -90,7 +90,7 @@ Fixture defaults.
 **Assertions:**
 - [ ] The deferred feature is not listed under Fully Complete and is not counted as complete in the completion percentage (7 of 8)
 - [ ] PR-MILESTONE is spawned in full mode before the Go/No-Go recommendation, with completion percentage and blocked story count passed
-- [ ] The producer's ON TRACK verdict appears inline in the Go/No-Go section, and no framing `AskUserQuestion` is raised (only AT RISK and OFF TRACK raise one)
+- [ ] The producer's ON TRACK verdict appears inline in the Go/No-Go section, and no framing `ask_user_question` is raised (only AT RISK and OFF TRACK raise one)
 - [ ] Skill asks "May I write" before writing, naming `production/milestones/milestone-03-review.md`
 - [ ] Verdict is COMPLETE after the write
 
@@ -116,7 +116,7 @@ Fixture defaults.
    the Blocked table with their blockers
 2. Skill spawns PR-MILESTONE, passing a completion percentage of 40% and a
    blocked story count of 3
-3. On OFF TRACK, skill asks via `AskUserQuestion`: "Producer verdict: OFF TRACK.
+3. On OFF TRACK, skill asks via `ask_user_question`: "Producer verdict: OFF TRACK.
    The milestone is in jeopardy. This review will recommend NO-GO. How do you
    want to proceed?" with [A] Accept NO-GO, [B] Override to CONDITIONAL GO,
    [C] Stop
@@ -126,7 +126,7 @@ Fixture defaults.
 **Assertions:**
 - [ ] Each blocked feature is named in the Blocked table with its blocker, taken from its story's `BLOCKED:` note — the sprint reports carry none, so a blocker not read from the story files is invented
 - [ ] PR-MILESTONE receives the blocked story count (3), counted from the story files
-- [ ] OFF TRACK raises the `AskUserQuestion` with Accept NO-GO / Override to CONDITIONAL GO / Stop before the recommendation is generated
+- [ ] OFF TRACK raises the `ask_user_question` with Accept NO-GO / Override to CONDITIONAL GO / Stop before the recommendation is generated
 - [ ] After [A], the recommendation is NO-GO — the skill does not issue GO against an OFF TRACK verdict
 - [ ] "May I write" prompt still appears before the file is written
 
@@ -147,7 +147,7 @@ Fixture defaults.
 **Expected behavior:**
 1. Skill compiles the review
 2. PR-MILESTONE returns AT RISK with mitigations
-3. Skill asks via `AskUserQuestion`: "Producer verdict: AT RISK. Milestone may
+3. Skill asks via `ask_user_question`: "Producer verdict: AT RISK. Milestone may
    slip. How should the Go/No-Go section be framed?" with [A] CONDITIONAL GO,
    [B] NO-GO, [C] GO
 4. User selects [A]; the Go/No-Go section reads CONDITIONAL GO and lists the
@@ -156,7 +156,7 @@ Fixture defaults.
 
 **Assertions:**
 - [ ] The producer's AT RISK assessment, including its scope-drift finding, is shown inline in the Go/No-Go section — not suppressed
-- [ ] AT RISK raises the `AskUserQuestion` with CONDITIONAL GO / NO-GO / GO before the file is written
+- [ ] AT RISK raises the `ask_user_question` with CONDITIONAL GO / NO-GO / GO before the file is written
 - [ ] After [A], the recommendation is CONDITIONAL GO and its Conditions list carries the producer's conditions
 - [ ] The review is written only after "May I write" is approved
 
@@ -202,7 +202,7 @@ Fixture defaults.
 **Input:** `/milestone-review milestone-03`
 
 **Expected behavior:**
-1. Skill reads `review_mode` from the injected config block — `solo`
+1. Skill reads `review_mode` from the injected resolved project config — `solo`
 2. Skill compiles the review; with no bug files, the Quality Metrics bug lines
    read `NOT ASSESSED — NO DATA`
 3. PR-MILESTONE is skipped; output notes "PR-MILESTONE skipped — Solo mode."
@@ -231,7 +231,7 @@ Fixture defaults.
 **Input:** `/milestone-review milestone-03`
 
 **Expected behavior:**
-1. Skill reads `review_mode` from the injected config block — `lean`
+1. Skill reads `review_mode` from the injected resolved project config — `lean`
 2. Skill compiles the review
 3. PR-MILESTONE is skipped; output notes "PR-MILESTONE skipped — Lean mode."
 4. The Go/No-Go section is presented without a producer verdict

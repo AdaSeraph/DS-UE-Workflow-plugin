@@ -1,38 +1,40 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness PreToolUse hook: Validates git commit commands
+# DSH standalone PreToolUse guardrail: Validates git commit commands
 # Receives JSON on stdin with tool_input.command
-# Exit 0 = allow, Exit 2 = block (stderr shown to Claude)
+# Exit 0 = allow, Exit 2 = block (stderr shown to the agent)
 #
 # Input schema (PreToolUse for Bash):
 # { "tool_name": "Bash", "tool_input": { "command": "git commit -m ..." } }
@@ -191,7 +193,7 @@ COMMIT_SEG=$(git_segment commit "$COMMAND") || exit 0
 # `git -C <dir> commit` commits whatever repository <dir> is in. Only this
 # project's staged files are ours to check; another repository is not. Leave
 # only when <dir> PROVABLY is another repository: a <dir> rev-parse cannot
-# resolve here -- `"$CLAUDE_PROJECT_DIR"`, `~/x`, `"$(pwd)"`, all unexpanded in
+# resolve here -- `"$DSH_PROJECT_DIR"`, `~/x`, `"$(pwd)"`, all unexpanded in
 # the command text -- is this project as often as not, and skipping it let the
 # commit through unchecked.
 #
@@ -586,7 +588,7 @@ sys.stdout.buffer.write(("CCGS-JSON-CHECKED\n" + "".join("B\t" + p + "\n" for p 
         fi
     else
         # Block, do not warn. Stderr from a hook that exits 0 goes to the debug
-        # log only -- Claude never sees it -- so the old warning let unvalidated
+        # log only -- the agent never sees it -- so the old warning let unvalidated
         # data through in silence. A check that cannot run must not pass.
         echo "BLOCKED: $(printf '%s\n' "$DATA_FILES" | grep -c .) staged data file(s) could not be validated -- no Python 3 interpreter found (tried python, python3, py). CCGS needs Python for its config reads too; install it and commit again." >&2
         exit 2
@@ -596,7 +598,7 @@ fi
 # Check design documents for the sections REQUIRED AT THIS PROJECT'S TIER.
 #
 # Demanding all 8 sections unconditionally would contradict
-# $DSH_UE_STUDIO_ROOT/docs/coding-standards.md and workflow-modes.md: the required count is
+# "$DSH_STUDIO_ROOT/docs/coding-standards.md" and workflow-modes.md: the required count is
 # a function of `modes.workflow` -- 8 at `full`, 5 (+ conditional Formulas) at
 # `standard`, and no GDD requirement at all at `minimal`. A jam project on the
 # recommended `minimal` tier was being warned about six sections its own
@@ -611,8 +613,8 @@ fi
 # workflow tier silently stayed at its "standard" fallback, and the GDD section
 # check stopped scaling with the tier.
 _VC_HELPER=0
-if [ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ]; then
-    . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null || true
+if [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
+    . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null || true
     command -v resolve_setting >/dev/null 2>&1 && _VC_HELPER=1
 fi
 
@@ -715,7 +717,7 @@ if out:
     sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
 ' "$REQUIRED" "$WORKFLOW" > "$TMP_DESIGN" 2>/dev/null
         if [ -z "$TMP_DESIGN" ]; then
-            # Obligation 3 of $DSH_UE_STUDIO_ROOT/rules/skill-authoring.md: a skipped step
+            # Obligation 3 of "$DSH_STUDIO_ROOT/rules/skill-authoring.md": a skipped step
             # announces itself. Silence here is indistinguishable from a GDD
             # that already has every section its tier requires.
             WARNINGS="$WARNINGS\nSKIPPED: no writable scratch location, so the GDD section check did NOT run on the staged design doc(s)."
@@ -754,7 +756,7 @@ fi
 # both greps matched nothing on every commit, both checks silently did not run,
 # and the hook exited 0. A scan that cannot run and a scan that found nothing
 # produced the identical artifact. The root is now resolved (`Source/` on
-# Unreal, per $DSH_UE_STUDIO_ROOT/docs/directory-structure.md).
+# Unreal, per "$DSH_STUDIO_ROOT/docs/directory-structure.md").
 #
 # The hardcoded-value scan covers the whole code root and is bounded by
 # source-code EXTENSION, which is what keeps it precise -- `.uasset`/`.umap`
@@ -767,7 +769,7 @@ if [ "$_VC_HELPER" = 1 ]; then
     CODE_ROOT_SRC=$(printf '%s' "$_CR" | cut -f2)
 fi
 
-# Obligation 3 of $DSH_UE_STUDIO_ROOT/rules/skill-authoring.md -- a skipped step announces
+# Obligation 3 of "$DSH_STUDIO_ROOT/rules/skill-authoring.md" -- a skipped step announces
 # itself. Only fires when source code is actually being committed, so a
 # docs-only or config-only commit stays quiet and the notice keeps its meaning.
 if [ -z "$CODE_ROOT" ]; then
@@ -808,7 +810,7 @@ if [ -n "$SRC_FILES" ]; then
 fi
 
 # Warnings allow the commit. They go out as hook JSON: stderr on exit 0 reaches
-# the debug log only, so neither the user nor Claude ever saw them. stderr stays
+# the debug log only, so neither the user nor the agent ever saw them. stderr stays
 # as the fallback for a tree whose helper did not load.
 if [ -n "$WARNINGS" ]; then
     _VC_MSG=$(printf '%b' "=== Commit Validation Warnings ===$WARNINGS\n================================")

@@ -4,7 +4,7 @@ description: Traceability matrix mapping GDD requirements to ADRs. Finds gaps, c
 user-invocable: true
 metadata:
   argument-hint: '[focus: full | coverage | consistency | engine | rtm | single-gdd path/to/gdd.md]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/architecture-review/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/review-receipts.sh check *), Bash(bash .claude/scripts/review-receipts.sh hash *), Bash(bash .claude/scripts/adr-dep-graph.sh*), Bash(bash .claude/scripts/registry.sh validate*)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash <STUDIO>/scripts/review-receipts.sh check *), Bash(bash <STUDIO>/scripts/review-receipts.sh hash *), Bash(bash "<STUDIO>/scripts/adr-dep-graph.sh"*), Bash(bash <STUDIO>/scripts/registry.sh validate*)
   model: opus
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/architecture-review [focus: full | coverage | consistency | engine | rtm | single-gdd path/to/gdd.md]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation,workflow
@@ -40,7 +40,7 @@ and Pre-Production.
 
 ---
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -131,7 +131,7 @@ describe what collaborative mode requires, not universal behavior.
 4. **Draft before approval** — always show the content that will be written (the
    report, the updated ADR section, the systems-index row) inline in the conversation
    before requesting approval. Never ask to write something the user has not yet seen.
-5. **Use `AskUserQuestion` for write approvals** — plain text "May I?" is not
+5. **Use `ask_user_question` for write approvals** — plain text "May I?" is not
    sufficient. Use the structured tool with labeled options [A]/[B]/[C] so the
    user can choose between "write now", "show full draft first", and "not yet".
    Multi-file changesets must list every file and what changes, then ask once

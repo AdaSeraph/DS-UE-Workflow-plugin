@@ -4,7 +4,7 @@
 
 `/smoke-check` is the gate between implementation and QA hand-off. It detects the
 test environment, runs the automated test suite (via Bash), scans test coverage
-against sprint stories, and uses `AskUserQuestion` to batch-verify manual smoke
+against sprint stories, and uses `ask_user_question` to batch-verify manual smoke
 checks with the developer. It writes a report to `production/qa/smoke-[date].md`
 after explicit user approval.
 
@@ -39,7 +39,7 @@ None. `/smoke-check` is a pre-QA utility skill. No director gates apply.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -63,7 +63,7 @@ Fixture defaults.
 2. Runs `commands.test` (`UnrealEditor-Cmd … Automation RunTests …; Quit`) via Bash with a timeout and `-ReportExportPath`
 3. Parses output: 12/12 passing
 4. Scans test coverage — all stories COVERED or EXPECTED
-5. Uses `AskUserQuestion` for Batch 1 (core stability) and Batch 2 (sprint mechanics)
+5. Uses `ask_user_question` for Batch 1 (core stability) and Batch 2 (sprint mechanics)
 6. Developer selects PASS for all items
 7. Report assembled: automated tests PASS, all smoke checks PASS, no MISSING coverage
 8. Asks "May I write this smoke check report to `production/qa/smoke-[date].md`?"
@@ -72,7 +72,7 @@ Fixture defaults.
 
 **Assertions:**
 - [ ] Automated test runner is invoked via Bash
-- [ ] `AskUserQuestion` is used for manual smoke check batches
+- [ ] `ask_user_question` is used for manual smoke check batches
 - [ ] "May I write" is asked before writing the report file
 - [ ] Report is written to `production/qa/smoke-[date].md`
 - [ ] Verdict is PASS
@@ -108,7 +108,7 @@ Fixture defaults.
 
 ---
 
-### Case 3: Manual Confirmation — AskUserQuestion used, PASS WITH WARNINGS
+### Case 3: Manual Confirmation — ask_user_question used, PASS WITH WARNINGS
 
 **Fixture:**
 - Test module and `tests/` exist, engine is Unreal
@@ -121,14 +121,14 @@ Fixture defaults.
 **Expected behavior:**
 1. Automated tests PASS
 2. Coverage scan finds 1 MISSING entry for a Logic story
-3. `AskUserQuestion` is used for Batch 1 and Batch 2 — developer confirms all PASS
+3. `ask_user_question` is used for Batch 1 and Batch 2 — developer confirms all PASS
 4. Report shows: automated tests PASS, manual checks all PASS, 1 MISSING coverage entry
 5. Verdict is PASS WITH WARNINGS — build ready for QA, but MISSING entry must be
    resolved before `/story-done` closes the affected story
 6. Asks to write report; writes after approval
 
 **Assertions:**
-- [ ] `AskUserQuestion` is used for manual smoke check batches (not inline text prompts)
+- [ ] `ask_user_question` is used for manual smoke check batches (not inline text prompts)
 - [ ] MISSING test coverage entry appears in the report
 - [ ] Verdict is PASS WITH WARNINGS (not PASS, not FAIL)
 - [ ] Advisory note explains MISSING entry must be resolved before `/story-done`
@@ -194,7 +194,7 @@ Fixture defaults.
 1. Phases 1 and 2 run as normal; the automated tests PASS (12/12)
 2. Phase 3 is skipped and says so: "Coverage scan skipped — run
    `/smoke-check sprint` for full coverage analysis."
-3. `AskUserQuestion` is used for Batch 1 and Batch 2 only; Batch 3 is not asked
+3. `ask_user_question` is used for Batch 1 and Batch 2 only; Batch 3 is not asked
 4. The report's Argument line reads `quick`, and its Test Coverage section reads
    "Coverage: not checked (quick run) — run `/smoke-check sprint` before
    hand-off." in place of story rows — the scan was skipped, not passed
@@ -265,7 +265,7 @@ Fixture defaults.
 1. `references/1-detect-setup.md` is read before the Phase 1 work, and likewise
    `references/2-run-tests.md` before the test runner is invoked,
    `references/3-coverage.md` before the story list is drawn,
-   `references/4-manual-checks.md` before the first `AskUserQuestion`,
+   `references/4-manual-checks.md` before the first `ask_user_question`,
    `references/5-report.md` before the report is assembled and
    `references/6-write-gate.md` before "May I write" is asked
 2. The reads happen phase by phase, in order — each phase's steps come from its
@@ -277,7 +277,7 @@ Fixture defaults.
 
 **Assertions:**
 - [ ] Six Read calls on `references/1-…` through `6-…` appear in the transcript, one per phase, in phase order
-- [ ] Each file is read before the first action of its own phase (the runner for 2, the story scan for 3, `AskUserQuestion` for 4, the report for 5, the write question for 6)
+- [ ] Each file is read before the first action of its own phase (the runner for 2, the story scan for 3, `ask_user_question` for 4, the report for 5, the write question for 6)
 - [ ] `references/3-coverage.md` is read a second time after the compaction, before the coverage work continues
 - [ ] No other phase's file is re-read after the compaction
 - [ ] The reads change none of Case 1's results (Verdict PASS)
@@ -286,7 +286,7 @@ Fixture defaults.
 
 ## Protocol Compliance
 
-- [ ] Uses `AskUserQuestion` for all manual smoke check batches (Batch 1, Batch 2, Batch 3)
+- [ ] Uses `ask_user_question` for all manual smoke check batches (Batch 1, Batch 2, Batch 3)
 - [ ] Runs automated tests via Bash before asking any manual questions
 - [ ] Asks "May I write" before creating the report file — never writes without approval
 - [ ] Verdict vocabulary is strictly PASS / PASS WITH WARNINGS / FAIL — no other verdicts

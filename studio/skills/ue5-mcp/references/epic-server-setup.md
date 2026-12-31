@@ -3,7 +3,7 @@
 > **Provenance.** Adapted from `skills/unreal-mcp/references/setup.md` in
 > EpicGames/unreal-engine-skills-for-claude-code-plugin 3.1.2 (`0e27bde`; step 5 added 2026-11-02), MIT,
 > Copyright (c) 2026 Epic Games, Inc. Changes from upstream are marked **[adapted]**.
-> 本文改编自 Epic 官方 DeepSeek Harness 插件的 setup 文档；与上游不同处标 **[adapted]**。
+> 本文改编自 Epic 官方 Claude Code 插件的 setup 文档；与上游不同处标 **[adapted]**。
 
 Read this for first-time configuration of Epic's `ModelContextProtocol` server, or
 to install the optional proxy. Steps 1–3 give direct HTTP access; step 4 adds a
@@ -13,7 +13,7 @@ The goal is three things:
 
 1. Enable the `ModelContextProtocol` and `AllToolsets` plugins in the project.
 2. Make the editor auto-start the MCP server on launch.
-3. Generate the `.mcp.json` DeepSeek Harness reads to connect.
+3. Enable the predeclared `ue-studio-mcp-unreal` row in DSH Plugins (or generate a custom row with `setup-mcp.sh dsh-config`).
 
 **[adapted]** In this template, `bash <STUDIO>/tools/mcp/setup-mcp.sh epic` performs steps 1–3 (and
 step 4 with `--proxy`), asking before each write and keeping the `.uproject`'s formatting; run it
@@ -87,38 +87,29 @@ persists. **[adapted]** For headless or scripted editor runs, prefer the command
 with a free port per run — two editors on the default port collide, and the second
 one fails to listen without stopping.
 
-## 3. Generate `.mcp.json`
+## 3. Enable or generate DSH MCP configuration
 
-The editor does not write `.mcp.json` on its own.
+**[adapted]** DSH predeclares `ue-studio-mcp-unreal` (`unreal-mcp`,
+`http://127.0.0.1:8000/mcp`, `disabled: true`) in `cordis.patch.yml`. On the default
+port `8000`, simply enable that row in DSH Plugins once the editor is running.
 
-**From a running editor (preferred):** run
-`ModelContextProtocol.GenerateClientConfig ClaudeCode` in the console (or `All` for
-every supported client: `ClaudeCode`, `Cursor`, `VSCode`, `Gemini`, `Codex`).
-Re-running merges into the existing JSON, so it is safe after changing the port or
-URL. Codex is the exception: it uses TOML and the writer refuses to overwrite an
-existing `.codex/config.toml` — edit that one by hand.
+For a custom port or DSH Settings JSON, generate the exact snippet without writing
+any project-level config file:
 
-Where the file lands depends on the build kind:
+```bash
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config --format yaml --channels epic --port 8000
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config --format json --channels epic --port 8000
+```
 
-- **Source build** (the workspace contains `Engine/`): written to the workspace root,
-  alongside `Engine/` — not next to the `.uproject`.
-- **Installed / launcher build:** written next to the `.uproject`.
-
-**[adapted]** DeepSeek Harness reads a project's `.mcp.json` from the directory it was
-started in. If that is `<PROJECT>` and the editor wrote the file at a source-build
-workspace root, the session will not see it — copy it to `<PROJECT>` (or start Claude
-Code where the file is). DeepSeek Harness asks once to approve a project-scoped server
-before its first use.
-
-**Without launching the editor first** (scripting a fresh-project bootstrap),
-hand-write `.mcp.json` at the location above:
+JSON output shape (`mcpServers`):
 
 ```json
 {
   "mcpServers": {
     "unreal-mcp": {
-      "type": "http",
-      "url": "http://127.0.0.1:8000/mcp"
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:8000/mcp",
+      "disabled": true
     }
   }
 }
@@ -144,19 +135,20 @@ Pick the binary for the OS the **MCP client** runs on:
 | Linux x64 | `Bin/Linux/unreal_mcp_proxy` |
 | Linux arm64 | `Bin/LinuxArm64/unreal_mcp_proxy` |
 
-Generate `.mcp.json` through step 3 first. Then run the matching command from
-`Extras/Proxy`, with the real configuration path.
+Record `unreal-mcp` in DSH installer state (`setup-mcp.sh epic`) first, or run
+`setup-mcp.sh epic --proxy --engine <ENGINE>`. Manual proxy invocation uses the
+installer state path (`$DSH_HOME/ue-studio-mcp-installer-state.json`):
 
 Windows PowerShell:
 
 ```powershell
-.\Bin\Win64\unreal_mcp_proxy.exe --mcp-json "<PROJECT>\.mcp.json" install
+.\Bin\Win64\unreal_mcp_proxy.exe --mcp-json "$DSH_HOME\ue-studio-mcp-installer-state.json" install
 ```
 
 macOS (Linux: `Bin/Linux` or `Bin/LinuxArm64` instead of `Bin/Mac`):
 
 ```bash
-./Bin/Mac/unreal_mcp_proxy --mcp-json "<PROJECT>/.mcp.json" install
+./Bin/Mac/unreal_mcp_proxy --mcp-json "$DSH_HOME/ue-studio-mcp-installer-state.json" install
 ```
 
 An explicit `--mcp-json` path also supports projects outside the engine tree.
@@ -167,7 +159,7 @@ proxy and a duplicate direct HTTP entry.**
 
 Restart the MCP client once after installing so it loads the changed configuration.
 Later editor restarts do not require stopping the proxy. If an editor integration
-rewrites `.mcp.json` automatically, turn off that integration's client-config writes.
+rewrites client configs automatically, turn off that integration's config writes. Then emit the DSH row with `setup-mcp.sh dsh-config --channels epic --proxy`.
 
 To restore the direct HTTP entry, run the same command with `uninstall`, then reload
 the client configuration.
@@ -188,11 +180,9 @@ Give each project or engine workspace its own fixed port:
    configured port.
 2. Set `ServerPortNumber` in that project's `EditorPerProjectUserSettings.ini` (step 2), or
    pass `-ModelContextProtocolPort=<port>` at launch. **[adapted]** In this template:
-   `bash <STUDIO>/tools/mcp/setup-mcp.sh epic --port <n>` writes both the ini value and the
-   `.mcp.json` entry.
-3. Point that workspace's `.mcp.json` at the same port (step 3) and install the proxy into it
-   (step 4), so each client session follows its own editor across restarts.
-4. Start each client session from its own workspace, so it loads that workspace's `.mcp.json`.
+   `bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" epic --port <n>` writes the ini value and updates installer state.
+3. Generate that workspace's DSH row via `setup-mcp.sh dsh-config --channels epic --port <n>` (add `--proxy` if desired).
+4. Keep one distinct DSH MCP server entry per editor workspace port.
 
 To check which editor answered, see **Identify the editor** in `epic-server-operations.md`.
 
@@ -202,8 +192,8 @@ With the editor running, the plugins enabled and auto-start on:
 
 - The Output Log shows MCP server startup messages.
 - `list_toolsets` (one of the three tool-search meta-tools) returns successfully.
-- `/mcp` in DeepSeek Harness lists `unreal-mcp` — or `unreal-mcp-proxy` when installed — as
-  connected.
+- DSH Plugins / MCP status lists `unreal-mcp` (or `unreal-mcp-proxy` when configured) as
+  connected, exposing `mcp__unreal-mcp__*`.
 
 A connected proxy or visible cached tools do not prove Unreal is reachable. Confirm
 with a successful **read-only** Unreal tool call.

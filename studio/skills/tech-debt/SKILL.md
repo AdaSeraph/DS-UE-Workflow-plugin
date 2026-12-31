@@ -4,7 +4,7 @@ description: Track, categorize and prioritize technical debt across the codebase
 user-invocable: true
 metadata:
   argument-hint: '[scan|add|prioritize|report]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Bash(bash "*/.claude/skills/tech-debt/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/tech-debt [scan|add|prioritize|report]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation,workflow
@@ -23,7 +23,7 @@ metadata:
 
 
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -98,12 +98,12 @@ If no, stop here. Verdict: **BLOCKED** — user declined write.
 Ask the user for the description and affected files (plain text prompts).
 
 **Run as a subagent?** `lead-programmer` preloads this skill, and a subagent has
-no `AskUserQuestion`. Return the three questions below (category, effort,
+no `ask_user_question`. Return the three questions below (category, effort,
 impact) in one reply, each as a short list of its options, and stop: whoever
 called you asks the user. Nothing goes into the register until the answers
 come back.
 
-Then use `AskUserQuestion` to collect the **category**:
+Then use `ask_user_question` to collect the **category**:
 - Prompt: "What category does this tech debt belong to?"
 - Options:
   - `[A] Architecture Debt — wrong abstractions, missing patterns, coupling issues`
@@ -113,7 +113,7 @@ Then use `AskUserQuestion` to collect the **category**:
   - `[E] Dependency Debt — outdated packages, deprecated APIs, version conflicts`
   - `[F] Performance Debt — known slow paths, memory issues, unoptimized queries`
 
-Then use `AskUserQuestion` to collect the **estimated fix effort**:
+Then use `ask_user_question` to collect the **estimated fix effort**:
 - Prompt: "What is the estimated effort to fix this item?"
 - Options:
   - `[A] S — Small (under 1 day)`
@@ -121,7 +121,7 @@ Then use `AskUserQuestion` to collect the **estimated fix effort**:
   - `[C] L — Large (3–7 days)`
   - `[D] XL — Extra Large (over 1 week)`
 
-Then use `AskUserQuestion` to collect the **impact if left unfixed** — the
+Then use `ask_user_question` to collect the **impact if left unfixed** — the
 register's Impact column, which `/tech-debt prioritize` scores:
 - Prompt: "What does this cost if it is never fixed?"
 - Options: `[A] Low` / `[B] Med` / `[C] High` / `[D] Critical`

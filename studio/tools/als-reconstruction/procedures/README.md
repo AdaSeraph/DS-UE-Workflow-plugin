@@ -24,20 +24,20 @@ Override the location with `ALS_SOURCE`. Scripts refuse a checkout at another co
 ## 2. Manifests (already committed; regenerate only after changing rules)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/offline/dump_all.py
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/offline/deps_report.py
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/offline/anim_report.py
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/manifest/build_scope_manifest.py
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/manifest/build_inputs_manifest.py
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/offline/dump_all.py"
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/offline/deps_report.py"
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/offline/anim_report.py"
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/manifest/build_scope_manifest.py"
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/manifest/build_inputs_manifest.py"
 ```
 
 ## 3. Target project
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/bootstrap_project.py target D:/ALSRecon/<Name> <Module>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/bootstrap_project.py" target D:/ALSRecon/<Name> <Module>
 "D:/EpicGames/UE_5.8/Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.exe" <Module>Editor Win64 Development -Project="D:/ALSRecon/<Name>/<Module>.uproject" -WaitMutex -NoHotReload
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/launch_editor.py D:/ALSRecon/<Name>/<Module>.uproject <port> --wait --build-cache   (for sanitize and the build stages)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/launch_editor.py D:/ALSRecon/<Name>/<Module>.uproject <port> --wait                 (everything else, after the build)
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/launch_editor.py" D:/ALSRecon/<Name>/<Module>.uproject <port> --wait --build-cache   (for sanitize and the build stages)
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/launch_editor.py" D:/ALSRecon/<Name>/<Module>.uproject <port> --wait                 (everything else, after the build)
 ```
 `bootstrap_project.py` copies from the pin only `Source/`, `Config/`, `Resources/`, `ALS.uplugin`, `LICENSE.md`, the
 declared inputs (sha256-verified, originals kept in `D:/ALSRecon/inputs/original`), the declared data inputs listed in
@@ -68,13 +68,13 @@ source hash (`D:/ALSRecon/evidence/restarts/`).
 ## 4. Reference evidence (only when the exporter or the spec rules change)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/bootstrap_project.py reference D:/ALSRecon/ALSRReference ALSRReference
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/bootstrap_project.py" reference D:/ALSRecon/ALSRReference ALSRReference
 (build + launch on port 8011)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/export_reference.py 8011 D:/ALSRecon/evidence/reference/raw
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/export_reference.py 8011 --postload-levels
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/reference_compile.py 8011
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/normalize_recipes.py
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/build_plan.py
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/export_reference.py" 8011 D:/ALSRecon/evidence/reference/raw
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/export_reference.py" 8011 --postload-levels
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/reference_compile.py" 8011
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/normalize_recipes.py"
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/build_plan.py"
 ```
 The export run hashes the Reference project's content before and after and compares it with the pinned checkout. A
 `--only` export writes its own `_export_run.only.<time>.json` and never replaces the full run's record.
@@ -89,10 +89,10 @@ in-memory changes with the narrowest `--discard-unsaved=` prefix (its content is
 See `<STUDIO>/skills/als-reconstruct/references/stages.md`. Checkpoint: `<Target>/Saved/ALSR/pipeline-state.json`.
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py sanitize --project <ProjectDir> --port <port>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py retire-inputs --project <ProjectDir> --port <port>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/run_resilient.py <ProjectDir> <uproject> <port> S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py status --project <ProjectDir>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" sanitize --project <ProjectDir> --port <port>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" retire-inputs --project <ProjectDir> --port <port>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/run_resilient.py" <ProjectDir> <uproject> <port> S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" status --project <ProjectDir>
 ```
 `retire-inputs` is for an existing target after a scope change: it removes the working copies of items the manifest no
 longer lists as inputs (2026-10-02: the three MetaSounds and `SA_Als_Footstep`), through the bridge's
@@ -116,7 +116,7 @@ the same recipe and bridge build (`--retry-crashed` overrides); `run_resilient.p
 each other stale; the verification pass after an editor restart checks them.
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py verify --project <ProjectDir> --port <port> --stage S2 ... --stage S17
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" verify --project <ProjectDir> --port <port> --stage S2 ... --stage S17
 ```
 **Derived data** (since the bundle rehearsal of 2026-10-05): a target's animation derived data must not depend on the
 cache it was built with.
@@ -129,9 +129,9 @@ cache it was built with.
 
 Check it after building:
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py verify --project <ProjectDir> --port <port> --stage S2 ... --stage S17      (the cache the target uses)
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" verify --project <ProjectDir> --port <port> --stage S2 ... --stage S17      (the cache the target uses)
 (stop the editor; relaunch it with ALSR_DDC=<a new, empty directory>; verify again)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/derived_data_check.py <first verify's evidence dir> <second verify's evidence dir>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/derived_data_check.py" <first verify's evidence dir> <second verify's evidence dir>
 ```
 It compares every sequence's compiled curve values (`evaluated_curves`) between the two verifies; any difference is a
 FAIL (references/deviations.md § Found and fixed: stale animation derived data).
@@ -149,7 +149,7 @@ they were built from out of preserved raw evidence (sha must match the recorded 
 ## 6. Gate tests (offline, no editor)
 
 ```
-py -3 -m unittest discover -s $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/tests -v
+py -3 -m unittest discover -s "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/tests" -v
 ```
 Plants one defect per kind (changed value, missing node, broken link, VM constant, level actor, landscape heights,
 construction output, actor packaging, navigation data, runtime blend-space weights, curves, camera settings, compiled
@@ -160,16 +160,16 @@ location; a session that may not read the evidence (fresh-session acceptance) po
 exist, and those tests are skipped with NOT ASSESSED.
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/tests/mutation_check.py
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/tests/mutation_check.py"
 ```
 Reverts each rule in a temporary copy of the package and requires the tests to fail (exit code 1 if a mutant survives).
 
 ## 7. Runtime behaviour (Reference vs Target, both editors running)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/runtime_tests.py footsteps locomotion transitions core playground multiplayer --repeat 3
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/runtime_tests.py --pool <scenario> <session run dir> <session run dir> ...
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/runtime_tests.py --envelope <scenario> <session run dir> <session run dir> ...
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/runtime_tests.py" footsteps locomotion transitions core playground multiplayer --repeat 3
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/runtime_tests.py" --pool <scenario> <session run dir> <session run dir> ...
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/runtime_tests.py" --envelope <scenario> <session run dir> <session run dir> ...
 ```
 Each scenario is one Play In Editor session per editor with a fixed 1/60 s time step, driven by Enhanced Input injection of
 the project's own input actions; results and the comparison go to `D:/ALSRecon/evidence/runtime/<timestamp>/`. The run
@@ -319,14 +319,14 @@ user's decision, never during a run.
 ## 8. Acceptance checks (requirement H)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py coverage <ProjectDir>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py references <ProjectDir> <port>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py config <ProjectDir>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py idempotence <ProjectDir> <uproject> <port>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/derived_data_check.py <verify dir, build cache> <verify dir, new cache>   (§ 5)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/package_smoke.py <ProjectDir>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/core_protocol_v4.py evaluate $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/procedures/core-protocol-v4.json <eval root>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/d12_protocol_v3.py evaluate $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/procedures/d12-protocol-v3.json <eval root>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py" coverage <ProjectDir>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py" references <ProjectDir> <port>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py" config <ProjectDir>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/acceptance_checks.py" idempotence <ProjectDir> <uproject> <port>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/derived_data_check.py" <verify dir, build cache> <verify dir, new cache>   (§ 5)
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/package_smoke.py" <ProjectDir>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/core_protocol_v4.py" evaluate "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/procedures/core-protocol-v4.json" <eval root>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/d12_protocol_v3.py" evaluate "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/procedures/d12-protocol-v3.json" <eval root>
 ```
 `config`: every line of `Config/*.ini` comes from the bootstrap templates, the S17 spec sections (values checked) or a
 section the editor writes on first launch (listed with its reason). `package_smoke.py` packages a staging copy
@@ -362,7 +362,7 @@ The acceptance checks write `<ProjectDir>/Saved/ALSR/acceptance/<check>.json`, `
 ## 9. Projects that must not change
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/source_guard.py snapshot <name> <root>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/source_guard.py verify <name>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/source_guard.py" snapshot <name> <root>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/source_guard.py" verify <name>
 ```
 Snapshots live in `D:/ALSRecon/evidence/guard/` (`ALSRefactored` taken 2026-09-30T23:54).

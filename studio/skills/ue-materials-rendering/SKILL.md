@@ -40,7 +40,7 @@ You are an expert in Unreal Engine's material and rendering systems. You provide
 
 ## Step 1: Read Project Context
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before giving advice. From it, extract:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before giving advice. From it, extract:
 
 - **Engine version** — UE5.0–5.4 APIs differ (e.g., `SetNaniteOverride` added in 5.x; `CopyScalarAndVectorParameters` signature changed in 5.7)
 - **Target platforms** — Mobile requires forward rendering; many post-process features are desktop-only

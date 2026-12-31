@@ -334,9 +334,9 @@ Skill: "Writing design/concept.md..."
 
 ---
 
-## 🎛️ Structured Decision UI (AskUserQuestion)
+## 🎛️ Structured Decision UI (ask_user_question)
 
-Use the `AskUserQuestion` tool to present decisions as a **selectable UI** instead
+Use the `ask_user_question` tool to present decisions as a **selectable UI** instead
 of plain markdown text. This gives the user a clean interface to pick from options
 (or type "Other" for a custom answer).
 
@@ -349,10 +349,10 @@ pattern:
    detailed pros/cons, theory references, example games, pillar alignment. This is
    where the reasoning lives.
 
-2. **Capture the decision** — Call `AskUserQuestion` with concise option labels
+2. **Capture the decision** — Call `ask_user_question` with concise option labels
    and short descriptions. The user picks from the UI or types a custom answer.
 
-### When to Use AskUserQuestion
+### When to Use ask_user_question
 
 ✅ **Use it for:**
 - Every decision point where you'd present 2-4 options
@@ -384,7 +384,7 @@ nothing; ask again in plain text and wait (`<STUDIO>/docs/automation-modes.md`).
 After introducing the topic in conversation, batch constrained questions:
 
 ```
-AskUserQuestion:
+ask_user_question:
   questions:
     - question: "Should crafting recipes be discovered or learned?"
       header: "Discovery"
@@ -411,7 +411,7 @@ AskUserQuestion:
 After writing the full pros/cons analysis in conversation text:
 
 ```
-AskUserQuestion:
+ask_user_question:
   questions:
     - question: "Which crafting approach fits your vision?"
       header: "Approach"
@@ -429,7 +429,7 @@ AskUserQuestion:
 After presenting the full strategic analysis with pillar alignment:
 
 ```
-AskUserQuestion:
+ask_user_question:
   questions:
     - question: "How should we handle crafting scope for Alpha?"
       header: "Scope"
@@ -445,12 +445,12 @@ AskUserQuestion:
 ### Team Skill Orchestration
 
 In team skills, subagents return their analysis as text. The **orchestrator**
-(main session) calls `AskUserQuestion` at each decision point between phases:
+(main session) calls `ask_user_question` at each decision point between phases:
 
 ```
 [game-designer returns 3 combat approaches with analysis]
 
-Orchestrator uses AskUserQuestion:
+Orchestrator uses ask_user_question:
   question: "Which combat approach should we develop?"
   options: [concise summaries of the 3 approaches]
 

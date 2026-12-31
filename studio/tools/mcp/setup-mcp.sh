@@ -1,62 +1,68 @@
 #!/usr/bin/env bash
-# setup-mcp.sh — opt this machine's copy of the project into an Unreal MCP channel.
+# setup-mcp.sh — opt this machine's copy of an Unreal project into MCP channels for DSH.
 #
-# The repository ships with no MCP configuration: no .mcp.json, no ue-mcp.yml, no
-# MCP plugins in the .uproject. Running this is how a developer turns a channel on,
-# locally. It asks before every write, prints what it changed, and names every step
-# it skipped. Background: /ue5-mcp §0 (Epic's server) and §0b (ue-mcp),
-# .claude/skills/ue5-mcp/references/{epic-server-setup,ue-mcp-server}.md.
+# The repository ships with no project MCP plugins enabled. DSH predeclares three
+# deterministic HTTP server rows in cordis.patch.yml (unreal-mcp:8000, animloco:8017,
+# als-agent-bridge:8012 — all disabled: true by default). This installer manages the
+# Unreal-side project files, tracks its own bookkeeping at
+# $DSH_HOME/ue-studio-mcp-installer-state.json, and generates DSH config snippets
+# (cordis.patch.yml YAML or Settings JSON) via `dsh-config` for local-path stdio
+# channels or custom ports. It asks before every write, prints what changed, and
+# names every step it skipped.
+#
+# Background: /ue5-mcp §0 (Epic's server) and §0b (ue-mcp),
+# skills/ue5-mcp/references/{epic-server-setup,ue-mcp-server}.md.
 #
 # Usage: bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" [command] [options]
 #   (no command)       interactive menu (status first)
-#   status             what is configured now; changes nothing
+#   status             show what is configured now; changes nothing
+#   dsh-config         emit DSH cordis.patch.yml YAML or Settings JSON to stdout
+#                      (supports stdio channels ue-mcp, anim-dump, unreal-mcp-proxy
+#                      and HTTP channels unreal-mcp, animloco, als-agent-bridge)
 #   epic               Epic's official server (UE 5.8+): enable ModelContextProtocol +
-#                      AllToolsets in the .uproject, auto-start it in the per-user editor
-#                      config, add the `unreal-mcp` entry to .mcp.json
-#   ue-mcp             ue-mcp (UE 5.4–5.8): copy the studio's ue-mcp.yml template if the
-#                      project has none, then run its `init` with the studio flags
-#   vibeue             VibeUE (UE 5.8+, on Epic's server): copy the repository's copy in
-#                      tools/unreal-plugins/VibeUE into <project>/Plugins/VibeUE and enable it
-#                      in the .uproject. Nothing is downloaded. Run `epic` first.
-#   remove epic|ue-mcp take that server out of .mcp.json (epic: also auto-start off;
-#                      ue-mcp: also its feedback hook); plugins stay installed
-#   remove vibeue      disable VibeUE in the .uproject; Plugins/VibeUE stays on disk
+#                      AllToolsets in the .uproject, auto-start it in per-user editor
+#                      INI config, record `unreal-mcp` in DSH installer state
+#   ue-mcp             ue-mcp (UE 5.4–5.8): copy docs/templates/ue-mcp.yml if absent,
+#                      run `npx ue-mcp init` with studio flags, import the entry into
+#                      DSH installer state (use `dsh-config` to add to DSH)
+#   vibeue             VibeUE (UE 5.8+, on Epic's server): copy tools/unreal-plugins/VibeUE
+#                      into <project>/Plugins/VibeUE and enable it in the .uproject
 #   blueprint-dump     BlueprintDumpTool (UE 5.4–5.8): copy tools/unreal-plugins/BlueprintDumpTool
 #                      into <project>/Plugins and enable it (DumpAnimBP / DumpBP console commands)
-#   animloco           AnimLoco animation architecture MCP plugin: deploy the repository copy
-#                      with --copy (default in this DSH port) or an NTFS junction, then enable it in the .uproject
-#   remove animloco    disable AnimLoco in the .uproject; the deployed folder stays on disk
-#   anim-dump          the studio's anim-dump channel: clone chongdashu/unreal-mcp at its pinned
-#                      commit (--host-dir), apply tools/anim-dump/patch-host.mjs, copy its UnrealMCP
-#                      plugin into the project and enable it, add the `anim-dump` .mcp.json entry.
-#                      Needs git, uv, and `blueprint-dump` first. Read-only tools; UNTESTED until
-#                      tools/anim-dump/INSTALL.md step 6 passes
-#   remove blueprint-dump|anim-dump  disable the plugin (anim-dump: also drop the .mcp.json
-#                      entry); folders and the host clone stay on disk
-#   install            the studio's MCP set for this project's engine, in order:
-#                      UE 5.8+ → epic, vibeue, blueprint-dump · UE 5.4–5.7 → ue-mcp, blueprint-dump;
-#                      --with-anim-dump appends anim-dump; --channels a,b,… picks them yourself
+#   animloco           AnimLoco animation architecture MCP plugin: deploy via copy (default)
+#                      or --junction, then enable it in the .uproject (default port 8017)
+#   anim-dump          clone chongdashu/unreal-mcp at pinned commit (--host-dir), apply
+#                      tools/anim-dump/patch-host.mjs, copy UnrealMCP plugin and enable it,
+#                      record `anim-dump` in DSH installer state (needs git, uv, blueprint-dump)
+#   install            install the studio's MCP set for this project's engine, in order:
+#                      UE 5.8+ -> epic, vibeue, blueprint-dump, animloco
+#                      UE 5.4–5.7 -> ue-mcp, blueprint-dump
+#                      --with-anim-dump appends anim-dump; --channels a,b,... picks explicitly
+#   remove <channel>   remove epic|ue-mcp|anim-dump from DSH installer state (epic: auto-start off)
+#                      or disable vibeue|blueprint-dump|animloco|anim-dump in the .uproject;
+#                      plugin folders and host clones stay on disk
 #
 # Options:
-#   --project <path>   the .uproject (default: the only *.uproject in the repo root)
-#   --port <n>         Epic server port (default 8000)
-#   --proxy            epic: also install Epic's stdio proxy from the engine
-#   --engine <root>    engine root for --proxy (default: engine-path.local)
-#   --version <x.y.z>  ue-mcp version (default: the studio's pin)
-#   --ue <5.N>         install: the engine version, when the .uproject does not say (source build)
-#   --channels <list>  install: comma-separated channels instead of the per-version set
-#   --with-anim-dump   install: add the anim-dump channel to the per-version set
-#   --host-dir <dir>   anim-dump: where the unreal-mcp clone lives (default .studio-mcp/unreal-mcp,
-#                      gitignored)
-#   --copy             animloco: copy the plugin into the host project (default in this DSH port)
-#   --junction         animloco: make an NTFS junction to the runtime copy of AnimLoco
-#   --dry-run          show what would change; write nothing
-#   --yes              approve every write without asking (an agent passes this only
-#                      after the user approved the listed changes in chat)
-#   -h, --help         this text
+#   --project <path>        the .uproject or its folder (default: unique *.uproject in cwd)
+#   --port <n>              Epic server port (default 8000, range 1..65535)
+#   --animloco-port <n>     AnimLoco port (default 8017, isolated range 8011..8029)
+#   --als-port <n>          ALSAgentBridge port (default 8012, isolated range 8011..8029)
+#   --proxy                 epic/dsh-config: use Epic's stdio proxy from the engine
+#   --engine <root>         engine root for --proxy (default: engine-path.local pin)
+#   --version <x.y.z>       ue-mcp version (default: studio pin 1.4.11)
+#   --ue <5.N>              install: engine version when .uproject uses a GUID/source build
+#   --channels <list>       install/dsh-config: comma-separated channels (dsh-config also accepts 'all')
+#   --format <yaml|json>    dsh-config: output format (default: yaml)
+#   --with-anim-dump        install: append anim-dump to the per-version set
+#   --host-dir <dir>        anim-dump/dsh-config: host clone path (default: <project>/.studio-mcp/unreal-mcp)
+#   --copy                  animloco: copy plugin into host project (default)
+#   --junction              animloco: create NTFS junction to tools/unreal-plugins/AnimLoco (Windows)
+#   --dry-run               show what would change; write nothing
+#   --yes, -y               approve every write without asking (pass only after user approval)
+#   -h, --help              show this text
 #
-# Needs: bash (Git Bash on Windows), Node.js for the JSON edits (ue-mcp needs Node 20+
-# anyway); anim-dump also needs git and uv. Exit: 0 done, 1 not done or partly done, 2 usage.
+# Needs: bash (Git Bash on Windows), Node.js 20+; anim-dump also needs git and uv.
+# Exit: 0 done, 1 not done or partly done, 2 usage.
 
 set -uo pipefail
 
@@ -64,7 +70,9 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$HERE/../.." && pwd)}"
 PROJECT_CWD="${PWD}"
 JSONTOOL="$HERE/lib/mcp-json.mjs"
-TEMPLATE="$ROOT/.claude/docs/templates/ue-mcp.yml"
+DSHCONFIGTOOL="$HERE/lib/dsh-mcp-config.mjs"
+TEMPLATE="$ROOT/docs/templates/ue-mcp.yml"
+ENGINE_PIN="$ROOT/engine-reference/unreal/engine-path.local"
 MCPJSON="${DSH_HOME:-$HOME/.dsh}/ue-studio-mcp-installer-state.json"
 UEMCP_PIN="1.4.11"
 EPIC_SECTION="[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]"
@@ -77,8 +85,10 @@ HOST_SHA="4e5f00da50733190481311e254d16d137a84ef33"   # tools/anim-dump/patch-ho
 PATCHER="$ROOT/tools/anim-dump/patch-host.mjs"
 UEMCP_SKILLS="ue-mcp-workflow ue-mcp-blueprint ue-mcp-niagara ue-mcp-animation ue-mcp-native-cpp ue-mcp-epic-routing"
 
-CMD="" TARGET="" PROJECT="" PORT=8000 PROXY=0 ENGINE="" VERSION="$UEMCP_PIN" DRY=0 YES=0
-UE_OVERRIDE="" CHANNELS="" WITH_ANIM=0 HOST_DIR="$PROJECT_CWD/.studio-mcp/unreal-mcp"
+CMD="" TARGET="" PROJECT="" PORT=8000 PORT_SET=0
+ALS_PORT=8012 ALS_PORT_SET=0 ANIMLOCO_PORT=8017 ANIMLOCO_PORT_SET=0
+PROXY=0 ENGINE="" VERSION="$UEMCP_PIN" FORMAT="yaml" FORMAT_SET=0 DRY=0 YES=0
+UE_OVERRIDE="" CHANNELS="" CHANNELS_SET=0 WITH_ANIM=0 HOST_DIR="" HOST_DIR_SET=0
 ANIMLOCO_MODE="copy"
 PLANNED=""   # install: channels earlier in the run (a dry run counts them as done)
 SKIPPED=0 FAILED=0 CHANGED=""
@@ -88,30 +98,36 @@ say()  { printf '%s\n' "$*"; }
 step() { printf '\n== %s\n' "$*"; }
 skip() { printf '   SKIPPED: %s\n' "$*"; SKIPPED=$((SKIPPED + 1)); }
 bad()  { printf '   FAILED: %s\n' "$*"; FAILED=$((FAILED + 1)); }
-die()  { printf 'setup-mcp: %s\n' "$*" >&2; exit "${2:-1}"; }
+die()  { printf 'setup-mcp: %s\n' "$1" >&2; exit "${2:-1}"; }
 changed() { CHANGED="$CHANGED $1"; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
-    --project) PROJECT="${2:-}"; shift ;;
+    --project) [ $# -ge 2 ] || die "--project needs a value" 2; PROJECT="$2"; shift ;;
     --project=*) PROJECT="${1#*=}" ;;
-    --port) PORT="${2:-}"; shift ;;
-    --port=*) PORT="${1#*=}" ;;
-    --engine) ENGINE="${2:-}"; shift ;;
+    --port) [ $# -ge 2 ] || die "--port needs a value" 2; PORT="$2"; PORT_SET=1; shift ;;
+    --port=*) PORT="${1#*=}"; PORT_SET=1 ;;
+    --als-port) [ $# -ge 2 ] || die "--als-port needs a value" 2; ALS_PORT="$2"; ALS_PORT_SET=1; shift ;;
+    --als-port=*) ALS_PORT="${1#*=}"; ALS_PORT_SET=1 ;;
+    --animloco-port) [ $# -ge 2 ] || die "--animloco-port needs a value" 2; ANIMLOCO_PORT="$2"; ANIMLOCO_PORT_SET=1; shift ;;
+    --animloco-port=*) ANIMLOCO_PORT="${1#*=}"; ANIMLOCO_PORT_SET=1 ;;
+    --engine) [ $# -ge 2 ] || die "--engine needs a value" 2; ENGINE="$2"; shift ;;
     --engine=*) ENGINE="${1#*=}" ;;
-    --version) VERSION="${2:-}"; shift ;;
+    --version) [ $# -ge 2 ] || die "--version needs a value" 2; VERSION="$2"; shift ;;
     --version=*) VERSION="${1#*=}" ;;
+    --format) [ $# -ge 2 ] || die "--format needs a value" 2; FORMAT="$2"; FORMAT_SET=1; shift ;;
+    --format=*) FORMAT="${1#*=}"; FORMAT_SET=1 ;;
     --proxy) PROXY=1 ;;
-    --ue) UE_OVERRIDE="${2:-}"; shift ;;
+    --ue) [ $# -ge 2 ] || die "--ue needs a value" 2; UE_OVERRIDE="$2"; shift ;;
     --ue=*) UE_OVERRIDE="${1#*=}" ;;
-    --channels) CHANNELS="${2:-}"; shift ;;
-    --channels=*) CHANNELS="${1#*=}" ;;
+    --channels) [ $# -ge 2 ] || die "--channels needs a value" 2; CHANNELS="$2"; CHANNELS_SET=1; shift ;;
+    --channels=*) CHANNELS="${1#*=}"; CHANNELS_SET=1 ;;
     --with-anim-dump) WITH_ANIM=1 ;;
     --copy) ANIMLOCO_MODE="copy" ;;
     --junction) ANIMLOCO_MODE="junction" ;;
-    --host-dir) HOST_DIR="${2:-}"; shift ;;
-    --host-dir=*) HOST_DIR="${1#*=}" ;;
+    --host-dir) [ $# -ge 2 ] || die "--host-dir needs a value" 2; HOST_DIR="$2"; HOST_DIR_SET=1; shift ;;
+    --host-dir=*) HOST_DIR="${1#*=}"; HOST_DIR_SET=1 ;;
     --dry-run) DRY=1 ;;
     --yes|-y) YES=1 ;;
     -*) die "unknown option '$1' (see --help)" 2 ;;
@@ -119,10 +135,28 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-case "$PORT" in ''|*[!0-9]*) die "--port needs a number" 2 ;; esac
-case "$VERSION" in [0-9]*.[0-9]*.[0-9]*) ;; *) die "--version needs x.y.z, not '$VERSION'" 2 ;; esac
+
+validate_port() {
+  local val="$1" flag="$2" min="$3" max="$4"
+  case "$val" in ''|*[!0-9]*|0*) die "$flag needs an integer without leading zeros ($min..$max)" 2 ;; esac
+  if [ "$val" -lt "$min" ] || [ "$val" -gt "$max" ]; then
+    die "$flag must be in $min..$max, got $val" 2
+  fi
+}
+
+validate_port "$PORT" "--port" 1 65535
+validate_port "$ALS_PORT" "--als-port" 8011 8029
+validate_port "$ANIMLOCO_PORT" "--animloco-port" 8011 8029
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  die "--version needs x.y.z, not '$VERSION'" 2
+fi
 case "$UE_OVERRIDE" in ''|5.[0-9]|5.[0-9][0-9]) ;; *) die "--ue needs 5.N (e.g. 5.8), not '$UE_OVERRIDE'" 2 ;; esac
-[ -n "$HOST_DIR" ] || die "--host-dir needs a path" 2
+case "$FORMAT" in yaml|json) ;; *) die "--format must be 'yaml' or 'json', not '$FORMAT'" 2 ;; esac
+if [ "$HOST_DIR_SET" -eq 1 ]; then
+  [ -n "$HOST_DIR" ] || die "--host-dir needs a path" 2
+else
+  HOST_DIR="$PROJECT_CWD/.studio-mcp/unreal-mcp"
+fi
 
 # ── helpers ────────────────────────────────────────────────────────────────────
 
@@ -133,6 +167,17 @@ native_path() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; els
 
 have_node() { command -v node >/dev/null 2>&1; }
 json() { node "$(native_path "$JSONTOOL")" "$@"; }
+
+find_python() {
+  local cand
+  for cand in python3 python; do
+    if command -v "$cand" >/dev/null 2>&1 && "$cand" -c "import sys" >/dev/null 2>&1; then
+      printf '%s' "$cand"
+      return 0
+    fi
+  done
+  return 1
+}
 
 # Ask before a write. --dry-run never writes, so it never asks.
 confirm() {
@@ -147,34 +192,46 @@ confirm() {
 }
 
 UPROJECT="" PROJDIR=""
+_glob_uprojects() {
+  local dir="$1" f
+  UPROJECT_LIST=()
+  for f in "$dir"/*.uproject; do
+    [ -f "$f" ] && UPROJECT_LIST+=("$f")
+  done
+}
+
 resolve_project() {
+  local UPROJECT_LIST=()
   if [ -n "$PROJECT" ]; then
     if [ -d "$PROJECT" ]; then
-      local found; found=$(ls "$PROJECT"/*.uproject 2>/dev/null)
-      [ "$(printf '%s\n' "$found" | grep -c .)" -eq 1 ] || die "need exactly one .uproject in $PROJECT"
-      PROJECT="$found"
+      _glob_uprojects "$PROJECT"
+      [ "${#UPROJECT_LIST[@]}" -eq 1 ] || die "need exactly one .uproject in $PROJECT"
+      PROJECT="${UPROJECT_LIST[0]}"
     fi
     case "$PROJECT" in *.uproject) ;; *) die "--project must name a .uproject or its folder" 2 ;; esac
     [ -f "$PROJECT" ] || die "$PROJECT does not exist"
     UPROJECT="$(cd "$(dirname "$PROJECT")" && pwd)/$(basename "$PROJECT")"
   else
-    local n; n=$(ls "$PROJECT_CWD"/*.uproject 2>/dev/null | grep -c .)
-    [ "$n" -eq 0 ] && return 1
-    [ "$n" -gt 1 ] && die "several .uproject files in $PROJECT_CWD — pick one with --project" 2
-    UPROJECT=$(ls "$PROJECT_CWD"/*.uproject)
+    _glob_uprojects "$PROJECT_CWD"
+    [ "${#UPROJECT_LIST[@]}" -eq 0 ] && return 1
+    [ "${#UPROJECT_LIST[@]}" -gt 1 ] && die "several .uproject files in $PROJECT_CWD — pick one with --project" 2
+    UPROJECT="$(cd "$(dirname "${UPROJECT_LIST[0]}")" && pwd)/$(basename "${UPROJECT_LIST[0]}")"
   fi
   PROJDIR="$(dirname "$UPROJECT")"
+  if [ "$HOST_DIR_SET" -eq 0 ]; then
+    HOST_DIR="$PROJDIR/.studio-mcp/unreal-mcp"
+  fi
   return 0
 }
 require_project() {
   resolve_project && return 0
-  die "no .uproject in $ROOT. Create the Unreal project first (/setup-engine), or pass --project <path>."
+  die "no .uproject in $PROJECT_CWD. Create the Unreal project first (/setup-engine), or pass --project <path>."
 }
 require_node() { have_node || die "Node.js not found — install Node 20+ (https://nodejs.org) and re-run."; }
 
 editor_running() {
   if is_windows; then tasklist 2>/dev/null | grep -qi '^UnrealEditor'
-  else pgrep -f 'UnrealEditor' >/dev/null 2>&1; fi
+  else pgrep -f '^([^[:space:]]*/)?UnrealEditor(-[A-Za-z0-9_.-]+)?([[:space:]]|$)' >/dev/null 2>&1; fi
 }
 
 editor_config_dir() {
@@ -200,8 +257,6 @@ ini_set() {
   local f="$1" sec="$2" key="$3" val="$4" tmp
   mkdir -p "$(dirname "$f")" && touch "$f" || return 1
   tmp="$f.setup-mcp.$$"
-  # Blank lines inside the target section are held back, so a new key lands after
-  # the section's last setting rather than after the blank line before the next one.
   awk -v sec="$sec" -v key="$key" -v val="$val" '
     {
       line = $0; cr = ""
@@ -236,7 +291,7 @@ feedback_off() {
 
 mcp_entry() { [ -f "$MCPJSON" ] && have_node && json mcp-list "$(native_path "$MCPJSON")" 2>/dev/null | awk -F'\t' -v n="$1" '$1 == n { print $2 }'; }
 
-# Stop before planning anything when .mcp.json exists but cannot be read.
+# Stop before planning anything when the DSH installer state JSON exists but cannot be read.
 require_readable_mcpjson() {
   [ -f "$MCPJSON" ] || return 0
   json mcp-list "$(native_path "$MCPJSON")" >/dev/null || die "fix or move $(native_path "$MCPJSON") (not valid JSON), then re-run"
@@ -245,26 +300,46 @@ require_readable_mcpjson() {
 # Result lines from mcp-json.mjs ("name<TAB>state") as "   name — state".
 show() { awk -F'\t' '{ print "   " $1 " — " $2 }'; }
 
+# ── dsh-config ─────────────────────────────────────────────────────────────────
+
+cmd_dsh_config() {
+  require_node
+  local args=(--format "$FORMAT" --state "$(native_path "$MCPJSON")" --pin-file "$(native_path "$ENGINE_PIN")" --ue-mcp-version "$VERSION")
+  [ -n "$PROJECT" ] && args+=(--project "$(native_path "$PROJECT")")
+  [ "$CHANNELS_SET" -eq 1 ] && args+=(--channels "$CHANNELS")
+  [ "$PROXY" -eq 1 ] && args+=(--proxy)
+  [ "$PORT_SET" -eq 1 ] && args+=(--port "$PORT")
+  [ "$ALS_PORT_SET" -eq 1 ] && args+=(--als-port "$ALS_PORT")
+  [ "$ANIMLOCO_PORT_SET" -eq 1 ] && args+=(--animloco-port "$ANIMLOCO_PORT")
+  [ "$HOST_DIR_SET" -eq 1 ] && args+=(--host-dir "$(native_path "$HOST_DIR")")
+  [ -n "$ENGINE" ] && args+=(--engine "$(native_path "$ENGINE")")
+  node "$(native_path "$DSHCONFIGTOOL")" "${args[@]}"
+  exit $?
+}
+
 # ── status ─────────────────────────────────────────────────────────────────────
 
 cmd_status() {
   say "Unreal MCP — status (read-only)"
-  say "  repo root:   $ROOT"
+  say "  studio root: $ROOT"
   if resolve_project; then say "  project:     $UPROJECT"
-  else say "  project:     no .uproject — create the Unreal project first (/setup-engine)"; fi
+  else say "  project:     no .uproject in $PROJECT_CWD — create the Unreal project first (/setup-engine) or pass --project"; fi
   if have_node; then say "  node:        $(node --version)$(command -v npx >/dev/null 2>&1 && printf ', npx available')"
-  else say "  node:        not found (needed for the JSON edits and for ue-mcp)"; fi
+  else say "  node:        not found (needed for JSON edits, dsh-config, and ue-mcp)"; fi
 
-  if [ ! -f "$MCPJSON" ]; then say "  .mcp.json:   none — no MCP server configured for Claude Code here"
+  if [ ! -f "$MCPJSON" ]; then say "  state:       none at $(native_path "$MCPJSON") (no installer bookkeeping yet)"
   elif have_node; then
     local lines; lines=$(json mcp-list "$(native_path "$MCPJSON")")
-    if [ -z "$lines" ]; then say "  .mcp.json:   present, no servers"
-    else say "  .mcp.json:"; printf '%s\n' "$lines" | while IFS="$(printf '\t')" read -r n s; do say "    - $n → $s"; done; fi
-  else say "  .mcp.json:   present (node needed to read it)"; fi
+    if [ -z "$lines" ]; then say "  state:       $(native_path "$MCPJSON") (no servers recorded)"
+    else
+      say "  state:       $(native_path "$MCPJSON")"
+      printf '%s\n' "$lines" | while IFS="$(printf '\t')" read -r n s; do say "    - $n → $s"; done
+    fi
+  else say "  state:       $(native_path "$MCPJSON") (node needed to read it)"; fi
 
   if [ -n "$UPROJECT" ]; then
     if have_node; then
-      json uproject-status "$(native_path "$UPROJECT")" ModelContextProtocol AllToolsets UE_MCP_Bridge VibeUE BlueprintDumpTool UnrealMCP \
+      json uproject-status "$(native_path "$UPROJECT")" ModelContextProtocol AllToolsets UE_MCP_Bridge VibeUE BlueprintDumpTool UnrealMCP AnimLoco \
         | while IFS="$(printf '\t')" read -r n s; do say "  plugin:      $n — $s"; done
     fi
     local ini; ini=$(user_ini)
@@ -277,23 +352,26 @@ cmd_status() {
     if [ -d "$PROJDIR/Plugins/VibeUE" ]; then
       if diff -rq "$VIBEUE_SRC" "$PROJDIR/Plugins/VibeUE" >/dev/null 2>&1; then say "  vibeue:      Plugins/VibeUE present, same as tools/unreal-plugins/VibeUE"
       else say "  vibeue:      Plugins/VibeUE present, DIFFERS from tools/unreal-plugins/VibeUE"; fi
-    else say "  vibeue:      Plugins/VibeUE absent (repository copy: tools/unreal-plugins/VibeUE)"; fi
+    else say "  vibeue:      Plugins/VibeUE absent (studio copy: tools/unreal-plugins/VibeUE)"; fi
     if [ -d "$PROJDIR/Plugins/BlueprintDumpTool" ]; then
       if same_tree "$BPDUMP_SRC" "$PROJDIR/Plugins/BlueprintDumpTool"; then say "  bp-dump:     Plugins/BlueprintDumpTool present, same as tools/unreal-plugins/BlueprintDumpTool"
       else say "  bp-dump:     Plugins/BlueprintDumpTool present, DIFFERS from tools/unreal-plugins/BlueprintDumpTool"; fi
     else say "  bp-dump:     Plugins/BlueprintDumpTool absent"; fi
     [ -d "$PROJDIR/Plugins/UnrealMCP" ] && say "  anim-dump:   Plugins/UnrealMCP present" || say "  anim-dump:   Plugins/UnrealMCP absent"
-    [ -d "$PROJDIR/Plugins/AnimLoco" ] && say "  animloco:    Plugins/AnimLoco present" || say "  animloco:    Plugins/AnimLoco absent"
+    if [ -d "$PROJDIR/Plugins/AnimLoco" ]; then
+      if same_tree "$ANIMLOCO_SRC" "$PROJDIR/Plugins/AnimLoco"; then say "  animloco:    Plugins/AnimLoco present, same as tools/unreal-plugins/AnimLoco"
+      else say "  animloco:    Plugins/AnimLoco present, DIFFERS from tools/unreal-plugins/AnimLoco"; fi
+    else say "  animloco:    Plugins/AnimLoco absent"; fi
   fi
   say "  host clone:  $(host_state)"
   say "  engine:      $( m=$(resolve_minor 2>/dev/null); [ -n "$m" ] && printf 'UE 5.%s → install would set up: %s' "$m" "$(default_channels "$m" | tr ' ' ',')" || printf 'unknown (EngineAssociation not 5.x) — install needs --ue 5.N')"
-  local s stray=""; for s in $UEMCP_SKILLS; do [ -d "$ROOT/.claude/skills/$s" ] && stray="$stray $s"; done
-  [ -n "$stray" ] && say "  leftover:    ue-mcp skill copies in .claude/skills/:$stray (re-run init with --no-skills, delete the copies)"
-  grep -l 'ue-mcp hook' "$ROOT/.claude/settings.json" "$ROOT/.claude/settings.local.json" 2>/dev/null \
-    | while read -r f; do say "  leftover:    ue-mcp feedback hook in ${f#$ROOT/} — npx ue-mcp uninstall-hooks"; done
-  if command -v git >/dev/null 2>&1 && git -C "$ROOT" rev-parse >/dev/null 2>&1; then
-    local g; g=$(git -C "$ROOT" status --porcelain -- .mcp.json ue-mcp.yml Plugins/UE_MCP_Bridge Plugins/VibeUE Plugins/BlueprintDumpTool Plugins/UnrealMCP '*.uproject' 2>/dev/null)
-    [ -n "$g" ] && { say "  git:         MCP-related changes git would commit (commit only if the repo should carry them):"; printf '%s\n' "$g" | sed 's/^/                 /'; }
+  say "  dsh config:  predeclared rows in cordis.patch.yml (unreal-mcp:8000, animloco:8017, als-agent-bridge:8012)"
+  say "               stdio/custom snippet: bash \"\$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh\" dsh-config --format yaml"
+  local s stray=""; for s in $UEMCP_SKILLS; do [ -d "$ROOT/skills/$s" ] && stray="$stray $s"; done
+  [ -n "$stray" ] && say "  leftover:    ue-mcp skill copies in skills/:$stray (re-run init with --no-skills, delete the copies)"
+  if [ -n "$PROJDIR" ] && command -v git >/dev/null 2>&1 && git -C "$PROJDIR" rev-parse >/dev/null 2>&1; then
+    local g; g=$(git -C "$PROJDIR" status --porcelain -- ue-mcp.yml Plugins/UE_MCP_Bridge Plugins/VibeUE Plugins/BlueprintDumpTool Plugins/UnrealMCP Plugins/AnimLoco '*.uproject' 2>/dev/null)
+    [ -n "$g" ] && { say "  git:         MCP-related changes in $PROJDIR:"; printf '%s\n' "$g" | sed 's/^/                 /'; }
   fi
   return 0
 }
@@ -311,9 +389,9 @@ cmd_epic() {
   fi
   local uemcp; uemcp=$(mcp_entry ue-mcp)
   if [ -n "$uemcp" ]; then
-    say "NOTE: .mcp.json already has ue-mcp ($uemcp). One server per project is the default"
-    say "      (/ue5-mcp references/ue-mcp-server.md §1); with both, route each task per §0b."
-    confirm "Add Epic's server beside it?" || die "stopped: kept ue-mcp only"
+    say "NOTE: installer state already records ue-mcp ($uemcp). One server per project is the default"
+    say "      (skills/ue5-mcp/references/ue-mcp-server.md §1); with both, route each task per §0b."
+    confirm "Record Epic's server beside it?" || die "stopped: kept ue-mcp only"
   fi
 
   step "1/3 Plugins in $(basename "$UPROJECT"): ModelContextProtocol + AllToolsets"
@@ -340,21 +418,21 @@ cmd_epic() {
     if [ "$DRY" -eq 0 ]; then
       ini_set "$ini" "$EPIC_SECTION" bAutoStartServer True || bad "could not write $ini"
       [ "$PORT" != 8000 ] && { ini_set "$ini" "$EPIC_SECTION" ServerPortNumber "$PORT" || bad "could not write $ini"; }
-      changed "${ini#$ROOT/}"
+      changed "${ini#$PROJDIR/}"
     fi
   else skip "auto-start off — run ModelContextProtocol.StartServer in the editor console each session"; fi
 
-  step "3/3 Claude Code connection (.mcp.json at the repo root)"
+  step "3/3 DSH installer state ($(native_path "$MCPJSON"))"
   if [ -n "$(mcp_entry unreal-mcp-proxy)" ]; then
-    say "   unreal-mcp-proxy is configured — leaving it (never configure the proxy and a direct entry together)"
+    say "   unreal-mcp-proxy is recorded — leaving it (never configure the proxy and a direct entry together)"
   else
     local entry="{\"type\":\"http\",\"url\":\"http://127.0.0.1:$PORT/mcp\"}" mplan
     if ! mplan=$(json mcp-set "$(native_path "$MCPJSON")" unreal-mcp "$entry" --dry-run); then
-      bad "could not read .mcp.json as JSON — fix or move it, then re-run"
+      bad "could not read installer state JSON — fix or move it, then re-run"
     elif [ "$(printf "%s" "$mplan" | cut -f2)" = "unchanged" ]; then say "   unreal-mcp unchanged → http://127.0.0.1:$PORT/mcp"
-    elif say "   unreal-mcp $(printf "%s" "$mplan" | cut -f2) → http://127.0.0.1:$PORT/mcp"; confirm "Write the unreal-mcp entry to .mcp.json (gitignored)?"; then
-      [ "$DRY" -eq 1 ] || { json mcp-set "$(native_path "$MCPJSON")" unreal-mcp "$entry" >/dev/null && changed ".mcp.json" || bad "could not write .mcp.json"; }
-    else skip "no .mcp.json entry — Claude Code will not connect"; fi
+    elif say "   unreal-mcp $(printf "%s" "$mplan" | cut -f2) → http://127.0.0.1:$PORT/mcp"; confirm "Record unreal-mcp in DSH installer state ($(native_path "$MCPJSON"))?"; then
+      [ "$DRY" -eq 1 ] || { json mcp-set "$(native_path "$MCPJSON")" unreal-mcp "$entry" >/dev/null && changed "installer-state" || bad "could not write $MCPJSON"; }
+    else skip "unreal-mcp not recorded in installer state"; fi
   fi
 
   if [ "$PROXY" -eq 1 ]; then
@@ -362,13 +440,14 @@ cmd_epic() {
     epic_proxy
   fi
 
-  finish "Next: start the editor (the Output Log shows the MCP server starting), enable the matching Unreal MCP server row in DSH in Claude Code
-      and approve unreal-mcp, then make one read-only call (list_toolsets). Contract: /ue5-mcp §0.
-      Proxy later: re-run with --proxy. Port clash: re-run with --port <n>."
+  finish "Next: start the editor (Output Log shows the MCP server starting), then enable the
+      ue-studio-mcp-unreal row in DSH Plugins (default port 8000), or emit custom port/proxy config with:
+      bash \"\$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh\" dsh-config --format yaml --channels epic$( [ "$PORT" != 8000 ] && printf ' --port %s' "$PORT" )$( [ "$PROXY" -eq 1 ] && { [ -n "$ENGINE" ] && printf ' --proxy --engine "%s"' "$(native_path "$ENGINE")" || printf ' --proxy --engine "<UE root>"'; } )
+      Verify with one read-only call (list_toolsets). Contract: /ue5-mcp §0."
 }
 
 epic_proxy() {
-  local eng="$ENGINE" pin="$ROOT/docs/engine-reference/unreal/engine-path.local" plat exe
+  local eng="$ENGINE" pin="$ENGINE_PIN" plat exe
   [ -z "$eng" ] && [ -f "$pin" ] && eng=$(grep -v '^[[:space:]]*#' "$pin" | grep -m1 . | tr -d '\r')
   [ -z "$eng" ] && { skip "proxy: no engine root — pass --engine <root> (or pin one with /learn-engine-api doctor)"; return; }
   case "$(uname -s)" in
@@ -380,8 +459,8 @@ epic_proxy() {
   local bin="$eng/Engine/Plugins/Experimental/ModelContextProtocol/Extras/Proxy/Bin/$plat/$exe"
   if [ ! -f "$bin" ]; then skip "proxy: $bin not found — this engine ships no proxy; keep the direct HTTP entry"; return; fi
   say "   $bin --mcp-json $(native_path "$MCPJSON") install"
-  if confirm "Install the proxy (replaces the HTTP entry with unreal-mcp-proxy)?"; then
-    [ "$DRY" -eq 1 ] || { "$bin" --mcp-json "$(native_path "$MCPJSON")" install && changed ".mcp.json(proxy)" || bad "proxy install failed"; }
+  if confirm "Install the proxy entry into DSH installer state (replaces the HTTP entry with unreal-mcp-proxy)?"; then
+    [ "$DRY" -eq 1 ] || { mkdir -p "$(dirname "$MCPJSON")" && "$bin" --mcp-json "$(native_path "$MCPJSON")" install && changed "installer-state(proxy)" || bad "proxy install failed"; }
   else skip "proxy not installed"; fi
 }
 
@@ -391,14 +470,13 @@ cmd_uemcp() {
   require_project; require_node; require_readable_mcpjson
   command -v npx >/dev/null 2>&1 || die "npx not found — it ships with Node.js 20+."
   say "ue-mcp $VERSION for $(basename "$UPROJECT") (UE 5.4–5.8; bridge plugin compiles in the editor)."
-  [ "$DRY" -eq 1 ] && say "(dry run — ue-mcp's own init runs with --dry-run and writes nothing)"
-  [ "$PROJDIR" != "$ROOT" ] && say "NOTE: ue-mcp writes .mcp.json next to the .uproject ($PROJDIR); Claude Code reads it from where it starts ($ROOT)."
+  [ "$DRY" -eq 1 ] && say "(dry run — remote npx is not executed and nothing will be written)"
   if editor_running; then
     say "WARNING: an Unreal Editor is running. ue-mcp asks for it to be closed during init."
     confirm "Continue anyway?" || die "stopped: close the editor and re-run"
   fi
   if [ -n "$(mcp_entry unreal-mcp)$(mcp_entry unreal-mcp-proxy)" ]; then
-    say "NOTE: Epic's server is already in .mcp.json. One server per project is the default;"
+    say "NOTE: Epic's server is already recorded in installer state. One server per project is the default;"
     say "      on 5.8 ue-mcp already carries Epic's tools as epic_* actions (/ue5-mcp §0b)."
     confirm "Add ue-mcp beside it?" || die "stopped: kept Epic's server only"
   fi
@@ -412,32 +490,59 @@ cmd_uemcp() {
     [ "$DRY" -eq 1 ] || { cp "$TEMPLATE" "$PROJDIR/ue-mcp.yml" && changed "ue-mcp.yml" || bad "could not copy the template"; }
   else skip "no ue-mcp.yml — init will create upstream defaults (feedback tool not disabled)"; fi
 
-  step "2/3 ue-mcp init (bridge plugin, .uproject plugins, .mcp.json entry)"
+  step "2/3 ue-mcp init (bridge plugin, .uproject plugins, client entry imported to DSH state)"
+  # External ue-mcp CLI requires --clients=claude-code to emit the project-scoped server entry;
+  # we immediately import that entry into DSH installer state and delete any transient file it created.
+  local had_transient=0
+  local transient_cfg="$PROJDIR/.mcp.json"
+  [ -f "$transient_cfg" ] && had_transient=1
+  _UEMCP_TRANSIENT_CLEANUP=""
+  if [ "$DRY" -eq 0 ] && [ "$had_transient" -eq 0 ]; then
+    _UEMCP_TRANSIENT_CLEANUP="$transient_cfg"
+    trap '[ -n "${_UEMCP_TRANSIENT_CLEANUP:-}" ] && rm -f "$_UEMCP_TRANSIENT_CLEANUP"' EXIT
+    trap '[ -n "${_UEMCP_TRANSIENT_CLEANUP:-}" ] && rm -f "$_UEMCP_TRANSIENT_CLEANUP"; exit 130' INT
+    trap '[ -n "${_UEMCP_TRANSIENT_CLEANUP:-}" ] && rm -f "$_UEMCP_TRANSIENT_CLEANUP"; exit 143' TERM
+  fi
   local args=(-y --min-release-age=0 "ue-mcp@$VERSION" init --yes "--project=$(native_path "$UPROJECT")"
               --clients=claude-code --pin --no-feedback --no-hook --no-skills)
   [ "$DRY" -eq 1 ] && args+=(--dry-run)
   say "   (cd $(native_path "$PROJDIR") && npx ${args[*]})"
   say "   It deploys Plugins/UE_MCP_Bridge/, enables UE_MCP_Bridge, PythonScriptPlugin and the"
-  say "   category plugins in the .uproject, and writes the ue-mcp entry into .mcp.json."
-  if confirm "Run it?"; then
-    if (cd "$PROJDIR" && npx "${args[@]}"); then [ "$DRY" -eq 1 ] || changed "ue-mcp-init"
-    else bad "ue-mcp init failed — see its output above; npx ue-mcp doctor diagnoses most setups"; fi
+  say "   category plugins in the .uproject, and produces the ue-mcp stdio command imported into DSH state."
+  if [ "$DRY" -eq 1 ]; then
+    say "   (dry run) would invoke npx above (skipped offline)"
+  elif confirm "Run it?"; then
+    if (cd "$PROJDIR" && npx "${args[@]}"); then
+      changed "ue-mcp-init"
+    else
+      bad "ue-mcp init failed — see its output above; npx ue-mcp doctor diagnoses most setups"
+    fi
   else skip "init not run — nothing installed"; fi
 
-  step "3/3 Check what init left"
+  step "3/3 Import entry into DSH installer state and verify"
   if [ "$DRY" -eq 1 ]; then say "   dry run — nothing to check"
   else
+    if [ -f "$transient_cfg" ]; then
+      local raw_entry
+      if raw_entry=$(json mcp-get "$(native_path "$transient_cfg")" ue-mcp 2>/dev/null); then
+        json mcp-set "$(native_path "$MCPJSON")" ue-mcp "$raw_entry" >/dev/null && changed "installer-state" || bad "could not write $MCPJSON"
+      fi
+      if [ "$had_transient" -eq 0 ]; then
+        rm -f "$transient_cfg"
+      fi
+    fi
+    _UEMCP_TRANSIENT_CLEANUP=""
+    trap - EXIT INT TERM
     local pinned; pinned=$(mcp_entry ue-mcp)
-    if [ -z "$pinned" ] && [ -f "$PROJDIR/.mcp.json" ] && [ "$PROJDIR" != "$ROOT" ]; then say "   ue-mcp entry is in ${PROJDIR}/.mcp.json (not the repo root)"
-    elif [ -z "$pinned" ]; then bad "no ue-mcp entry in .mcp.json"
-    else case "$pinned" in *"ue-mcp@$VERSION"*) say "   .mcp.json → $pinned" ;; *) say "   WARNING: entry not pinned to $VERSION: $pinned" ;; esac; fi
+    if [ -z "$pinned" ]; then bad "no ue-mcp entry recorded in installer state ($MCPJSON)"
+    else case "$pinned" in *"ue-mcp@$VERSION"*) say "   state → $pinned" ;; *) say "   WARNING: entry not pinned to $VERSION: $pinned" ;; esac; fi
     feedback_off "$PROJDIR/ue-mcp.yml" && say "   ue-mcp.yml: feedback disabled" || bad "ue-mcp.yml does not disable 'feedback' — add it to ue-mcp.disable"
-    local s; for s in $UEMCP_SKILLS; do [ -d "$ROOT/.claude/skills/$s" ] && bad "skill copy .claude/skills/$s — delete it (merged into the studio skills)"; done
-    grep -q 'ue-mcp hook' "$ROOT/.claude/settings.json" "$ROOT/.claude/settings.local.json" 2>/dev/null && bad "feedback hook in .claude/settings*.json — run: npx ue-mcp uninstall-hooks"
+    local s; for s in $UEMCP_SKILLS; do [ -d "$ROOT/skills/$s" ] && bad "skill copy skills/$s — delete it (merged into the studio skills)"; done
   fi
 
-  finish "Next: open the editor once so the bridge compiles and loads, enable the matching Unreal MCP server row in DSH in Claude Code and
-      approve ue-mcp, then call project(get_status) — it must name this project. Contract: /ue5-mcp §0b."
+  finish "Next: open the editor once so the bridge compiles and loads, then generate DSH stdio config:
+      bash \"\$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh\" dsh-config --format yaml --channels ue-mcp --project \"$(native_path "$UPROJECT")\"
+      Add that entry in DSH MCP settings / cordis.patch.yml, enable it, and call project(get_status). Contract: /ue5-mcp §0b."
 }
 
 # ── vibeue ─────────────────────────────────────────────────────────────────────
@@ -449,7 +554,7 @@ engine_minor() {
 
 cmd_vibeue() {
   require_project; require_node
-  [ -f "$VIBEUE_SRC/VibeUE.uplugin" ] || die "the repository copy is missing: $VIBEUE_SRC/VibeUE.uplugin"
+  [ -f "$VIBEUE_SRC/VibeUE.uplugin" ] || die "the studio copy is missing: $VIBEUE_SRC/VibeUE.uplugin"
   say "VibeUE for $(basename "$UPROJECT") — expands Epic's MCP server (UE 5.8+). Guide: /ue5-mcp references/vibeue.md"
   [ "$DRY" -eq 1 ] && say "(dry run — nothing will be written)"
   local minor; minor=$(engine_minor)
@@ -470,11 +575,11 @@ cmd_vibeue() {
   step "1/2 Copy tools/unreal-plugins/VibeUE → Plugins/VibeUE"
   local dest="$PROJDIR/Plugins/VibeUE"
   if [ -d "$dest" ]; then
-    if diff -rq "$VIBEUE_SRC" "$dest" >/dev/null 2>&1; then say "   unchanged (same files as the repository copy)"
-    else skip "Plugins/VibeUE exists and differs from the repository copy — move it aside, then re-run"; fi
-  elif confirm "Copy the plugin ($(du -sh "$VIBEUE_SRC" 2>/dev/null | cut -f1)) into ${dest#$ROOT/}?"; then
+    if diff -rq "$VIBEUE_SRC" "$dest" >/dev/null 2>&1; then say "   unchanged (same files as the studio copy)"
+    else skip "Plugins/VibeUE exists and differs from the studio copy — move it aside, then re-run"; fi
+  elif confirm "Copy the plugin ($(du -sh "$VIBEUE_SRC" 2>/dev/null | cut -f1)) into ${dest#$PROJDIR/}?"; then
     if [ "$DRY" -eq 0 ]; then
-      mkdir -p "$PROJDIR/Plugins" && cp -R "$VIBEUE_SRC" "$dest" && changed "${dest#$ROOT/}" || bad "could not copy into $dest"
+      mkdir -p "$PROJDIR/Plugins" && cp -R "$VIBEUE_SRC" "$dest" && changed "${dest#$PROJDIR/}" || bad "could not copy into $dest"
     fi
   else skip "plugin not copied — nothing for the editor to load"; fi
 
@@ -489,12 +594,13 @@ cmd_vibeue() {
   fi
 
   finish "Next: build the editor target (/ue-build) and restart the editor; list_toolsets then shows the
-      *Service toolsets and ListSkills VibeUE's skills. Do NOT run VibeUE.GenerateAgentConfig (it writes
-      into CLAUDE.md). Network tools (deep_research, terrain_data, Fab) only on the user's request.
+      *Service toolsets and ListSkills VibeUE's skills. WARNING: do NOT run VibeUE.GenerateAgentConfig
+      (it writes into the project's legacy CLAUDE.md, whereas DSH uses AGENTS.md).
+      Network tools (deep_research, terrain_data, Fab) run only on explicit user request.
       Plugins/VibeUE is a copy: commit it only if the team should carry it in the project."
 }
 
-# ── shared by blueprint-dump, anim-dump, install ──────────────────────────────
+# ── shared by blueprint-dump, anim-dump, animloco, install ────────────────────
 
 # Same files, ignoring what the editor build adds inside a plugin folder.
 same_tree() { diff -rq -x Binaries -x Intermediate "$1" "$2" >/dev/null 2>&1; }
@@ -522,22 +628,39 @@ default_channels() {
 
 cmd_animloco() {
   require_project; require_node
-  [ -f "$ANIMLOCO_SRC/AnimLoco.uplugin" ] || die "the repository copy is missing: $ANIMLOCO_SRC/AnimLoco.uplugin"
+  local port="$ANIMLOCO_PORT"
+  if [ "$CMD" = "animloco" ] && [ "$PORT_SET" -eq 1 ] && [ "$ANIMLOCO_PORT_SET" -eq 0 ]; then
+    validate_port "$PORT" "--port" 8011 8029
+    port="$PORT"
+  fi
+  [ -f "$ANIMLOCO_SRC/AnimLoco.uplugin" ] || die "the studio copy is missing: $ANIMLOCO_SRC/AnimLoco.uplugin"
   [ -f "$ANIMLOCO_SYNC" ] || die "the AnimLoco sync helper is missing: $ANIMLOCO_SYNC"
-  say "AnimLoco for $(basename "$UPROJECT") — $( [ "$ANIMLOCO_MODE" = copy ] && printf 'physical copy' || printf 'NTFS junction' )."
+  say "AnimLoco for $(basename "$UPROJECT") — $( [ "$ANIMLOCO_MODE" = copy ] && printf 'physical copy' || printf 'NTFS junction' ) (port $port)."
   say "Source: $(native_path "$ANIMLOCO_SRC")"
   [ "$DRY" -eq 1 ] && say "(dry run — nothing will be written)"
-  if [ "$DRY" -eq 0 ]; then
-    local sync_args=(--hosts "$PROJDIR" --plugins AnimLoco)
-    if [ "$ANIMLOCO_MODE" = "copy" ]; then sync_args+=(--copy); else sync_args+=(--junction); fi
-    if confirm "Deploy AnimLoco into ${PROJDIR#$ROOT/}?"; then
-      python "$ANIMLOCO_SYNC" "${sync_args[@]}" || bad "AnimLoco deployment failed"
-    else skip "AnimLoco was not deployed"; fi
+  local dest="$PROJDIR/Plugins/AnimLoco"
+  step "1/2 Deploy tools/unreal-plugins/AnimLoco → Plugins/AnimLoco"
+  if [ "$ANIMLOCO_MODE" = "copy" ] && [ -d "$dest" ] && same_tree "$ANIMLOCO_SRC" "$dest"; then
+    say "   unchanged (same files as the studio copy)"
+  elif [ "$DRY" -eq 0 ]; then
+    local pybin
+    if ! pybin=$(find_python); then
+      bad "python3/python not found — needed to run sync_animloco_plugin.py"
+    else
+      local sync_args=(--hosts "$(native_path "$PROJDIR")" --plugins AnimLoco)
+      if [ "$ANIMLOCO_MODE" = "copy" ]; then sync_args+=(--copy); else sync_args+=(--junction); fi
+      if confirm "Deploy AnimLoco into ${dest#$PROJDIR/}?"; then
+        "$pybin" "$(native_path "$ANIMLOCO_SYNC")" "${sync_args[@]}" && changed "${dest#$PROJDIR/}" || bad "AnimLoco deployment failed"
+      else skip "AnimLoco was not deployed"; fi
+    fi
   else
-    say "   would deploy $( [ "$ANIMLOCO_MODE" = copy ] && printf 'a copy' || printf 'a junction' ) at ${PROJDIR#$ROOT/}/Plugins/AnimLoco"
+    say "   would deploy $( [ "$ANIMLOCO_MODE" = copy ] && printf 'a copy' || printf 'a junction' ) at Plugins/AnimLoco"
   fi
+  step "2/2 Enable AnimLoco in $(basename "$UPROJECT")"
   enable_plugins AnimLoco
-  finish "AnimLoco is enabled in the .uproject. MCP calls use the editor's configured ModelContextProtocol port."
+  finish "Next: enable the ue-studio-mcp-animloco row in DSH Plugins (default port 8017), or emit custom port config with:
+      bash \"\$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh\" dsh-config --format yaml --channels animloco --animloco-port $port
+      AnimLoco requires an isolated port in 8011..8029 (never 8000)."
 }
 
 host_state() {
@@ -548,15 +671,15 @@ host_state() {
   else printf '%s at %s — NOT the pinned %s' "$(native_path "$HOST_DIR")" "${head:0:7}" "${HOST_SHA:0:7}"; fi
 }
 
-# Copy a repository plugin folder into <project>/Plugins/<name>, never over a differing copy.
+# Copy a studio plugin folder into <project>/Plugins/<name>, never over a differing copy.
 copy_plugin() {
   local src="$1" name="$2" dest="$PROJDIR/Plugins/$2"
   if [ -d "$dest" ]; then
     if same_tree "$src" "$dest"; then say "   unchanged (same files as $(native_path "$src"))"
     else skip "Plugins/$name exists and differs from $(native_path "$src") — move it aside, then re-run"; fi
-  elif say "   $(native_path "$src") → ${dest#$ROOT/}"; confirm "Copy $name ($(du -sh "$src" 2>/dev/null | cut -f1)) into ${dest#$ROOT/}?"; then
+  elif say "   $(native_path "$src") → ${dest#$PROJDIR/}"; confirm "Copy $name ($(du -sh "$src" 2>/dev/null | cut -f1)) into ${dest#$PROJDIR/}?"; then
     if [ "$DRY" -eq 0 ]; then
-      mkdir -p "$PROJDIR/Plugins" && cp -R "$src" "$dest" && changed "${dest#$ROOT/}" || bad "could not copy into $dest"
+      mkdir -p "$PROJDIR/Plugins" && cp -R "$src" "$dest" && changed "${dest#$PROJDIR/}" || bad "could not copy into $dest"
     fi
   else skip "$name not copied — nothing for the editor to load"; fi
 }
@@ -577,7 +700,7 @@ enable_plugins() {
 
 cmd_blueprint_dump() {
   require_project; require_node
-  [ -f "$BPDUMP_SRC/BlueprintDumpTool.uplugin" ] || die "the repository copy is missing: $BPDUMP_SRC/BlueprintDumpTool.uplugin"
+  [ -f "$BPDUMP_SRC/BlueprintDumpTool.uplugin" ] || die "the studio copy is missing: $BPDUMP_SRC/BlueprintDumpTool.uplugin"
   say "BlueprintDumpTool for $(basename "$UPROJECT") — DumpAnimBP / DumpBP / DumpBPFolder (UE 5.4–5.8, editor only)."
   say "Guide: /ue5-mcp references/blueprint-distillation.md"
   [ "$DRY" -eq 1 ] && say "(dry run — nothing will be written)"
@@ -614,7 +737,7 @@ cmd_anim_dump() {
     planned blueprint-dump || die "BlueprintDumpTool is not enabled in $(basename "$UPROJECT") — run 'setup-mcp.sh blueprint-dump' first (dump_anim_bp drives it)."
     say "NOTE: BlueprintDumpTool is not enabled yet — the blueprint-dump step earlier in this dry run would enable it."
   fi
-  command -v uv >/dev/null 2>&1 || say "WARNING: uv not found — the .mcp.json entry runs the server with uv (https://docs.astral.sh/uv/); install it before /mcp."
+  command -v uv >/dev/null 2>&1 || say "WARNING: uv not found — the anim-dump stdio server runs via uv (https://docs.astral.sh/uv/); install it before enabling in DSH."
   if editor_running; then
     say "WARNING: an Unreal Editor is running; it loads a new plugin only after a rebuild and restart."
     confirm "Continue anyway?" || die "stopped: close the editor and re-run"
@@ -628,7 +751,7 @@ cmd_anim_dump() {
   elif [ -e "$HOST_DIR" ]; then bad "$(native_path "$HOST_DIR") exists and is not a git clone — move it aside or pass --host-dir"
   elif confirm "Clone $HOST_REPO into $(native_path "$HOST_DIR") (network) and check out ${HOST_SHA:0:7}?"; then
     if [ "$DRY" -eq 1 ]; then say "   (dry run) git clone $HOST_REPO; git checkout --detach $HOST_SHA"
-    elif mkdir -p "$(dirname "$HOST_DIR")" && git clone --quiet "$HOST_REPO" "$HOST_DIR" && git -C "$HOST_DIR" -c advice.detachedHead=false checkout --quiet --detach "$HOST_SHA"; then
+    elif mkdir -p "$(dirname "$HOST_DIR")" && git clone --quiet "$HOST_REPO" "$HOST_DIR" && git -C "$HOST_DIR" -c advice.detachedHead=false checkout --quiet --detach $HOST_SHA; then
       have_host=1; changed "$(native_path "$HOST_DIR")"
     else bad "clone or checkout failed (network, or the pinned commit is gone upstream)"; fi
   else skip "no host clone — nothing to patch or install"; fi
@@ -651,8 +774,6 @@ cmd_anim_dump() {
   fi
 
   step "3/4 Plugin: UnrealMCP → Plugins/UnrealMCP, enabled${extra:+ (+ $extra for UE 5.4)}"
-  # Never enable UnrealMCP without its folder: every checkout's editor would then ask to
-  # disable a missing plugin. A dry run with no clone yet shows the plan instead.
   local ready=0 patched=0
   grep -q 'studio:anim-dump' "$HOST_DIR/Python/unreal_mcp_server.py" 2>/dev/null && patched=1
   if [ "$have_host" -eq 1 ] && { [ "$patched" -eq 1 ] || [ "$DRY" -eq 1 ]; }; then
@@ -664,23 +785,25 @@ cmd_anim_dump() {
   if [ "$ready" -eq 1 ]; then enable_plugins UnrealMCP $extra
   else skip "UnrealMCP not enabled — Plugins/UnrealMCP is not in place"; fi
 
-  step "4/4 Claude Code connection (.mcp.json at the repo root): anim-dump"
+  step "4/4 DSH installer state ($(native_path "$MCPJSON")): anim-dump"
   if [ "$ready" -eq 0 ]; then
-    skip "no .mcp.json entry — the plugin is not in place, so the server would have nothing to talk to"
+    skip "anim-dump not recorded — the plugin is not in place, so the server would have nothing to talk to"
     finish "Fix the step that failed above and re-run; nothing after it was written."
     return
   fi
   local hp; hp="$(native_path "$HOST_DIR")/Python"
-  local entry="{\"command\":\"uv\",\"args\":[\"--directory\",\"$hp\",\"run\",\"unreal_mcp_server.py\"]}" mplan
-  if ! mplan=$(json mcp-set "$(native_path "$MCPJSON")" anim-dump "$entry" --dry-run); then bad "could not read .mcp.json as JSON"
+  local entry mplan
+  entry=$(node -e 'console.log(JSON.stringify({command:"uv",args:["--directory",process.argv[1],"run","unreal_mcp_server.py"]}))' "$hp")
+  if ! mplan=$(json mcp-set "$(native_path "$MCPJSON")" anim-dump "$entry" --dry-run); then bad "could not read installer state JSON"
   elif [ "$(printf '%s' "$mplan" | cut -f2)" = "unchanged" ]; then say "   anim-dump unchanged → uv --directory $hp run unreal_mcp_server.py"
-  elif say "   anim-dump $(printf '%s' "$mplan" | cut -f2) → uv --directory $hp run unreal_mcp_server.py"; confirm "Write the anim-dump entry to .mcp.json (gitignored)?"; then
-    [ "$DRY" -eq 1 ] || { json mcp-set "$(native_path "$MCPJSON")" anim-dump "$entry" >/dev/null && changed ".mcp.json" || bad "could not write .mcp.json"; }
-  else skip "no .mcp.json entry — Claude Code will not connect"; fi
+  elif say "   anim-dump $(printf '%s' "$mplan" | cut -f2) → uv --directory $hp run unreal_mcp_server.py"; confirm "Record anim-dump in DSH installer state ($(native_path "$MCPJSON"))?"; then
+    [ "$DRY" -eq 1 ] || { json mcp-set "$(native_path "$MCPJSON")" anim-dump "$entry" >/dev/null && changed "installer-state" || bad "could not write $MCPJSON"; }
+  else skip "anim-dump not recorded in installer state"; fi
 
-  finish "Next: build the editor target (/ue-build) — the extension has never been compiled — restart the
-      editor (the Output Log shows 'UnrealMCPBridge: Server started on 127.0.0.1:55557'), enable the matching Unreal MCP server row in DSH and
-      approve anim-dump, then tools/anim-dump/INSTALL.md step 6. Until it passes the channel is UNTESTED.
+  finish "Next: build the editor target (/ue-build) and restart the editor
+      (Output Log shows 'UnrealMCPBridge: Server started on 127.0.0.1:55557'). Generate the DSH stdio entry with:
+      bash \"\$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh\" dsh-config --format yaml --channels anim-dump --host-dir \"$(native_path "$HOST_DIR")\"
+      Then run tools/anim-dump/INSTALL.md step 6. Until it passes, the channel is UNTESTED.
       The UnrealMCP server has no auth and other commands that mutate: stop it when not in use."
 }
 
@@ -688,28 +811,47 @@ cmd_anim_dump() {
 
 cmd_install() {
   require_project; require_node
-  local list
-  if [ -n "$CHANNELS" ]; then
-    list=$(printf '%s' "$CHANNELS" | tr ',' ' ')
+  local -a list=()
+  if [ "$CHANNELS_SET" -eq 1 ]; then
+    [ -n "$CHANNELS" ] || die "--channels cannot be empty" 2
+    local -a raw_list=()
+    case "$CHANNELS" in
+      *,) die "empty channel entry in --channels '$CHANNELS'" 2 ;;
+    esac
+    IFS=, read -r -a raw_list <<< "$CHANNELS"
+    local tok
+    for tok in "${raw_list[@]}"; do
+      tok="${tok#"${tok%%[![:space:]]*}"}"
+      tok="${tok%"${tok##*[![:space:]]}"}"
+      [ -n "$tok" ] || die "empty channel entry in --channels '$CHANNELS'" 2
+      list+=("$tok")
+    done
+    [ "${#list[@]}" -gt 0 ] || die "--channels cannot be empty" 2
   else
     local minor; minor=$(resolve_minor)
     [ -n "$minor" ] || die "NOT DONE: the engine version is unknown (EngineAssociation is not 5.x — a source build?). Re-run with --ue 5.N, or pick channels with --channels."
-    list=$(default_channels "$minor")
-    [ -n "$list" ] || die "NOT DONE: UE 5.$minor is below every studio channel (5.4+). Nothing installed."
+    local raw_default; raw_default=$(default_channels "$minor")
+    [ -n "$raw_default" ] || die "NOT DONE: UE 5.$minor is below every studio channel (5.4+). Nothing installed."
+    read -r -a list <<< "$raw_default"
     say "Engine: UE 5.$minor$( [ -n "$UE_OVERRIDE" ] && printf ' (from --ue)' )"
   fi
-  local c; for c in $list; do
+  local c; for c in "${list[@]}"; do
     case "$c" in epic|ue-mcp|vibeue|blueprint-dump|anim-dump|animloco) ;; *) die "unknown channel '$c' (epic, ue-mcp, vibeue, blueprint-dump, anim-dump, animloco)" 2 ;; esac
   done
-  say "Studio MCP install for $(basename "$UPROJECT"), in this order: $(printf '%s' "$list" | sed 's/ / → /g')"
+  local order_disp=""
+  for c in "${list[@]}"; do
+    order_disp="${order_disp:+${order_disp} → }$c"
+  done
+  say "Studio MCP install for $(basename "$UPROJECT"), in this order: $order_disp"
   say "Each step still asks before every write unless --yes; a channel that cannot run says why."
   [ "$DRY" -eq 1 ] && say "(dry run — nothing will be written)"
   confirm "Start?" || die "stopped: nothing installed"
 
-  local results="" rc fn ok=0 n=0
-  for c in $list; do
+  local results="" rc fn ok=0 n=0 total
+  total="${#list[@]}"
+  for c in "${list[@]}"; do
     n=$((n + 1))
-    printf '\n################ %s (%d/%d) ################\n' "$c" "$n" "$(printf '%s\n' $list | grep -c .)"
+    printf '\n################ %s (%d/%d) ################\n' "$c" "$n" "$total"
     case "$c" in ue-mcp) fn=cmd_uemcp ;; blueprint-dump) fn=cmd_blueprint_dump ;; anim-dump) fn=cmd_anim_dump ;; *) fn="cmd_$c" ;; esac
     ( SKIPPED=0 FAILED=0 CHANGED=""; "$fn"; [ "$FAILED" -eq 0 ] && [ "$SKIPPED" -eq 0 ] ); rc=$?
     PLANNED="$PLANNED $c"
@@ -719,12 +861,14 @@ cmd_install() {
   done
 
   printf '\n################ install summary ################\n'
-  printf "$results\n" | sed '/^$/d' | awk -F'\t' '{ printf "%-18s %s\n", $1, $2 }'
+  printf '%b\n' "$results" | sed '/^$/d' | awk -F'\t' '{ printf "%-18s %s\n", $1, $2 }'
   if [ "$DRY" -eq 1 ]; then say "Result: DRY RUN — nothing was written."
   elif [ "$ok" -eq "$n" ]; then say "Result: DONE — $n channel(s)."
   else say "Result: NOT DONE — $((n - ok)) of $n channel(s) did not complete (named above)."; FAILED=$((n - ok)); fi
-  say "Then: build (/ue-build), restart the editor, enable the matching Unreal MCP server row in DSH and approve each server. Which to drive
-      for what: /ue5-mcp; the full set: .claude/docs/workflow-skill-map.md § MCP channels."
+  say "Then: build (/ue-build), restart the editor, and enable the matching rows in DSH Plugins.
+      For local-path stdio servers or custom ports:
+      bash \"\$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh\" dsh-config --format yaml --project \"$(native_path "$UPROJECT")\"
+      Channel map: docs/workflow-skill-map.md § MCP channels."
 }
 
 # ── remove ─────────────────────────────────────────────────────────────────────
@@ -735,38 +879,34 @@ cmd_remove() {
       require_node; require_readable_mcpjson
       local n; for n in unreal-mcp unreal-mcp-proxy; do
         json mcp-remove "$(native_path "$MCPJSON")" "$n" --dry-run | show
-        if json mcp-remove "$(native_path "$MCPJSON")" "$n" --dry-run | grep -q 'removed$' && confirm "Remove $n from .mcp.json?"; then
-          [ "$DRY" -eq 1 ] || { json mcp-remove "$(native_path "$MCPJSON")" "$n" >/dev/null && changed ".mcp.json"; }
+        if json mcp-remove "$(native_path "$MCPJSON")" "$n" --dry-run | grep -q 'removed$' && confirm "Remove $n from DSH installer state?"; then
+          [ "$DRY" -eq 1 ] || { json mcp-remove "$(native_path "$MCPJSON")" "$n" >/dev/null && changed "installer-state"; }
         fi
       done
       if resolve_project; then
         local ini; ini=$(user_ini)
         if [ "$(ini_get "$ini" "$EPIC_SECTION" bAutoStartServer)" = "True" ] && confirm "Turn auto-start off in ${ini#$PROJDIR/}?"; then
-          [ "$DRY" -eq 1 ] || { ini_set "$ini" "$EPIC_SECTION" bAutoStartServer False && changed "${ini#$ROOT/}"; }
+          [ "$DRY" -eq 1 ] || { ini_set "$ini" "$EPIC_SECTION" bAutoStartServer False && changed "${ini#$PROJDIR/}"; }
         fi
       fi
       finish "ModelContextProtocol and AllToolsets stay enabled in the .uproject; disable them in the
-      editor (Edit > Plugins) if the project should not carry them." ;;
+      editor (Edit > Plugins) if the project should not carry them, and disable ue-studio-mcp-unreal in DSH Plugins." ;;
     ue-mcp)
       require_node; require_readable_mcpjson
       json mcp-remove "$(native_path "$MCPJSON")" ue-mcp --dry-run | show
-      if json mcp-remove "$(native_path "$MCPJSON")" ue-mcp --dry-run | grep -q 'removed$' && confirm "Remove ue-mcp from .mcp.json?"; then
-        [ "$DRY" -eq 1 ] || { json mcp-remove "$(native_path "$MCPJSON")" ue-mcp >/dev/null && changed ".mcp.json"; }
-      fi
-      if grep -q 'ue-mcp hook' "$ROOT/.claude/settings.json" "$ROOT/.claude/settings.local.json" 2>/dev/null; then
-        if confirm "Run npx ue-mcp uninstall-hooks?"; then
-          [ "$DRY" -eq 1 ] || { (cd "$ROOT" && npx -y --min-release-age=0 "ue-mcp@$VERSION" uninstall-hooks) && changed "hooks" || bad "uninstall-hooks failed"; }
-        fi
+      if json mcp-remove "$(native_path "$MCPJSON")" ue-mcp --dry-run | grep -q 'removed$' && confirm "Remove ue-mcp from DSH installer state?"; then
+        [ "$DRY" -eq 1 ] || { json mcp-remove "$(native_path "$MCPJSON")" ue-mcp >/dev/null && changed "installer-state"; }
       fi
       finish "The bridge stays in Plugins/UE_MCP_Bridge and enabled in the .uproject: disable
-      UE_MCP_Bridge in the editor (Edit > Plugins), then delete the folder by hand if unwanted." ;;
+      UE_MCP_Bridge in the editor (Edit > Plugins), then delete the folder by hand if unwanted.
+      Remove any ue-mcp entry you added in DSH MCP settings." ;;
     vibeue)
       require_project; require_node
       json uproject-disable "$(native_path "$UPROJECT")" VibeUE --dry-run | show
       if json uproject-disable "$(native_path "$UPROJECT")" VibeUE --dry-run | grep -q 'disabled$' && confirm "Disable VibeUE in $(basename "$UPROJECT")?"; then
         [ "$DRY" -eq 1 ] || { json uproject-disable "$(native_path "$UPROJECT")" VibeUE >/dev/null && changed "$(basename "$UPROJECT")"; }
       fi
-      finish "Plugins/VibeUE stays on disk; delete the folder by hand if unwanted. The repository copy in
+      finish "Plugins/VibeUE stays on disk; delete the folder by hand if unwanted. The studio copy in
       tools/unreal-plugins/VibeUE is untouched." ;;
     blueprint-dump)
       require_project; require_node
@@ -779,22 +919,23 @@ cmd_remove() {
     anim-dump)
       require_project; require_node; require_readable_mcpjson
       json mcp-remove "$(native_path "$MCPJSON")" anim-dump --dry-run | show
-      if json mcp-remove "$(native_path "$MCPJSON")" anim-dump --dry-run | grep -q 'removed$' && confirm "Remove anim-dump from .mcp.json?"; then
-        [ "$DRY" -eq 1 ] || { json mcp-remove "$(native_path "$MCPJSON")" anim-dump >/dev/null && changed ".mcp.json"; }
+      if json mcp-remove "$(native_path "$MCPJSON")" anim-dump --dry-run | grep -q 'removed$' && confirm "Remove anim-dump from DSH installer state?"; then
+        [ "$DRY" -eq 1 ] || { json mcp-remove "$(native_path "$MCPJSON")" anim-dump >/dev/null && changed "installer-state"; }
       fi
       json uproject-disable "$(native_path "$UPROJECT")" UnrealMCP --dry-run | show
       if json uproject-disable "$(native_path "$UPROJECT")" UnrealMCP --dry-run | grep -q 'disabled$' && confirm "Disable UnrealMCP in $(basename "$UPROJECT")?"; then
         [ "$DRY" -eq 1 ] || { json uproject-disable "$(native_path "$UPROJECT")" UnrealMCP >/dev/null && changed "$(basename "$UPROJECT")"; }
       fi
       finish "Plugins/UnrealMCP and the host clone ($(native_path "$HOST_DIR")) stay on disk; delete them by
-      hand if unwanted." ;;
+      hand if unwanted. Remove any anim-dump entry you added in DSH MCP settings." ;;
     animloco)
       require_project; require_node
       json uproject-disable "$(native_path "$UPROJECT")" AnimLoco --dry-run | show
       if json uproject-disable "$(native_path "$UPROJECT")" AnimLoco --dry-run | grep -q 'disabled$' && confirm "Disable AnimLoco in $(basename "$UPROJECT")?"; then
         [ "$DRY" -eq 1 ] || { json uproject-disable "$(native_path "$UPROJECT")" AnimLoco >/dev/null && changed "$(basename "$UPROJECT")"; }
       fi
-      finish "Plugins/AnimLoco stays on disk. Remove the junction or copied folder separately if unwanted." ;;
+      finish "Plugins/AnimLoco stays on disk. Remove the junction or copied folder separately if unwanted,
+      and disable ue-studio-mcp-animloco in DSH Plugins." ;;
     *) die "remove needs 'epic', 'ue-mcp', 'vibeue', 'blueprint-dump', 'anim-dump' or 'animloco'" 2 ;;
   esac
 }
@@ -817,15 +958,17 @@ menu() {
   cat <<'EOF'
 
 Set up an Unreal MCP channel on this machine (nothing is written without asking):
-  1) Epic's official server   (UE 5.8+)
-  2) ue-mcp                   (UE 5.4–5.8, community)
-  3) Remove Epic's server from .mcp.json
-  4) Remove ue-mcp from .mcp.json
-  5) VibeUE expansion          (UE 5.8+, on Epic's server; ships in this repository)
+  1) Epic's official server       (UE 5.8+)
+  2) ue-mcp                       (UE 5.4–5.8, community)
+  3) Remove Epic's server entry from DSH installer state
+  4) Remove ue-mcp entry from DSH installer state
+  5) VibeUE expansion             (UE 5.8+, on Epic's server; ships in studio)
   6) Disable VibeUE in the .uproject
-  7) BlueprintDumpTool         (UE 5.4–5.8; DumpAnimBP / DumpBP; ships in this repository)
-  8) anim-dump channel         (chongdashu/unreal-mcp + studio dump tools; needs 7, git, uv)
-  9) Install the studio set for this engine (asks before each write)
+  7) BlueprintDumpTool            (UE 5.4–5.8; DumpAnimBP / DumpBP; ships in studio)
+  8) anim-dump channel            (chongdashu/unreal-mcp + studio dump tools; needs 7, git, uv)
+  9) AnimLoco plugin              (UE 5.8+, isolated port 8017; ships in studio)
+ 10) Install the studio set for this engine (asks before each write)
+ 11) Print DSH cordis.patch.yml YAML snippet (dsh-config)
   q) Quit
 EOF
   local c; read -r -p "Choice: " c
@@ -838,7 +981,9 @@ EOF
     6) TARGET=vibeue; cmd_remove ;;
     7) cmd_blueprint_dump ;;
     8) cmd_anim_dump ;;
-    9) cmd_install ;;
+    9) cmd_animloco ;;
+    10) cmd_install ;;
+    11) cmd_dsh_config ;;
     *) exit 0 ;;
   esac
 }
@@ -846,6 +991,7 @@ EOF
 case "$CMD" in
   "") menu ;;
   status) cmd_status ;;
+  dsh-config) cmd_dsh_config ;;
   epic) cmd_epic ;;
   ue-mcp|uemcp) cmd_uemcp ;;
   vibeue) cmd_vibeue ;;

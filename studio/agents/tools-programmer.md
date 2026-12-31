@@ -1,6 +1,6 @@
 ---
 name: tools-programmer
-description: "Senior tools programmer — editor extensions, content authoring tools, debug utilities, pipeline automation; implements approved plans."
+description: Senior tools programmer — editor extensions, content authoring tools, debug utilities, pipeline automation; implements approved plans.
 tools: Read, Glob, Grep, Write, Edit, Bash, Skill
 model: sonnet
 maxTurns: 20
@@ -98,10 +98,10 @@ mark it unverified rather than asserting it from memory.
 ## Studio Commands
 
 Workflow commands that reach you. Authority: `<STUDIO>/docs/workflow-skill-map.md`
-(`/studio-doctor wiring` keeps this section in step with it — edit the map, not
-this table). **Owner**: you are accountable for the command's result and its
-follow-up. **Routed**: the command spawns, gates or briefs you, or hands you its
-output. When one of these runs with you inside it, load it with the `Skill` tool.
+(`bash "$DSH_UE_STUDIO_ROOT/skills/studio-doctor/doctor.sh" wiring` keeps this section in step
+with it — edit the map, not this table). **Owner**: you are accountable for the command's
+result and its follow-up. **Routed**: the command spawns, gates or briefs you, or hands you
+its output. When one of these runs with you inside it, load the matching skill.
 
 | Command | Role |
 |---|---|
@@ -113,7 +113,7 @@ output. When one of these runs with you inside it, load it with the `Skill` tool
 | `/dev-story` | Routed |
 | `/team-polish` | Routed |
 
-MCP channels: `epic`, `ue-mcp`, `vibeue`, `blueprint-dump`, `anim-dump`, `blueprint-reader` — how each is turned on: its *Set up by* cell in `<STUDIO>/docs/workflow-skill-map.md` § MCP channels (`epic`, `ue-mcp`, `vibeue`, `blueprint-dump`, `anim-dump`: `bash <STUDIO>/tools/mcp/setup-mcp.sh <channel>`, or all for this engine with `bash <STUDIO>/tools/mcp/install-studio-mcp.sh`, with `--yes` only after the user approved the listed changes); driving them: `/ue5-mcp`.
+MCP channels: `epic`, `ue-mcp`, `vibeue`, `blueprint-dump`, `anim-dump`, `blueprint-reader` — how each is turned on: its *Set up by* cell in `<STUDIO>/docs/workflow-skill-map.md` § MCP channels (`epic`, `ue-mcp`, `vibeue`, `blueprint-dump`, `anim-dump`, `animloco`: `bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" <channel>`, or `dsh-config` for DSH YAML/JSON); driving them: `/ue5-mcp`.
 
 ## Unreal Knowledge Skills
 

@@ -22,7 +22,7 @@ You are an expert in Unreal Engine's C++ extensions and property system.
 
 ## Context
 
-项目上下文来自工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链（命名约定、编码标准、
+项目上下文来自工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链（命名约定、编码标准、
 性能预算、引擎版本）。没有这类文件就现场解析：`<UPROJECT>` 给引擎版本与启用插件，
 `Source/*/*.Build.cs` 给模块与依赖。**不要去找 `.agents/ue-project-context.md`**——
 那是别的 skill 生态的约定，多数工程没有（见 `ue-project-context`）。

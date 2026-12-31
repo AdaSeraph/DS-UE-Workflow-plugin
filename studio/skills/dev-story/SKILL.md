@@ -4,7 +4,7 @@ description: 'Implements one story: lead-programmer plan with one approval, the 
 user-invocable: true
 metadata:
   argument-hint: '[story-path]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/dev-story/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/story-facts.sh *), Bash(bash .claude/scripts/adr-status.sh *), Bash(bash .claude/scripts/md-section.sh *), Bash(bash .claude/scripts/session-state.sh *), Bash(bash .claude/scripts/review-receipts.sh hash *), Bash(tail -n 20 production/runs/*), Bash(mkdir -p production/runs), Bash(mkdir -p production/qa/evidence/*)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/story-facts.sh" *), Bash(bash "<STUDIO>/scripts/adr-status.sh" *), Bash(bash "<STUDIO>/scripts/md-section.sh" *), Bash(bash "<STUDIO>/scripts/session-state.sh" *), Bash(bash <STUDIO>/scripts/review-receipts.sh hash *), Bash(tail -n 20 production/runs/*), Bash(mkdir -p production/runs), Bash(mkdir -p production/qa/evidence/*)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/dev-story [story-path]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation,workflow,story_granularity,qa.level,gate_level,engine_values,specialists,perf_budgets,system_overrides
@@ -330,7 +330,7 @@ Only the feel half of a Visual/Feel criterion (timing, weight) is DEFERRED to
 
 This skill pre-approves no engine executable. A build or launch through
 `engine.path` or the executable `commands.test` names asks first: the user approves
-it once, or adds `Bash(<that executable> *)` to `<STUDIO>/settings.local.json`.
+it once, or configures command approval in DSH permission settings.
 
 ## Phase 7: Summary, files, checkpoint
 

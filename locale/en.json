@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "UE Studio workflow",
-    "description": "Turns DSH into an Unreal Engine 5 game studio. Start a new session with the UE Studio preset to use 162 / skills and 49 role agents that can be delegated by name. A bundled runtime supplies the studio's CLI helpers, templates, docs, and Unreal MCP extension installer; the bundle registers one shell variable and one prompt section and makes no network connection by default. Unreal MCP servers stay off until you enable them in Plugins. Claude-specific hooks, per-skill tool allowlists, model tiers, and agent memory are not migrated; Unreal-side MCP extensions remain Unreal plugins installed by the studio setup skill.",
+    "description": "Turns DSH into an Unreal Engine 5 game studio (v2.0.0, Snapshot v4). Start a new session with the UE Studio preset to use 169 / skills and 52 role agents (8 delegating). Bundles standalone CLI guardrail scripts (studio/hooks/), adapted studio-tests/, docs, engine reference, and Unreal MCP extension sources; pure Claude host settings.json and statusline.sh are removed. Registers one shell variable (DSH_UE_STUDIO_ROOT) and one prompt section with no default network connection. Three optional HTTP MCP rows (unreal-mcp:8000, animloco:8017, als-agent-bridge:8012) stay disabled until enabled in Plugins, and setup-mcp.sh dsh-config generates local-path stdio entries. Per-skill allowlists, model tiers, maxTurns, and agent memory are documented as DSH Runtime Constraints rather than host-enforced hooks.",
     "detail": "docs/DETAIL.md"
   }
 }

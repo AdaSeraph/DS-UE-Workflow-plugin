@@ -2,9 +2,9 @@
 """Generate the studio's Markdown specifier reference from benui's YAML.
 
 Source data: benui-dev/UE-Specifier-Docs (Apache-2.0), vendored under
-tools/ue-specifiers/yaml/. Output: .claude/skills/ue-cpp-foundations/references/
+tools/ue-specifiers/yaml/. Output: skills/ue-cpp-foundations/references/
 benui-specifiers/. The output folder is replaced on every run, so re-running is
-idempotent. Record: docs/engine-reference/unreal/ue-knowledge-distillation-merge.md.
+idempotent. Record: engine-reference/unreal/ue-knowledge-distillation-merge.md.
 
     python3 -I tools/ue-specifiers/gen_specifier_docs.py [yaml_dir] [out_dir]
 
@@ -20,12 +20,14 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-YAML_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools/ue-specifiers/yaml"
-OUT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".claude/skills/ue-cpp-foundations/references/benui-specifiers"
+DEFAULT_YAML_DIR = ROOT / "tools/ue-specifiers/yaml"
+DEFAULT_OUT_DIR = ROOT / "skills/ue-cpp-foundations/references/benui-specifiers"
+YAML_DIR = DEFAULT_YAML_DIR
+OUT_DIR = DEFAULT_OUT_DIR
 
 UPSTREAM = "`benui-dev/UE-Specifier-Docs` @ `6964704` (2025-03-11)"
 LICENSE_LINE = "Apache-2.0, © Ben Humphreys (benui); copy and NOTICE in `tools/ue-specifiers/`"
-RECORD = "docs/engine-reference/unreal/ue-knowledge-distillation-merge.md"
+RECORD = "engine-reference/unreal/ue-knowledge-distillation-merge.md"
 UHT_JSON = ROOT / "tools/ue-specifiers/uht-specifiers.json"
 UHT = json.loads(UHT_JSON.read_text(encoding="utf-8")) if UHT_JSON.is_file() else None
 UHT_SETS = {m: {n.lower() for n in v} for m, v in (UHT or {}).get("macros", {}).items()}
@@ -161,22 +163,44 @@ def render_page(title: str, macro: str, specs: list[dict], note: str = "") -> st
 
 
 def main() -> int:
-    if OUT_DIR.exists():
-        shutil.rmtree(OUT_DIR)
-    OUT_DIR.mkdir(parents=True)
+    global YAML_DIR, OUT_DIR
+    args = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in args):
+        print((__doc__ or "Usage: gen_specifier_docs.py [yaml_dir] [out_dir]").strip())
+        return 0
+    bad_flags = [a for a in args if a.startswith("-")]
+    if bad_flags:
+        print(f"error: unknown option(s): {', '.join(bad_flags)} (use --help)", file=sys.stderr)
+        return 2
+    if len(args) > 2:
+        print("error: expected at most 2 positional arguments: [yaml_dir] [out_dir]", file=sys.stderr)
+        return 2
+    YAML_DIR = Path(args[0]) if len(args) >= 1 else DEFAULT_YAML_DIR
+    OUT_DIR = Path(args[1]) if len(args) >= 2 else DEFAULT_OUT_DIR
+
+    required_stems = sorted({i for _, _, _, ids in PAGES for i in ids} | {"uproperty", "args"})
+    if not YAML_DIR.is_dir():
+        print(f"error: yaml_dir not found or not a directory: {YAML_DIR}", file=sys.stderr)
+        return 2
+    missing = [f"{s}.yml" for s in required_stems if not (YAML_DIR / f"{s}.yml").is_file()]
+    if missing:
+        print(f"error: missing required YAML file(s) in {YAML_DIR}: {', '.join(missing)}", file=sys.stderr)
+        return 2
+    loaded = {s: load(s) for s in required_stems}
+    outputs: dict[str, str] = {}
     index_rows: list[tuple[str, str, str, str, str]] = []
 
     def emit(stem, title, macro, specs, note=""):
-        (OUT_DIR / f"{stem}.md").write_text(render_page(title, macro, specs, note), encoding="utf-8")
+        outputs[f"{stem}.md"] = render_page(title, macro, specs, note)
         for s in specs:
             index_rows.append((s["name"], macro, "meta" if s.get("position") == "meta" else "main",
                                str(s.get("utility") or ""), stem))
 
     for stem, title, macro, ids in PAGES:
-        specs = [s for i in ids for s in load(i)]
+        specs = [s for i in ids for s in loaded[i]]
         emit(stem, title, macro, specs)
 
-    uprop = load("uproperty")
+    uprop = loaded["uproperty"]
     claimed = {g for _, _, gs in UPROPERTY_SPLIT if gs for g in gs}
     siblings = ", ".join(f"`{stem}.md`" for stem, _, _ in UPROPERTY_SPLIT)
     for stem, title, groups in UPROPERTY_SPLIT:
@@ -184,7 +208,7 @@ def main() -> int:
         emit(stem, title, "UPROPERTY", part, f"UPROPERTY is split across {siblings}.\n")
 
     stem, title, macro = ARGS_PAGE
-    emit(stem, title, macro, load("args"),
+    emit(stem, title, macro, loaded["args"],
          "Passed to `UnrealEditor`, `UnrealEditor-Cmd` or a packaged game. Not reflection specifiers; "
          "kept here because they share the dictionary. Owner for use in tests: `/ue-testing-debugging`.\n")
 
@@ -216,12 +240,18 @@ def main() -> int:
                    "every macro and mostly just write metadata of the same name.", "",
                    f"| Macro | In UHT {ver}, not documented here as main | Documented here, not in UHT {ver} |", "|---|---|---|"]
         for stem, macro in YAML_MACRO.items():
-            documented = {sp["name"].lower(): sp["name"] for sp in load(stem) if sp.get("position", "main") == "main"}
+            documented = {sp["name"].lower(): sp["name"] for sp in loaded[stem] if sp.get("position", "main") == "main"}
             uht_names = {n.lower(): n for n in UHT["macros"].get(macro, [])}
             gap = sorted((uht_names[k] for k in uht_names if k not in documented), key=str.lower)
             stale = sorted((documented[k] for k in documented if k not in uht_names), key=str.lower)
             readme.append(f"| {macro} | {', '.join(f'`{g}`' for g in gap) or '—'} | {', '.join(f'`{x}`' for x in stale) or '—'} |")
-    (OUT_DIR / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
+    outputs["README.md"] = "\n".join(readme) + "\n"
+
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    OUT_DIR.mkdir(parents=True)
+    for filename, content in outputs.items():
+        (OUT_DIR / filename).write_text(content, encoding="utf-8")
     print(f"wrote {len(list(OUT_DIR.glob('*.md')))} files, {len(index_rows)} entries -> {OUT_DIR}")
     return 0
 

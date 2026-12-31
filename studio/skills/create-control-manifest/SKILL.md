@@ -4,7 +4,7 @@ description: Builds a short list of must-do and never-do coding rules per system
 user-invocable: true
 metadata:
   argument-hint: '[update — regenerate from current ADRs] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/create-control-manifest/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/adr-status.sh*), Bash(bash .claude/scripts/md-section.sh *)
+  allowed-tools: Read, Glob, Grep, Write, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/adr-status.sh"*), Bash(bash "<STUDIO>/scripts/md-section.sh" *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/create-control-manifest [update — regenerate from current ADRs] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,review_gate,automation
@@ -86,7 +86,7 @@ Report: "Loaded [A] Accepted ADRs of [N], engine: [name + version]."
 For each ADR in **A**, read only four sections, never the whole file:
 
 ```
-bash $DSH_UE_STUDIO_ROOT/scripts/md-section.sh extract docs/architecture/[adr-file].md "Decision"
+bash "$DSH_UE_STUDIO_ROOT/scripts/md-section.sh" extract docs/architecture/[adr-file].md "Decision"
 ```
 
 and the same for `Alternatives Considered`, `Performance Implications` and `Engine
@@ -294,7 +294,7 @@ read its ADR.
 ### Forbidden APIs ([engine version])
 These APIs are deprecated or unverified for [engine + version]:
 - `[api name]` — deprecated since [version] / unverified post-cutoff
-- Source: `$DSH_UE_STUDIO_ROOT/engine-reference/[engine]/deprecated-apis.md`
+- Source: `<STUDIO>/engine-reference/[engine]/deprecated-apis.md`
 
 ### Cross-Cutting Constraints
 - [constraint that applies in every layer] — source: [ADR-NNNN, preference key or engine-reference file]

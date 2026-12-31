@@ -7,12 +7,12 @@
 # Replaces the hand-run test command, `timeout`, exit-code reading and "looks
 # like success and is not" cases.
 #
-# OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/"). The
+# OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/"). The
 # `rule` row says which row of the ladder the exit code and output fall on, in
 # plain words; PASS, FAIL, NOT ASSESSED and "PASS WITH WARNINGS" stay with
 # /smoke-check, which also decides what an unmatched exit code means.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/test-run.sh <engine> [options]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/test-run.sh" <engine> [options]
 #   <engine>            godot, unity or unreal (any case)
 #   --cmd COMMAND       the test command to run, instead of project.yaml's
 #                       commands.test or the engine's default
@@ -90,6 +90,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk and sort.
 LC_ALL=C
@@ -134,7 +135,7 @@ case "$TIMEOUT" in ''|*[!0-9]*) usage "--timeout is whole seconds" ;; esac
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "test-run: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "test-run: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "test-run: cannot read project root" >&2; exit 1; }
 fi
 [ -f "$HERE/yaml-get.awk" ] || { echo "test-run: $HERE/yaml-get.awk is missing" >&2; exit 1; }
 yget() { [ -f project.yaml ] && YG_PATH="$1" awk -f "$HERE/yaml-get.awk" project.yaml; }

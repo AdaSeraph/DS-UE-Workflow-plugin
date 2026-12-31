@@ -4,7 +4,7 @@ description: 'Validate skill files for structural compliance and behavioral corr
 user-invocable: true
 metadata:
   argument-hint: static [skill-name | all] | spec [skill-or-agent-name] | category [skill-or-agent-name | all] | audit
-  allowed-tools: Read, Glob, Grep, Write, Agent, Bash(bash "*/.claude/skills/skill-test/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/agent-check.sh*), Bash(bash .claude/scripts/compat-inventory.sh*)
+  allowed-tools: Read, Glob, Grep, Write, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/agent-check.sh"*), Bash(bash "<STUDIO>/scripts/compat-inventory.sh"*)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,14 +13,14 @@ metadata:
 
 > **DSH invocation:** `/skill-test static [skill-name | all] | spec [skill-or-agent-name] | category [skill-or-agent-name | all] | audit`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation
 > ```
 
 **Automation mode**: Resolve `modes.automation` (`project.local.yaml` →
-`project.yaml` → default `collaborative`). Every `AskUserQuestion` call and
+`project.yaml` → default `collaborative`). Every `ask_user_question` call and
 every file write follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
@@ -42,7 +42,7 @@ runs entirely within the existing skill/hook/template architecture.
 
 **What a pass proves.** Every mode reads files; none runs the skill. `static`:
 the file has the structure a skill needs, not that it behaves. `spec`: read
-closely, the instructions cover each case, not that Claude follows them when it
+closely, the instructions cover each case, not that the agent follows them when it
 runs. `category`: the skill meets its category's rubric as written. `audit`:
 which skills and agents have specs, and when each was last checked. What a skill
 does shows only when it runs: a real request in a throwaway copy of the project,
@@ -251,7 +251,7 @@ Observations (not scored):
     The brief names the output file and limits but no sources to read.
 
 Compatibility (not scored):
-  questions: AskUserQuestion (lines 13, 88) · shell-lines: shell-line (line 10)
+  questions: ask_user_question (lines 13, 88) · shell-lines: shell-line (line 10)
   frontmatter: allowed-tools, argument-hint, model, user-invocable (lines 4-7)
 
 Verdict: WARNINGS (1 warning, 0 failures)
@@ -350,8 +350,8 @@ cite the file it came from. Where the skill's or agent's own file contradicts
 it, the own file wins: it is the more specific instruction.
 
 **For an agent**, the spec's sections are evaluated against the agent file —
-and against every skill its frontmatter lists under `skills:`, which Claude
-Code loads into the agent at launch:
+and against every skill its frontmatter lists under `skills:`, which DeepSeek
+Harness loads into the agent at launch:
 
 - **Static Assertions** — check each against the agent's frontmatter and body.
   An assertion that names a literal value (a `model:` alias, a frontmatter key,
@@ -397,7 +397,7 @@ just because it has no separate checklist.
 
 For each assertion, evaluate whether the skill's written instructions, if
 followed correctly given the fixture state, would satisfy it. This is a
-Claude-evaluated reasoning check, not code execution.
+LLM-evaluated reasoning check, not code execution.
 
 Mark each assertion:
 - **PASS** — skill instructions clearly satisfy this assertion
@@ -429,7 +429,7 @@ the floor, added when the list does not already cover them:
 ```
 === Skill Spec Test: /[name] ===
 Date: [date]
-Spec: $DSH_UE_STUDIO_ROOT/studio-tests/skills/[category]/[name].md
+Spec: "$DSH_UE_STUDIO_ROOT/studio-tests/skills/"[category]/[name].md
 
 Static Assertions:
   [PASS] [assertion text]

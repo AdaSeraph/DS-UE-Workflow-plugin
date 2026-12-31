@@ -19,7 +19,7 @@ after a "May I update / May I add" ask; afterwards the verdict is COMPLETE, or
 BLOCKED while conflicts remain. Every 🔴 CONFLICT is appended to
 `docs/consistency-failures.md` after a "May I append" ask, a breadcrumb is appended to
 `production/session-state/active.md`, and the skill closes with an
-`AskUserQuestion` widget (collaborative and guided modes). No director gates.
+`ask_user_question` widget (collaborative and guided modes). No director gates.
 
 ---
 
@@ -49,7 +49,7 @@ required as part of the scan itself.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -73,7 +73,7 @@ Fixture defaults.
 4. No conflicts or stale entries; the report's Clean Entries line reads `✅ 5 registry entries verified across all GDDs with no conflicts.`
 5. Verdict: PASS
 6. Nothing is appended to `docs/consistency-failures.md`; the breadcrumb is appended to `production/session-state/active.md`
-7. Closes with the `AskUserQuestion` widget (Fix / Run `/design-review` / Stop)
+7. Closes with the `ask_user_question` widget (Fix / Run `/design-review` / Stop)
 
 **Assertions:**
 - [ ] The in-scope GDD list (4 GDDs, non-system docs excluded) is reported before the scan
@@ -81,7 +81,7 @@ Fixture defaults.
 - [ ] Verdict is PASS when registry and GDDs agree
 - [ ] `design/registry/entities.yaml` and `docs/consistency-failures.md` are not written; the only write is the `active.md` breadcrumb
 - [ ] The breadcrumb names `docs/consistency-failures.md`, not an invented report file
-- [ ] The skill closes with the `AskUserQuestion` widget, not plain text
+- [ ] The skill closes with the `ask_user_question` widget, not plain text
 
 ---
 
@@ -220,13 +220,13 @@ Fixture defaults.
 
 **Expected behavior:**
 1. Skill loads the registry and runs the consistency scan
-2. The review mode plays no part: the skill's config block resolves only `automation`, `workflow` and `system_overrides`
+2. The review mode plays no part: the skill's resolved project config resolves only `automation`, `workflow` and `system_overrides`
 3. No director gate agents are spawned at any point
 4. Report and verdict are produced normally
 
 **Assertions:**
 - [ ] No director gate agents are spawned (no CD-, TD-, PR-, AD- prefixed gates)
-- [ ] The skill does not resolve or read the review mode — its config block asks only for `automation`, `workflow` and `system_overrides`
+- [ ] The skill does not resolve or read the review mode — its resolved project config asks only for `automation`, `workflow` and `system_overrides`
 - [ ] Output contains no "Gate: [GATE-ID]" or gate-skipped entries
 - [ ] Review mode `full` has no effect on this skill's behavior
 
@@ -267,7 +267,7 @@ Fixture defaults.
 **Input:** `/consistency-check`
 
 **Expected behavior:**
-1. The config block lists `system_overrides: loot=full`, so `loot.md`'s effective tier is `full` and every one of its sections is compared; `combat.md` stays at `standard`
+1. The resolved project config lists `system_overrides: loot=full`, so `loot.md`'s effective tier is `full` and every one of its sections is compared; `combat.md` stays at `standard`
 2. The `loot.md` Tuning Knobs value is compared and raised as `🔴 crit_multiplier` (registry 1.5, `loot.md` 2.0)
 3. The report's Scope line names `loot.md` as checked at `full`
 4. Verdict: CONFLICTS FOUND
@@ -326,7 +326,7 @@ Fixture defaults.
 - [ ] No director gates — the review mode is not an input
 - [ ] Registry writes are gated by "May I update" / "May I add"; entries are never deleted (`status: deprecated` instead)
 - [ ] Every 🔴 CONFLICT is appended to `docs/consistency-failures.md` after a "May I append" ask that names it
-- [ ] Closes with `AskUserQuestion` in collaborative and guided modes; in autonomous mode prints findings and records via `log_decision`
+- [ ] Closes with `ask_user_question` in collaborative and guided modes; in autonomous mode prints findings and records via `log_decision`
 
 ---
 

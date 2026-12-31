@@ -21,8 +21,9 @@ NAME_RULES = [
     (r"jump.*start|jump.?up|takeoff|take.?off", ("jump", "jump_start")),
     (r"apex|jump.?loop|fall.?loop|falling|_fall\b|inair|in_air", ("jump", "fall_loop")),
     (r"jump", ("jump", "jump")),
-    # ALS: TurnIP_L90 (CamelCase split gives turn_ip_l90)
-    (r"turn.?in.?place|tip_|_tip\b|turninplace|turn_?ip(_|$)|(stand|crouch|idle)_turn", ("locomotion", "turn_in_place")),
+    # ALS: TurnIP_L90 (CamelCase split gives turn_ip_l90) and generic Turn_L90 / Turn_R90
+    (r"turn.?in.?place|tip_|_tip\b|turninplace|turn_?ip(_|$)|(stand|crouch|idle)_turn|turn_?[lr](45|90|135|180)\b", ("locomotion", "turn_in_place")),
+    (r"overlay", ("overlay", "overlay_pose")),
     (r"pivot", ("locomotion", "pivot")),
     (r"\bstart|_start|starts", ("locomotion", "start")),
     (r"\bstop|_stop|stops", ("locomotion", "stop")),
@@ -36,7 +37,7 @@ NAME_RULES = [
     (r"getup|get_up|stand.?up", ("other", "get_up")),
     (r"ragdoll", ("other", "ragdoll")),
     (r"idle|breath|stand\b", ("locomotion", "idle")),
-    (r"(^|_)(box|hourglass|diamond|quad|prism|spin|arc|circle|figure8|zigzag|path|dance|shuffle|turn|reface)(_|$)",
+    (r"(^|_)(box|hourglass|diamond|quad|prism|spin|arc|circle|figure8|zigzag|path|dance|shuffle|turn|reface|transition)(_|$)",
      ("locomotion", "path")),
     (r"loop|cycle|(^|_)cyc(_|$)", ("locomotion", "loop")),
     (r"lean|(^|_)ao(_|$)|aim|additive|_add\b|pose|offset", ("other", "additive_or_pose")),
@@ -76,6 +77,19 @@ def dir8(deg):
     return names[int(((deg + 22.5) % 360) // 45)]
 
 
+DIR_TOKENS = {
+    "fwd": "F", "forward": "F", "f": "F",
+    "bwd": "B", "back": "B", "backward": "B", "b": "B",
+    "left": "L", "l": "L",
+    "right": "R", "r": "R",
+    "fl": "FL", "lf": "FL",
+    "fr": "FR", "rf": "FR",
+    "bl": "BL", "lb": "BL",
+    "br": "BR", "rb": "BR",
+}
+DIR_DEG = {"F": 0.0, "FR": 45.0, "R": 90.0, "BR": 135.0, "B": 180.0, "BL": -135.0, "L": -90.0, "FL": -45.0}
+
+
 def by_name(path):
     base = path.rsplit(".", 1)[-1]
     n = re.sub(r"([a-z])([A-Z])", r"\1_\2", base).lower()
@@ -87,16 +101,14 @@ def by_name(path):
     toks = set(re.split(r"[_\s\-.]+", n))
     gait = next((GAIT_WORDS[t] for t in toks if t in GAIT_WORDS), None)
     stance = next((STANCE_WORDS[t] for t in toks if t in STANCE_WORDS), None)
-    d = None
-    for pat, val in [(r"(^|_)(fwd|forward|f)(_|$)", "F"), (r"(^|_)(bwd|back|backward|b)(_|$)", "B"),
-                     (r"(^|_)(left|l)(_|$)", "L"), (r"(^|_)(right|r)(_|$)", "R"),
-                     (r"(^|_)(fl|lf)(_|$)", "FL"), (r"(^|_)(fr|rf)(_|$)", "FR"),
-                     (r"(^|_)(bl|lb)(_|$)", "BL"), (r"(^|_)(br|rb)(_|$)", "BR")]:
-        if re.search(pat, n):
-            d = val
-    ang = re.search(r"(?<!\d)(45|90|135|180|270|360)(?!\d)", n)
+    # Strip turn/bank angle suffixes (_l_20, _r_090, _l_180, etc.) so turn-side tokens do not mask travel direction
+    n_dir = re.sub(r"_(?:l|r)_(?:0?20|0?45|0?90|135|180|270|360)(?=_|$)", "", n)
+    toks_ord = [t for t in re.split(r"[_\s\-.]+", n_dir) if t]
+    dirs = [DIR_TOKENS[t] for t in toks_ord if t in DIR_TOKENS]
+    d = dirs[0] if dirs else None
+    ang = re.search(r"(?<!\d)0?(45|90|135|180|270|360)(?!\d)", n)
     return {"capability": cap, "role": role, "gait": gait, "stance": stance, "direction": d,
-            "angle": int(ang.group(1)) if ang else None}
+            "angle": int(ang.group(1)) if ang else None, "is_reface": "reface" in toks}
 
 
 def features(anim, prof):
@@ -158,7 +170,8 @@ def features(anim, prof):
         for i in range(n):
             j = min(i, n - 2)
             if in_place:
-                c.append(zs[i] - zlo <= 0.3 * zrng + 1.0)
+                near_floor = (zs[i] - root[i][2]) <= max(3.0, 0.10 * H)
+                c.append(near_floor and (zs[i] - zlo <= 0.3 * zrng + 1.0))
             else:
                 c.append(math.dist(p[j + 1], p[j]) / dt <= max(20.0, 0.25 * v_avg))
             planted_any[i] = planted_any[i] or c[i]
@@ -184,7 +197,11 @@ def features(anim, prof):
         pz = [x[2] for x in pel]
         acc = [0.0] + [(pz[i + 1] - 2 * pz[i] + pz[i - 1]) / (dt * dt) for i in range(1, n - 1)] + [0.0]
         sm = [sum(acc[max(0, i - 1):i + 2]) / len(acc[max(0, i - 1):i + 2]) for i in range(n)]
-        flying = [not planted_any[i] and sm[i] < -0.4 * G for i in range(n)]
+        pel_vz = ([(pz[1] - pz[0]) / dt]
+                  + [(pz[i + 1] - pz[i - 1]) / (2.0 * dt) for i in range(1, n - 1)]
+                  + [(pz[-1] - pz[-2]) / dt])
+        falling_clip = disp[2] < -0.5 * H
+        flying = [not planted_any[i] and (sm[i] < -0.4 * G or (falling_clip and pel_vz[i] < -0.8 * H)) for i in range(n)]
         for i in range(n):
             run_air = run_air + 1 if flying[i] else 0
             air_time = max(air_time, run_air * dt)
@@ -230,6 +247,26 @@ def features(anim, prof):
         for i in range(n - 1):
             hand_peak = max(hand_peak, math.dist(sub(p[i + 1], root[i + 1]), sub(p[i], root[i])) / dt)
 
+    # head/jaw peak velocity (relative to root) for arm-less creatures (dog bark/bite, fish bite)
+    head_peak = 0.0
+    if head:
+        for i in range(n - 1):
+            head_peak = max(head_peak, math.dist(sub(head[i + 1], root[i + 1]), sub(head[i], root[i])) / dt)
+
+    # 3D speed / vertical velocity (critical for aquatic_limbless / swimming rigs)
+    sp3d = [math.dist(root[i + 1], root[i]) / dt for i in range(n - 1)] or [0.0]
+    v_avg_3d = sum(sp3d) * dt / T
+    vz_avg = disp[2] / T
+    vz_abs_max = max((abs(root[i + 1][2] - root[i][2]) / dt for i in range(n - 1)), default=0.0)
+    # spine / tail lateral wave amplitude for aquatic propulsion
+    wave_bones = (prof.get("semantic_slots") or {}).get("@propulsion.wave[*]") or []
+    wave_amp = 0.0
+    for wb in wave_bones:
+        wtr = tr.get(wb)
+        if wtr:
+            lats = [dot(sub(p[:3], root[min(i, n - 1)]), right) for i, p in enumerate(wtr)]
+            wave_amp = max(wave_amp, max(lats) - min(lats))
+
     cyc = None
     if feet:
         err = [math.dist(sub(p[0], root[0]), sub(p[-1], root[-1])) for p in feet.values()]
@@ -241,8 +278,15 @@ def features(anim, prof):
     # ragdoll_tackle_* end lying (pelvis 9 / -44 cm above the feet) and blending them out spun the pelvis ~175 degrees
     ends_standing = None
     if pel and feet:
-        mid = [sum(p[-1][k] for p in feet.values()) / len(feet) for k in range(2)]
-        ends_standing = bool(pel_z[-1] >= 0.8 * pel_ref and math.hypot(pel[-1][0] - mid[0], pel[-1][1] - mid[1]) <= 0.25 * pel_ref)
+        xs = [p[-1][0] for p in feet.values()]
+        ys = [p[-1][1] for p in feet.values()]
+        margin = 0.25 * pel_ref
+        if len(prof.get("foot_sets", [])) > 1:
+            in_support = (min(xs) - margin <= pel[-1][0] <= max(xs) + margin) and (min(ys) - margin <= pel[-1][1] <= max(ys) + margin)
+            ends_standing = bool(pel_z[-1] >= 0.7 * pel_ref and in_support)
+        else:
+            mid = [sum(xs) / len(xs), sum(ys) / len(ys)]
+            ends_standing = bool(pel_z[-1] >= 0.8 * pel_ref and math.hypot(pel[-1][0] - mid[0], pel[-1][1] - mid[1]) <= margin)
     return {"length": round(T, 3), "root_motion": anim["root_motion"], "in_place": in_place, "net_travel": round(net_travel, 1),
             "ends_standing": ends_standing, "slide_dir": None if slide_dir is None else round(slide_dir, 1),
             "speed": round(v_body, 1), "speed_start": round(v_first, 1), "speed_end": round(v_last, 1),
@@ -255,7 +299,10 @@ def features(anim, prof):
             "touchdown": None if touchdown is None else round(touchdown, 3), "steps": steps, "froude": round(froude, 3),
             "pelvis_min": round(pel_low, 2), "pelvis_low_share": round(pel_low_share, 2),
             "pelvis_floor_share": round(pel_floor_share, 2), "pelvis_rise": pel_rise,
-            "head_below_pelvis": head_below_pelvis, "hand_peak": round(hand_peak, 1)}
+            "head_below_pelvis": head_below_pelvis, "hand_peak": round(hand_peak, 1),
+            "head_peak": round(head_peak, 1), "speed_3d": round(v_avg_3d, 1),
+            "vz_avg": round(vz_avg, 1), "vz_abs_max": round(vz_abs_max, 1),
+            "wave_amp": round(wave_amp, 2)}
 
 
 def by_motion(ft, prof):
@@ -265,24 +312,58 @@ def by_motion(ft, prof):
     v0, v1, vmin, vmax = ft["speed_start"], ft["speed_end"], ft["speed_min"], ft["speed_max"]
     if ft["additive"]:
         return "other", "additive_or_pose"  # asset data, not a name: additive clips are not motion
+
+    # Aquatic limbless / 3D swimming morphology branch
+    if prof.get("morphology") == "aquatic_limbless" or prof.get("locomotion_domain") == "aquatic_3d":
+        v3 = ft.get("speed_3d", v)
+        vz_max = ft.get("vz_abs_max", 0.0)
+        head_pk = ft.get("head_peak", 0.0)
+        if abs(ft.get("turn", 0.0)) > 60 and vmax < 3 * slow:
+            return "locomotion", "turn_in_place"
+        if vz_max > 0.35 * H and abs(ft.get("dz", 0.0)) > 0.15 * H:
+            return "swim_vertical", "ascend_descend"
+        if v3 < slow and v < slow and vmax < slow:
+            if head_pk > 1.2 * H:
+                return "combat", "attack"
+            return "locomotion", "idle"
+        if v0 < 0.35 * v1 and v1 > slow:
+            return "locomotion", "start"
+        if v1 < 0.35 * v0 and v0 > slow:
+            return "locomotion", "stop"
+        if ft.get("wave_amp", 0.0) > 0.05 * H or (v3 >= slow and abs(v0 - v1) < 0.3 * max(v3, 1.0)):
+            return "locomotion", "loop"
+        return "locomotion", "path"
+
     if ft["head_below_pelvis"] and ft["pelvis_min"] < 0.6 and ft["length"] < 3:
         return "roll", "roll"
-    if ft["pelvis_floor_share"] > 0.5 and v > 2 * slow and not ft["in_place"]:
-        return "slide", "slide"   # pelvis near the floor while travelling (a crouch walk keeps it ~0.6)
+    if ((ft["hand_plant"] > 0.25 and ft["dz"] >= -0.2 * H)
+            or (ft["hand_plant"] > 0.1 and ft["dz"] >= -0.2 * H and (ft["air_time"] > 0.15 or ft["dz"] > 0.2 * H))
+            or (ft["dz"] > 0.4 * H and (ft["hand_plant"] > 0.05 or ft["hand_peak"] > 2.0 * H or (not prof.get("arms") and prof.get("morphology") == "quadruped")))):
+        return "traversal", "traversal"
+    if (ft["pelvis_floor_share"] > 0.5 or (ft["pelvis_min"] < FLOOR_FRAC and max(v, v0) > 2 * slow and ft["air_time"] <= 0.22)) and max(v, v0) > 2 * slow and not ft["in_place"] and abs(ft["dz"]) < 0.5 * H:
+        return "slide", "slide"   # pelvis near the floor while travelling or exiting slide (a crouch walk keeps it ~0.6)
     if ft["pelvis_rise"]:
         return "other", "get_up"
-    if ft["air_time"] > 0.25:
-        if ft["hand_plant"] > 0.1:
+    if ft["reversal"] > 120 and v0 > slow and v1 > slow and vmin < 0.35 * vmax and abs(ft["dz"]) < 0.2 * H and ft["air_time"] < 0.35:
+        return "locomotion", "pivot"
+    if ft["air_time"] > 0.2:
+        if ft["hand_plant"] > 0.05 and ft["dz"] >= -0.2 * H:
             return "traversal", "traversal"
         if ft["air_at_start"] and not ft["air_at_end"]:
             return "jump", "land"
         if ft["air_at_end"] and not ft["air_at_start"]:
             return "jump", "jump_start"
+        if (ft["air_at_start"] and ft["air_at_end"]) or ft.get("vz_avg", 0.0) < -0.25 * H or ft.get("dz", 0.0) < -0.5 * H:
+            return "jump", "fall_loop"
         return "jump", "jump"
+    if ft.get("dz", 0.0) < -0.5 * H and ft.get("vz_avg", 0.0) < -0.4 * H and ft["hand_plant"] <= 0.05:
+        return "jump", "fall_loop"
     if abs(ft["turn"]) > 60 and vmax < 3 * slow:
         return "locomotion", "turn_in_place"
     if v < slow and (ft["in_place"] or vmax < slow or (v0 < slow and v1 < slow)):
         if ft["hand_peak"] > 2.5 * H:
+            return "combat", "attack"
+        if not prof.get("arms") and ft.get("head_peak", 0.0) > 1.2 * H:
             return "combat", "attack"
         return "locomotion", "idle"
     if ft["reversal"] > 120 and v0 > slow and v1 > slow and vmin < 0.35 * vmax:
@@ -299,10 +380,17 @@ def by_motion(ft, prof):
     return None, None
 
 
-def gait_of(ft):
+def gait_of(ft, prof=None):
     fr = ft["froude"]
-    if ft["speed"] < 1:
+    spd = ft.get("speed_3d", ft["speed"]) if (prof and prof.get("morphology") == "aquatic_limbless") else ft["speed"]
+    if spd < 1:
         return None
+    if prof and prof.get("morphology") == "quadruped":
+        return "walk" if fr < 0.35 else ("trot" if fr < 1.2 else "gallop")
+    if prof and prof.get("morphology") == "aquatic_limbless":
+        h = max(float(prof.get("height") or 100.0), 1.0)
+        rel = spd / h
+        return "walk" if rel < 1.8 else "run"
     return "walk" if fr < 0.5 else ("run" if fr < 2.5 else "sprint")
 
 
@@ -312,7 +400,14 @@ def classify(anim, prof):
     mc, mr = by_motion(ft, prof)
     cap, role = nm["capability"] or mc, nm["role"] or mr
     flags = []
-    if nm["role"] and mr and nm["capability"] != mc and not (nm["capability"] == "combat" or mc == "combat"):
+    if nm["role"] and mr and nm["capability"] != mc and not (
+        nm["capability"] == "combat"
+        or mc == "combat"
+        or nm["capability"] == "overlay"
+        or (nm["role"] == "additive_or_pose" and mc == "locomotion" and mr == "idle")
+        or (nm["capability"] == "jump" and nm["role"] == "land" and mc == "roll")
+        or (nm["capability"] == "traversal" and mc == "jump")
+    ):
         flags.append(f"name says {nm['capability']}/{nm['role']}, motion says {mc}/{mr}")
     if nm["role"] == "loop" and mr == "idle":
         flags.append("named as a moving loop but the body does not move")
@@ -344,11 +439,13 @@ def classify(anim, prof):
     # like a diagonal and travels left. Kept beside the name's direction; a cycle blender picks by this one
     tdeg = ft["slide_dir"] if ft["in_place"] else ft["move_dir"]
     travel = dir8(tdeg) if tdeg is not None and cap == "locomotion" and role in ("loop", "start", "stop", "pivot") else None
-    if travel and d and travel != d and not (len(d) == 2 and travel in d):
-        flags.append(f"name says direction {d}, the feet travel {travel} ({tdeg:.0f} deg)")
+    if travel and d and role != "pivot" and not nm.get("is_reface"):
+        ang_diff = abs(((tdeg - DIR_DEG[d] + 180.0) % 360.0) - 180.0) if d in DIR_DEG else 180.0
+        if ang_diff > 28.0 and travel != d and not (len(d) == 2 and travel in d):
+            flags.append(f"name says direction {d}, the feet travel {travel} ({tdeg:.0f} deg)")
     return {"path": anim["path"], "skeleton": anim["skeleton"], "capability": cap or "unknown",
-            "role": role or "unknown", "gait": nm["gait"] or (gait_of(ft) if cap == "locomotion" and role != "idle" else None),
-            "stance": nm["stance"], "direction": d, "travel_dir": travel, "travel_deg": tdeg, "angle": nm["angle"],
+            "role": role or "unknown", "gait": nm["gait"] or (gait_of(ft, prof) if cap == "locomotion" and role != "idle" else None),
+            "stance": nm["stance"] or ("swim" if prof.get("locomotion_domain") == "aquatic_3d" else None), "direction": d, "travel_dir": travel, "travel_deg": tdeg, "angle": nm["angle"],
             "source": "name+motion" if nm["role"] and mr and nm["capability"] == mc else ("name" if nm["role"] else ("motion" if mr else "none")),
             "flags": flags, "motion": [mc, mr], "name": [nm["capability"], nm["role"]], "features": ft, "curves": anim["curves"], "notifies": anim["notifies"]}
 
@@ -429,6 +526,85 @@ def load_anims(src):
         anims += d["anims"]
         errors += d.get("errors", [])
     return anims, errors
+
+
+def classify_anim(anim: dict, prof: dict) -> dict:
+    """Entry-point alias for single-clip classification used by AnimLoco toolsets."""
+    return classify(anim, prof)
+
+
+def classify_pack(raw_anims: list[dict], profs: dict) -> dict:
+    """Entry-point alias for folder/pack classification used by AnimLoco toolsets."""
+    out = []
+    errors = []
+    for a in raw_anims:
+        p = profs.get(a.get("skeleton"))
+        if not p and profs:
+            p = next(iter(profs.values()))
+        if not p or "error" in p:
+            errors.append(f"{a.get('path')}: skeleton {a.get('skeleton')} not profiled")
+            continue
+        out.append(classify(a, p))
+    detect_style(out)
+    drop_in_place_movers(out)
+    pair_interactions(out)
+    return {"clips": out, "anims": out, "errors": errors}
+
+
+def build_pairing_manifest(prof: dict, classified_clips: list[dict], *, species_hint: str | None = None) -> dict:
+    """Build a deterministic, zero-hardcoded-bone-name pairing manifest for reconstruction recipes."""
+    sorted_clips = sorted(classified_clips, key=lambda c: str(c.get("path", "")))
+    cap_index: dict[str, list[str]] = defaultdict(list)
+    manifest_clips = []
+    for c in sorted_clips:
+        role = c.get("role") or "unknown"
+        cap = c.get("capability") or "unknown"
+        gait = c.get("gait")
+        stance = c.get("stance")
+        direction = c.get("direction")
+        queries = [f"role={role}", f"capability={cap},role={role}"]
+        if gait:
+            queries.append(f"role={role},gait={gait}")
+        if stance:
+            queries.append(f"role={role},stance={stance}")
+        if gait and direction:
+            queries.append(f"role={role},gait={gait},direction={direction}")
+        for q in sorted(set(queries)):
+            cap_index[q].append(c["path"])
+        manifest_clips.append({
+            "path": c["path"],
+            "skeleton": c.get("skeleton"),
+            "capability": cap,
+            "role": role,
+            "gait": gait,
+            "stance": stance,
+            "direction": direction,
+            "angle": c.get("angle"),
+            "source": c.get("source"),
+            "flags": list(c.get("flags") or []),
+            "queries": sorted(set(queries)),
+        })
+    return {
+        "schema": "animloco.pairing-manifest/1",
+        "species": species_hint or prof.get("morphology", "unknown"),
+        "skeleton": prof.get("path"),
+        "morphology": prof.get("morphology", "unknown"),
+        "locomotion_domain": prof.get("locomotion_domain", "ground_2d"),
+        "confidence": prof.get("confidence", 0.0),
+        "height": prof.get("height"),
+        "forward": prof.get("forward"),
+        "right": prof.get("right"),
+        "domains": prof.get("domains", {}),
+        "semantic_slots": prof.get("semantic_slots", {}),
+        "clips": manifest_clips,
+        "capability_index": {k: sorted(v) for k, v in sorted(cap_index.items())},
+        "coverage_summary": {
+            "total_clips": len(manifest_clips),
+            "roles": dict(sorted(Counter(c["role"] for c in manifest_clips).items())),
+            "gaits": dict(sorted(Counter(c["gait"] for c in manifest_clips if c["gait"]).items())),
+            "capabilities": dict(sorted(Counter(c["capability"] for c in manifest_clips).items())),
+        },
+    }
 
 
 def main():

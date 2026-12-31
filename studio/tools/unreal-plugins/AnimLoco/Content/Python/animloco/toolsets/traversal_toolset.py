@@ -291,18 +291,32 @@ def _write_notifies(asset: Any, track_name: str, specs: Sequence[Mapping[str, An
     if replace_track:
         _remove_track(asset, track_name)
     _ensure_track(asset, track_name)
+    try:
+        seq_len = max(0.02, float(asset.get_play_length()))
+    except Exception:
+        seq_len = 10.0
+
+    bridge = getattr(unreal, "AnimLocoTraversalLibrary", None)
+    bridge_set = getattr(bridge, "set_traversal_notify_properties", None) if bridge else None
+    has_bridge = callable(bridge_set)
+
     created: list[dict[str, Any]] = []
     warnings: list[str] = []
-    bridge_requests: list[dict[str, Any]] = []
+    bridge_requests: list[tuple[int, dict[str, Any]]] = []
+    try:
+        base_event_count = len(unreal.AnimationLibrary.get_animation_notify_events(asset) or [])
+    except Exception:
+        base_event_count = 0
+
     for index, spec in enumerate(specs):
         cls = _resolve_notify_class(spec)
         if not cls:
             warnings.append(f"notify {index} has no resolvable class: {spec.get('type') or spec.get('class_name')}")
             continue
-        start = float(spec.get("start_time", spec.get("time", 0.0)))
-        duration = float(spec.get("duration", max(0.0, float(spec.get("end_time", start)) - start)))
-        if duration <= 0.0:
-            duration = 0.01
+        raw_start = float(spec.get("start_time", spec.get("time", 0.0)))
+        start = max(0.0, min(raw_start, max(0.0, seq_len - 0.01)))
+        raw_duration = float(spec.get("duration", max(0.0, float(spec.get("end_time", start)) - start)))
+        duration = max(0.01, min(raw_duration, max(0.01, seq_len - start)))
         event = unreal.AnimationLibrary.add_animation_notify_state_event(asset, track_name, start, duration, cls)
         if not event:
             warnings.append(f"notify {index} could not be added")
@@ -317,37 +331,51 @@ def _write_notifies(asset: Any, track_name: str, specs: Sequence[Mapping[str, An
             key: spec[key] for key in ("warp_target_name", "b_warp_translation", "b_warp_rotation", "b_ignore_z_axis")
             if key in spec
         })
-        unsupported = _apply_properties(notify, properties) if notify else []
-        unsupported.extend(_apply_properties(notify, {
-            key: spec[key] for key in ("warp_target_name", "b_warp_translation", "b_warp_rotation", "b_ignore_z_axis")
-            if key in spec
-        }) if notify else [])
-        if unsupported:
-            warnings.append(f"notify {index} unsupported properties: {', '.join(unsupported)}")
-        created.append({
-            "index": index,
-            "class": _class_name(notify or cls),
-            "start_time": start,
-            "duration": duration,
-            "properties_applied": not unsupported,
-        })
-        bridge_requests.append(_canonical_property_payload(bridge_properties))
+        if has_bridge:
+            # Let the C++ bridge write nested Instanced UObject properties (e.g. RootMotionModifier)
+            # cleanly so Python reflection doesn't emit spurious warnings on nested dicts.
+            created.append({
+                "index": index,
+                "class": _class_name(notify or cls),
+                "start_time": start,
+                "duration": duration,
+                "properties_applied": not bridge_properties,
+            })
+            bridge_requests.append((base_event_count + len(created) - 1, _canonical_property_payload(bridge_properties)))
+        else:
+            unsupported = _apply_properties(notify, properties) if notify else []
+            unsupported.extend(_apply_properties(notify, {
+                key: spec[key] for key in ("warp_target_name", "b_warp_translation", "b_warp_rotation", "b_ignore_z_axis")
+                if key in spec
+            }) if notify else [])
+            if unsupported:
+                warnings.append(f"notify {index} unsupported properties: {', '.join(unsupported)}")
+            created.append({
+                "index": index,
+                "class": _class_name(notify or cls),
+                "start_time": start,
+                "duration": duration,
+                "properties_applied": not unsupported,
+            })
 
-    bridge = getattr(unreal, "AnimLocoTraversalLibrary", None)
-    bridge_set = getattr(bridge, "set_traversal_notify_properties", None) if bridge else None
-    if callable(bridge_set) and bridge_requests:
+    if has_bridge and bridge_requests:
         try:
             events = unreal.AnimationLibrary.get_animation_notify_events(asset)
-            for event_index, bridge_properties in enumerate(bridge_requests):
-                if event_index >= len(created) or event_index >= len(events):
-                    break
+            for created_idx, (event_index, bridge_properties) in enumerate(bridge_requests):
+                if not bridge_properties:
+                    continue
+                if event_index >= len(events):
+                    warnings.append(f"notify {created[created_idx]['index']} event index {event_index} out of range")
+                    created[created_idx]["properties_applied"] = False
+                    continue
                 bridge_data = json.loads(bridge_set(asset.get_path_name(), event_index, json.dumps(bridge_properties)))
                 unsupported = [str(item) for item in bridge_data.get("unsupported", [])]
                 if bridge_data.get("ok", False) and not unsupported:
-                    created[event_index]["properties_applied"] = True
-                elif unsupported:
-                    warnings.append(f"notify {created[event_index]['index']} unsupported properties: {', '.join(unsupported)}")
-                    created[event_index]["properties_applied"] = False
+                    created[created_idx]["properties_applied"] = True
+                else:
+                    err = bridge_data.get("error") or ", ".join(unsupported) or "unknown error"
+                    warnings.append(f"notify {created[created_idx]['index']} unsupported properties: {err}")
+                    created[created_idx]["properties_applied"] = False
         except Exception as exc:
             warnings.append(f"notify bridge property write failed: {exc}")
     return {"track": track_name, "created": created, "warnings": warnings}
@@ -433,25 +461,30 @@ class AnimLocoTraversalMontageTools(unreal.ToolsetDefinition):
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
             return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", {"error": str(exc)}, ok=False, asset=target)
 
-        with guarded_write("AnimLocoTraversalMontageTools.create_or_update_montage_full", allowed_roots or DEFAULT_ALLOWED_ROOTS, dry_run, target) as guard:
-            source = unreal.load_asset(source_animation_path.split(".", 1)[0])
-            if not source or not isinstance(source, unreal.AnimSequence):
-                guard["force_rollback"] = True
-                return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", {"error": f"Not an AnimSequence: {source_animation_path}"}, ok=False, asset=target)
+        # Pre-load source sequence and its skeleton/preview mesh BEFORE entering guarded_write
+        # so UE 5.8 first-load / shader-compile side effects never dirty external packages inside
+        # the transaction.
+        source_pkg = source_animation_path.split(".", 1)[0]
+        source = unreal.load_asset(source_pkg)
+        if not source or not isinstance(source, unreal.AnimSequence):
+            return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", {"error": f"Not an AnimSequence: {source_animation_path}"}, ok=False, asset=target)
+        try:
+            _skel = source.get_editor_property("skeleton")
+            if _skel:
+                _skel.get_preview_mesh()
+        except Exception:
+            pass
 
+        with guarded_write("AnimLocoTraversalMontageTools.create_or_update_montage_full", allowed_roots or DEFAULT_ALLOWED_ROOTS, dry_run, target) as guard:
             montage = unreal.load_asset(target) if unreal.EditorAssetLibrary.does_asset_exist(target) else None
             created = montage is None
             if montage is None:
-                service = getattr(unreal, "AnimMontageService", None)
-                create_montage = getattr(service, "create_montage_from_animation", None) if service else None
-                if callable(create_montage):
-                    created_path = create_montage(source.get_path_name(), package_path, asset_name)
-                    montage = unreal.load_asset(str(created_path).split(".", 1)[0]) if created_path else None
-                else:
-                    factory = unreal.AnimMontageFactory()
-                    factory.set_editor_property("source_animation", source)
-                    factory.set_editor_property("target_skeleton", source.get_editor_property("skeleton"))
-                    montage = unreal.AssetToolsHelpers.get_asset_tools().create_asset(asset_name, package_path, unreal.AnimMontage, factory)
+                # Create via AnimMontageFactory inside the guarded transaction without saving
+                # prematurely (saving / thumbnail generation runs after the guard commits).
+                factory = unreal.AnimMontageFactory()
+                factory.set_editor_property("source_animation", source)
+                factory.set_editor_property("target_skeleton", source.get_editor_property("skeleton"))
+                montage = unreal.AssetToolsHelpers.get_asset_tools().create_asset(asset_name, package_path, unreal.AnimMontage, factory)
             if not montage or not isinstance(montage, unreal.AnimMontage):
                 guard["force_rollback"] = True
                 return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", {"error": f"Could not create AnimMontage: {target}"}, ok=False, asset=target)
@@ -474,25 +507,31 @@ class AnimLocoTraversalMontageTools(unreal.ToolsetDefinition):
                     montage.set_editor_property(prop, blend)
 
             if section_name:
-                add_section = getattr(service, "add_section", None) if service else None
-                if callable(add_section):
-                    add_section(target, section_name, 0.0)
-                else:
-                    try:
-                        sections = list(montage.get_editor_property("composite_sections") or [])
-                        sections = [item for item in sections if str(_get_property(item, "section_name")) != section_name]
-                        section = unreal.CompositeSection()
-                        section.set_editor_property("section_name", section_name)
-                        section.set_editor_property("section_time", 0.0)
-                        sections.append(section)
-                        montage.set_editor_property("composite_sections", sections)
-                    except Exception as exc:
-                        guard["force_rollback"] = True
-                        return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", {"error": f"Could not configure section: {exc}"}, ok=False, asset=target)
+                try:
+                    existing_sec_idx = int(montage.get_section_index(unreal.Name(section_name)))
+                except Exception:
+                    existing_sec_idx = -1
+                if existing_sec_idx < 0:
+                    add_section = getattr(service, "add_section", None) if service else None
+                    if callable(add_section):
+                        add_section(target, section_name, 0.0)
+                    else:
+                        try:
+                            sections = list(montage.get_editor_property("composite_sections") or [])
+                            sections = [item for item in sections if str(_get_property(item, "section_name")) != section_name]
+                            section = unreal.CompositeSection()
+                            section.set_editor_property("section_name", section_name)
+                            section.set_editor_property("section_time", 0.0)
+                            sections.append(section)
+                            montage.set_editor_property("composite_sections", sections)
+                        except Exception as exc:
+                            guard["force_rollback"] = True
+                            return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", {"error": f"Could not configure section: {exc}"}, ok=False, asset=target)
 
             notify_result = _write_notifies(montage, "Traversal", notify_specs, replace_track=True)
-            if not dry_run:
-                unreal.EditorAssetLibrary.save_asset(target, only_if_is_dirty=False)
+            notify_ok = all(bool(item.get("properties_applied", True)) for item in notify_result.get("created", [])) and not notify_result.get("warnings")
+            if notify_specs and (not notify_result.get("created") or not notify_ok):
+                guard["force_rollback"] = True
             data = {
                 "montage": _path_name(montage) or target,
                 "created": created,
@@ -503,7 +542,10 @@ class AnimLocoTraversalMontageTools(unreal.ToolsetDefinition):
                 "section": section_name or None,
                 "notify_result": notify_result,
             }
-        return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", data, ok=bool(guard["result"].get("ok", False)), asset=target, guard=guard["result"])
+        committed_ok = bool(guard["result"].get("ok", False))
+        if not dry_run and committed_ok:
+            unreal.EditorAssetLibrary.save_asset(target, only_if_is_dirty=False)
+        return envelope("AnimLocoTraversalMontageTools.create_or_update_montage_full", data, ok=committed_ok, asset=target, guard=guard["result"])
 
     @toolset_registry.tool_call
     @staticmethod
@@ -524,16 +566,20 @@ class AnimLocoTraversalMontageTools(unreal.ToolsetDefinition):
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
             return envelope("AnimLocoTraversalMontageTools.manage_anim_notifies", {"error": str(exc)}, ok=False, asset=montage_path)
 
+        montage = unreal.load_asset(montage_path.split(".", 1)[0])
+        if not montage or not isinstance(montage, unreal.AnimMontage):
+            return envelope("AnimLocoTraversalMontageTools.manage_anim_notifies", {"error": f"Not an AnimMontage: {montage_path}"}, ok=False, asset=montage_path)
+
         with guarded_write("AnimLocoTraversalMontageTools.manage_anim_notifies", allowed_roots or DEFAULT_ALLOWED_ROOTS, dry_run, montage_path) as guard:
-            montage = unreal.load_asset(montage_path.split(".", 1)[0])
-            if not montage or not isinstance(montage, unreal.AnimMontage):
-                guard["force_rollback"] = True
-                return envelope("AnimLocoTraversalMontageTools.manage_anim_notifies", {"error": f"Not an AnimMontage: {montage_path}"}, ok=False, asset=montage_path)
             result = _write_notifies(montage, track_name, specs, replace_track)
-            if not dry_run:
-                unreal.EditorAssetLibrary.save_asset(montage.get_path_name(), only_if_is_dirty=False)
+            notify_ok = all(bool(item.get("properties_applied", True)) for item in result.get("created", [])) and not result.get("warnings")
+            if specs and (not result.get("created") or not notify_ok):
+                guard["force_rollback"] = True
             result["notify_count"] = len(unreal.AnimationLibrary.get_animation_notify_events(montage))
-        return envelope("AnimLocoTraversalMontageTools.manage_anim_notifies", result, ok=bool(guard["result"].get("ok", False)), asset=montage_path, guard=guard["result"])
+        committed_ok = bool(guard["result"].get("ok", False))
+        if not dry_run and committed_ok:
+            unreal.EditorAssetLibrary.save_asset(montage.get_path_name(), only_if_is_dirty=False)
+        return envelope("AnimLocoTraversalMontageTools.manage_anim_notifies", result, ok=committed_ok, asset=montage_path, guard=guard["result"])
 
     @toolset_registry.tool_call
     @staticmethod
@@ -963,6 +1009,73 @@ class AnimLocoTraversalMontageTools(unreal.ToolsetDefinition):
                     data["compile"] = _json_value(report)
                 unreal.EditorAssetLibrary.save_asset(blueprint_path, only_if_is_dirty=False)
         return envelope("AnimLocoTraversalMontageTools.build_traversal_trace_function", data, ok=bool(guard["result"].get("ok", False)), asset=blueprint_path, guard=guard["result"])
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def add_traversal_notify_states(
+        animation_asset_path: str,
+        notify_specs_json: str,
+        track_name: str = "Traversal",
+        replace_track: bool = True,
+        dry_run: bool = True,
+        allowed_roots: list[str] | None = None,
+    ) -> str:
+        """L3: Add guarded traversal AnimNotifyStates onto an AnimSequence or AnimMontage track."""
+        roots = allowed_roots or DEFAULT_ALLOWED_ROOTS
+        with guarded_write("AnimLocoTraversalMontageTools.add_traversal_notify_states", roots, dry_run, target_path=animation_asset_path) as guard:
+            raw = unreal.AnimLocoTraversalLibrary.add_traversal_notify_states(
+                animation_asset_path,
+                notify_specs_json,
+                track_name,
+                bool(replace_track),
+            )
+        parsed = _json_value(raw)
+        ok = (parsed.get("ok", True) if isinstance(parsed, dict) else True) and bool(guard["result"].get("ok", False))
+        return envelope(
+            "AnimLocoTraversalMontageTools.add_traversal_notify_states",
+            parsed if isinstance(parsed, dict) else {"result": parsed},
+            ok=bool(ok),
+            asset=animation_asset_path,
+            guard=guard["result"],
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def evaluate_traversal_chooser(
+        chooser_path: str,
+        parkour_action: int = 0,
+        gait: int = 0,
+        obstacle_height: float = 0.0,
+        obstacle_depth: float = 0.0,
+        speed: float = 0.0,
+    ) -> str:
+        """L1: Evaluate a traversal MovementChooserParams ChooserTable for (action, gait, height, depth, speed)."""
+        chooser = unreal.load_asset(chooser_path)
+        if not chooser:
+            return envelope("AnimLocoTraversalMontageTools.evaluate_traversal_chooser", {"error": f"Chooser not found: {chooser_path}"}, ok=False, asset=chooser_path)
+        picked = unreal.AnimLocoTraversalLibrary.evaluate_traversal_chooser(
+            chooser,
+            int(parkour_action),
+            int(gait),
+            float(obstacle_height),
+            float(obstacle_depth),
+            float(speed),
+        )
+        picked_path = picked.get_path_name() if picked else ""
+        return envelope(
+            "AnimLocoTraversalMontageTools.evaluate_traversal_chooser",
+            {
+                "chooser": chooser_path,
+                "parkour_action": int(parkour_action),
+                "gait": int(gait),
+                "obstacle_height": float(obstacle_height),
+                "obstacle_depth": float(obstacle_depth),
+                "speed": float(speed),
+                "selected_asset": picked_path,
+            },
+            ok=bool(picked_path),
+            asset=chooser_path,
+        )
 
 
 __all__ = ["AnimLocoTraversalMontageTools"]

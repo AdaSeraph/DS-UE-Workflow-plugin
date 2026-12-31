@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # session-state.sh — read and write production/session-state/active.md in the
-# layout $DSH_UE_STUDIO_ROOT/docs/templates/session-state.md defines, so a skill hands
+# layout "$DSH_UE_STUDIO_ROOT/docs/templates/session-state.md" defines, so a skill hands
 # over the words and this script places them.
 #
 # Replaces the hand-run checkpoint steps in /story-done and /dev-story.
@@ -11,7 +11,7 @@
 # the same words inside a sentence, as in the template's own HOW comment, are
 # not a marker.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/session-state.sh <command> [--root DIR]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/session-state.sh" <command> [--root DIR]
 #   show        print the STATUS block (when there is one) through the end of
 #               the CHECKPOINT block
 #   checkpoint  replace what is between the CHECKPOINT markers with stdin.
@@ -43,13 +43,14 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk: the CR tests below compare bytes.
 LC_ALL=C
 export LC_ALL
 
 STATE="production/session-state/active.md"
-TEMPLATE="$DSH_UE_STUDIO_ROOT/docs/templates/session-state.md"
+TEMPLATE="$STUDIO_ROOT/docs/templates/session-state.md"
 # The template asks for a checkpoint under ~25 lines because session-start.sh
 # shows it whole in every new session; longer is allowed but warned about.
 MAX_LINES=25
@@ -74,7 +75,7 @@ done
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "session-state: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "session-state: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "session-state: cannot read project root" >&2; exit 1; }
 fi
 
 # locate FILE — print "so sc co cc": the line numbers of the STATUS opener and

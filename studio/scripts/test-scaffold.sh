@@ -7,11 +7,11 @@
 # folder's .gitkeep, the engine's test folders or assembly definitions, the CI
 # workflow and the smoke-test seed.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # It reports what it did with each path and what is still missing; whether
 # the project may advance a gate on the strength of it is the skill's call.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/test-scaffold.sh ENGINE [--dry-run | --list] [--root DIR]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/test-scaffold.sh" ENGINE [--dry-run | --list] [--root DIR]
 #          [--module NAME] [--project NAME] [--date YYYY-MM-DD]
 #   ENGINE          godot, unity or unreal (the engine.name values, in any case;
 #                   UE5 is not one)
@@ -64,6 +64,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for sed and the YAML reader.
 LC_ALL=C
@@ -111,7 +112,7 @@ fi
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "test-scaffold: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "test-scaffold: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "test-scaffold: cannot read project root" >&2; exit 1; }
 fi
 
 # ------------------------------------------------------------ names and version
@@ -235,7 +236,7 @@ under `tests/`.
 
 ## Test Naming
 
-Names follow the engine's language (`$DSH_UE_STUDIO_ROOT/rules/test-standards.md`):
+Names follow the engine's language (`"$DSH_UE_STUDIO_ROOT/rules/test-standards.md"`):
 - **Godot**: file `[system]_[feature]_test.gd`, function `test_[scenario]_[expected]`
   — `combat_damage_test.gd` → `test_base_attack_returns_expected_damage()`
 
@@ -314,7 +315,7 @@ run both.
 
 ## Test Naming
 
-Names follow the engine's language (`$DSH_UE_STUDIO_ROOT/rules/test-standards.md`):
+Names follow the engine's language (`"$DSH_UE_STUDIO_ROOT/rules/test-standards.md"`):
 - **Unity**: class `[System]Tests` in `[System]Tests.cs`, method `[Scenario]_[Expected]`
   — `CombatTests.cs` → `BaseAttack_ReturnsExpectedDamage()`
 
@@ -380,7 +381,7 @@ built or named `@DOCPROJECT@.…`.
 
 ## Test Naming
 
-Names follow the engine's language (`$DSH_UE_STUDIO_ROOT/rules/test-standards.md`):
+Names follow the engine's language (`"$DSH_UE_STUDIO_ROOT/rules/test-standards.md"`):
 - **Unreal**: class `F[System][Scenario]Test`, test name `@DOCPROJECT@.[System].[Scenario]`
   — `FCombatBaseAttackTest` → `@DOCPROJECT@.Combat.BaseAttack`
 
@@ -632,7 +633,7 @@ The project path must be absolute: UE does not find a relative one (exit 1,
 the tests with `Engine/Binaries/Linux/UnrealEditor` and the same arguments; on
 macOS build with `Engine/Build/BatchFiles/Mac/Build.sh @DOCPROJECT@Editor Mac Development -Project="$(pwd -W 2>/dev/null || pwd)/@DOCPROJECT@.uproject"`
 — Epic documents no command-line editor inside `UnrealEditor.app` for the test
-run (see `$DSH_UE_STUDIO_ROOT/engine-reference/unreal/current-best-practices.md`, "Command Line").
+run (see `docs/engine-reference/unreal/current-best-practices.md`, "Command Line").
 
 Read the output, not the exit code: a failing test and a run that matched nothing both exit 255.
 `Result={Fail}` is a failure; `No automation tests matched` means no test was

@@ -4,7 +4,7 @@ description: Find balance outliers, broken progressions, degenerate strategies, 
 user-invocable: true
 metadata:
   argument-hint: '[system-name|path-to-data-file]'
-  allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Bash(bash "*/.claude/skills/balance-check/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/balance-check [system-name|path-to-data-file]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation
@@ -23,7 +23,7 @@ metadata:
 
 
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -191,7 +191,7 @@ Choose the Health Summary by the worst finding, first match wins:
 
 ## Phase 6: Fix & Verify Cycle
 
-After presenting the report, use `AskUserQuestion`:
+After presenting the report, use `ask_user_question`:
 - Prompt: "Balance check complete. What would you like to do next?"
 - Options:
   - `[A] Fix highest-priority issue now — walk me through it`
@@ -199,7 +199,7 @@ After presenting the report, use `AskUserQuestion`:
   - `[C] Stop here — I'll review the findings manually`
 
 **Run as a subagent?** `game-designer` preloads this skill, and a subagent has
-no `AskUserQuestion`. End your reply with the question and these three options
+no `ask_user_question`. End your reply with the question and these three options
 as a short list, and stop: whoever called you asks the user and passes the
 answer back.
 

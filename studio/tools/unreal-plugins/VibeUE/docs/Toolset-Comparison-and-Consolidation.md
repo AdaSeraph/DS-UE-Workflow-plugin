@@ -378,4 +378,4 @@ Apply across the KEEP/REFACTOR toolsets:
 Net effect: VibeUE shrinks from 31 services + 10 tools to the **~18 toolsets** in §1.5 — only what
 the engine genuinely lacks — presents them in Epic's idiom, and stops shadowing
 `EditorToolset`/`EditorAppToolset`/`LogsToolset`/`AssetTools`. Every retained tool earns its place by
-doing something Claude (or any agent) on Epic's endpoint otherwise could not do.
+doing something an agent on Epic's endpoint otherwise could not do.

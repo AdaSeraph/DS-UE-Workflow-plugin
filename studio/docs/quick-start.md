@@ -3,11 +3,11 @@
 ## What Is This?
 
 This is a complete DeepSeek Harness agent architecture for game development. It
-organizes 48 specialized AI agents into a studio hierarchy that mirrors
+organizes 52 specialized AI agents into a studio hierarchy that mirrors
 real game development teams, with defined responsibilities, delegation
 rules, and coordination protocols. It is built for **Unreal Engine 5**:
 `unreal-specialist` leads five sub-specialists for the major engine
-subsystems, and 81 Unreal knowledge skills (`/ue-*`) are owned by agents in
+subsystems, and 85 Unreal knowledge skills (84 `/ue-*` + `/ue5-mcp`) are owned by agents in
 the hierarchy (`<STUDIO>/docs/ue-skill-map.md`). All design agents and templates
 are grounded in established game design theory (MDA Framework,
 Self-Determination Theory, Flow State, Bartle Player Types).
@@ -292,13 +292,12 @@ If you have design docs, prototypes, or code already:
 ## File Structure Reference
 
 ```
-$DSH_UE_STUDIO_ROOT/STUDIO.md                          -- Master config (read this first, ~80 lines)
+"$DSH_UE_STUDIO_ROOT/STUDIO.md"                          -- Master config (read this first, ~80 lines)
 project.yaml                       -- Machine-readable project config (engine, modes, stage) — source of truth
-$DSH_UE_STUDIO_ROOT/
-  settings.json                    -- DeepSeek Harness hooks and project settings
-  agents/                          -- 48 agent definitions (YAML frontmatter)
-  skills/                          -- 161 slash command definitions (80 workflow + 81 /ue-* knowledge)
-  hooks/                           -- 15 event hooks (.sh, wired by settings.json) + yaml-helper.sh, update-check.sh
+"$DSH_UE_STUDIO_ROOT/"
+  agents/                          -- 52 agent definitions (YAML frontmatter)
+  skills/                          -- 169 skill definitions (84 workflow + 85 knowledge: 84 `/ue-*` + `/ue5-mcp`)
+  hooks/                           -- 19 standalone CLI guardrail scripts (incl. yaml-helper.sh, update-check.sh)
   rules/                           -- 14 path-specific rule files
   docs/
     quick-start.md                 -- This file
@@ -309,7 +308,7 @@ $DSH_UE_STUDIO_ROOT/
     directory-structure.md         -- Project directory layout
     workflow-catalog.yaml          -- 7-phase pipeline definition (read by /help)
     setup-requirements.md          -- System prerequisites (Git Bash, jq, Python)
-    settings-local-template.md     -- Personal settings.local.json guide
-    CLAUDE-local-template.md       -- Personal CLAUDE.local.md guide (gitignored overrides)
-    templates/                     -- 62 document templates (+ per-section guidance)
+    settings-local-template.md     -- Personal DSH permission settings guide
+    AGENTS-local-template.md       -- Personal AGENTS.local.md guide (gitignored overrides)
+    templates/                     -- 72 template files (70 Markdown document templates + config/YAML; per-section guidance)
 ```

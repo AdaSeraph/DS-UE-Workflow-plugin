@@ -1,37 +1,39 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness PostToolUse hook: Advises running skill-test after skill file changes
-# Fires when any file inside $DSH_UE_STUDIO_ROOT/skills/ is written or edited.
+# DSH standalone PostToolUse guardrail: Advises running skill-test after skill file changes
+# Fires when any file inside a project's skills/ directory is written or edited.
 #
 # Exit behavior:
 #   exit 0 = advisory only (non-blocking)
@@ -54,7 +56,7 @@ fi
 # arrives escaped: "C:\\Users\\x". jq unescapes it to a single backslash, but
 # the grep fallback CANNOT -- it hands back the raw two-character `\\`. A
 # single `s|\\|/|g` then turns each of those into its own slash, producing
-# `$DSH_UE_STUDIO_ROOT//skills//help//SKILL.md`, which no path test below matches. The hook
+# `skills//help//SKILL.md`, which no path test below matches. The hook
 # went silent on every Windows edit whenever jq was absent -- and jq is absent
 # on a stock Windows Git Bash, which is this project's primary platform.
 #
@@ -63,10 +65,9 @@ fi
 # for either input because rule 1 finds nothing to do on unescaped text.
 FILE_PATH=$(printf '%s' "$FILE_PATH" | sed 's|\\\\|/|g; s|\\|/|g')
 
-# Make the path project-relative, as validate-assets.sh does. DeepSeek Harness sends
-# it ABSOLUTE, and a match on `/.claude/skills/` anywhere in it also fired on
-# the user's own skills in ~/.claude/skills/, naming a skill this project does
-# not have. Strip the project root in either spelling Git Bash gives it; a path
+# Make the path project-relative, as validate-assets.sh does. Callers may send
+# it ABSOLUTE, and a match on `/skills/` anywhere in it could fire on a user
+# global skills directory outside the project. Strip the project root; a path
 # still absolute is outside the project.
 _VS_ROOT=$(pwd); _VS_ROOT_W=$(pwd -W 2>/dev/null || printf '%s' "$_VS_ROOT")
 shopt -s nocasematch
@@ -78,14 +79,14 @@ case "$FILE_PATH" in
 esac
 shopt -u nocasematch
 
-# Only act on files inside this project's $DSH_UE_STUDIO_ROOT/skills/
+# Only act on files inside this project's skills/
 case "$REL_PATH" in
-    $DSH_UE_STUDIO_ROOT/skills/*) ;;
+    skills/*) ;;
     *) exit 0 ;;
 esac
 
-# Extract skill name from path ($DSH_UE_STUDIO_ROOT/skills/[skill-name]/SKILL.md)
-SKILL_NAME=$(echo "$REL_PATH" | grep -oE '^\$DSH_UE_STUDIO_ROOT/skills/[^/]+' | sed 's|\$DSH_UE_STUDIO_ROOT/skills/||')
+# Extract skill name from path (skills/[skill-name]/SKILL.md)
+SKILL_NAME=$(echo "$REL_PATH" | grep -oE '^skills/[^/]+' | sed 's|^skills/||')
 
 if [ -z "$SKILL_NAME" ]; then
     exit 0
@@ -94,7 +95,7 @@ fi
 # Advisory, so exit 0 -- and therefore hook JSON, not stderr, which on exit 0
 # reaches the debug log only. See hook_warn in yaml-helper.sh.
 _VS_MSG="Skill modified: $SKILL_NAME. Run /skill-test static $SKILL_NAME to validate structural compliance."
-[ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+[ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
 if command -v hook_warn >/dev/null 2>&1; then
     hook_warn PostToolUse "$_VS_MSG"
 else

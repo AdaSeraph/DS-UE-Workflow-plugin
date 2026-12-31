@@ -43,21 +43,21 @@ recipe.
   (status `OPEN DEVIATION`: built and compared, not PASS). Report it; never edit a graph by hand to make it pass.
 - An editor crash → `run_resilient.py` relaunches, records the item and keeps the crash report; the same item is not
   retried with the same recipe and bridge build until the cause is fixed (`--retry-crashed` overrides).
-- Never write to `E:/claudelearning/ALSRefactored`, the Reference project's `Content`, or `D:/ALSRecon/inputs/original`.
+- Never write to `<ALS_SOURCE>` (read-only ALS-Refactored checkout), the Reference project's `Content`, or `D:/ALSRecon/inputs/original`.
 
 ## The pipeline (one command per step)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/bootstrap_project.py target <ProjectDir> <Module>      (ALSR_BUNDLE=<bundle> for a bundle)
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/bootstrap_project.py" target <ProjectDir> <Module>      (ALSR_BUNDLE=<bundle> for a bundle)
 <Engine>/Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.exe <Module>Editor Win64 Development -Project=<ProjectDir>/<Module>.uproject -WaitMutex -NoHotReload
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/launch_editor.py <ProjectDir>/<Module>.uproject <port> --wait --build-cache
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py sanitize --project <ProjectDir> --port <port>
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py retire-inputs --project <ProjectDir> --port <port>   (existing targets after a scope change)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/run_resilient.py <ProjectDir> <uproject> <port> S2 S3 S4 S5 S6 S7 S8 S9 S10 ...
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/launch_editor.py" <ProjectDir>/<Module>.uproject <port> --wait --build-cache
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" sanitize --project <ProjectDir> --port <port>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" retire-inputs --project <ProjectDir> --port <port>   (existing targets after a scope change)
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/run_resilient.py" <ProjectDir> <uproject> <port> S2 S3 S4 S5 S6 S7 S8 S9 S10 ...
 (stop the editor; launch it again WITHOUT --build-cache: the build's cache is thrown away)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py verify --project <ProjectDir> --port <port> --stage S2 ...
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/pipeline/pipeline.py" verify --project <ProjectDir> --port <port> --stage S2 ...
 (stop the editor; relaunch it with ALSR_DDC=<a new, empty directory>; verify again)
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/derived_data_check.py <first verify's evidence dir> <second verify's evidence dir>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/derived_data_check.py" <first verify's evidence dir> <second verify's evidence dir>
 ```
 
 Stages and what each builds: `references/stages.md`. Recipe format and diff rules: `references/recipe-format.md`.

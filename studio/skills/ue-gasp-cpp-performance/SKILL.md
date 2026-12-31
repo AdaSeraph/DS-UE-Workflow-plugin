@@ -42,7 +42,7 @@ cost parallelizes across cores instead of queueing behind everything else.
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Note UE version, whether the project still uses
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Note UE version, whether the project still uses
 the stock Blueprint `ABP_SandboxCharacter`, how many animated characters are expected
 on screen, and current `stat anim` / `stat animation` numbers if profiling has been
 done.

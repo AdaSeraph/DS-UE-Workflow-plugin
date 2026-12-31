@@ -14,7 +14,7 @@ Adds three read-only MCP tools — `dump_anim_bp`, `dump_blueprint`, `dump_choos
 clones chongdashu/unreal-mcp at `4e5f00d` into `.studio-mcp/unreal-mcp` (gitignored; `--host-dir`
 to move it), applies `<STUDIO>/tools/anim-dump/patch-host.mjs` (anchored, idempotent, refuses a drifted
 upstream), copies the patched `UnrealMCP` plugin into the project and enables it, and writes the
-`anim-dump` `.mcp.json` entry. Each write is asked first; `--dry-run` shows the plan. Step 6 (build
+`anim-dump` entry in DSH installer state (`$DSH_HOME/ue-studio-mcp-installer-state.json`). Each write is asked first; `--dry-run` shows the plan. Step 6 (build
 and smoke check) is still yours. The manual steps below are what the script does.
 
 Every step below changes files in **the user's project or their clone of unreal-mcp**: ask
@@ -33,8 +33,8 @@ first (`<STUDIO>/STUDIO.md` Collaboration Protocol), show the diff, then write.
 ## 2. C++ — copy the handler
 
 ```text
-$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-extension/Cpp/UnrealMCPAnimDumpCommands.h   -> Plugins/UnrealMCP/Source/UnrealMCP/Public/Commands/
-$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-extension/Cpp/UnrealMCPAnimDumpCommands.cpp -> Plugins/UnrealMCP/Source/UnrealMCP/Private/Commands/
+<STUDIO>/tools/anim-dump/mcp-extension/Cpp/UnrealMCPAnimDumpCommands.h   -> Plugins/UnrealMCP/Source/UnrealMCP/Public/Commands/
+<STUDIO>/tools/anim-dump/mcp-extension/Cpp/UnrealMCPAnimDumpCommands.cpp -> Plugins/UnrealMCP/Source/UnrealMCP/Private/Commands/
 ```
 
 ## 3. C++ — three edits to the bridge
@@ -83,7 +83,7 @@ module dependency is needed: both are reached at run time (class lookup, console
 ## 5. Python — register the tools
 
 ```text
-$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-extension/Python/anim_dump_tools.py -> <unreal-mcp>/Python/tools/
+<STUDIO>/tools/anim-dump/mcp-extension/Python/anim_dump_tools.py -> <unreal-mcp>/Python/tools/
 ```
 
 `Python/unreal_mcp_server.py`, beside the other registrations:
@@ -93,8 +93,12 @@ from tools.anim_dump_tools import register_anim_dump_tools
 register_anim_dump_tools(mcp)
 ```
 
-Register the server for this developer only (never a committed `.mcp.json`,
-`<STUDIO>/tools/mcp/README.md`), e.g. `claude mcp add --scope local unrealMCP -- uv --directory <unreal-mcp>/Python run unreal_mcp_server.py`.
+Generate a DSH stdio configuration entry locally (never commit local server configs;
+see `<STUDIO>/tools/mcp/README.md`):
+
+```bash
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config --format yaml --channels anim-dump --host-dir "<unreal-mcp>"
+```
 
 ## 6. Smoke check (the gate)
 

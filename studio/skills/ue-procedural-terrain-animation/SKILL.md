@@ -41,7 +41,7 @@ down bridges and ramps by hand and the world adapts to wherever the character go
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Confirm UE version (reference is 5.5), that the
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Confirm UE version (reference is 5.5), that the
 **PCG** plugin/module is available, and whether generation should be driven every tick,
 on demand, or by AI/EQS when a path is blocked.
 

@@ -1,20 +1,20 @@
-# Epic DeepSeek Harness 插件合入记录 / Epic DeepSeek Harness Plugin Merge Record
+# Epic Claude Code 插件合入记录 / Epic Claude Code Plugin Merge Record
 
-本文记录 Epic 官方 DeepSeek Harness 插件 **Unreal Engine Skills for DeepSeek Harness** 合入本 studio 的
+本文记录 Epic 官方 Claude Code 插件 **Unreal Engine Skills for Claude Code** 合入本 studio 的
 **来源、去向、与既有 skill 的冲突裁决、重复加载的处理、以及跟进上游的方法**。
 Provenance, destination map, reconciliations and re-sync procedure for Epic's official
-DeepSeek Harness plugin, merged into this studio instead of being installed beside it.
+Claude Code plugin, merged into this studio instead of being installed beside it.
 
 | 字段 | 值 |
 |---|---|
 | 上游仓库 | https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin |
-| 上游版本 | `3.1.1`（`<STUDIO>-plugin/plugin.json`）；2026-11-02 补入 `3.1.2`（`0e27bde`，2026-10-23：多编辑器端口、确认应答的编辑器——`references/epic-server-setup.md` 第 5 步、`epic-server-operations.md` § Identify the editor；记录见 `ue-ecosystem-merge.md`） |
+| 上游版本 | `3.1.1`（`.claude-plugin/plugin.json`）；2026-11-02 补入 `3.1.2`（`0e27bde`，2026-10-23：多编辑器端口、确认应答的编辑器——`references/epic-server-setup.md` 第 5 步、`epic-server-operations.md` § Identify the editor；记录见 `ue-ecosystem-merge.md`） |
 | 上游提交 | `a6aa73ada02a9fb1f5415bec491f9942c519b297`（2026-09-17，"[MCP] Permit safe concurrent tool calls"） |
 | 许可 | MIT — Copyright (c) 2026 Epic Games, Inc.（全文见 §6） |
 | 插件 id | `unreal-engine-skills-for-claude-code@claude-plugins-official`（Anthropic 官方插件市场） |
 | 目标引擎 | UE 5.8+，Epic `ModelContextProtocol` 插件（Experimental） |
 | 合入日期 | 2026-10-20（studio `1.1.3+ue.2`） |
-| 合入方式 | 按 `/skill-hunt` 的 PARTIAL 规则：**并入已有 skill 的正文与 `references/`，不新建近义 skill**；DeepSeek Harness 侧在本工程禁用该插件，避免两套 skill 同时触发 |
+| 合入方式 | 按 `/skill-hunt` 的 PARTIAL 规则：**并入已有 skill 的正文与 `references/`，不新建近义 skill**；DSH 侧无需安装该 Claude Code 插件（避免与随包 skill 重复触发） |
 
 ---
 
@@ -32,9 +32,9 @@ DeepSeek Harness plugin, merged into this studio instead of being installed besi
 | `skills/create-toolset/SKILL.md` | `<STUDIO>/skills/ue-toolset-authoring/SKILL.md` **§6** + `references/epic-toolset-conventions.md` | 摘要进正文，全文进 references |
 | `skills/unreal-skill/SKILL.md` | `<STUDIO>/skills/ue-mcp-skill-sync/SKILL.md` **§8**（+ §2、§3 增补）+ `references/agent-skill-authoring.md` | 摘要进正文，全文进 references |
 | `hooks/unreal-context.sh` | `<STUDIO>/hooks/detect-gaps.sh` **Check 0e**（Unreal MCP 就绪度） | 重写为 studio 风格（只报观察，不下结论） |
-| `hooks/hooks.json` | `<STUDIO>/settings.json` 既有的 SessionStart 链 | 不另挂 hook |
+| `hooks/hooks.json` | DSH standalone CLI 护栏（`studio/hooks/`） | 不另挂 hook |
 | `LICENSE` | 本文 §6 | 全文保留 |
-| `<STUDIO>-plugin/plugin.json`、`CODEOWNERS`、`.gitignore` | —— | 未合入：本 studio 不是插件；元数据记在本文表头 |
+| `.claude-plugin/plugin.json`、`CODEOWNERS`、`.gitignore` | —— | 未合入：本 studio 不是插件；元数据记在本文表头 |
 
 ### 未照搬的上游内容
 
@@ -42,7 +42,7 @@ DeepSeek Harness plugin, merged into this studio instead of being installed besi
   不需要再装插件（§4）。
 - **`unreal-context.sh` 的上溯查找**：上游从 `$PWD` 向上找 `.uproject`；studio 的 hook 刻意只看
   工程根（`detect-gaps.sh` 顶部的优先级说明——上溯会把嵌套工程解析成父工程）。
-- **"引擎源码树"检测**：studio 是游戏工程模板；源码构建下 `.mcp.json` 写在工作区根这一点
+- **"引擎源码树"检测**：studio 是游戏工程模板；源码构建下 MCP 端点配置在宿主侧（DSH `cordis.patch.yml` / `dsh-config`）这一点
   改写进了 `epic-server-setup.md` §3。
 
 ## 2. 结构决定 / Why merge instead of install
@@ -66,7 +66,7 @@ DeepSeek Harness plugin, merged into this studio instead of being installed besi
 | 5 | `AllToolsets` 撑长上下文 | tool search 下不成立 | §5：全开会让 `tools/list` 很长 | 只在 `bEnableToolSearch=False` 时成立（§5） |
 | 6 | 成功判定 | 非显式成功一律停 | §2b 实测：`write_graph_dsl` / `compile_blueprint` 成功返回 `null` | 显式失败 / `isError` 是停；`null` 只表示没抛异常，回读确认后再继续（`/ue5-mcp` §0.3） |
 | 7 | MCP 能否存盘 | 提到用 `AssetTools` 存盘 | `/ue-mcp-skill-sync` §3：MCP 存不了盘 | `AgentSkillToolset` 本身没有 Save；启用 `EditorToolset` 时 `AssetTools.save_assets` 可存（蓝图上实测，AgentSkill 上未测），存完回读，否则仍提醒 Save All（§3） |
-| 8 | 编辑器内 skill 与本地 skill 谁优先 | 相关的工程 skill 优先于通用默认 | `<STUDIO>/` 是源，`Content/Skills/` 是生成物 | 工程 skill 优先于通用默认，但不高于工程自身的 <STUDIO>/STUDIO.md / AGENTS.md；由本地生成的副本与源不一致时**以本地源为准**并报告漂移（`/ue5-mcp` §0.4） |
+| 8 | 编辑器内 skill 与本地 skill 谁优先 | 相关的工程 skill 优先于通用默认 | `<STUDIO>/` 是源，`Content/Skills/` 是生成物 | 工程 skill 优先于通用默认，但不高于工程自身的 `AGENTS.md`（或历史 `CLAUDE.md`）；由本地生成的副本与源不一致时**以本地源为准**并报告漂移（`/ue5-mcp` §0.4） |
 | 9 | 提交 | "长会话前保存并提交" | 无用户指示不提交 | 请用户提交或搁置，agent 不自行 commit（`/ue5-mcp` §0.3、operations § Security） |
 | 10 | 编译 | 编辑器开着时用 `LiveCodingToolset.CompileLiveCoding` | `/ue-build` §2：编辑器开着就请用户按 Live Coding 快捷键 | 迭代走 `CompileLiveCoding`；构建闸门的结论仍要求关掉编辑器后的冷编译 + 测试，未跑则报"未运行"而非"通过"（`/ue-build` §2） |
 | 11 | 并发 | 同一编辑器可多 agent，冲突改动有害 | 编排 skill 会并行派 agent | 并行 agent 可同时读编辑器，同一时刻只有一个改它（`coordination-rules.md` Parallel Task Protocol #5） |
@@ -77,7 +77,7 @@ DeepSeek Harness plugin, merged into this studio instead of being installed besi
 
 ## 4. 重复加载的处理 / Duplicate skills
 
-**实测（DeepSeek Harness 2.1.304，读会话 `init` 消息里的 `skills` 列表，2026-10-20）：**
+**实测（Claude Code 2.1.304，读会话 `init` 消息里的 `skills` 列表，2026-10-20）：**
 
 | 设置 | 结果 |
 |---|---|
@@ -90,11 +90,11 @@ DeepSeek Harness plugin, merged into this studio instead of being installed besi
 
 所以：
 
-- `<STUDIO>/settings.json` 带 `"enabledPlugins": { "unreal-engine-skills-for-claude-code@claude-plugins-official": false }`。
-  插件不提供 MCP 连接本身（上游不带 `.mcp.json`），禁用它不损失任何能力。
+- DSH 不使用 `settings.json`；如同时安装了同名外部插件，请在 DSH 插件设置中禁用它。
+  插件不提供 MCP 连接本身，禁用它不损失任何能力。
 - 从**别的来源**装的（账号同步 `@synced`、其他市场）不被这条键覆盖。`detect-gaps.sh` Check 0d
-  在会话开始时从 `~/.claude/plugins` 里实际安装的清单推导，点名任何未被禁用的副本，并给出要加进
-  `<STUDIO>/settings.local.json` 的键。
+  DSH 不扫描上游个人插件目录；如存在同名外部副本，请在 DSH 插件页检查并禁用，
+  避免与随包技能重复加载。
 - **未实测**：用户级 `enabledPlugins: true` 与工程级 `false` 同时存在时的优先级——同步插件没有
   用户级开关，上面的实测覆盖不到这一组合。若 Check 0d 静默而 `/plugin` 仍显示该插件在本工程启用，
   以 `/plugin` 为准，并修正本节。
@@ -120,7 +120,7 @@ git diff --stat a6aa73ada02a9fb1f5415bec491f9942c519b297 HEAD -- skills hooks RE
 上游文件 SHA-256 前缀（`a6aa73a`，用于判断哪些文件变过）：
 
 ```
-5aa984848f0fd48c  $DSH_UE_STUDIO_ROOT-plugin/plugin.json
+5aa984848f0fd48c  .claude-plugin/plugin.json
 5b337be051359edc  LICENSE
 483693ad0e14d027  README.md
 259124f0631b7d4b  hooks/hooks.json

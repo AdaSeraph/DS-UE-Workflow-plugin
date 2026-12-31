@@ -36,10 +36,19 @@ def extract_single_skeleton(skeleton_path: str) -> dict:
         raise ValueError(f"Could not load USkeleton at '{skeleton_path}'")
     skel_full = skel.get_path_name()
     mesh_path = None
+    best_bones = -1
     for ad in ar.get_assets_by_class(unreal.TopLevelAssetPath("/Script/Engine", "SkeletalMesh")):
         if skel_full in str(ad.get_tag_value("Skeleton") or "") or skeleton_path in str(ad.get_tag_value("Skeleton") or ""):
-            mesh_path = f"{ad.package_name}.{ad.asset_name}"
-            break
+            cand = f"{ad.package_name}.{ad.asset_name}"
+            try:
+                m = unreal.load_asset(cand)
+                mod_tmp = unreal.SkeletonModifier()
+                mod_tmp.set_skeletal_mesh(m)
+                nb = len(mod_tmp.get_all_bone_names())
+            except Exception:
+                nb = 0
+            if nb > best_bones:
+                mesh_path, best_bones = cand, nb
     bones = []
     if mesh_path:
         mod = unreal.SkeletonModifier()
@@ -311,4 +320,106 @@ class AnimLocoSkeletonAssetTools(unreal.ToolsetDefinition):
             },
             asset=folder_path,
             warnings=parsed.get("warnings"),
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def synthesize_creature_test_pack(
+        species: str = "dog",
+        package_root: str = "",
+        dry_run: bool = True,
+    ) -> str:
+        """T1: Generate a non-standard-bone-named synthetic creature test pack (dog or fish) and its pairing manifest.
+
+        Creates deterministic skeleton and animation specs with deliberately obfuscated bone names
+        (e.g. ``Node_Root``, ``ChainA_01..04``, ``Fin_Tail_01..04``) under
+        ``/Game/_AnimBuild/SyntheticCreatures/<Species>/``, profiles them geometrically, classifies
+        every clip from motion, and emits a deterministic ``pairing-manifest.json`` payload.
+
+        Args:
+            species: ``"dog"`` (quadruped) or ``"fish"`` (aquatic_limbless).
+            package_root: Optional target package root under ``/Game/_AnimBuild/``.
+            dry_run: If True, rolls back editor mutations while still returning the complete profile & pairing manifest.
+
+        Returns:
+            JSON envelope with morphology, domains, semantic_slots, pairing_manifest, and created_assets.
+        """
+        from animloco.core import creature_synth
+        from animloco.toolsets._helpers import guarded_write
+
+        try:
+            spec = creature_synth.synthesize_creature_spec(species, package_root)
+        except Exception as exc:
+            return envelope("AnimLocoSkeletonAssetTools.synthesize_creature_test_pack", {"error": str(exc)}, ok=False)
+
+        target_root = spec["package_root"]
+        if not target_root.startswith("/Game/_AnimBuild/"):
+            return envelope(
+                "AnimLocoSkeletonAssetTools.synthesize_creature_test_pack",
+                {"error": f"package_root must reside under /Game/_AnimBuild/, got {target_root}"},
+                ok=False,
+            )
+
+        prof = profile_rig.profile_skeleton(spec["skeleton"])
+        classified = [classify_anims.classify_anim(c, prof) for c in spec["clips"]]
+        manifest = classify_anims.build_pairing_manifest(prof, classified, species_hint=spec["species"])
+
+        created_assets: list[str] = []
+        guard_result = {"ok": True, "dry_run": dry_run}
+        with guarded_write(
+            "AnimLocoSkeletonAssetTools.synthesize_creature_test_pack",
+            [target_root],
+            dry_run,
+            f"{target_root}/SK_Clean{spec['species'].capitalize()}",
+        ) as guard:
+            # Materialize real USkeleton / UAnimSequence assets when Unreal factory APIs are available
+            try:
+                ea = unreal.EditorAssetLibrary
+                at = unreal.AssetToolsHelpers.get_asset_tools()
+                ea.make_directory(target_root)
+                skel_name = f"SK_Clean{spec['species'].capitalize()}"
+                skel_path = f"{target_root}/{skel_name}"
+                skel = unreal.load_asset(skel_path) if ea.does_asset_exist(skel_path) else None
+                if skel is None:
+                    skel_factory = getattr(unreal, "SkeletonFactory", None)
+                    if skel_factory is not None:
+                        skel = at.create_asset(skel_name, target_root, unreal.Skeleton, skel_factory())
+                if skel is not None:
+                    created_assets.append(skel_path)
+                    seq_factory = getattr(unreal, "AnimSequenceFactory", None)
+                    for clip in spec["clips"]:
+                        cname = clip["name"]
+                        cpath = f"{target_root}/{cname}"
+                        if seq_factory is None:
+                            break
+                        seq = unreal.load_asset(cpath) if ea.does_asset_exist(cpath) else at.create_asset(
+                            cname, target_root, unreal.AnimSequence, seq_factory()
+                        )
+                        if seq is not None:
+                            try:
+                                seq.set_editor_property("skeleton", skel)
+                            except Exception:
+                                pass
+                            created_assets.append(cpath)
+            except Exception as exc:
+                guard["force_rollback"] = False
+                manifest.setdefault("materialization_notes", []).append(str(exc))
+            guard_result = guard.get("result") or guard_result
+
+        return envelope(
+            "AnimLocoSkeletonAssetTools.synthesize_creature_test_pack",
+            {
+                "species": spec["species"],
+                "package_root": target_root,
+                "morphology": prof.get("morphology"),
+                "locomotion_domain": prof.get("locomotion_domain"),
+                "domains": prof.get("domains"),
+                "semantic_slots": prof.get("semantic_slots"),
+                "pairing_manifest": manifest,
+                "created_assets": created_assets,
+                "clip_count": len(spec["clips"]),
+            },
+            ok=True,
+            asset=target_root,
+            guard=guard_result,
         )

@@ -1,9 +1,9 @@
 # Changelog
 
-What's new in DeepSeek Harness Game Studios, written for the people using it.
+What's new in Claude Code Game Studios, written for the people using it.
 
 See [UPGRADING.md](UPGRADING.md) for step-by-step upgrade instructions, and
-[<STUDIO>/workflow-docs/migration-guide-v1.1.md](<STUDIO>/workflow-docs/migration-guide-v1.1.md) if you have an
+[docs/migration-guide-v1.1.md](docs/migration-guide-v1.1.md) if you have an
 existing project on the older config files.
 
 ---
@@ -14,7 +14,7 @@ existing project on the older config files.
 a command, and every MCP channel has a skill that drives it and an agent that operates it.**
 Upgrade steps: [UPGRADING.md § v1.2.0+ue.5 → v1.2.0+ue.6](UPGRADING.md#v120ue5--v120ue6).
 
-- **New routing doc `<STUDIO>/docs/workflow-skill-map.md`** — the companion of `ue-skill-map.md`
+- **New routing doc `.claude/docs/workflow-skill-map.md`** — the companion of `ue-skill-map.md`
   for the 79 workflow commands: owner, the agents each command reaches, the MCP channels it
   touches, and § MCP channels (Epic's server, ue-mcp, VibeUE, ALSAgentBridge, Blueprint Reader)
   with each channel's skills and operating agents.
@@ -33,7 +33,7 @@ Upgrade steps: [UPGRADING.md § v1.2.0+ue.5 → v1.2.0+ue.6](UPGRADING.md#v120ue
 - **`/studio-doctor wiring`** fails on a command with no owner row or that never names its owner,
   a command that spawns via `Agent` without the tool, an agent no command reaches, a channel
   `setup-mcp.sh` can turn on with no row, a channel without a skill and an agent, or drift in
-  any derived column. `bash <STUDIO>/skills/studio-doctor/gen-wiring.sh` regenerates the derived
+  any derived column. `bash .claude/skills/studio-doctor/gen-wiring.sh` regenerates the derived
   parts; you edit only the owners and the MCP channel rows.
 
 ---
@@ -43,7 +43,7 @@ Upgrade steps: [UPGRADING.md § v1.2.0+ue.5 → v1.2.0+ue.6](UPGRADING.md#v120ue
 **The knowledge skills gain the UE 5.8 rewrite of their main upstream, a camera skill, two more
 skill packs, an MCP server comparison, and two tools that run with nothing to download.**
 Upgrade steps: [UPGRADING.md § v1.2.0+ue.4 → v1.2.0+ue.5](UPGRADING.md#v120ue4--v120ue5).
-Record: `<STUDIO>/engine-reference/unreal/ue-ecosystem-merge.md`.
+Record: `docs/engine-reference/unreal/ue-ecosystem-merge.md`.
 
 - **quodsoler/unreal-engine-skills 2.0** (MIT) — the UE 5.8 rewrite of the source 27 of the
   knowledge skills grew from — is kept whole as `references/quodsoler-5.8/` under each of them,
@@ -53,7 +53,7 @@ Record: `<STUDIO>/engine-reference/unreal/ue-ecosystem-merge.md`.
   `/ue-k2node-custom-nodes`, whose descriptions now carry those triggers.
 - **UnrealXu/UnrealEngine5-Skills** (MIT, UE 5.6–5.8) — eleven stage-contract skills with
   symptom → locate → fix checklists, under nine owning skills as `references/unrealxu-*/`; the
-  engine-anchor validator and module-index generator in `<STUDIO>/tools/unrealxu/`.
+  engine-anchor validator and module-index generator in `tools/unrealxu/`.
 - **`/ue5-mcp`** — its server-agnostic body is now credited to ibrews/ue5-mcp (MIT) and brought
   to 3.3.0: enum-string forms, RootComponent-resident properties, `Modify()` and undo, three
   Sequencer/MRQ traps, `"Optional": true` plugins and data symbols, a macOS load-order crash.
@@ -62,12 +62,12 @@ Record: `<STUDIO>/engine-reference/unreal/ue-ecosystem-merge.md`.
   mcp-unreal, unreal-mcp, UnrealMCPHub, Unreal Agent Hub side by side), `agent-qa-loop.md`
   (capture → decode → read → fix, the real PIE camera, ProgrammaticToolset limits),
   `unrealhub/use-unrealhub.md`.
-- **VibeUE ships in the repository** (`<STUDIO>/tools/unreal-plugins/VibeUE/`, MIT): the expansion of
+- **VibeUE ships in the repository** (`tools/unreal-plugins/VibeUE/`, MIT): the expansion of
   Epic's MCP server with 37 toolsets (landscape, foliage, MetaSound, montages, AnimBP, Behavior
-  Trees, transactions, profiling) and 39 skills. `bash <STUDIO>/tools/mcp/setup-mcp.sh vibeue` installs it
+  Trees, transactions, profiling) and 39 skills. `bash tools/mcp/setup-mcp.sh vibeue` installs it
   into the project (UE 5.8+; `remove vibeue` disables it). One directive that told agents to call
   an external MCP tool was removed from 28 of its skills.
-- **Blueprint Reader ships with its dependencies** (`<STUDIO>/tools/blueprint-reader/`, MIT): wires and
+- **Blueprint Reader ships with its dependencies** (`tools/blueprint-reader/`, MIT): wires and
   execution flow from clipboard exports, BlueprintUE links or native graph JSON, offline. Used
   through `/ue-uasset-forensics`.
 - `/ue-testing-debugging` gains UnrealMCPHub's agent benchmark (`references/unrealhub-benchmark/`).
@@ -82,9 +82,9 @@ Record: `<STUDIO>/engine-reference/unreal/ue-ecosystem-merge.md`.
 ## [1.2.0+ue.4] — 2026-10-30 — MCP is opt-in, with one command to turn it on
 
 **The repository ships with no MCP configured; you turn a channel on, on your machine, with
-`bash <STUDIO>/tools/mcp/setup-mcp.sh`.** Upgrade steps: [UPGRADING.md § v1.2.0+ue.3 → v1.2.0+ue.4](UPGRADING.md#v120ue3--v120ue4).
+`bash tools/mcp/setup-mcp.sh`.** Upgrade steps: [UPGRADING.md § v1.2.0+ue.3 → v1.2.0+ue.4](UPGRADING.md#v120ue3--v120ue4).
 
-- **`<STUDIO>/tools/mcp/setup-mcp.sh`** (bash, Git Bash on Windows; Node.js for the JSON edits). With no
+- **`tools/mcp/setup-mcp.sh`** (bash, Git Bash on Windows; Node.js for the JSON edits). With no
   arguments it prints the state and offers a menu:
   - `status` — the `.uproject`, `.mcp.json` servers, MCP plugins, Epic auto-start, `ue-mcp.yml`,
     the bridge plugin, ue-mcp leftovers, and MCP files git would commit. Read-only.
@@ -99,7 +99,7 @@ Record: `<STUDIO>/engine-reference/unreal/ue-ecosystem-merge.md`.
     only after you approved the listed changes). Every skipped step is named, and the run ends
     with DONE / PARTLY DONE / NOT DONE plus the files it changed. The `.uproject` keeps its
     tabs, line endings and BOM; re-running on a configured project changes nothing.
-  - 18 offline checks: `bash <STUDIO>/tools/mcp/tests/test-setup-mcp.sh`.
+  - 18 offline checks: `bash tools/mcp/tests/test-setup-mcp.sh`.
 - **`.mcp.json` is gitignored** — it is per machine (ue-mcp's entry holds your absolute
   `.uproject` path) and now always created locally.
 - `detect-gaps.sh` (Checks 0e and 0f), `/ue5-mcp` § 0.5, its setup references, `/setup-engine`'s
@@ -112,11 +112,11 @@ Record: `<STUDIO>/engine-reference/unreal/ue-ecosystem-merge.md`.
 
 **Two more upstreams are in the studio's own skills.** Scenario's ten Unreal expert skills
 (`scenario-labs/skills`, MIT) are kept whole as reference folders under the skills that own
-each domain, with their Python toolkit in `<STUDIO>/tools/scenario-unreal/`. **ue-mcp**
+each domain, with their Python toolkit in `tools/scenario-unreal/`. **ue-mcp**
 (`db-lyon/ue-mcp`, MIT) — a community MCP server for UE 5.4–5.8 — becomes an optional
 second editor channel beside Epic's, and its six skills are merged. No new skills or
 agents. Upgrade steps: [UPGRADING.md § v1.2.0+ue.2 → v1.2.0+ue.3](UPGRADING.md#v120ue2--v120ue3).
-Record: `<STUDIO>/engine-reference/unreal/scenario-ue-mcp-merge.md`.
+Record: `docs/engine-reference/unreal/scenario-ue-mcp-merge.md`.
 
 - **Scenario's expert skills, one folder per domain** (`references/scenario-<domain>/`, each
   with an overview, procedures, expert notes, a critique rubric, editor menu paths and
@@ -139,7 +139,7 @@ Record: `<STUDIO>/engine-reference/unreal/scenario-ue-mcp-merge.md`.
     budgets and Effect Types, Chaos destruction.
   - `/ue-world-level-streaming`: building levels and open worlds — OFPA, landscape sizing,
     foliage, PCG scatter, HLOD.
-- **The toolkit** (`<STUDIO>/tools/scenario-unreal/`): the ten upstream `scripts/` folders verbatim,
+- **The toolkit** (`tools/scenario-unreal/`): the ten upstream `scripts/` folders verbatim,
   layout kept so the specialists find the shared lead modules, a README, an offline import
   test (`tests/test_family_imports.py`) and the port script used for re-syncing.
 - **ue-mcp as an optional channel:**
@@ -149,8 +149,8 @@ Record: `<STUDIO>/engine-reference/unreal/scenario-ue-mcp-merge.md`.
     `--pin --no-feedback --no-hook --no-skills`, `ue-mcp.yml`, daemon, flows, guards,
     checkpoints, security), `ue-mcp-workflow.md`, `ue-mcp-blueprint.md`; Niagara authoring in
     `/ue-niagara-effects`, Control Rig edit sessions and bakes in `/ue-animation-system`.
-  - Template `<STUDIO>/docs/templates/ue-mcp.yml` (feedback off, checkpoints on).
-  - `<STUDIO>/settings.json` denies `mcp__ue-mcp__feedback`; `.gitignore` covers
+  - Template `.claude/docs/templates/ue-mcp.yml` (feedback off, checkpoints on).
+  - `.claude/settings.json` denies `mcp__ue-mcp__feedback`; `.gitignore` covers
     `ue-mcp.local.yml` and `.ue-mcp/`.
   - `detect-gaps.sh` Check 0f reports a configured ue-mcp entry, an unpinned version, a
     missing bridge plugin or `ue-mcp.yml`, feedback left on, and any skill copy or feedback
@@ -176,7 +176,7 @@ Record: `<STUDIO>/engine-reference/unreal/scenario-ue-mcp-merge.md`.
 own skills**, rewritten for Epic's MCP toolsets and the editor's Python API instead of
 UEBox's plugin tools. No new skills or agents — each piece went to the skill that already
 owns its domain. Upgrade steps: [UPGRADING.md § v1.2.0+ue.1 → v1.2.0+ue.2](UPGRADING.md#v120ue1--v120ue2).
-Record: `<STUDIO>/engine-reference/unreal/uebox-skills-merge.md`.
+Record: `docs/engine-reference/unreal/uebox-skills-merge.md`.
 
 - **Materials** (`/ue-materials-rendering`): a Substrate reference — when to use it, the
   rules the engine enforces, node tables, recipes for car paint, coloured glass, skin,
@@ -233,7 +233,7 @@ Upgrade steps: [UPGRADING.md § v1.1.3+ue.2 → v1.2.0+ue.1](UPGRADING.md#v113ue
 - **Six story skills rebuilt around helper scripts.** `/create-stories`,
   `/story-readiness`, `/create-epics`, `/dev-story`, `/story-done` and `/start`
   keep the main path in `SKILL.md`, rare branches in `references/`, and fixed
-  steps in `<STUDIO>/scripts/` (`story-facts.sh`, `adr-status.sh`, `md-section.sh`,
+  steps in `.claude/scripts/` (`story-facts.sh`, `adr-status.sh`, `md-section.sh`,
   `session-state.sh`, `review-receipts.sh`, `project-state.sh`). In this edition
   `/dev-story` keeps its Unreal pipeline inside upstream's new layout: Phase 0
   run journal, Phase 4.5 the `lead-programmer` plan as the single approval
@@ -251,7 +251,7 @@ Upgrade steps: [UPGRADING.md § v1.1.3+ue.2 → v1.2.0+ue.1](UPGRADING.md#v113ue
   `/test-setup` module (`Source/<Module>Tests/`).
 - **Session start says when a newer release is out** (`updates.check: false` turns
   it off). The edition splits the version: `UPDATE_CHECK_VERSION` in
-  `<STUDIO>/hooks/update-check.sh` is the upstream base the notice compares with
+  `.claude/hooks/update-check.sh` is the upstream base the notice compares with
   the latest upstream release, and `UPDATE_CHECK_EDITION` (`1.2.0+ue.1`) is what
   new `project.yaml` files are stamped with.
 - **No skill pre-approves bare `Bash` any more**; each lists the commands its text
@@ -263,18 +263,18 @@ Upgrade steps: [UPGRADING.md § v1.1.3+ue.2 → v1.2.0+ue.1](UPGRADING.md#v113ue
   (`Content/**/*.umap`) and `GameDefaultMap` in `Config/DefaultEngine.ini`.
 - **Unreal 5.8 reference updates** (release timeline, *UE 5.8 changes* blocks)
   merged beside the edition's source-verified 5.8 snapshots.
-- **`CCGS Skill Testing Framework/` is renamed `<STUDIO>/studio-tests/`**; new templates;
-  `/skill-test static` checks agents and DeepSeek Harness-only features.
+- **`CCGS Skill Testing Framework/` is renamed `studio-tests/`**; new templates;
+  `/skill-test static` checks agents and Claude Code-only features.
 
 ### Kept Unreal-only
 
-- Not shipped: the Godot 4.7 and Unity references, and `<STUDIO>/rules/scene-files.md`
+- Not shipped: the Godot 4.7 and Unity references, and `.claude/rules/scene-files.md`
   (it covers Godot and Unity text scene formats; Unreal's binary assets are
   protected by the `Edit` deny rules).
 - Godot and Unity commands removed from `/setup-engine`, `/test-setup` and
   `/smoke-check`'s `allowed-tools`; multi-engine passages rewritten for Unreal
   (`/sprint-plan`, `/estimate`, the soak-test template, `run-and-observe.md`,
-  `config-resolution.md`, `/setup-engine` § 8); the new `<STUDIO>/studio-tests/` cases
+  `config-resolution.md`, `/setup-engine` § 8); the new `studio-tests/` cases
   use Unreal fixtures.
 - Six new helper scripts are kept verbatim from upstream, multi-engine branches and
   all, so weekly upstream merges stay clean: `test-run.sh`, `test-scaffold.sh`,
@@ -288,10 +288,10 @@ Upgrade steps: [UPGRADING.md § v1.1.3+ue.2 → v1.2.0+ue.1](UPGRADING.md#v113ue
 
 ---
 
-## [1.1.3+ue.2] — 2026-10-20 — Epic's DeepSeek Harness plugin merged in
+## [1.1.3+ue.2] — 2026-10-20 — Epic's Claude Code plugin merged in
 
-**Epic's official DeepSeek Harness plugin,
-[Unreal Engine Skills for DeepSeek Harness](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin)
+**Epic's official Claude Code plugin,
+[Unreal Engine Skills for Claude Code](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin)
 3.1.1 (MIT), is part of the studio now — merged into the skills that already owned
 its domain, not installed beside them.** Upgrade steps:
 [UPGRADING.md § v1.1.3+ue.1 → v1.1.3+ue.2](UPGRADING.md#v113ue1--v113ue2).
@@ -317,7 +317,7 @@ its domain, not installed beside them.** Upgrade steps:
   their findings; project toolset tests are named `<TEST_FILTER>.Toolsets.<Toolset>`
   so the project's test run finds them; a bare `null` result is read back before
   continuing; `AssetTools.save_assets` can save from MCP when `EditorToolset` is on.
-  All eleven, with where each landed: `<STUDIO>/engine-reference/unreal/epic-ue-skills-plugin.md` § 3.
+  All eleven, with where each landed: `docs/engine-reference/unreal/epic-ue-skills-plugin.md` § 3.
 - **`/ue-build`** iterates with `LiveCodingToolset.CompileLiveCoding` when the editor
   is connected, and says plainly that a Live Coding patch is not the gate's build.
 - **Coordination rule 5**: parallel agents may read a live editor, one mutates it.
@@ -325,7 +325,7 @@ its domain, not installed beside them.** Upgrade steps:
   line (`.uproject` plugins and `.mcp.json`), and names any installed copy of Epic's
   plugin still enabled here.
 - **The plugin is disabled for this project** (`enabledPlugins` in
-  `<STUDIO>/settings.json`). Measured on DeepSeek Harness 2.1.304: `skillOverrides` does not
+  `.claude/settings.json`). Measured on Claude Code 2.1.304: `skillOverrides` does not
   hide plugin skills, project-scope `enabledPlugins: false` does. The plugin brings no
   MCP connection of its own, so nothing is lost.
 
@@ -361,7 +361,7 @@ Upgrade steps: [UPGRADING.md § v1.1.1+ue.1 → v1.1.3+ue.1](UPGRADING.md#v111ue
   area.
 - **Never start the editor to learn its version.** `UnrealEditor-Cmd` has no
   `-version` flag and never returns; `/setup-engine` and
-  `<STUDIO>/scripts/project-coherence.sh` read `Engine/Build/Build.version` under
+  `.claude/scripts/project-coherence.sh` read `Engine/Build/Build.version` under
   `engine.path`, the editor in `commands.test`, or the launcher folder for the
   `.uproject`'s `EngineAssociation`.
 - **Tests compile and are found.** Templates use
@@ -391,7 +391,7 @@ Upgrade steps: [UPGRADING.md § v1.1.1+ue.1 → v1.1.3+ue.1](UPGRADING.md#v111ue
 - **ALS reconstruction.** `/als-reconstruct` and the `als-reconstruction-engineer`
   agent rebuild ALS-Refactored 4.18 in a clean UE 5.8.3 project from declared
   inputs through the ALSAgentBridge MCP toolsets, stage by stage, and verify it
-  against the reference recipe (`<STUDIO>/tools/als-reconstruction/`). It is tooling, not
+  against the reference recipe (`tools/als-reconstruction/`). It is tooling, not
   game code, so the Lyra baseline does not apply to its targets. Counts: 41
   agents, 159 skills (79 workflow + 80 Unreal knowledge).
 
@@ -465,7 +465,7 @@ plan-approval code pipeline and engine-source verification — into the upstream
   ~63k to ~32k characters — and `skillListingBudgetFraction: 0.08` keeps every
   description visible. **Every agent carries the `Skill` tool**, so subagents load
   the skills their task needs. Guarded by `/studio-doctor autoinvoke`.
-- **Version-agnostic engine reference.** `<STUDIO>/engine-reference/unreal/` spans
+- **Version-agnostic engine reference.** `docs/engine-reference/unreal/` spans
   UE 5.3 → 5.8 by version span and ships `NOT PINNED`; `/setup-engine` pins per
   project. New: 5.8 source-verified `plugins/mover.md` and
   `plugins/animation-warping.md`, the `gasp/` distillation of Epic's Game
@@ -486,15 +486,15 @@ plan-approval code pipeline and engine-source verification — into the upstream
   - saves and serialization, streaming, build and modules;
   - editor tools, MCP, uasset forensics, testing and performance.
 
-  Each skill has exactly one Tier-3 owner (`<STUDIO>/docs/ue-skill-map.md`). Each
+  Each skill has exactly one Tier-3 owner (`.claude/docs/ue-skill-map.md`). Each
   also carries a `portability:` tier, so it works in any UE5 project.
-- **Code pipeline** (`<STUDIO>/docs/code-pipeline.md`):
+- **Code pipeline** (`.claude/docs/code-pipeline.md`):
   - inception feasibility reviews;
   - an Implementation Plan by `lead-programmer`, with **one** approval;
   - autonomous implementation by the senior programmers;
   - the `/ue-build` compile + test gate, with four computable gates and an
     iteration cap of 3;
-  - append-only run journals (`<STUDIO>/docs/run-journal.md`);
+  - append-only run journals (`.claude/docs/run-journal.md`);
   - premise tiers (ESTABLISHED / WORKING / OPEN).
 - **`/learn-engine-api`** reads the engine source on disk: `learn` reverse-learns
   an API into a snapshot, `fix` works from compiler diagnostics, and `doctor`
@@ -506,7 +506,7 @@ plan-approval code pipeline and engine-source verification — into the upstream
   **routing**. **`/skill-hunt`** does local-first skill discovery with injection,
   engine-version and dead-path vetting.
 - **Skill authoring conventions, portability contract, EARS requirement syntax
-  and `skills-index.json`** (`<STUDIO>/docs/`).
+  and `skills-index.json`** (`.claude/docs/`).
 - **`ue-animation-specialist`** under `unreal-specialist`: it owns the animation
   and Game Animation Sample family.
 - **Knowledge-skill dispatch.** `/dev-story` reads the loading table in
@@ -519,11 +519,11 @@ plan-approval code pipeline and engine-source verification — into the upstream
   source-verification gate and the UE candidate rule. **`/security-audit`:** seven
   Unreal categories with source-verified patterns, including packaged-build and
   reflection surface.
-- **`<STUDIO>/tools/migration/merge-local-extensions.sh`** merges a project's local
-  skills, legacy `<STUDIO>/commands/`, agents, rules, hooks and missing reference
+- **`tools/migration/merge-local-extensions.sh`** merges a project's local
+  skills, legacy `.claude/commands/`, agents, rules, hooks and missing reference
   files into the upgraded tree. It runs as a dry run by default and never
   overwrites.
-- **No double triggering from claude.ai copies.** `<STUDIO>/settings.json` sets
+- **No double triggering from claude.ai copies.** `.claude/settings.json` sets
   `skillOverrides` to `off` for `anthropic-skills:<name>` on the account-synced
   skills. `detect-gaps.sh` names any duplicate that is not hidden.
 - **`knowledge` category** in the skill-testing framework: rubric K1–K5, a spec
@@ -569,7 +569,7 @@ plan-approval code pipeline and engine-source verification — into the upstream
 
 - No file a skill cites is missing (`/studio-doctor` § dead paths). Engine
   snapshots not built yet — PoseSearch, BlendStack, Chooser, Locomotor,
-  MotionWarping — are listed in `<STUDIO>/engine-reference/unreal/PLUGINS.md`; skills
+  MotionWarping — are listed in `docs/engine-reference/unreal/PLUGINS.md`; skills
   consulted on them say so and route to `/learn-engine-api learn`.
 - Two flagged items in the engine reference stay unverified until checked
   against source: GAS `AbilityTags` vs `SetAssetTags()`/`GetAssetTags()`, and
@@ -591,7 +591,7 @@ plan-approval code pipeline and engine-source verification — into the upstream
 whole-file reads of large design docs, the engine references move to Godot 4.7
 and Unreal Engine 5.8, and no skill pre-approves every shell command any more.**
 A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
-`settings.json` merges, the new files and the renamed `<STUDIO>/studio-tests/` folder.
+`settings.json` merges, the new files and the renamed `studio-tests/` folder.
 
 ### Added
 
@@ -615,12 +615,12 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   since ("re-capture it"), or say "no stamp" for older evidence. They report it
   and never block on it (#135, proposed by @jiangshoujie).
 - **Stories list their files.** The new story template,
-  `<STUDIO>/docs/templates/story.md`, has a `## Files` section: `/create-stories`
+  `.claude/docs/templates/story.md`, has a `## Files` section: `/create-stories`
   lists the planned files, `/dev-story` replaces them with the files it changed,
   and `/story-done` checks scope against the list. Its scope check used to look
   for a list no story had, so it could not run.
 - **Helper scripts answer what skills worked out by hand.** New scripts in
-  `<STUDIO>/scripts/` read story facts, ADR status, a Markdown section to its next
+  `.claude/scripts/` read story facts, ADR status, a Markdown section to its next
   heading, the project's stage, the session checkpoint and config writes. The
   rebuilt skills and `/settings` use them, so the same question gets the same
   answer each time and a long section is never cut off by a fixed-size grep.
@@ -650,7 +650,7 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   Prerequisites section and in Risks, without blocking (based on an idea in #76
   by @FreedomPortal).
 - **Rules for engine scene and asset files**, which a bad hand edit can corrupt.
-  The new path-scoped `<STUDIO>/rules/scene-files.md` covers `.tscn`, `.tres`,
+  The new path-scoped `.claude/rules/scene-files.md` covers `.tscn`, `.tres`,
   `.unity`, `.prefab` and `Assets/**/*.asset`: use the editor where you can,
   never invent a Godot `uid://`, never hand-edit Unity YAML while an Editor is
   reachable. `settings.json` denies `Edit(**/*.uasset)` and `Edit(**/*.umap)`,
@@ -659,13 +659,13 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   comments on an issue or pull request in an engine, plugin or vendor
   repository, even when asked. It writes a draft for you to submit, and
   `/bug-report` says it drafts only.
-- **`/skill-test static` checks agents and DeepSeek Harness-only features**:
+- **`/skill-test static` checks agents and Claude Code-only features**:
   descriptions close enough to pick the wrong agent, an agent told to ask the
-  user, settings DeepSeek Harness ignores, and each place a skill, agent, hook or
-  setting depends on something only DeepSeek Harness provides. These never change a
+  user, settings Claude Code ignores, and each place a skill, agent, hook or
+  setting depends on something only Claude Code provides. These never change a
   verdict. `/skill-test` and `/skill-improve` now say what a pass proves: they
   read files and never run the skill.
-- **New templates** in `<STUDIO>/docs/templates/` for layouts the skills write,
+- **New templates** in `.claude/docs/templates/` for layouts the skills write,
   from bug reports and certification checklists to `/help` output and
   `sprint-status.yaml`. `/create-stories` writes from `story.md`; the other
   skills do not use the new layouts yet. The GDD template is now exactly the
@@ -713,8 +713,8 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   `settings.json` sets `worktree.baseRef: "head"`, so a worktree (the
   prototyper's, an isolated subagent's, `claude --worktree`) starts from your
   commit, not the remote's default branch. The new `.worktreeinclude` copies
-  `project.local.yaml`, `CLAUDE.local.md` and `<STUDIO>/settings.local.json` into
-  it, and `.gitignore` ignores `<STUDIO>/worktrees/`. The prototyper names its
+  `project.local.yaml`, `CLAUDE.local.md` and `.claude/settings.local.json` into
+  it, and `.gitignore` ignores `.claude/worktrees/`. The prototyper names its
   worktree and branch, lists uncommitted files it cannot see and asks you to
   commit the ones it needs, pulls Git LFS files when the project uses LFS, and
   says which checks it could not run.
@@ -731,7 +731,7 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   writing an unknown one (#135).
 - **`/prototype` is capped at one day everywhere**; `/team-release` may start
   `/release-checklist`; `/launch-checklist` runs only when you type it.
-- **The skill and agent spec folder is now `<STUDIO>/studio-tests/`**, renamed from
+- **The skill and agent spec folder is now `studio-tests/`**, renamed from
   `CCGS Skill Testing Framework/`. Every skill spec pins the settings its cases
   assume, and `/settings` has a spec. UPGRADING says how to move your own specs;
   `/skill-test` and `/skill-improve` say so while the old folder is still there.
@@ -740,7 +740,7 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   still fails a story with no estimate at `standard` and `full`, and a new story
   now has one.
 - **`yaml-helper.sh` answers six read-only lookups directly**, run from the
-  project root (`bash <STUDIO>/hooks/yaml-helper.sh resolve_setting <key>` and
+  project root (`bash .claude/hooks/yaml-helper.sh resolve_setting <key>` and
   five more); `/settings` and `/perf-profile` use them.
 - **`.gitattributes` keeps awk programs and `.worktreeinclude` LF** on every
   checkout, `core.autocrlf=true` on Windows included.
@@ -772,9 +772,9 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   `archive/` (#133), checks the copy the commit takes, and reads a PowerShell
   `git add` path with backslashes. `gdd-structure-check.sh` names sections
   holding only `[To be designed]` as placeholders.
-- **Session start.** A stray `<STUDIO>/.claude/` no longer makes hooks write
-  `<STUDIO>/production/`, and neither does a `CLAUDE_PROJECT_DIR` that points at
-  `<STUDIO>/` itself. The checkpoint preview says when it was written on
+- **Session start.** A stray `.claude/.claude/` no longer makes hooks write
+  `.claude/production/`, and neither does a `CLAUDE_PROJECT_DIR` that points at
+  `.claude/` itself. The checkpoint preview says when it was written on
   another branch. "Open bugs" counts only bugs that are not Closed or Verified
   Fixed. The sparse-design-docs notice counts only the GDDs at the top of
   `design/gdd/`, as the commit check does, and names the copies in subfolders
@@ -851,7 +851,7 @@ A minor release. [UPGRADING.md](UPGRADING.md#v113--v120) lists the
   default permission mode. Each now names the framework scripts and read-only
   commands its text runs. Anything else, including your `commands.test`, asks
   first: approve it once, or add `Bash(<your command> *)` to
-  `<STUDIO>/settings.local.json`. A skill you keep your own copy of needs the
+  `.claude/settings.local.json`. A skill you keep your own copy of needs the
   shipped `allowed-tools:` line.
 - **Tagging, merging and deploying are flagged before they run.** The push check
   also warns on `git tag`, `git merge`, `gh release`, `butler push` and
@@ -937,7 +937,7 @@ less.** A fix release for 1.1.2.
   notice means and where to read the settings instead.
 - **The three writes that need no "May I write?"** — agent memory, appends to
   `active.md`, and an agent's new file at the path its skill named — are now
-  named in `<STUDIO>/STUDIO.md`, which named none of them, and in the agent-memory rule,
+  named in `CLAUDE.md`, which named none of them, and in the agent-memory rule,
   which named one.
 - **Docs corrected**: the settings, workflow and protocol docs, the README, the
   setup requirements and the 1.1.0 and 1.1.2 notes on what the default
@@ -955,7 +955,7 @@ less.** A fix release for 1.1.2.
   `git status` and `git log` still run without a prompt. See
   [UPGRADING.md](UPGRADING.md#v112--v113) if you merged `settings.json` or
   copied these rules into `settings.local.json`.
-- **Start DeepSeek Harness at the project root.** It loads `<STUDIO>/settings.json`
+- **Start Claude Code at the project root.** It loads `.claude/settings.json`
   only from the folder it starts in, so a session started in `src/` or `design/`
   runs without the project's hooks, deny rules and ask-first mode. The README
   says so, and Claude now warns when it was started somewhere else.
@@ -1011,7 +1011,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   the build order is done. All three agree on the order: an `In Review` story
   is closed first, then an `In Progress` one continues, then the next `Ready`
   or `Not Started` story in the build order. The new
-  `<STUDIO>/scripts/story-status.sh` lists the stories in that order before
+  `.claude/scripts/story-status.sh` lists the stories in that order before
   `/help` and `/sprint-status` run, and only `Complete` and `Done` stories
   count as done. `/project-stage-detect` no longer asks a minimal project for a
   sprint plan, and `/retrospective` no longer counts a story closed without
@@ -1030,7 +1030,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   gdUnit4's own runner, with the flag that stops a script error from hanging the
   run at a `debug>` prompt. A run that finds no tests is NOT ASSESSED, not a
   pass. `/dev-story`'s parse check exited 0 on a parse error; it now loads each
-  changed script with `<STUDIO>/scripts/godot-parse-check.gd`, which also accepts
+  changed script with `.claude/scripts/godot-parse-check.gd`, which also accepts
   code that uses an autoload. `/smoke-check` imports the project before the
   tests: on a fresh clone, with no class cache, gdUnit4's runner did not load
   and the run exited 1 without a verdict.
@@ -1129,7 +1129,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   command-line editor inside `UnrealEditor.app`. `/smoke-check` picks the
   commands for the machine it runs on and reports NOT ASSESSED for Unreal tests
   on macOS until `commands.test` is set. The sources are in
-  `<STUDIO>/engine-reference/unreal/current-best-practices.md`.
+  `docs/engine-reference/unreal/current-best-practices.md`.
 
 ### Checks and hooks
 
@@ -1186,7 +1186,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   to report an edited section as unchanged.
 - The compaction hooks no longer claim their output reaches Claude; session
   start is what restores your place after a compaction. The agent log no longer
-  records DeepSeek Harness's own internal agents (prompt suggestions, `/btw`) as
+  records Claude Code's own internal agents (prompt suggestions, `/btw`) as
   unknown agents.
 - **Fewer ways of calling git skip the commit check.** Quoted option
   values (`git -c user.name="A B" commit`, `--git-dir=".git"`, `-C "$(pwd)"`),
@@ -1254,7 +1254,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   fixes a pinned agent overflowing a large-context session
   ([#67](https://github.com/Donchitos/Claude-Code-Game-Studios/issues/67)).
 - **Agent specs can be run, and they match the agents.** `/skill-test spec` and
-  `/skill-test category` looked only in `<STUDIO>/skills/`, so every agent spec
+  `/skill-test category` looked only in `.claude/skills/`, so every agent spec
   in the testing framework was refused as not found; both now take an agent
   name. The specs stated models no agent declares (36 of 49 — the three
   directors and `lead-programmer` named the right tier, but as a full model
@@ -1275,7 +1275,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   COMPLETE", a word the skill has never used. Each spec is rewritten against
   its current skill or agent, and each case still tests a specific behavior.
   `/skill-test` now judges an agent by what it actually sees: its own file,
-  `<STUDIO>/STUDIO.md` and the files it imports, the gate definition for a gate case, and
+  `CLAUDE.md` and the files it imports, the gate definition for a gate case, and
   any skills it preloads. A rule every agent receives, such as escalating a
   conflict to the shared parent, is no longer reported missing from each one.
 - **Directors answer each gate in its own words.** The four directors were told
@@ -1312,7 +1312,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   project's figure when it gives one.
 - **`devops-engineer` follows trunk-based development.** It prescribed GitFlow —
   a long-lived `develop` branch with feature branches cut from it — while
-  <STUDIO>/STUDIO.md sets trunk-based. It now describes the trunk flow `/team-release`
+  CLAUDE.md sets trunk-based. It now describes the trunk flow `/team-release`
   and `/hotfix` now use too: short-lived branches off `main`, releases tagged
   on `main`, a release branch only to stabilise one. `release-manager` and
   `/hotfix` merge fixes back to `main` rather than a "development branch", and
@@ -1320,11 +1320,11 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
 - **Director memory stays in the project.** `creative-director`, `producer` and
   `technical-director` kept their memory in your home folder, shared by every
   project on the machine. Like the other 14 agents, they now keep it in the
-  project's gitignored `<STUDIO>/agent-memory/`. Notes already in the home folder
+  project's gitignored `.claude/agent-memory/`. Notes already in the home folder
   are not moved — [UPGRADING.md](UPGRADING.md#v111--v112) says how to keep them.
 - **Python 3 and Bash are listed as required** — every skill reads
   `project.yaml` through Python, and every hook runs in Bash. Install steps lead
-  with DeepSeek Harness's native installer, and the VS Code extension's own
+  with Claude Code's native installer, and the VS Code extension's own
   permission setting is named; counts, links and examples that had drifted are
   corrected.
 - **Engine commands say how to run on a Mac.** `/smoke-check` wraps each
@@ -1332,7 +1332,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   (Homebrew `coreutils`) and a `perl` form that needs nothing installed.
   `/setup-engine` says no engine is on `PATH` on macOS either, and names the
   Godot binary inside its app bundle, so `commands.*` gets a path that runs.
-- **The reference docs match DeepSeek Harness 2.1.282**: hook schemas (the 10,000-
+- **The reference docs match Claude Code 2.1.282**: hook schemas (the 10,000-
   character output cap, SessionStart's `fork` source, every exit-2 event), the
   effects map, context windows, director-gate model tiers, and
   the bundled review command (`/review`).
@@ -1619,7 +1619,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
 - **`/skill-test` judges the same way in every mode.** Category mode ranked NOT
   ASSESSED differently from static and spec mode, and dropped a skill missing
   from the catalog from `category all`; unparseable frontmatter is now
-  NON-COMPLIANT, and agents are listed from `<STUDIO>/agents/`. The spec
+  NON-COMPLIANT, and agents are listed from `.claude/agents/`. The spec
   templates use the headings the specs do.
 - **The skill-flow diagram shows each step in its phase.** Release preparation
   (`/security-audit`, `/localize qa`, `/release-checklist`, `/changelog`,
@@ -1676,7 +1676,7 @@ Code 2.1.281 to 2.1.284, on Windows, Linux (bash 5 and 3.2) and macOS. **If you 
 ### Fixed
 
 - **Skills no longer abort before they start.** In 1.1.0, every skill that reads
-  your config began with a shell command DeepSeek Harness refuses to run unless it is
+  your config began with a shell command Claude Code refuses to run unless it is
   explicitly approved. In the permission mode CCGS ships with (`default`), 66 of
   the 74 skills stopped before doing anything, from any subdirectory of your
   project, and whenever Claude invoked a skill on its own — in auto mode too.
@@ -1688,12 +1688,12 @@ Code 2.1.281 to 2.1.284, on Windows, Linux (bash 5 and 3.2) and macOS. **If you 
   have no shell access.
 - **Skills find `project.yaml` from any folder.** A skill run in a session
   started inside `src/` or `design/` now reads the project's `project.yaml`, not
-  nothing. DeepSeek Harness itself still loads the project's hooks, deny rules and
+  nothing. Claude Code itself still loads the project's hooks, deny rules and
   permission mode only when it is started at the project root.
 - **`/changelog` works in a repository with no commits yet.**
 
-Checked on DeepSeek Harness 2.1.277 and 2.1.281, in every permission mode, from the
-project root and from subdirectories. See `<STUDIO>/docs/config-resolution.md`
+Checked on Claude Code 2.1.277 and 2.1.281, in every permission mode, from the
+project root and from subdirectories. See `.claude/docs/config-resolution.md`
 for the form every skill's config line must take, if you write your own.
 
 ---
@@ -1706,12 +1706,12 @@ studio production no longer have to carry the same overhead.
 
 ### Added
 
-- **Sessions start in ask-before-write mode.** CCGS sets DeepSeek Harness's
+- **Sessions start in ask-before-write mode.** CCGS sets Claude Code's
   permission mode to `default` in the project settings, so a terminal session
-  started at the project root asks before writing, even if your own DeepSeek Harness
+  started at the project root asks before writing, even if your own Claude Code
   config runs in an auto-accept mode. It sets the starting mode only: resuming a
   session, switching modes mid-session, the VS Code extension and the Desktop
-  app can still put you in another one. `<STUDIO>/docs/setup-requirements.md`
+  app can still put you in another one. `.claude/docs/setup-requirements.md`
   lists them, and how to change the starting mode.
 
 - **`project.yaml` — one place for your project's configuration.** Engine,
@@ -1760,7 +1760,7 @@ studio production no longer have to carry the same overhead.
   `/gate-check`, `/hotfix` and `/day-one-patch` — engine choice is a one-time
   irreversible decision, a gate verdict nobody reads defeats the gate, and the
   two release skills need explicit sign-off. See
-  `<STUDIO>/docs/automation-modes.md` for the full list and reasons.
+  `.claude/docs/automation-modes.md` for the full list and reasons.
 - **`qa.level`** — how much test evidence is required before a story is done.
 - **`docs.density`** — how deeply written sections go.
 - **`team.size`** — which agents take part by default. Affects review depth
@@ -1897,7 +1897,7 @@ studio production no longer have to carry the same overhead.
 ### Deprecated
 
 - `production/stage.txt`, `production/review-mode.txt` and
-  `<STUDIO>/docs/technical-preferences.md` are superseded by `project.yaml`.
+  `.claude/docs/technical-preferences.md` are superseded by `project.yaml`.
   **Nothing breaks if you keep them** — they're still read when `project.yaml`
   doesn't have a value. Run the migration script with `--finalize` when you're
   ready to retire the first two. The third is kept on purpose: it still holds

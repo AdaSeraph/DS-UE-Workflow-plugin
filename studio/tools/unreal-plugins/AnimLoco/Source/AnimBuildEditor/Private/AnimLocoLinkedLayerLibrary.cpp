@@ -10,12 +10,14 @@
 #include "AnimGraphNode_Root.h"
 #include "AnimGraphNode_LinkedAnimGraph.h"
 #include "AnimGraphNode_LinkedAnimLayer.h"
+#include "AssetRegistry/AssetData.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
 #include "EdGraph/EdGraph.h"
 #include "EdGraph/EdGraphPin.h"
+#include "EdGraphSchema_K2.h"
 #include "Factories/AnimBlueprintFactory.h"
 #include "Factories/BlueprintFactory.h"
 #include "GameplayTagsManager.h"
@@ -1038,6 +1040,27 @@ FString UAnimLocoLinkedLayerLibrary::AddAndBindLinkedAnimNode(
         TypedNode->Node.Interface = LoadClassPath(InterfacePath);
         TypedNode->Node.Layer = LayerFName;
         SetLinkedLayerFunctionReference(TypedNode, LayerFName, const_cast<UClass*>(InterfaceClass), FunctionGuid);
+    }
+    else if (UAnimGraphNode_LinkedAnimGraph* TypedGraphNode = Cast<UAnimGraphNode_LinkedAnimGraph>(NewNode))
+    {
+        // Mirror UAnimGraphNode_LinkedAnimGraph::SetupFromAsset by populating
+        // FunctionReference via reflection before reconstructing pins so
+        // LinkedInputPose pins on the target AnimBlueprint are exposed.
+        UClass* TargetClass = Cast<UClass>(LoadClassPath(InstanceClassPath));
+        if (TargetClass)
+        {
+            TypedGraphNode->Node.InstanceClass = TargetClass;
+            if (FStructProperty* Property = FindFProperty<FStructProperty>(TypedGraphNode->GetClass(), FName(TEXT("FunctionReference"))))
+            {
+                FGuid FunctionGuid;
+                FBlueprintEditorUtils::GetFunctionGuidFromClassByFieldName(
+                    FBlueprintEditorUtils::GetMostUpToDateClass(TargetClass), UEdGraphSchema_K2::GN_AnimGraph, FunctionGuid);
+                FMemberReference* Reference = Property->ContainerPtrToValuePtr<FMemberReference>(TypedGraphNode);
+                Reference->SetExternalMember(UEdGraphSchema_K2::GN_AnimGraph, TargetClass, FunctionGuid);
+            }
+            TypedGraphNode->ReconstructNode();
+            TypedGraphNode->Node.InstanceClass = TargetClass;
+        }
     }
     ApplyPinDefaults(NewNode, PinBindingsJson);
     TArray<FString> BindingLinks;

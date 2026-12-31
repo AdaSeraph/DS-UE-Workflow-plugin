@@ -1,10 +1,10 @@
-# DeepSeek Harness Game Studios -- Complete Workflow Guide
+# UE Studio -- Complete Workflow Guide
 
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
 > This guide walks you through every phase of game development using the
-> 48-agent Unreal studio, 161 slash commands (80 workflow + 81 Unreal knowledge
-> skills), and 12 automated hooks. It assumes you
+> 52-agent Unreal studio, 169 skills (84 workflow + 85 Unreal knowledge
+> skills), and 19 standalone CLI guardrail scripts. It assumes you
 > have DeepSeek Harness installed and are working from the project root.
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
@@ -72,18 +72,19 @@ This guided onboarding asks where you are and routes you to the right phase:
 
 ### Step 3: Verify Hooks Are Working
 
-Start a new DeepSeek Harness session. You should see output from the
-`session-start.sh` hook:
+DSH does **not** auto-run `session-start.sh` on session start. Run it manually as a
+standalone CLI guardrail script (`bash "$DSH_UE_STUDIO_ROOT/hooks/session-start.sh"`)
+to print session context:
 
 ```
-=== DeepSeek Harness Game Studios -- Session Context ===
+=== UE Studio -- Session Context ===
 Branch: main
 Recent commits:
   abc1234 Initial commit
 ===================================
 ```
 
-If you see this, hooks are working. If not, check `<STUDIO>/settings.json` to
+In DSH, run standalone guardrails from `"$DSH_UE_STUDIO_ROOT/hooks/"` manually or from CI/git hooks to
 make sure the hook paths are correct for your OS.
 
 ### Step 4: Ask for Help Anytime
@@ -1312,8 +1313,8 @@ Bypasses normal sprint processes with a full audit trail:
 **Post-mortem** after launch stabilizes:
 
 ```
-Ask Claude to create a post-mortem using the template at
-$DSH_UE_STUDIO_ROOT/docs/templates/post-mortem.md
+Ask the agent to create a post-mortem using the template at
+"$DSH_UE_STUDIO_ROOT/docs/templates/post-mortem.md"
 ```
 
 ---
@@ -1371,9 +1372,9 @@ Every agent interaction follows this pattern:
 See `<STUDIO>/workflow-docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for the full protocol with
 examples.
 
-### The AskUserQuestion Tool
+### The ask_user_question Tool
 
-Agents use the `AskUserQuestion` tool for structured option presentation.
+Agents use the `ask_user_question` tool for structured option presentation.
 The pattern is Explain then Capture: full analysis in conversation text first,
 then a clean UI picker for the decision. Use it for design choices,
 architecture decisions, and strategic questions. Do not use it for open-ended
@@ -1419,7 +1420,7 @@ The system has 15 hooks that run automatically:
 |------|---------|-------------|
 | `session-start.sh` | Session start | Shows branch, recent commits, detects active.md for recovery |
 | `detect-gaps.sh` | Session start | Detects fresh projects (no engine, no concept) and suggests `/start` |
-| `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach Claude) |
+| `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach the agent) |
 | `notify.sh` | Permission prompt, or idle about a minute | Shows Windows toast notification via PowerShell |
 | `validate-commit.sh` | Before commit | Checks design doc sections, valid JSON, hardcoded values, TODO format |
 | `validate-push.sh` | Before push, tag, merge or deploy | Warns on pushes to main, master or release/*, and on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` |

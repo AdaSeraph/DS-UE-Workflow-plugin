@@ -15,7 +15,7 @@ the system that owns it. In this template each upstream sibling named here is a 
 
 **REQUIRED BACKGROUND:** `/ue-editor-tools` (scenario-expert) (channels, review loop, 5.8 traps).
 
-**Status (2026-09-24):** [`<STUDIO>/tools/scenario-unreal/scenario-unreal-lighting-rendering/scripts/ue_light.py`](../../../../../tools/scenario-unreal/scenario-unreal-lighting-rendering/scripts/ue_light.py) is **not yet run in Unreal**;
+**Status (2026-09-24):** [`<STUDIO>/tools/scenario-unreal/scenario-unreal-lighting-rendering/scripts/ue_light.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-lighting-rendering/scripts/ue_light.py) is **not yet run in Unreal**;
 200 pure, 65 editor-layer and 20 procedure checks pass offline against a fake `unreal`. First editor
 run: `<upstream-build>/tests/code/unreal-lighting-rendering/job_00_probe_lighting.py`.
 

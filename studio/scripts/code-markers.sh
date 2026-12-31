@@ -8,12 +8,12 @@
 # milestone review would otherwise run by hand, so they all read the same
 # counts.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # Whether a FIXME blocks a release is the checklist's rule. A scan that found
 # nothing because there was nothing to scan says so: scanned_files 0, and exit
 # 3 when the code root itself is unknown.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/code-markers.sh [--root DIR] [--long N] [--exclude PATTERN ...] [PATH ...]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/code-markers.sh" [--root DIR] [--long N] [--exclude PATTERN ...] [PATH ...]
 #   PATH          folders or files to scan, relative to the root or absolute;
 #                 default: the code root project-state.sh resolves (src/,
 #                 Assets/ or Source/)
@@ -26,7 +26,7 @@
 # What counts:
 #   source files  .gd .cs .cpp .cc .c .h .hpp .rs .py .js .ts .lua .java .kt:
 #                 every extension the hooks and helpers already treat as code
-#                 (session-start, statusline, project-state, detect-gaps,
+#                 (session-start, project-state, detect-gaps,
 #                 validate-commit), scene and resource files left out
 #   markers       TODO, FIXME and HACK as whole words in capitals, anywhere in
 #                 the line (a marker is a marker in a comment or a string)
@@ -54,6 +54,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -79,7 +80,7 @@ case "$LONG" in ''|*[!0-9]*) echo "code-markers: --long takes a whole number" >&
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "code-markers: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "code-markers: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "code-markers: cannot read project root" >&2; exit 1; }
 fi
 
 if [ -z "$PATHS" ]; then

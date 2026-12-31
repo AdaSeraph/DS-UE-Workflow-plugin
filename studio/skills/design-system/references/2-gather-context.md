@@ -71,7 +71,7 @@ mode) and Read those ranges with offset and limit.
 - **Entity registry**: If `design/registry/entities.yaml` exists, list the
   entries this system owns and the entries that reference it, each whole:
   ```
-  bash $DSH_UE_STUDIO_ROOT/scripts/registry.sh slice design/gdd/[system-name].md
+  bash "$DSH_UE_STUDIO_ROOT/scripts/registry.sh" slice design/gdd/[system-name].md
   ```
   `referenced_by:` is a block list (the key and its paths are on separate
   lines), so a grep for the path finds the line but not the entry that owns
@@ -229,7 +229,7 @@ If no engine reference docs exist (engine not yet configured), show a short note
 
 **Step 4 — Ask before proceeding:**
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - "Any constraints to add before we begin, or shall we proceed with these noted?"
   - Options: "Proceed with these noted", "Add a constraint first", "I need to check the engine docs — pause here"
 
@@ -249,14 +249,14 @@ Feasibility Review** (written to `docs/architecture/feasibility/[system-slug].md
 Record the verdict in the GDD header when the skeleton is created (step 3):
 `Code-Feasibility: [verdict] ([date])`. Inject listed constraints into the
 section-by-section questioning. On INFEASIBLE-AS-SPECIFIED, stop and use
-`AskUserQuestion`: change the design per the lead's suggestion / downgrade
+`ask_user_question`: change the design per the lead's suggestion / downgrade
 scope / overrule with recorded risk.
 
 In `--review solo` mode, skip the spawn but still show the 2e brief.
 
 ---
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - "Ready to start designing [system-name]?"
   - Options: "Yes, let's go", "Show me more context first", "Design a dependency first"
 

@@ -113,7 +113,7 @@ Pass each context item as one of three things, so no director has to guess:
 panel ran narrower than four, state which perspectives did not run and how to get
 them — e.g. "Panel: 2 of 4 (`workflow: standard`). Creative and Art perspectives
 not consulted. Raise `modes.rigor` to `full` (or set `modes.workflow: full`) for
-the complete panel." Name the setting the config block shows as `workflow`'s
+the complete panel." Name the setting the preflight output shows as `workflow`'s
 source: when `modes.workflow` is set on its own, raising `modes.rigor` does not
 change it. Never point to `--review full` for this — `--review` decides whether
 the panel runs, not how wide it is. A silently narrow panel reads as a clean bill

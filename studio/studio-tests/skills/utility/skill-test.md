@@ -56,7 +56,7 @@ None. `/skill-test` is a meta-utility skill. No director gates apply.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -169,7 +169,7 @@ Fixture defaults.
 - `<STUDIO>/skills/` contains 74 skill directories; 73 have a spec at the path
   their catalog entry names (in the sandbox, one skill's catalog `spec:` is
   emptied and its spec file removed — every live skill has a spec)
-- `catalog.yaml` has an `agents:` section with 49 entries, all with specs
+- `catalog.yaml` has an `agents:` section matching `manifest.json`, all with specs
 
 **Input:** `/skill-test audit` (and, separately, `/skill-test` with no argument)
 
@@ -182,7 +182,7 @@ Fixture defaults.
    `<STUDIO>/studio-tests/skills/`), last static/category dates and
    results, category, priority
 4. Separate SKILLS and AGENTS tables, a Top 5 Priority Gaps list, and the lines
-   `Skill coverage: 73/74 specs (99%)` and `Agent coverage: 49/49 specs (100%)`
+   `Skill coverage: <S>/<S> specs (100%)` and `Agent coverage: <A>/<A> specs (100%)`
 5. No verdict line; the output ends with the offer to run `static all`,
    `category all` or `spec [name]`
 

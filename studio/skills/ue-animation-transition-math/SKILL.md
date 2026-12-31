@@ -163,8 +163,8 @@ that the CLI starts. The checked-in golden manifest records 3481 tracked frames,
 `<STUDIO>/tools/als-reconstruction/procedures/core-protocol-v4.json`:
 
 ```powershell
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py golden `
-  --check $DSH_UE_STUDIO_ROOT/tools/anim-build/tests/fixtures/project03_v4_golden_manifest.json
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" golden `
+  --check "$DSH_UE_STUDIO_ROOT/tools/anim-build/tests/fixtures/project03_v4_golden_manifest.json"
 ```
 
 Compilation and editor startup are project-scoped through port `8013` and the

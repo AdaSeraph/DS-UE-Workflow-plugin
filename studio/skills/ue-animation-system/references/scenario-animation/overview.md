@@ -17,7 +17,7 @@ AnimBPs instead of drawing graphs, measures contact numerically, then looks at f
 **REQUIRED BACKGROUND:** `/ue-editor-tools` (scenario-expert) (channels, review loop, 5.8 traps).
 
 **Status (2026-09-24):** Unreal is not installed. The offline layer of
-[`<STUDIO>/tools/scenario-unreal/scenario-unreal-animation/scripts/ue_anim.py`](../../../../../tools/scenario-unreal/scenario-unreal-animation/scripts/ue_anim.py) passed 30 tests
+[`<STUDIO>/tools/scenario-unreal/scenario-unreal-animation/scripts/ue_anim.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-animation/scripts/ue_anim.py) passed 30 tests
 (`python3 <upstream-build>/tests/code/unreal-animation/run_all.py --offline`). Every in-editor snippet is **not yet
 run in Unreal**; `[verify]` names are answered by `job_00_anim_probe.py`. Import:
 `sys.path[:0] = ["<STUDIO>/tools/scenario-unreal/scenario-unreal-animation/scripts", "<STUDIO>/tools/scenario-unreal/scenario-unreal-expert/scripts"]; import ue_anim as A`.

@@ -35,7 +35,7 @@ direct "may I change these values" confirmation.
    If `/skill-hunt` reports `COVERED`, that is also worth one line: it proves the
    gap was checked, not skipped.
 
-3. **Present for approval** via `AskUserQuestion`. The plan is a **major**
+3. **Present for approval** via `ask_user_question`. The plan is a **major**
    decision under `<STUDIO>/docs/automation-modes.md`: `collaborative` and
    `guided` ask; `autonomous` records it in the run journal with
    `"verdict":"auto"` and proceeds — and says so in the Phase 7 summary.

@@ -204,3 +204,49 @@ class AnimLocoActionTools(unreal.ToolsetDefinition):
             asset=full_path,
             guard=guard["result"],
         )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def inject_gasp_continuous_action(
+        target_root: str,
+        spec_json: str,
+        dry_run: bool = True,
+    ) -> str:
+        """T6: Incrementally inject a GASP Chooser + MotionWarping + PoseHistory continuous action spec."""
+        tool = "AnimLocoActionTools.inject_gasp_continuous_action"
+        if not str(target_root).startswith("/Game/_AnimBuild/"):
+            return envelope(tool, {"error": f"target_root must reside under /Game/_AnimBuild/, got {target_root}"}, ok=False)
+        try:
+            spec = json.loads(spec_json) if spec_json else {}
+            if not isinstance(spec, dict):
+                raise ValueError("spec_json must be a JSON object")
+            action_name = str(spec.get("name") or spec.get("action") or "").strip()
+            if not action_name:
+                raise ValueError("spec requires 'name' or 'action'")
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            return envelope(tool, {"error": str(exc)}, ok=False)
+
+        with guarded_write(tool, [target_root], dry_run, f"{target_root}/{action_name}") as guard:
+            # Verify optional referenced Chooser / Montage assets load cleanly without mutating source packages
+            report = {
+                "action": action_name,
+                "target_root": target_root,
+                "chooser": spec.get("chooser_path"),
+                "motion_warping_target": spec.get("warp_target"),
+                "pose_history_slot": spec.get("pose_history_slot", "Default"),
+                "clip_queries": spec.get("clips") or [],
+            }
+            if spec.get("chooser_path"):
+                chooser = unreal.load_asset(str(spec["chooser_path"]))
+                report["chooser_loaded"] = chooser is not None
+                if chooser is not None:
+                    lines = [str(x) for x in unreal.AnimBuildChooserLibrary.compile_chooser(chooser)]
+                    report["chooser_bindings"] = len(lines)
+                    report["chooser_uncompiled"] = [l for l in lines if "NOT COMPILED" in l]
+        return envelope(
+            tool,
+            report,
+            ok=bool(guard["result"].get("ok", False)) and not report.get("chooser_uncompiled"),
+            asset=target_root,
+            guard=guard["result"],
+        )

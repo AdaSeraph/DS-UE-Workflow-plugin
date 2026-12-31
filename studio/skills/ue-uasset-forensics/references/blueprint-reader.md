@@ -51,7 +51,7 @@ node scripts/read-blueprint.mjs "graph.txt" --graph s1:g1 --node K2Node_CallFunc
 ## Do not / 不要
 
 - Do not run `scripts/install-skill.mjs`: it installs the tool into the user's personal
-  `~/.claude/skills` and `~/.agents/skills`. In this template it is used in place.
+  `~/.dsh/skills` (via `dsh` target) and `~/.agents/skills`. In this template it is used in place.
 - Do not use the hosted browser edition for project material: its link mode fetches through a
   third-party helper (Vercel). The local CLI and `npm start` page fetch links directly and parse
   locally.

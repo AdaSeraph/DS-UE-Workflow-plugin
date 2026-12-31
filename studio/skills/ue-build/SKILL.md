@@ -6,7 +6,7 @@ metadata:
   provenance: §2 Live Coding limits ported from ueboxai/uebox resources/skills/ue-cpp-workflow @ dc7d643, merged 2026-10-21
   upstream-license: Apache-2.0 (ueboxai/uebox)
   argument-hint: '[compile|test|full] [test-filter or -SingleFile=path]'
-  allowed-tools: Read, Glob, Grep, Bash, AskUserQuestion
+  allowed-tools: Read, Glob, Grep, Bash, ask_user_question
   model: sonnet
   portability: pipeline
   source-format: claude-code-skill

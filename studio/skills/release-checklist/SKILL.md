@@ -4,7 +4,7 @@ description: Pre-release checklist — build verification, certification require
 user-invocable: true
 metadata:
   argument-hint: '[platform: pc|console|mobile|all]'
-  allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/release-checklist/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, ask_user_question, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,14 +13,14 @@ metadata:
 
 > **DSH invocation:** `/release-checklist [platform: pc|console|mobile|all]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys rigor,workflow,project.stage,cert_tier,automation
 > ```
 
 **Automation mode**: Resolve `modes.automation` (`project.local.yaml` →
-`project.yaml` → default `collaborative`). Every `AskUserQuestion` call and
+`project.yaml` → default `collaborative`). Every `ask_user_question` call and
 every file write follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
@@ -71,7 +71,7 @@ ratings, of which ~140 are unassessable.
 
 > **Confirm before running when auto-loaded**: this skill auto-loads like every other skill
 > (auto-invoke mode, `<STUDIO>/docs/ue-skill-map.md`). If the user did not type `/release-checklist`,
-> first ask — with `AskUserQuestion` — whether they want the pre-release checklist run, and stop if they do not.
+> first ask — with `ask_user_question` — whether they want the pre-release checklist run, and stop if they do not.
 > No step below runs on context matching alone.
 
 ## Phase 1: Parse Arguments
@@ -79,7 +79,7 @@ ratings, of which ~140 are unassessable.
 Read the argument for the target platform (`pc`, `console`, `mobile`, or `all`). If no platform is specified, default to `all`.
 
 **The argument selects DEVICE requirements. It never selects the certification
-track.** Certification is decided by `platform.cert_tier`, resolved in the resolved-config block at the top of this skill —
+track.** Certification is decided by `platform.cert_tier`, resolved in the DSH preflight output at the top of this skill —
 see the `platform.cert_tier` rule above. The two axes are different lists that
 happen to share one word: `pc`/`console`/`mobile` are hardware shapes, while
 `none|itch|steam|console` are certification regimes. They agree on `console` and
@@ -216,7 +216,7 @@ subsection, and repeating them here would hand an `itch` project Steamworks rows
 > tier, which is the exact wrong vocabulary the `cert_tier` rule warns against.
 
 **Certification — emit ONLY the block matching `platform.cert_tier`** (resolved in
-the resolved-config block at the top of this skill). Do not emit this subsection's other blocks, and do not fall back to
+the DSH preflight output at the top of this skill). Do not emit this subsection's other blocks, and do not fall back to
 emitting all of them because the platform argument was `all`.
 
 **At `none`** — emit no certification block at all. Emit exactly this one line in

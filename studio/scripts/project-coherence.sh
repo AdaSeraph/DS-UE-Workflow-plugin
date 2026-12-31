@@ -23,7 +23,7 @@
 #
 # OBSERVATIONS, NEVER VERDICTS
 #
-# Per $DSH_UE_STUDIO_ROOT/STUDIO.md: a script that scores or judges will eventually contradict a mode
+# Per AGENTS.md: a script that scores or judges will eventually contradict a mode
 # or override it cannot see. This one prints what it compared and what it found,
 # and always exits 0. The reader decides. A check that cannot run says so by
 # name — silence is never treated as agreement.
@@ -31,9 +31,9 @@
 set -u
 export LC_ALL=C
 
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-if [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -f "$CLAUDE_PROJECT_DIR/project.yaml" ]; then
-  ROOT="$CLAUDE_PROJECT_DIR"
+ROOT="${DSH_PROJECT_DIR:-$PWD}"
+if [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 fi
 cd "$ROOT" || exit 0
 
@@ -90,7 +90,7 @@ if [ -z "$ENGINE" ]; then
 fi
 
 ENGINE_LC="$(printf '%s' "$ENGINE" | tr 'A-Z' 'a-z')"
-VERFILE="$DSH_UE_STUDIO_ROOT/engine-reference/$ENGINE_LC/VERSION.md"
+VERFILE="docs/engine-reference/$ENGINE_LC/VERSION.md"
 
 # --- 1. VERSION.md carries a recorded installed-version probe -----------------
 if [ ! -f "$VERFILE" ]; then

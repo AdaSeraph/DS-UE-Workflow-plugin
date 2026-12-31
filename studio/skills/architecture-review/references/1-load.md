@@ -32,7 +32,7 @@ finding or the verdict. `[engine]` is the lowercased `engine.name` from
 engine-reference paths out.
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/review-receipts.sh check "[latest-report]" docs/architecture/adr-*.md design/gdd/*.md docs/architecture/tr-registry.yaml docs/architecture/architecture.md $DSH_UE_STUDIO_ROOT/engine-reference/[engine]/*.md $DSH_UE_STUDIO_ROOT/engine-reference/[engine]/modules/*.md project.yaml $DSH_UE_STUDIO_ROOT/docs/technical-preferences.md docs/consistency-failures.md $DSH_UE_STUDIO_ROOT/skills/architecture-review/SKILL.md $DSH_UE_STUDIO_ROOT/skills/architecture-review/references/*.md
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/review-receipts.sh" check "[latest-report]" docs/architecture/adr-*.md design/gdd/*.md docs/architecture/tr-registry.yaml docs/architecture/architecture.md "$DSH_UE_STUDIO_ROOT/engine-reference/"[engine]/*.md "$DSH_UE_STUDIO_ROOT/engine-reference/"[engine]/modules/*.md project.yaml "$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md" docs/consistency-failures.md "$DSH_UE_STUDIO_ROOT/skills/architecture-review/SKILL.md" "$DSH_UE_STUDIO_ROOT/skills/architecture-review/references/*.md"
 ```
 
 Phase 8 stamps the same list into this run's report; keep the two identical,
@@ -61,7 +61,7 @@ without those lines was written before they existed and covers nothing.
   Never offer to stand on it or to scope a re-run from it.
 - **Everything `UNCHANGED`** — nothing this review reads has changed since
   that report; re-running reproduces it. Surface the prior report's date,
-  mode and verdict and offer via `AskUserQuestion`: `[A] Stand on the prior
+  mode and verdict and offer via `ask_user_question`: `[A] Stand on the prior
   report (Recommended)` / `[B] Re-run the full review anyway` — `guided`
   proceeds with [A] and notes it; `autonomous` logs via `log_decision` and
   stands on the prior report.

@@ -61,7 +61,7 @@ step at `standard`/`full`.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -189,7 +189,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 **Expected behavior:**
 1. `Grep "^## (Status|Last Verified|Date)"` on ADR-0004 reads Accepted and a
    `Last Verified` date different from the story's `ADR Version`
-2. `AskUserQuestion`: "Story was written against ADR v[story-date]. The ADR is now
+2. `ask_user_question`: "Story was written against ADR v[story-date]. The ADR is now
    v[current-date]. Its decision may have changed. How do you want to proceed?"
    with `[A] Re-read the changed ADR sections…` (naming the refresh of this story's
    ADR summary and ADR Version) / `[B] Implement from the story's summary…` /
@@ -477,7 +477,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 
 - [ ] Does NOT write source code directly — delegates to specialist agents
 - [ ] Resolves the workflow tier and verifies required inputs before any agent is spawned
-- [ ] Mismatch and dependency prompts (`AskUserQuestion`) come before implementation
+- [ ] Mismatch and dependency prompts (`ask_user_question`) come before implementation
 - [ ] Every file the skill itself writes — story fields, `sprint-status.yaml`, a dependency's `Status`, a Config/Data file, the plan's `Status: Approved` — follows an ask that names it; only the `active.md` checkpoint and the run journal are written without one
 - [ ] Code is written only under the resolved code root; an unresolved root writes nothing
 - [ ] Skipped phases and dropped briefing items are announced in the output

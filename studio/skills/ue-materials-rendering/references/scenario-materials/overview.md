@@ -204,5 +204,5 @@ yet run in Unreal**: run P0 first.
   computer-use agent.
 - [`references/scenario-materials/sources.md`](sources.md): every source, credential, URL, best timestamps,
   revision history.
-- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-materials/scripts/ue_materials.py`](../../../../../tools/scenario-unreal/scenario-unreal-materials/scripts/ue_materials.py): texture policy, value checks, cost census,
+- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-materials/scripts/ue_materials.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-materials/scripts/ue_materials.py): texture policy, value checks, cost census,
   graph lint, permutation census, Substrate ini, builders, cooked texture memory, probe.

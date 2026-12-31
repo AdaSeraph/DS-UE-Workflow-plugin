@@ -7,10 +7,10 @@
 ## CLI
 
 ```powershell
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py launch D:/ALSFull/ALSFull.uproject --wait --build-cache
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py build D:/ALSFull/ALSFull.uproject
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py status --json
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py golden --check $DSH_UE_STUDIO_ROOT/tools/anim-build/tests/fixtures/project03_v4_golden_manifest.json
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" launch D:/ALSFull/ALSFull.uproject --wait --build-cache
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" build D:/ALSFull/ALSFull.uproject
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" status --json
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" golden --check "$DSH_UE_STUDIO_ROOT/tools/anim-build/tests/fixtures/project03_v4_golden_manifest.json"
 ```
 
 `launch` 在启动前探测端口，已存在 MCP 服务时直接失败。`--build-cache` 只用于资源构建阶段，完成构建后
@@ -31,14 +31,14 @@ py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py golden --check $
 协议输入和哈希，避免把一次编辑器运行误当成新的 golden。
 
 ```powershell
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/extract_v4_golden.py `
-  -o $DSH_UE_STUDIO_ROOT/tools/anim-build/tests/fixtures/project03_v4_golden_manifest.json
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/extract_v4_golden.py" `
+  -o "$DSH_UE_STUDIO_ROOT/tools/anim-build/tests/fixtures/project03_v4_golden_manifest.json"
 ```
 
 离线回归：
 
 ```powershell
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/tests/test_codex_03_als_full.py
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/tests/test_codex_03_als_full.py"
 ```
 
 该测试不需要 Unreal 或 MCP，覆盖端口拒绝、锁互斥、CLI dry-run 和 golden fixture 可重现性。

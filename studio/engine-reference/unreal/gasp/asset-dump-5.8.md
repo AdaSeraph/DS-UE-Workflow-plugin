@@ -152,8 +152,8 @@ AnimGraph 拓扑走 §7；MultiEnum 列只打印掩码值（`mask 5`），位含
 ## 7. AnimGraph 姿态链（`SandboxCharacter_Mover_ABP`，DumpAnimBP 无头导出）
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh blueprint-dump --project <abs .uproject>   # 装 BlueprintDumpTool，然后 Build.bat 一次
-bash $DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh --engine D:/UE_5.8 --project <abs .uproject> --script dump_animbp_graphs.py
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" blueprint-dump --project <abs .uproject>   # 装 BlueprintDumpTool，然后 Build.bat 一次
+bash "$DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh" --engine D:/UE_5.8 --project <abs .uproject> --script dump_animbp_graphs.py
 # → DONE — ANIM_DUMP RESULT exported=20 failed=0   (Saved/AnimBPDumps/<ABP>_Dump.txt)
 ```
 

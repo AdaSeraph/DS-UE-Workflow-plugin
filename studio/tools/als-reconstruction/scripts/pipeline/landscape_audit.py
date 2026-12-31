@@ -10,7 +10,7 @@ reload). Reports, per landscape actor:
   checked against each other and against the edit layer's height data; normals are compared per pixel (count, maximum
   difference, where the differing pixels are: component borders or interior);
 - every landscape / collision component value, paired by section base.
-Observations only (no verdict): the caller decides what each difference means (.claude/docs: helpers emit observations).
+Observations only (no verdict): the caller decides what each difference means (docs: helpers emit observations).
 """
 import base64
 import json

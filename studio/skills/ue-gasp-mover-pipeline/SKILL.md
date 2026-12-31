@@ -57,6 +57,10 @@ Pawn 实现 `MoverInputProducerInterface`。
 **Mover 不需要这个补丁**，因为它有显式的 `ProduceInput` 阶段。
 一个只有 6 行的空组件，比任何文档都清楚地标出了 CMC 的痛点。
 
+> **重要动画集差异（UFSH2026）**：GASP 的 **`Relaxed`** 动画集（含 `Slide` 滑铲、任意朝向 `Spins`、六向循环 + `Switch` 过渡、走跑 `GaitTransitions`）是按 **`Mover`** 运动模型创作的（`Neutral` 集不含这些动作）。将 `Relaxed` 动画接到 `CMC` 时不保证轨迹天然一致，必须对齐进入速度、胶囊时机、曲线及 `Interrupt Mode`。
+>
+> **Mover 下的贴地与防抖**：`Mover` 角色无 `CMC`，贴地由 Control Rig **`CR_Biped_FootPlacement`** 替代旧版 CMC 绑定 `Foot Placement`；台阶/落差防抖采用世界空间沿地面法线的 `Root Damping`，并将 **Camera 挂接在 `Root` 骨（而非 Actor 胶囊体）**，配合 **`Critical Spring Damp`**（`Smoothing Time = 0.2`）。
+
 ## 2. 输入闭环是双向的
 
 ```

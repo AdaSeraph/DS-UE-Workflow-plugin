@@ -14,7 +14,7 @@ actors. The environment artist decides what stays manual, what is baked and what
 runtime, then proves every choice with a count, a trace or a screenshot. In this template each upstream sibling named here is a reference folder under the skill that owns its domain (see the banner above).
 
 **REQUIRED BACKGROUND:** `/ue-editor-tools` (scenario-expert) (channels, review loop, 5.8 traps). Toolkit:
-[`<STUDIO>/tools/scenario-unreal/scenario-unreal-world-building/scripts/ue_world.py`](../../../../../tools/scenario-unreal/scenario-unreal-world-building/scripts/ue_world.py)
+[`<STUDIO>/tools/scenario-unreal/scenario-unreal-world-building/scripts/ue_world.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-world-building/scripts/ue_world.py)
 (`sys.path[:0] = ["<STUDIO>/tools/scenario-unreal/scenario-unreal-world-building/scripts", "<STUDIO>/tools/scenario-unreal/scenario-unreal-expert/scripts"]; import ue_world as W`)
 with `ue_run`, `ue_review`, `ue_audit`, `ue_stat`. **Not yet run in Unreal:** the offline layer
 passed `<upstream-build>/tests/code/unreal-world-building/test_world_offline.py`; [verify] names are resolved by

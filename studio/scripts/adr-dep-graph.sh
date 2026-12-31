@@ -8,13 +8,13 @@
 # /gate-check's pre-production "ADR Circular Dependency Check" and of
 # /architecture-review's dependency ordering.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT (per $DSH_UE_STUDIO_ROOT/docs/context-management.md rule 2).
+# EMITS OBSERVATIONS, NOT A VERDICT (per "$DSH_UE_STUDIO_ROOT/docs/context-management.md" rule 2).
 # The caller (gate-pre-production) decides FAIL vs CONCERNS per tier. In
 # particular NO_DEPS_SECTION and UNFILLED_DEPS are load-bearing: they make "no
 # cycles because the graph is clean" distinguishable from "no cycles because
 # half the ADRs have no dependency section, or never filled it in".
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/adr-dep-graph.sh [adr-dir]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/adr-dep-graph.sh" [adr-dir]
 #   adr-dir defaults to docs/architecture (relative to repo root). An explicit
 #   dir (used by the test suite) is taken as-is.
 #
@@ -51,6 +51,7 @@
 #   - The Depends On row is read as adr-status.sh reads it: every ADR-N on the
 #     row is an edge, and the value cell decides placeholder versus none.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 
 # Default to the repo's ADR dir; an explicit arg (absolute or CWD-relative, used
@@ -58,7 +59,7 @@ set -u
 if [ -n "${1:-}" ]; then
     ADR_DIR="$1"
 else
-    cd "$(dirname "$0")/../.." || { echo "adr-dep-graph: cannot reach repo root" >&2; exit 1; }
+    cd "${DSH_PROJECT_DIR:-$PWD}" || { echo "adr-dep-graph: cannot read project root" >&2; exit 1; }
     ADR_DIR="docs/architecture"
 fi
 

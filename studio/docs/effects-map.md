@@ -778,7 +778,7 @@ recommend and proceed — the tradeoff between user control and speed
 **Values:** `collaborative` | `guided` | `autonomous`  
 **Default:** `collaborative`  
 **Set by:** `/start`, `/settings`  
-**Read by:** All 68 skills that use `AskUserQuestion` or write files
+**Read by:** All 68 skills that use `ask_user_question` or write files
 
 **Priority chain:** `modes.automation` in `project.yaml` → hardcoded default
 
@@ -800,8 +800,8 @@ recommend and proceed — the tradeoff between user control and speed
 | Value | Speed | Control | What changes |
 |-------|-------|---------|--------------|
 | `collaborative` | Slowest | Full — every decision is the user's | Current behavior. Q→O→D→Draft→Approval strictly followed. |
-| `guided` | Balanced | High — major decisions are the user's, minor ones proceed automatically | AI states recommendation and proceeds for minor decisions. AskUserQuestion reserved for major/irreversible decisions. |
-| `autonomous` | Fastest | Low — AI decides, logs, and proceeds | No AskUserQuestion (except categories in `automation_always_ask`). No draft review. No write approval. All decisions logged to decision log. |
+| `guided` | Balanced | High — major decisions are the user's, minor ones proceed automatically | AI states recommendation and proceeds for minor decisions. ask_user_question reserved for major/irreversible decisions. |
+| `autonomous` | Fastest | Low — AI decides, logs, and proceeds | No ask_user_question (except categories in `automation_always_ask`). No draft review. No write approval. All decisions logged to decision log. |
 
 ---
 
@@ -809,7 +809,7 @@ recommend and proceed — the tradeoff between user control and speed
 
 #### collaborative (current behavior — no change)
 
-- `AskUserQuestion` called for every multi-option decision
+- `ask_user_question` called for every multi-option decision
 - 2–4 options presented with pros/cons for every design choice
 - Full draft shown and approved before every file write
 - "May I write this to [filepath]?" asked before every write
@@ -819,7 +819,7 @@ recommend and proceed — the tradeoff between user control and speed
 
 #### guided
 
-- `AskUserQuestion` called for **major decisions only** (see classification below)
+- `ask_user_question` called for **major decisions only** (see classification below)
 - Minor decisions: AI states recommendation inline and proceeds — e.g.
   *"Going with a static utility pattern here — it fits the existing architecture.
   Continuing unless you want to change direction."*
@@ -834,7 +834,7 @@ recommend and proceed — the tradeoff between user control and speed
 
 #### autonomous
 
-- No `AskUserQuestion` calls **except** for categories listed in `automation_always_ask`
+- No `ask_user_question` calls **except** for categories listed in `automation_always_ask`
 - No draft review
 - No "May I write?" prompts — writes directly
 - Picks the recommended option for every decision without presenting alternatives
@@ -858,7 +858,7 @@ recommend and proceed — the tradeoff between user control and speed
 
 ### Major vs minor decision classification (guided mode)
 
-**Major — always use AskUserQuestion in guided mode:**
+**Major — always use ask_user_question in guided mode:**
 
 | Decision type | Example |
 |---------------|---------|
@@ -953,7 +953,7 @@ appends to the existing log.
 
 ## modes.automation_always_ask
 
-**Controls:** Decision categories that ALWAYS trigger AskUserQuestion regardless of automation mode
+**Controls:** Decision categories that ALWAYS trigger ask_user_question regardless of automation mode
 **Values:** list of category names
 **Default:** `[scope_changes, file_deletions, schema_changes]`
 **Set by:** `/settings`
@@ -1297,7 +1297,7 @@ closing, or produces a warning and lets work continue — per test type
 
 > **Different axis from `workflow`.** `workflow` controls *what docs are required.*
 > `team.size` controls *which agents exist to make them.* A solo dev on
-> `workflow: full` still doesn't need all 48 agents — they need the same coverage
+> `workflow: full` still doesn't need all 52 agents — they need the same coverage
 > from a smaller active set.
 
 ---
@@ -1308,7 +1308,7 @@ closing, or produces a warning and lets work continue — per test type
 |-------|-----------|-------|
 | `individual` | Core 8: `producer`, `game-designer`, `gameplay-programmer`, engine-specialist (engine-driven), `technical-artist`, `sound-designer`, `qa-tester`, `writer`. **Default.** | Directors and lead-* run only on explicit invocation (e.g. via `/architecture-decision`). Specialists outside the core 8 routed through their nearest core agent. Each `team-*` skill names its own set per value, which can sit outside the core 8 (`team-release` runs `release-manager`); each skill's own `team.size` list is authoritative, and the Affected skills table below mirrors it. |
 | `small` | Core 15: directors (CD, TD, PR) + leads (LP, AD, QL, ND) + game-designer + systems-designer + engine-specialist + technical-artist + sound-designer + qa-tester + ux-designer + writer | `team-*` skills add their `small` set (below); most reach their full pipeline only at `studio`. |
-| `studio` | All 48 agents available. Engine sub-specialists (e.g. `ue-gas-specialist` separate from `unreal-specialist`) routed when relevant. The adversarial review pass in `team-combat`, `team-ui` and `team-polish`. | Commercial titles, learning the full org chart, large teams with parallel work. |
+| `studio` | All 52 agents available. Engine sub-specialists (e.g. `ue-gas-specialist` separate from `unreal-specialist`) routed when relevant. The adversarial review pass in `team-combat`, `team-ui` and `team-polish`. | Commercial titles, learning the full org chart, large teams with parallel work. |
 
 ---
 
@@ -1943,7 +1943,7 @@ skeleton-first output files for recovery
 **Default:** `on`  
 **Set by:** `/settings`  
 **Read by:** Five hooks — `session-start.sh` (its recovery preview only),
-`pre-compact.sh`, `session-stop.sh`, `log-agent.sh` and `log-agent-stop.sh`. No skill reads it, and neither does `statusline.sh`.
+`pre-compact.sh`, `session-stop.sh`, `log-agent.sh` and `log-agent-stop.sh`. No skill reads it, and the upstream statusline script was removed in v2.0.0.
 
 > **`on` is the recommended setting.** Long-form skills write self-describing
 > skeleton files upfront, which covers much of mid-task recovery on its own; the
@@ -1977,7 +1977,7 @@ skeleton-first output files for recovery
 | Value | Intent |
 |-------|--------|
 | `off` | Recovery via skeleton-first output files. Long-form skills write a complete skeleton (all section headers, empty bodies) before starting. If context clears or compacts, the agent reads the skeleton + relevant docs and resumes. The five session-state hooks do nothing, so no logs; skills still update the checkpoint in `active.md`, but session start does not show it. Saves at most ~750 tokens per session start. |
-| `on` | Full session tracking. Session-stop archival, compaction log and agent audit log all active. Adds the checkpoint preview to each session start, capped at 25 lines or 3,000 characters (at most ~750 tokens). Compaction hooks log to disk and add nothing to Claude's context. |
+| `on` | Full session tracking. Session-stop archival, compaction log and agent audit log all active (when run as standalone CLI). Adds the checkpoint preview to each session start, capped at 25 lines or 3,000 characters (at most ~750 tokens). Compaction hooks log to disk and add nothing to the agent's context. |
 
 ---
 
@@ -1995,7 +1995,7 @@ skeleton-first output files for recovery
 |------|--------------------|-------------------|
 | **session-start.sh** | Runs normally (git/sprint context) — skips the `active.md` checkpoint preview | Runs fully, including the `active.md` checkpoint preview |
 | **detect-gaps.sh** | Runs unchanged — gap detection is independent of session state | Runs unchanged |
-| **pre-compact.sh** | No-op — exits silently (no compaction-log append) | Appends one line to `compaction-log.txt` and prints nothing (PreCompact output never reaches Claude; `session-start.sh` restores context) |
+| **pre-compact.sh** | No-op — exits silently (no compaction-log append) | Appends one line to `compaction-log.txt` and prints nothing (PreCompact output never reaches the agent; `session-start.sh` restores context) |
 | **session-stop.sh** | No-op — exits silently | Archives `active.md` to `session-log.md` when it has changed, appends commits and uncommitted file names, writes the spawn tally to `session-cost.md`; prints nothing |
 | **log-agent.sh** | No-op — exits silently | Appends to agent-audit.log |
 | **log-agent-stop.sh** | No-op — exits silently | Appends to agent-audit.log |
@@ -2060,11 +2060,10 @@ and resumes at the first `incomplete` section. No `active.md` needed.
 
 ### Status line behavior
 
-> **Stage detection is always independent of session state.** `statusline.sh`
-> auto-detects stage from `project.yaml` `project.stage` or artifact heuristics regardless
-> of `session_state` value, and so is the breadcrumb: `statusline.sh` never reads
-> `session_state`. (At `workflow: minimal` the status line shows the story count
-> instead of the stage.)
+> **Stage detection is always independent of session state.** Upstream statusline
+> reporting (`statusline.sh`, removed in v2.0.0) detected stage from `project.yaml`
+> `project.stage` or artifact heuristics regardless of `session_state` (in DSH, run
+> `project-state.sh` or `session-start.sh` explicitly).
 
 | Feature | session_state: off | session_state: on |
 |---------|--------------------|-------------------|
@@ -2119,7 +2118,7 @@ the `<!-- CHECKPOINT -->` block; the others append a SESSION EXTRACT.
 | Scenario | session_state: off | session_state: on |
 |----------|--------------------|-------------------|
 | Per session start | ~500 tokens (git/sprint context only) | ~500–1,250 tokens (+ checkpoint preview, at most ~750) |
-| Per compaction event | 0 (compaction hook output never reaches Claude) | 0 (logged to disk only) |
+| Per compaction event | 0 (compaction hook output never reaches the agent) | 0 (logged to disk only) |
 | Per session end | 0 | File I/O only (no conversation tokens) |
 | Recovery after /clear | Read skeleton + 2–3 docs (~1,000–3,000 tokens) | Read `active.md` (~200–500 tokens) |
 
@@ -2143,7 +2142,7 @@ the `<!-- CHECKPOINT -->` block; the others append a SESSION EXTRACT.
 **Values:** float between 0.0 and 1.0
 **Default:** `0.7` (warn at 70%)
 **Set by:** `/settings`
-**Read by:** nothing yet (intended readers: `session-start.sh`, `statusline.sh`)
+**Read by:** nothing yet (intended reader: `session-start.sh`; upstream `statusline.sh` removed in v2.0.0)
 
 **Priority chain:** `features.token_budget_warn_at` in `project.yaml` → hardcoded default of `0.7`
 
@@ -2158,7 +2157,7 @@ the `<!-- CHECKPOINT -->` block; the others append a SESSION EXTRACT.
 | Threshold | What fires |
 |-----------|-----------|
 | Below `warn_at` | No warning |
-| At or above `warn_at` | `statusline.sh` shows context usage in yellow; next session-start hook emits a one-line note: *"Last session reached [X]% context — consider /clear if continuing work."* |
+| At or above `warn_at` | the removed upstream statusline script showed context usage in yellow; next session-start hook emits a one-line note: *"Last session reached [X]% context — consider /clear if continuing work."* |
 | At 90%+ | Yellow becomes red regardless of `warn_at` value |
 
 ---
@@ -2204,16 +2203,14 @@ By file size, not lines: token cost follows bytes, and one table row can be 2 KB
 
 ## updates.check
 
-**Controls:** Whether session start tells you that a newer DeepSeek Harness Game
-Studios release is out  
+**Controls:** Whether session start tells you that a newer UE Studio release is out  
 **Values:** `true` | `false`  
 **Default:** `true`  
 **Set by:** `/settings` (`/settings --local updates.check=false` turns it off
 for you only)  
 **Read by:** `session-start.sh`, through `update-check.sh`
 
-> When a newer release is out, session start shows one line: *"Update: Claude
-> Code Game Studios 1.3.0 is out (this project has 1.2.0). What changed and how
+> When a newer release is out, session start shows one line: *"Update: DSH UE Studio 2.0.0 is out (installed: 1.x). What changed and how
 > to upgrade: <release page> — to stop this notice: /settings --local
 > updates.check=false"*. Nothing is downloaded or changed; upgrading stays your
 > call (`UPGRADING.md`).
@@ -2228,8 +2225,8 @@ for you only)
 ### How it checks
 
 - At most once a day, a background job asks GitHub for the latest release
-  (`api.github.com/repos/Donchitos/Claude-Code-Game-Studios/releases/latest`)
-  and stores the answer in `~/.cache/claude-code-game-studios/latest-release`
+  (`api.github.com/repos/AdaSeraph/DS-UE-Workflow-plugin/releases/latest`)
+  and stores the answer in `~/.cache/dsh-ue-studio/latest-release`
   (under `$XDG_CACHE_HOME` when that is set). The file is per user and outside
   every project, so `git status` stays clean and one check covers every project
   on the machine.

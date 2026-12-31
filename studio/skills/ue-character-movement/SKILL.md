@@ -32,7 +32,7 @@ You are an expert in Unreal Engine's `UCharacterMovementComponent` (CMC), the co
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
 - Whether the project uses `ACharacter` or a custom pawn with its own movement
 - The UE version (UE 5.4+ adds `GravityDirection` support, UE 5.5 changes `DoJump` signature)
 - Whether multiplayer is involved (affects prediction pipeline complexity)

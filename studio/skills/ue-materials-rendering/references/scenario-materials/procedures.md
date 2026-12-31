@@ -37,7 +37,7 @@ P1).
 # test: P0_probe
 # status: not yet run in Unreal; offline: run_procedure_snippets.py on fake_unreal (logic only)
 import json, os, sys
-SKILLS = os.environ.get("UE_SKILLS", os.path.expanduser("~/.claude/skills"))
+SKILLS = os.environ.get("UE_SKILLS", os.environ.get("DSH_SKILLS_DIR", os.path.expanduser("~/.dsh/skills")))
 for p in (os.path.join(SKILLS, "`/ue-materials-rendering` (scenario-materials)", "scripts"), os.path.join(SKILLS, "`/ue-editor-tools` (scenario-expert)", "scripts")):
     if p not in sys.path:
         sys.path.append(p)

@@ -86,7 +86,7 @@ Emit it when any of:
   (`/test-setup`); this is what the verdict does with it.
 
   > **Scope this to tiers that require tests.** At `qa.level: minimal` no test
-  > gates apply at all (see the config block above), so a missing runner there is
+  > gates apply at all (see the preflight output above), so a missing runner there is
   > the configured posture, not a hole — firing the trigger would make every
   > `minimal` gate permanently NOT ASSESSED and stop stage advancement, the same
   > over-broad reading the director trigger below warns against. Fires only where

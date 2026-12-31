@@ -25,7 +25,7 @@ file.
 
 ### Step 2 — Fetch Migration Guide
 
-Use WebSearch and WebFetch:
+Use WebSearch and web_fetch:
 
 - Search: `"Unreal Engine [old-version] to [new-version] migration guide"`
 - Search: `"Unreal Engine [new-version] release notes breaking changes"`
@@ -114,7 +114,7 @@ VERSION.md updated: Unreal Engine [old-version] → [new-version]
 Next steps:
 1. Migrate deprecated API usages in the [N] files listed above, and re-check the
    `/ue-*` knowledge skills: each states the version it was verified against —
-   see `$DSH_UE_STUDIO_ROOT/docs/ue-skill-map.md`
+   see `"$DSH_UE_STUDIO_ROOT/docs/ue-skill-map.md"`
 2. Run /setup-engine refresh after upgrading the actual engine binary to
    verify no new deprecations were missed
 3. Run /architecture-review — the engine upgrade may invalidate ADRs that

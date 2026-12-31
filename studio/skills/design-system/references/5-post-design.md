@@ -196,7 +196,7 @@ Update `production/session-state/active.md` with:
 
 ### 5f: Suggest Next Steps
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - "What's next?"
   - Options:
     - "Run `/consistency-check` — verify this GDD's values don't conflict with existing GDDs (recommended before designing the next system)"

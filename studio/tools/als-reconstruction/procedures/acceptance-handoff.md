@@ -32,14 +32,14 @@ H then repeats the reconstruction independently.
 ## 1. Prepare an isolated attempt (operator)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/prepare_h_workspace.py <commit> D:/ALSRecon/H/attempt-<n> --target D:/ALSRecon/ALSRAcceptance --port 8013
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/prepare_h_workspace.py" <commit> D:/ALSRecon/H/attempt-<n> --target D:/ALSRecon/ALSRAcceptance --port 8013
 ```
 
 The script creates a new attempt directory and refuses to reuse one.
 
 - **`delivery/`:** a sparse checkout of exactly `<commit>`, holding:
   - `<STUDIO>/skills/als-reconstruct/`, `<STUDIO>/agents/als-reconstruction-engineer.md` and `<STUDIO>/tools/als-reconstruction/` (bridge source, scripts, spec, manifests, inputs declarations, procedures, tests);
-  - no `<STUDIO>/STUDIO.md`, no project `<STUDIO>/settings.json` (so no hooks), no other agents or skills, no reports or checkpoints;
+  - no project `AGENTS.md` or legacy project instruction/settings files, no other agents or skills, no reports or checkpoints;
   - no git remote, so nothing can be pushed back.
 - **`bundle/`:** the input bundle, made by the delivery's own `bootstrap_project.py make-bundle`:
   - ALS C++ module sources and config, the 207 declared input originals, and the declared landscape height samples;
@@ -48,7 +48,7 @@ The script creates a new attempt directory and refuses to reuse one.
 - **`DDC/`, `package/`:** this attempt's derived-data cache and packaging output.
 - **`session/`:**
   - `request.md`: the only text the session receives;
-  - `settings.json`: permission denials for the forbidden paths;
+  - `settings.json`: runner permission denials for the forbidden paths;
   - `env.json`: the session's environment (`ALSR_BUNDLE`, `ALS_SOURCE` pointing nowhere, `ALSR_DDC`, test evidence paths pointing nowhere).
 - **`workspace.json`:** the commit, every delivery file's sha256, the bundle manifest hash, the engine `Build.version`, the Python version, the target's initial inventory (it must not exist) and the forbidden paths.
 
@@ -56,12 +56,12 @@ The script creates a new attempt directory and refuses to reuse one.
 - the projects `D:/ALSRecon/ALSRReference` and `ALSRTarget`;
 - `D:/ALSRecon/source`, `evidence`, `inputs`, `acceptance-bundle`, `package`, `package-stage`, `work`, the shared
   derived-data cache `DDC`;
-- `E:/claudelearning/ALSRefactored` and the repository the delivery was cloned from;
-- Claude transcripts, memory and scratchpads.
+- the upstream ALS-Refactored source checkout and the repository the delivery was cloned from;
+- prior agent transcripts, memory and scratchpads.
 
 **Inspected for inherited instructions** (2026-10-02):
-- no `<STUDIO>/STUDIO.md` in `D:/` or `D:/ALSRecon`;
-- the user's `~/.claude/settings.json` has no hooks;
+- no inherited project instruction file in the attempt parent directories;
+- the runner user profile has no extra hooks enabled;
 - user skills: `find-skills` only;
 - agent memory exists only for `creative-director` and `technical-director`.
 
@@ -79,11 +79,11 @@ cache root, and a cook with a different root restarts the zenserver other editor
 ## 2. Run the session (operator starts it; the session works alone)
 
 ```
-py -3 $DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/run_h_session.py D:/ALSRecon/H/attempt-<n>
+py -3 "$DSH_UE_STUDIO_ROOT/tools/als-reconstruction/scripts/acceptance/run_h_session.py" D:/ALSRecon/H/attempt-<n>
 ```
 
-The script first checks `claude auth status` and refuses to start (leaving the attempt unused) when the CLI is not
-logged in: attempt-1 (2026-10-02) ended at its first turn on an expired login. It then starts `claude -p` headless and
+The script first checks the configured headless runner's auth status (via `--runner` or `ALSR_AGENT_CLI`) and refuses to start
+(leaving the attempt unused) when not logged in: attempt-1 (2026-10-02) ended at its first turn on an expired login. It then starts the headless runner
 detached:
 - with working directory `delivery/`, the attempt's environment and its permission settings;
 - with every message and tool call streamed to `session/stream.jsonl`.

@@ -4,7 +4,7 @@ This repository contains a DSH port of Claude Code Game Studios (Unreal Edition)
 The source studio is MIT licensed by Donchitos. The port and its DSH integration
 are MIT licensed by AdaSeraph; the shared license text is in [LICENSE](LICENSE).
 
-The source snapshot is commit `39466ca5d3767b3a203c83dede276c8933919db4`. Provenance and
+The source snapshot is commit `ec31413a5fffbe2ba1cb1066751a54332b1cc03f`. Provenance and
 third-party-derived parts recorded by the source studio are retained below.
 Some skills and reference documents are adapted from third-party MIT or
 Apache-2.0 material; their original notices remain in the relevant skill

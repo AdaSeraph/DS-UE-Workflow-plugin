@@ -24,7 +24,7 @@ blocks hand-off). Otherwise:
 
 **Resolve the gate enforcement level.** A FAIL verdict either *blocks* QA
 hand-off or is *flagged while hand-off proceeds*, governed by the
-`testing.strict` block **resolved in the resolved-config block at the top of this skill** (which merges
+`testing.strict` block **resolved in the DSH preflight output at the top of this skill** (which merges
 `project.local.yaml` over `project.yaml` — read that block, not the file, or a
 developer's local override is silently ignored):
 

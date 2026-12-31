@@ -4,7 +4,7 @@
     - id: ue-studio-runtime
       name: '@adaseraph/dsh-ue-studio'
 
-    # Optional Unreal MCP connections. Both rows are off by default and are
+    # Optional Unreal MCP connections. All rows are off by default and are
     # enabled by the user in Plugins. The Unreal Editor must be running.
     # Port 8000 is Epic's ModelContextProtocol server (also used by VibeUE).
     - id: ue-studio-mcp-unreal
@@ -23,3 +23,12 @@
         serverName: animloco
         transport: streamable-http
         url: http://127.0.0.1:8017/mcp
+
+    # ALSAgentBridge target default port 8012 (ref 8011 / H 8013 via setup-mcp.sh dsh-config).
+    - id: ue-studio-mcp-als-bridge
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      disabled: true
+      config:
+        serverName: als-agent-bridge
+        transport: streamable-http
+        url: http://127.0.0.1:8012/mcp

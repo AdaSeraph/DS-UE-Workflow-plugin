@@ -4,7 +4,7 @@
 >
 > **Engine: UNVERIFIED.** Upstream targets UE 5.8 on macOS and states that nothing here was run inside Unreal; `[verify]` marks stay open. Check the project's engine pin (this template: `<STUDIO>/engine-reference/unreal/VERSION.md`; else the `.uproject`) and confirm an engine API against the engine source before relying on it. Not in the code-pipeline Loading Table.
 >
-> **In this template** (studio routing; skip a path the project does not have). `/ue-build` is the compile and test gate, so a BuildCookRun or RunUAT recipe here is packaging, not the story gate. Import naming and folders follow `references/content-import-organize.md` and the project's naming config. Agents never hand-write `.uasset` or `.umap` files (`<STUDIO>/settings.json` denies it). Toolkit modules (`ue_*.py`) live in `<STUDIO>/tools/scenario-unreal/`. Upstream `scenario-unreal-*` siblings are rewritten to the skill that holds them here; `scenario-maya-*`, `scenario-blender-*`, `scenario-zbrush-*` and `scenario-3d` are Scenario's DCC skills, not part of this template. Paths under `<upstream-build>/` name the upstream author's build project: provenance only. Large file: find a heading with Grep (`^#`) and read that range.
+> **In this template** (studio routing; skip a path the project does not have). `/ue-build` is the compile and test gate, so a BuildCookRun or RunUAT recipe here is packaging, not the story gate. Import naming and folders follow `references/content-import-organize.md` and the project's naming config. Agents never hand-write `.uasset` or `.umap` files (enforced by DSH permissions and review rules). Toolkit modules (`ue_*.py`) live in `<STUDIO>/tools/scenario-unreal/`. Upstream `scenario-unreal-*` siblings are rewritten to the skill that holds them here; `scenario-maya-*`, `scenario-blender-*`, `scenario-zbrush-*` and `scenario-3d` are Scenario's DCC skills, not part of this template. Paths under `<upstream-build>/` name the upstream author's build project: provenance only. Large file: find a heading with Grep (`^#`) and read that range.
 
 **Upstream triggers.** Use when importing FBX, USD, OBJ or glTF from Maya, ZBrush or Blender into Unreal Engine 5.8 in bulk or reimporting changed files, writing Editor Python tools, Interchange pipelines or import presets, enforcing naming conventions, assigning material instances by script, setting Nanite, collision and LODs per asset class, writing data validators or automation tests, fixing redirectors, or cooking and packaging from the command line (BuildCookRun, RunUAT, CI, Perforce). Also when a scripted import ignores its settings or names, a Python validator never runs, or a Mac build will not package.
 
@@ -16,7 +16,7 @@ headless; anything visual goes to a screenshot someone actually looks at. In thi
 **REQUIRED BACKGROUND:** `/ue-editor-tools` (scenario-expert) (channels, review loop, 5.8 traps).
 
 **Status (2026-09-24):** every Unreal call here is **not yet run in Unreal**; the pure layer of
-[`<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline.py`](../../../../../tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline.py) and both jobs ran offline (unit tests, plus
+[`<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline.py) and both jobs ran offline (unit tests, plus
 control flow against a fake `unreal`). First action once 5.8 is installed:
 `<upstream-build>/tests/code/unreal-pipeline-automation/in_engine/run_in_unreal.py`.
 
@@ -219,5 +219,5 @@ S01 to scenario-maya-pipeline-scripting; T01 to the texturer). Builds go to QA a
 - [`references/scenario-pipeline-automation/gui-paths.md`](gui-paths.md): menus for the same procedures.
 - [`references/scenario-pipeline-automation/sources.md`](sources.md): sources, credentials, timestamps, revision
   history.
-- `<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline.py`, [`<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline_job.py`](../../../../../tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline_job.py),
-  [`<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_contact_sheet_job.py`](../../../../../tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_contact_sheet_job.py).
+- `<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline.py`, [`<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline_job.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline_job.py),
+  [`<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_contact_sheet_job.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_contact_sheet_job.py).

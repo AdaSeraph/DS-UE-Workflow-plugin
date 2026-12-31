@@ -16,7 +16,7 @@ proof; most fixes go back to the teammate who owns the content. In this template
 
 **REQUIRED BACKGROUND:** `/ue-editor-tools` (scenario-expert) (channels, review loop, 5.8 traps).
 
-**Status (2026-09-24):** [`<STUDIO>/tools/scenario-unreal/scenario-unreal-performance/scripts/ue_perf.py`](../../../../../tools/scenario-unreal/scenario-unreal-performance/scripts/ue_perf.py) is **not yet run in Unreal**;
+**Status (2026-09-24):** [`<STUDIO>/tools/scenario-unreal/scenario-unreal-performance/scripts/ue_perf.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-performance/scripts/ue_perf.py) is **not yet run in Unreal**;
 its pure layers pass `<upstream-build>/tests/code/unreal-performance/run_all.sh` (50 offline tests on synthetic
 captures). Every UE name is [verify]; first run: `job_probe_perf.py` (procedures P0).
 

@@ -38,6 +38,7 @@
 #include "Misc/PackageName.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
 #include "Subsystems/EditorAssetSubsystem.h"
 #include "UObject/UObjectGlobals.h"
 #include "UObject/UObjectIterator.h"
@@ -120,6 +121,134 @@ namespace
 		const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Out);
 		FJsonSerializer::Serialize(Object, Writer);
 		return Out;
+	}
+
+	FString JsonValueText(const TSharedPtr<FJsonValue>& Value)
+	{
+		if (!Value.IsValid()) return FString();
+		if (Value->Type == EJson::String) return Value->AsString();
+		if (Value->Type == EJson::Boolean) return Value->AsBool() ? TEXT("true") : TEXT("false");
+		if (Value->Type == EJson::Number) return LexToString(Value->AsNumber());
+		FString Output;
+		const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Output);
+		if (Value->Type == EJson::Object && Value->AsObject().IsValid())
+		{
+			FJsonSerializer::Serialize(Value->AsObject().ToSharedRef(), Writer);
+		}
+		else if (Value->Type == EJson::Array)
+		{
+			FJsonSerializer::Serialize(Value->AsArray(), Writer);
+		}
+		return Output;
+	}
+
+	bool SetReflectedValue(UObject* Object, const FName PropertyName, const FString& Text)
+	{
+		if (!Object) return false;
+		if (FProperty* Property = Object->GetClass()->FindPropertyByName(PropertyName))
+		{
+			return Property->ImportText_Direct(*Text, Property->ContainerPtrToValuePtr<void>(Object), Object, PPF_None) != nullptr;
+		}
+		// AnimGraph nodes expose their FAnimNode_* settings through the nested Node struct.
+		if (FStructProperty* NodeProperty = FindFProperty<FStructProperty>(Object->GetClass(), TEXT("Node")))
+		{
+			if (FProperty* Inner = NodeProperty->Struct->FindPropertyByName(PropertyName))
+			{
+				void* StructValue = NodeProperty->ContainerPtrToValuePtr<void>(Object);
+				return Inner->ImportText_Direct(*Text, Inner->ContainerPtrToValuePtr<void>(StructValue), Object, PPF_None) != nullptr;
+			}
+		}
+		return false;
+	}
+
+	UEdGraphNode* FindGraphNodeById(UBlueprint* Blueprint, const FString& GraphName, const FString& NodeId)
+	{
+		if (!Blueprint || NodeId.IsEmpty()) return nullptr;
+		if (UObject* Found = UAnimBuildGraphLibrary::FindGraphNode(Blueprint, GraphName, NodeId))
+		{
+			return Cast<UEdGraphNode>(Found);
+		}
+		// Accept the editor-visible comment or node title as a convenience for generated specs.
+		TArray<UEdGraph*> Graphs;
+		Blueprint->GetAllGraphs(Graphs);
+		for (UEdGraph* Graph : Graphs)
+		{
+			if (!Graph || (!GraphName.IsEmpty() && !Graph->GetName().Equals(GraphName, ESearchCase::IgnoreCase))) continue;
+			for (UEdGraphNode* Node : Graph->Nodes)
+			{
+				if (Node && (Node->NodeComment.Equals(NodeId, ESearchCase::IgnoreCase) ||
+					Node->GetNodeTitle(ENodeTitleType::ListView).ToString().Equals(NodeId, ESearchCase::IgnoreCase))) return Node;
+			}
+		}
+		return nullptr;
+	}
+
+	bool SetPinDefault(UEdGraphNode* Node, const FName PinName, const FString& Text)
+	{
+		if (!Node) return false;
+		UEdGraphPin* Pin = Node->FindPin(PinName, EGPD_MAX);
+		if (!Pin) return false;
+		Pin->Modify();
+		Pin->DefaultValue = Text;
+		return true;
+	}
+
+	FName NormalizeNodePropertyName(const FString& InName)
+	{
+		FString Name = InName;
+		if (Name.StartsWith(TEXT("Node."), ESearchCase::IgnoreCase)) Name.RightChopInline(5);
+		static const TMap<FString, FString> Aliases = {
+			{TEXT("bone_to_modify"), TEXT("BoneToModify")}, {TEXT("translation_mode"), TEXT("TranslationMode")},
+			{TEXT("translation_space"), TEXT("TranslationSpace")}, {TEXT("rotation_mode"), TEXT("RotationMode")},
+			{TEXT("rotation_space"), TEXT("RotationSpace")}, {TEXT("scale_mode"), TEXT("ScaleMode")},
+			{TEXT("scale_space"), TEXT("ScaleSpace")}, {TEXT("ik_bone"), TEXT("IKBone")},
+			{TEXT("effector_location_space"), TEXT("EffectorLocationSpace")}, {TEXT("effector_target"), TEXT("EffectorTarget")},
+			{TEXT("joint_target_location_space"), TEXT("JointTargetLocationSpace")}, {TEXT("joint_target"), TEXT("JointTarget")},
+			{TEXT("take_rotation_from_effector_space"), TEXT("bTakeRotationFromEffectorSpace")},
+			{TEXT("allow_stretching"), TEXT("bAllowStretching")}, {TEXT("start_stretch_ratio"), TEXT("StartStretchRatio")},
+			{TEXT("max_stretch_scale"), TEXT("MaxStretchScale")}, {TEXT("source_bone"), TEXT("SourceBone")},
+			{TEXT("target_bone"), TEXT("TargetBone")}, {TEXT("control_space"), TEXT("ControlSpace")},
+			{TEXT("slot_name"), TEXT("SlotName")}, {TEXT("group_name"), TEXT("GroupName")},
+			{TEXT("curve_name"), TEXT("Curve")}, {TEXT("apply_mode"), TEXT("ApplyMode")},
+			{TEXT("alpha"), TEXT("Alpha")}, {TEXT("translation"), TEXT("Translation")},
+			{TEXT("rotation"), TEXT("Rotation")}, {TEXT("scale"), TEXT("Scale")},
+			{TEXT("copy_translation"), TEXT("bCopyTranslation")}, {TEXT("copy_rotation"), TEXT("bCopyRotation")},
+			{TEXT("copy_scale"), TEXT("bCopyScale")}
+		};
+		const FString Lower = Name.ToLower();
+		if (const FString* Alias = Aliases.Find(Lower)) return FName(**Alias);
+		return FName(*Name);
+	}
+
+	FString JsonImportText(const TSharedPtr<FJsonValue>& Value)
+	{
+		if (!Value.IsValid()) return FString();
+		if (Value->Type != EJson::Object && Value->Type != EJson::Array) return JsonValueText(Value);
+		if (Value->Type == EJson::Array)
+		{
+			const TArray<TSharedPtr<FJsonValue>>& Values = Value->AsArray();
+			if (Values.Num() == 3)
+			{
+				return FString::Printf(TEXT("(X=%s,Y=%s,Z=%s)"), *JsonValueText(Values[0]), *JsonValueText(Values[1]), *JsonValueText(Values[2]));
+			}
+			return JsonValueText(Value);
+		}
+		const TSharedPtr<FJsonObject> Object = Value->AsObject();
+		if (!Object.IsValid()) return JsonValueText(Value);
+		FString Text(TEXT("("));
+		bool bFirst = true;
+		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : Object->Values)
+		{
+			if (!bFirst) Text += TEXT(",");
+			bFirst = false;
+			FString Key = Pair.Key;
+			if (Key.Equals(TEXT("bone_name"), ESearchCase::IgnoreCase)) Key = TEXT("BoneName");
+			else if (Key.Equals(TEXT("use_socket"), ESearchCase::IgnoreCase)) Key = TEXT("bUseSocket");
+			else if (Key.Equals(TEXT("socket_name"), ESearchCase::IgnoreCase)) Key = TEXT("SocketName");
+			Text += Key + TEXT("=") + JsonImportText(Pair.Value);
+		}
+		Text += TEXT(")");
+		return Text;
 	}
 
 	TSharedPtr<FJsonObject> Parse(const FString& Text)
@@ -717,8 +846,169 @@ FString UAnimLocoALSStateMachineLibrary::ConfigureLayeredBoneBlendToJson(const F
 FString UAnimLocoALSStateMachineLibrary::ConfigureSkeletalControlAndCurveNodesToJson(const FString& AnimBlueprintPath, const FString& GraphName, const FString& ConfigJson)
 {
 	UAnimBlueprint* Blueprint = LoadAnimBlueprint(AnimBlueprintPath);
-	if (!Blueprint || !FindGraph(Blueprint, GraphName)) return Capability(TEXT("configure_skeletal_control_and_curve_nodes"), TEXT("animation graph not found"));
-	return Capability(TEXT("configure_skeletal_control_and_curve_nodes"), TEXT("graph located for reflected node configuration"), GraphName);
+	UEdGraph* Graph = FindGraph(Blueprint, GraphName);
+	const TSharedPtr<FJsonObject> Config = Parse(ConfigJson);
+	if (!Blueprint || !Graph || !Config.IsValid())
+	{
+		return Capability(TEXT("configure_skeletal_control_and_curve_nodes"), TEXT("animation graph or configuration not found"), GraphName);
+	}
+
+	// The request accepts either {"nodes":[...]} or one node object with node_id/id.
+	TArray<TSharedPtr<FJsonObject>> Specs;
+	if (Config->HasTypedField<EJson::Array>(TEXT("nodes")))
+	{
+		for (const TSharedPtr<FJsonValue>& Value : Config->GetArrayField(TEXT("nodes")))
+		{
+			if (Value.IsValid() && Value->Type == EJson::Object) Specs.Add(Value->AsObject());
+		}
+	}
+	if (Specs.Num() == 0 && (Config->HasField(TEXT("node_id")) || Config->HasField(TEXT("id")) || Config->HasField(TEXT("class"))))
+	{
+		Specs.Add(Config);
+	}
+	if (Specs.Num() == 0)
+	{
+		return Capability(TEXT("configure_skeletal_control_and_curve_nodes"), TEXT("configuration requires a node or nodes array"), GraphName);
+	}
+
+	TSharedRef<FJsonObject> Out = Result(TEXT("configure_skeletal_control_and_curve_nodes"));
+	TArray<TSharedPtr<FJsonValue>> Reports;
+	int32 Configured = 0;
+	int32 PropertyCount = 0;
+	int32 PinCount = 0;
+	TArray<FString> Errors;
+
+	for (const TSharedPtr<FJsonObject>& Spec : Specs)
+	{
+		if (!Spec.IsValid()) continue;
+		FString NodeId;
+		Spec->TryGetStringField(TEXT("node_id"), NodeId);
+		if (NodeId.IsEmpty()) Spec->TryGetStringField(TEXT("id"), NodeId);
+		UEdGraphNode* Node = FindGraphNodeById(Blueprint, GraphName, NodeId);
+		if (!Node && Spec->HasField(TEXT("class")))
+		{
+			FString WantedClass;
+			Spec->TryGetStringField(TEXT("class"), WantedClass);
+			for (UEdGraphNode* Candidate : Graph->Nodes)
+			{
+				if (Candidate && (Candidate->GetClass()->GetName().Equals(WantedClass, ESearchCase::IgnoreCase) ||
+					Candidate->GetClass()->GetName().Contains(WantedClass, ESearchCase::IgnoreCase)))
+				{
+					Node = Candidate;
+					break;
+				}
+			}
+		}
+		if (!Node)
+		{
+			Errors.Add(FString::Printf(TEXT("node not found: %s"), *NodeId));
+			continue;
+		}
+
+		TSharedRef<FJsonObject> NodeReport = MakeShared<FJsonObject>();
+		NodeReport->SetStringField(TEXT("node_id"), Node->NodeGuid.ToString(EGuidFormats::DigitsWithHyphens));
+		NodeReport->SetStringField(TEXT("node"), Node->GetName());
+		NodeReport->SetStringField(TEXT("class"), Node->GetClass()->GetName());
+		int32 NodeProperties = 0;
+		int32 NodePins = 0;
+		Node->Modify();
+
+		const TSharedPtr<FJsonObject>* Properties = nullptr;
+		if (Spec->TryGetObjectField(TEXT("properties"), Properties) && Properties)
+		{
+			for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*Properties)->Values)
+			{
+				const FName PropertyName = NormalizeNodePropertyName(Pair.Key);
+				if (SetReflectedValue(Node, PropertyName, JsonImportText(Pair.Value)))
+				{
+					++NodeProperties;
+				}
+				else
+				{
+					Errors.Add(FString::Printf(TEXT("%s: property not found or invalid: %s"), *Node->GetName(), *Pair.Key));
+				}
+			}
+		}
+
+		// A LayeredBoneBlend is the one skeletal node whose branch filters are an array of structs.
+		// ImportText cannot consume JSON arrays, so materialize this part explicitly.
+		if (UAnimGraphNode_LayeredBoneBlend* Layered = Cast<UAnimGraphNode_LayeredBoneBlend>(Node))
+		{
+			const TSharedPtr<FJsonObject>* LayerConfig = nullptr;
+			if (Spec->TryGetObjectField(TEXT("layered_bone_blend"), LayerConfig) && LayerConfig)
+			{
+				if ((*LayerConfig)->HasField(TEXT("mesh_space_rotation_blend"))) Layered->Node.bMeshSpaceRotationBlend = (*LayerConfig)->GetBoolField(TEXT("mesh_space_rotation_blend"));
+				if ((*LayerConfig)->HasField(TEXT("root_space_rotation_blend"))) Layered->Node.bRootSpaceRotationBlend = (*LayerConfig)->GetBoolField(TEXT("root_space_rotation_blend"));
+				if ((*LayerConfig)->HasField(TEXT("mesh_space_scale_blend"))) Layered->Node.bMeshSpaceScaleBlend = (*LayerConfig)->GetBoolField(TEXT("mesh_space_scale_blend"));
+				if ((*LayerConfig)->HasField(TEXT("blend_root_motion"))) Layered->Node.bBlendRootMotionBasedOnRootBone = (*LayerConfig)->GetBoolField(TEXT("blend_root_motion"));
+				const TArray<TSharedPtr<FJsonValue>>* Layers = nullptr;
+				if ((*LayerConfig)->TryGetArrayField(TEXT("layers"), Layers) && Layers)
+				{
+					for (int32 LayerIndex = 0; LayerIndex < Layers->Num(); ++LayerIndex)
+					{
+						const TSharedPtr<FJsonObject> Layer = (*Layers)[LayerIndex]->AsObject();
+						if (!Layer.IsValid()) continue;
+						const int32 Index = Layer->HasField(TEXT("layer_index")) ? static_cast<int32>(Layer->GetNumberField(TEXT("layer_index"))) : LayerIndex;
+						while (Layered->Node.LayerSetup.Num() <= Index) Layered->Node.AddPose();
+						FInputBlendPose& Pose = Layered->Node.LayerSetup[Index];
+						Pose.BranchFilters.Reset();
+						const TArray<TSharedPtr<FJsonValue>>* Filters = nullptr;
+						if (Layer->TryGetArrayField(TEXT("branch_filters"), Filters) && Filters)
+						{
+							for (const TSharedPtr<FJsonValue>& FilterValue : *Filters)
+							{
+								const TSharedPtr<FJsonObject> Filter = FilterValue->AsObject();
+								if (!Filter.IsValid() || !Filter->HasField(TEXT("bone_name"))) continue;
+								FBranchFilter& Branch = Pose.BranchFilters.AddDefaulted_GetRef();
+								Branch.BoneName = FName(*Filter->GetStringField(TEXT("bone_name")));
+								Branch.BlendDepth = Filter->HasField(TEXT("blend_depth")) ? static_cast<int32>(Filter->GetNumberField(TEXT("blend_depth"))) : 0;
+							}
+						}
+					}
+				}
+				++NodeProperties;
+			}
+		}
+
+		const TSharedPtr<FJsonObject>* PinDefaults = nullptr;
+		if (!Spec->TryGetObjectField(TEXT("pin_defaults"), PinDefaults) || !PinDefaults) Spec->TryGetObjectField(TEXT("pins"), PinDefaults);
+		if (PinDefaults && *PinDefaults)
+		{
+			for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*PinDefaults)->Values)
+			{
+				if (SetPinDefault(Node, FName(*Pair.Key), JsonImportText(Pair.Value))) ++NodePins;
+				else Errors.Add(FString::Printf(TEXT("%s: pin not found: %s"), *Node->GetName(), *Pair.Key));
+			}
+		}
+
+		const TSharedPtr<FJsonValue>* DynamicValue = Spec->Values.Find(TEXT("always_dynamic_properties"));
+		if (DynamicValue && DynamicValue->IsValid() && (*DynamicValue)->Type == EJson::Array)
+		{
+			TArray<FName> Names;
+			for (const TSharedPtr<FJsonValue>& Value : (*DynamicValue)->AsArray()) if (Value.IsValid() && Value->Type == EJson::String) Names.Add(FName(*Value->AsString()));
+			if (Names.Num() > 0) UAnimBuildGraphLibrary::SetAlwaysDynamicProperties(Node, Names);
+		}
+		const bool bReconstruct = !Spec->HasField(TEXT("reconstruct")) || Spec->GetBoolField(TEXT("reconstruct"));
+		if (bReconstruct) Node->ReconstructNode();
+		++Configured;
+		PropertyCount += NodeProperties;
+		PinCount += NodePins;
+		NodeReport->SetNumberField(TEXT("properties_set"), NodeProperties);
+		NodeReport->SetNumberField(TEXT("pins_set"), NodePins);
+		Reports.Add(MakeShared<FJsonValueObject>(NodeReport));
+	}
+
+	FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Blueprint);
+	Out->SetBoolField(TEXT("ok"), Configured > 0 && Errors.Num() == 0);
+	Out->SetStringField(TEXT("graph"), Graph->GetName());
+	Out->SetNumberField(TEXT("configured_nodes"), Configured);
+	Out->SetNumberField(TEXT("properties_set"), PropertyCount);
+	Out->SetNumberField(TEXT("pins_set"), PinCount);
+	Out->SetArrayField(TEXT("nodes"), Reports);
+	TArray<TSharedPtr<FJsonValue>> ErrorValues;
+	for (const FString& Error : Errors) ErrorValues.Add(MakeShared<FJsonValueString>(Error));
+	Out->SetArrayField(TEXT("errors"), ErrorValues);
+	return SerializeJson(Out);
 }
 
 FString UAnimLocoALSStateMachineLibrary::DuplicateAndAuthorAnimSequenceToJson(const FString& SourceSequencePath, const FString& TargetPath, const FString& RecipeJson)

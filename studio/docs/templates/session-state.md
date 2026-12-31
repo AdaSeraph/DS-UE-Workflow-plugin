@@ -58,8 +58,8 @@ or agent picking this up cold.]
     Drives the status-line breadcrumb (`Combat System > Melee > Hitboxes`), and
     only at Production / Polish / Release stage. All three fields are optional —
     leave a field blank when it does not apply, and blank all three when there is
-    no active focus. Do not delete the markers themselves — `statusline.sh`
-    expects them to exist.
+    no active focus. Do not delete the markers themselves — standalone status scripts may
+    inspect them (`statusline.sh` was removed in v2.0.0).
 
   CHECKPOINT block
     The recovery payload. `session-start.sh` shows it when a previous session

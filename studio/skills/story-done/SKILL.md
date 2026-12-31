@@ -4,7 +4,7 @@ description: 'Closes a finished story: verifies each acceptance criterion, check
 user-invocable: true
 metadata:
   argument-hint: '[story-file-path] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/story-done/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/story-facts.sh *), Bash(bash .claude/scripts/story-status.sh*), Bash(bash .claude/scripts/adr-status.sh *), Bash(bash .claude/scripts/md-section.sh *), Bash(bash .claude/scripts/review-receipts.sh check *), Bash(bash .claude/scripts/session-state.sh *), Bash(git status --porcelain*)
+  allowed-tools: Read, Glob, Grep, Write, Edit, ask_user_question, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/story-facts.sh" *), Bash(bash "<STUDIO>/scripts/story-status.sh"*), Bash(bash "<STUDIO>/scripts/adr-status.sh" *), Bash(bash "<STUDIO>/scripts/md-section.sh" *), Bash(bash <STUDIO>/scripts/review-receipts.sh check *), Bash(bash "<STUDIO>/scripts/session-state.sh" *), Bash(git status --porcelain*)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/story-done [story-file-path] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,review_gate,automation,automation_always_ask,workflow,qa.level,gate_level,system_overrides

@@ -9,13 +9,13 @@
 # new entry, scoring and prioritizing, reporting, and the "match before
 # appending" check.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # stats prints added and resolved counts and their difference, not the words
 # growing, stable or shrinking; ages are in days, because the register records
 # dates, not sprints. What "more than 3 sprints" is in days, and which items
 # go in the next sprint, stay in the skill.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/debt-register.sh [--root DIR] COMMAND [ARGS]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/debt-register.sh" [--root DIR] COMMAND [ARGS]
 #   next-id                 the next TD ID: registry.sh's `next-id td`, passed
 #                           through unchanged (the one ID rule in the codebase)
 #   score IMPACT EFFORT     the score of one pair: Low, Med (Medium), High or
@@ -95,6 +95,7 @@
 # a one-character separator also splits on newlines, so split() is used here
 # only on a single line (a table row, a Files cell).
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -255,7 +256,7 @@ fi
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "debt-register: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "debt-register: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "debt-register: cannot read project root" >&2; exit 1; }
 fi
 
 if [ "$CMD" = next-id ]; then

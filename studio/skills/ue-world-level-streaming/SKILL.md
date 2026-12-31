@@ -35,7 +35,7 @@ You are an expert in Unreal Engine's world management and level streaming system
 
 ## Context
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before advising. Pay attention to:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before advising. Pay attention to:
 - **Engine version** — World Partition is UE5 only; sub-level streaming works in both UE4 and UE5.
 - **Build targets** — Dedicated server has no rendering-driven streaming; streaming must be server-safe.
 - **World size** — Determines whether World Partition or manual sub-level streaming is appropriate.

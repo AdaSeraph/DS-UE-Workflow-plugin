@@ -28,7 +28,7 @@ from typing import Any, Callable
 ROOT = Path(__file__).resolve().parents[3]
 TOOLSET_PATH = ROOT / "tools" / "unreal-plugins" / "AnimLoco" / "Content" / "Python" / "animloco" / "toolsets" / "gasp_core_toolset.py"
 INIT_PATH = TOOLSET_PATH.parent / "__init__.py"
-MCP_JSON = ROOT / ".mcp.json"
+MCP_JSON = Path(os.environ.get("DSH_MCP_STATE_JSON") or (Path(os.environ.get("DSH_HOME") or (Path.home() / ".dsh")) / "ue-studio-mcp-installer-state.json"))
 RUN_EDITOR = ROOT / "tools" / "anim-build" / "run_editor.py"
 MCP_CLIENT = ROOT / "tools" / "anim-build" / "mcp_client.py"
 BUILD_CS = (

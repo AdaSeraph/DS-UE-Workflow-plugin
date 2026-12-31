@@ -11,7 +11,7 @@ _LAYERING_CURVE_PREFIXES = ("Layering_", "Layer", "Enable_HandIK", "Enable_Spine
 
 @unreal.uclass()
 class AnimLocoLayeringTools(unreal.ToolsetDefinition):
-    """T5 (L4): Inspect ALS / GASPALS / GASP-ALS-R layering graphs & curves, list overlay states, verify leg/pelvis isolation (Method §3.3), and configure FAnimNode_AnimBuildLayering."""
+    """T5 (L4): Inspect ALS / GASPALS / GASP-ALS-R layering graphs & curves, list overlay states, verify leg/pelvis isolation (Method §3.3), and configure native LayeredBoneBlend nodes."""
 
     @toolset_registry.tool_call
     @staticmethod
@@ -148,12 +148,14 @@ class AnimLocoLayeringTools(unreal.ToolsetDefinition):
         dry_run: bool = True,
         allowed_roots: list[str] | None = None
     ) -> str:
-        """L4: Guarded configuration of an FAnimNode_AnimBuildLayering node on an AnimBlueprint from the skeleton's L0 profile and an overlay pose clip.
+        """L4: Legacy compatibility wrapper for guarded layering node configuration from the skeleton's L0 profile and an overlay pose clip.
+
+        Note: New graphs must use engine-native ``AnimGraphNode_LayeredBoneBlend`` via ``AnimLocoALSStateMachineTools.configure_layered_bone_blend``.
 
         Args:
-            abp_path: Content path to the AnimBlueprint containing the AnimGraphNode_AnimBuildLayering.
+            abp_path: Content path to the AnimBlueprint containing the target layering node.
             graph_name: Graph name (default "AnimGraph").
-            node_id: Node GUID or object name of the AnimGraphNode_AnimBuildLayering.
+            node_id: Node GUID or object name of the target layering node.
             skeleton_path: Content path to the USkeleton.
             overlay_anim_path: Content path to the overlay pose AnimSequence.
             base_anim_path: Content path to the neutral base pose AnimSequence.

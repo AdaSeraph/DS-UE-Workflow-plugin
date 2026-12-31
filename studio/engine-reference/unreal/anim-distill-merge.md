@@ -82,9 +82,9 @@ skill counts are unchanged.
 ## 6. Re-run
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh --engine D:/UE_5.8 --project <abs .uproject>
-bash $DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh --engine D:/UE_5.8 --project <abs .uproject> --script dump_animbp_graphs.py
-bash $DSH_UE_STUDIO_ROOT/tools/anim-dump/tests/test-chooser-t3d.sh
+bash "$DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh" --engine D:/UE_5.8 --project <abs .uproject>
+bash "$DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh" --engine D:/UE_5.8 --project <abs .uproject> --script dump_animbp_graphs.py
+bash "$DSH_UE_STUDIO_ROOT/tools/anim-dump/tests/test-chooser-t3d.sh"
 ```
 
 Then diff the regenerated tables against `gasp/asset-dump-5.8.md` and update its numbers.
@@ -147,7 +147,7 @@ Then diff the regenerated tables against `gasp/asset-dump-5.8.md` and update its
 | 产出 | 位置 | 状态 |
 |---|---|---|
 | 七层模型、每层选型判据、能力目录、跨工程规则、流程 | [`anim-architecture-method.md`](anim-architecture-method.md) | 写完；战斗与非人形 MM 无实物依据（该文 §6） |
-| 资产接收：骨架画像（几何识别腿 / 手臂 / 脊柱 / 头 / 尾）、动画分类（运动 + 名字）、覆盖报告 | [`<STUDIO>/tools/anim-build/`](../../../tools/anim-build/README.md) | 离线测试 31 项通过（人形 / 四足 / 六足合成骨架，中性骨骼名），每条规则改坏后测试都会失败；真实资产：Manny、UEFN、机甲画像正确（机甲与 Epic `CR_Walker` 的 PBIK / Locomotor 骨骼一致），GASP 1879 段只看运动的角色一致率 73%、能力一致率 85% |
+| 资产接收：骨架画像（几何识别腿 / 手臂 / 脊柱 / 头 / 尾）、动画分类（运动 + 名字）、覆盖报告 | [`<STUDIO>/tools/anim-build/`](<STUDIO>/tools/anim-build/README.md) | 离线测试 31 项通过（人形 / 四足 / 六足合成骨架，中性骨骼名），每条规则改坏后测试都会失败；真实资产：Manny、UEFN、机甲画像正确（机甲与 Epic `CR_Walker` 的 PBIK / Locomotor 骨骼一致），GASP 1879 段只看运动的角色一致率 73%、能力一致率 85% |
 | 选型草稿 | `<STUDIO>/tools/anim-build/intake/decide.py` | 机甲 → 程序化 Locomotor，UEFN 动画 → Motion Matching，与 Epic 的选择一致 |
 | 程序化分支搭建 + PIE 验收 | `<STUDIO>/tools/anim-build/build/` | 机甲：Control Rig 结构与 `CR_Walker` 完全一致；PIE 每只脚踩住约 45%、踩地 11–15 次（Epic 原版 46–51%、11–13 次）；测试先在 Epic 原版上验证能通过、在坏 Rig 上能失败 |
 | PoseSearch 从零搭建 | `<STUDIO>/tools/anim-build/plugin/AnimBuildEditor` + `build/build_posesearch.py` | 51 个数据库全部建索引（15.7 万姿势）；与 GASP Dense 库按成员比对召回 90%、精确 85% |

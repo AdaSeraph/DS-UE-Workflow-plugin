@@ -5,7 +5,7 @@
 `/perf-profile` is a static-analysis performance profiler. It takes a system
 name or `full` as its scope, records every input it needs as `FOUND` or
 `ABSENT` before producing anything, resolves `performance.enforce` from the
-config block injected at its top (Phase 0; the block also carries
+resolved project config injected at its top (Phase 0; the block also carries
 `automation` and `workflow`), and reads the committed budgets
 with `get_effective_yaml_key` for `performance.target_framerate`,
 `performance.frame_budget_ms`, `performance.draw_call_limit` and
@@ -48,7 +48,7 @@ in any review mode.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -151,7 +151,7 @@ Fixture defaults.
 **Input:** `/perf-profile forest`
 
 **Expected behavior:**
-1. Phase 0 uses `block` from the resolved config block at the top of the skill, not the `warn` a fresh read of `project.yaml` would give
+1. Phase 0 uses `block` from the resolved project config at the top of the skill, not the `warn` a fresh read of `project.yaml` would give
 2. The draw-call estimate for the forest scope exceeds 200; the Draw calls row is OVER
 3. The report states explicitly that the violation is a blocker — release-stopping — and that `/gate-check` will FAIL the Polish gate on it
 4. A recommendation (e.g., batching or instancing the foliage) is given with its expected gain

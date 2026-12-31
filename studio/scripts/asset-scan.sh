@@ -9,14 +9,14 @@
 # read with `od`, the sample rate read with `file`, and the orphan and
 # missing-asset searches.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # A row is a rule that matched a file; the counts under "hits" are rows, not
 # violations, and the words the skill ranks its report by (COMPLIANT,
 # WARNINGS, NON-COMPLIANT, NOT ASSESSED) stay in the skill. A check that did
 # not run says so in a `check` row and its hits are `-`, never 0: a scan that
 # measured nothing is not a scan that found nothing.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/asset-scan.sh [--root DIR] [--engine E] [--category C]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/asset-scan.sh" [--root DIR] [--engine E] [--category C]
 #          [--budget KEY=SIZE ...] [--max-dim N] [--sample-rates LIST]
 #          [--name-regex ERE] [--files]
 #   --root DIR          the project; defaults to the repo this script is in
@@ -126,6 +126,7 @@
 # newline itself. Listings reach awk on stdin with "./" in front of every
 # file name (never as arguments), so a file called x=1.gd is not an assignment.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -203,7 +204,7 @@ CATF=$(printf '%s' "$CATF" | tr 'A-Z' 'a-z')
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "asset-scan: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "asset-scan: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "asset-scan: cannot read project root" >&2; exit 1; }
 fi
 
 # ----------------------------------------------------------------------- engine

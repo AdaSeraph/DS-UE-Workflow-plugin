@@ -4,7 +4,7 @@ description: Analyze project state, detect stage, identify gaps, recommend next 
 user-invocable: true
 metadata:
   argument-hint: '[optional: role filter like ''programmer'' or ''designer'']'
-  allowed-tools: Read, Glob, Grep, Write, Agent, Bash(bash "*/.claude/skills/project-stage-detect/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/artifact-check.sh), Bash(bash ".claude/scripts/artifact-check.sh"), Bash(bash ./.claude/scripts/artifact-check.sh), Bash(bash .claude/scripts/artifact-check.sh *), Bash(bash ".claude/scripts/artifact-check.sh" *), Bash(bash ./.claude/scripts/artifact-check.sh *)
+  allowed-tools: Read, Glob, Grep, Write, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/artifact-check.sh"), Bash(bash "<STUDIO>/scripts/artifact-check.sh"), Bash(bash "<STUDIO>/scripts/artifact-check.sh"), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *)
   model: haiku
   portability: studio
   source-format: claude-code-skill
@@ -26,14 +26,14 @@ of artifacts, and gaps that need attention. It's especially useful when:
 
 ## Workflow
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys workflow,automation
 > ```
 
 **Automation mode**: Resolve `modes.automation` (`project.local.yaml` →
-`project.yaml` → default `collaborative`). Every `AskUserQuestion` call and
+`project.yaml` → default `collaborative`). Every `ask_user_question` call and
 every file write follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
@@ -58,7 +58,7 @@ not flagged.
 catalogued artifact in one call:**
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh"
 ```
 
 Run it exactly as written — from the project root, relative path, no

@@ -92,37 +92,46 @@ class AnimLocoChooserTools(unreal.ToolsetDefinition):
         columns_json: str,
         rows_json: str,
         dry_run: bool = True,
-        allowed_roots: list[str] | None = None
+        allowed_roots: list[str] | None = None,
+        context_struct_path: str = "",
     ) -> str:
-        """L3: Guarded creation or rebuild of a UChooserTable with FloatRange, Bool, Enum, or GameplayTag columns and Asset/NestedChooser rows.
+        """L3: Guarded creation or rebuild of a UChooserTable (Class OR ScriptStruct context) with columns and Asset/NestedChooser rows.
 
         Args:
             package_path: Target folder (e.g. "/Game/_AnimBuild/MyChar").
             asset_name: Chooser asset name (e.g. "CHT_MyChar").
-            context_class_path: Context UClass path (e.g. "/Script/AnimBuildRuntime.AnimBuildMotionMatchingAnimInstance").
+            context_class_path: Context UClass path (e.g. "/Script/Engine.AnimInstance"), ignored if context_struct_path is set.
             columns_json: JSON list of columns, e.g. '[{"type": "Bool", "property": "bIsMoving"}, {"type": "FloatRange", "property": "ChooserSpeed"}, {"type": "Enum", "property": "Gait", "enum": "/Game/Blueprints/Data/E_Gait"}]'.
             rows_json: JSON list of rows, e.g. '[{"result": "/Game/_AnimBuild/MyChar/PSD_Idle", "cells": ["false", "0,50", "Walk"]}]'.
             dry_run: If True (default), rolls back after compiling bindings and reports compile status.
             allowed_roots: Allowed package roots (default ["/Game/_AnimBuild/"]).
+            context_struct_path: Optional UScriptStruct path for struct-context Choosers (uses CreateChooserTableWithStruct).
 
         Returns:
             JSON string with compile status and write-guard audit report.
         """
-        cols = json.loads(columns_json)
-        rows = json.loads(rows_json)
+        cols = json.loads(columns_json or "[]")
+        rows = json.loads(rows_json or "[]")
         compile_lines = []
         added_rows = 0
         target_asset = f"{package_path}/{asset_name}"
         with guarded_write("AnimLocoChooserTools.build_or_update_chooser", allowed_roots, dry_run, target_asset) as guard:
-            ctx_cls = unreal.load_class(None, context_class_path) or unreal.find_object(None, context_class_path)
-            if not ctx_cls:
-                bp = unreal.load_asset(context_class_path)
-                if bp and hasattr(bp, "generated_class"):
-                    ctx_cls = bp.generated_class()
-            if not ctx_cls:
-                guard["force_rollback"] = True
-                return envelope("AnimLocoChooserTools.build_or_update_chooser", {"error": f"Context class not found: {context_class_path}"}, ok=False)
-            cht = unreal.AnimBuildChooserLibrary.create_chooser_table(package_path, asset_name, ctx_cls)
+            if context_struct_path:
+                ctx_struct = unreal.load_object(None, context_struct_path) or unreal.find_object(None, context_struct_path)
+                if not ctx_struct:
+                    guard["force_rollback"] = True
+                    return envelope("AnimLocoChooserTools.build_or_update_chooser", {"error": f"Context struct not found: {context_struct_path}"}, ok=False)
+                cht = unreal.AnimBuildChooserLibrary.create_chooser_table_with_struct(package_path, asset_name, ctx_struct)
+            else:
+                ctx_cls = unreal.load_class(None, context_class_path) or unreal.find_object(None, context_class_path)
+                if not ctx_cls:
+                    bp = unreal.load_asset(context_class_path)
+                    if bp and hasattr(bp, "generated_class"):
+                        ctx_cls = bp.generated_class()
+                if not ctx_cls:
+                    guard["force_rollback"] = True
+                    return envelope("AnimLocoChooserTools.build_or_update_chooser", {"error": f"Context class not found: {context_class_path}"}, ok=False)
+                cht = unreal.AnimBuildChooserLibrary.create_chooser_table(package_path, asset_name, ctx_cls)
             for c in cols:
                 ctype = c.get("type", "Bool").lower()
                 prop = c.get("property", "")
@@ -148,6 +157,29 @@ class AnimLocoChooserTools(unreal.ToolsetDefinition):
             ok=bool(guard["result"].get("ok", False)),
             asset=f"{package_path}/{asset_name}",
             guard=guard["result"],
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def create_chooser_with_struct(
+        package_path: str,
+        asset_name: str,
+        context_struct_path: str,
+        columns_json: str = "[]",
+        rows_json: str = "[]",
+        dry_run: bool = True,
+        allowed_roots: list[str] | None = None,
+    ) -> str:
+        """L3: Guarded creation or rebuild of a UChooserTable bound to a UScriptStruct context (CreateChooserTableWithStruct)."""
+        return AnimLocoChooserTools.build_or_update_chooser(
+            package_path=package_path,
+            asset_name=asset_name,
+            context_class_path="",
+            columns_json=columns_json,
+            rows_json=rows_json,
+            dry_run=dry_run,
+            allowed_roots=allowed_roots,
+            context_struct_path=context_struct_path,
         )
 
 
@@ -372,4 +404,92 @@ class AnimLocoPoseSearchTools(unreal.ToolsetDefinition):
             ok=bool(guard["result"].get("ok", False)) and (not build_index or num_poses >= 0),
             asset=f"{package_path}/{asset_name}",
             guard=guard["result"],
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def add_schema_curve_channel(
+        schema_path: str,
+        curve_name: str,
+        weight: float = 1.0,
+        sample_time_offset: float = 0.0,
+        use_character_pose: bool = False,
+        normalization_group: str = "None",
+        dry_run: bool = True,
+        allowed_roots: list[str] | None = None,
+    ) -> str:
+        """L3: Add a PoseSearchFeatureChannel_Curve to a UPoseSearchSchema and finalize schema channels/cardinality."""
+        with guarded_write("AnimLocoPoseSearchTools.add_schema_curve_channel", allowed_roots, dry_run, schema_path) as guard:
+            schema = unreal.load_asset(schema_path)
+            if not schema:
+                guard["force_rollback"] = True
+                return envelope("AnimLocoPoseSearchTools.add_schema_curve_channel", {"error": f"Schema not found: {schema_path}"}, ok=False, asset=schema_path)
+            channel = unreal.AnimBuildPoseSearchLibrary.add_schema_curve_channel(
+                schema,
+                curve_name,
+                float(weight),
+                float(sample_time_offset),
+                bool(use_character_pose),
+                normalization_group or "None",
+            )
+            ok_add = channel is not None
+            if not ok_add:
+                guard["force_rollback"] = True
+        return envelope(
+            "AnimLocoPoseSearchTools.add_schema_curve_channel",
+            {
+                "schema": schema_path,
+                "curve_name": curve_name,
+                "weight": float(weight),
+                "sample_time_offset": float(sample_time_offset),
+                "use_character_pose": bool(use_character_pose),
+                "normalization_group": normalization_group or "None",
+                "added": ok_add,
+            },
+            ok=ok_add and bool(guard["result"].get("ok", False)),
+            asset=schema_path,
+            guard=guard["result"],
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def clear_schema_channels(
+        schema_path: str,
+        channel_class_path: str = "",
+        dry_run: bool = True,
+        allowed_roots: list[str] | None = None,
+    ) -> str:
+        """L3: Clear channels from a UPoseSearchSchema (all channels if channel_class_path is empty) and finalize."""
+        with guarded_write("AnimLocoPoseSearchTools.clear_schema_channels", allowed_roots, dry_run, schema_path) as guard:
+            schema = unreal.load_asset(schema_path)
+            if not schema:
+                guard["force_rollback"] = True
+                return envelope("AnimLocoPoseSearchTools.clear_schema_channels", {"error": f"Schema not found: {schema_path}"}, ok=False, asset=schema_path)
+            channel_cls = None
+            if channel_class_path:
+                channel_cls = unreal.load_class(None, channel_class_path) or unreal.find_object(None, channel_class_path)
+                if not channel_cls:
+                    guard["force_rollback"] = True
+                    return envelope("AnimLocoPoseSearchTools.clear_schema_channels", {"error": f"Channel class not found: {channel_class_path}"}, ok=False, asset=schema_path)
+            removed = int(unreal.AnimBuildPoseSearchLibrary.clear_schema_channels(schema, channel_cls))
+        return envelope(
+            "AnimLocoPoseSearchTools.clear_schema_channels",
+            {"schema": schema_path, "channel_class_path": channel_class_path, "removed": removed},
+            ok=bool(guard["result"].get("ok", False)),
+            asset=schema_path,
+            guard=guard["result"],
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def describe_database_animations(database_path: str) -> str:
+        """L1: Return pipe-delimited animation entry descriptors from a UPoseSearchDatabase."""
+        db = unreal.load_asset(database_path)
+        if not db:
+            return envelope("AnimLocoPoseSearchTools.describe_database_animations", {"error": f"Database not found: {database_path}"}, ok=False, asset=database_path)
+        lines = [str(x) for x in unreal.AnimBuildPoseSearchLibrary.describe_database_animations(db)]
+        return envelope(
+            "AnimLocoPoseSearchTools.describe_database_animations",
+            {"database": database_path, "count": len(lines), "entries": lines},
+            asset=database_path,
         )

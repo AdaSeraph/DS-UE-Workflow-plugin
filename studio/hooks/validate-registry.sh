@@ -1,45 +1,47 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness PreToolUse hook: warns when a Write or Edit of the entity registry
+# DSH standalone PreToolUse guardrail: warns when a Write or Edit of the entity registry
 # (design/registry/entities.yaml) or the TR-ID registry
 # (docs/architecture/tr-registry.yaml) would break either of their two rules:
 # entries are never deleted or renumbered (append-only), and a status takes only
 # the values the file's header lists. It runs BEFORE the write, the only point
 # where the old file can still be compared with the new content.
 #
-# The logic is `$DSH_UE_STUDIO_ROOT/scripts/registry.sh compare`, its helper twin; this hook
+# The logic is `"$DSH_STUDIO_ROOT/scripts/registry.sh" compare`, its helper twin; this hook
 # reads the payload and rebuilds the new content through
-# `$DSH_UE_STUDIO_ROOT/scripts/hook-input.sh`, then calls it. A skill that writes a registry
+# `"$DSH_STUDIO_ROOT/scripts/hook-input.sh"`, then calls it. A skill that writes a registry
 # runs `registry.sh validate` itself after writing, because hooks do not run on
 # every tool that runs the skills.
 #
@@ -60,19 +62,19 @@ case "$INPUT" in
   *) exit 0 ;;
 esac
 
-[ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+[ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
 vr_warn() {
   if command -v hook_warn >/dev/null 2>&1; then hook_warn PreToolUse "$1"
   else printf '%s\n' "$1" >&2; fi
   exit 0
 }
 for _vr_s in hook-input.sh registry.sh; do
-  [ -f "$DSH_UE_STUDIO_ROOT/scripts/$_vr_s" ] || vr_warn "Registry check skipped: the helper $DSH_UE_STUDIO_ROOT/scripts/$_vr_s is missing, so the write goes ahead unchecked."
+  [ -f "$DSH_STUDIO_ROOT/scripts/$_vr_s" ] || vr_warn "Registry check skipped: the helper "$DSH_STUDIO_ROOT/scripts/$_vr_s" is missing, so the write goes ahead unchecked."
 done
 
 _VR_NEW=$(mktemp 2>/dev/null) || exit 0
 trap 'rm -f "$_VR_NEW"' EXIT
-_VR_IN=$(printf '%s' "$INPUT" | bash $DSH_UE_STUDIO_ROOT/scripts/hook-input.sh --root . --new "$_VR_NEW" 2>/dev/null)
+_VR_IN=$(printf '%s' "$INPUT" | bash "$DSH_STUDIO_ROOT/scripts/hook-input.sh" --root "$PROJECT_ROOT" --new "$_VR_NEW" 2>/dev/null)
 vr_row() { printf '%s\n' "$_VR_IN" | awk -F '\t' -v k="$1" '$1 == k { print $2; exit }'; }
 REL_PATH=$(vr_row path)
 [ "$(vr_row where)" = inside ] || exit 0
@@ -85,7 +87,7 @@ case "$REL_PATH" in
   *) exit 0 ;;
 esac
 
-_VR_VALIDATE="run bash $DSH_UE_STUDIO_ROOT/scripts/registry.sh validate after writing and fix what it reports"
+_VR_VALIDATE="run bash "$DSH_STUDIO_ROOT/scripts/registry.sh" validate after writing and fix what it reports"
 vr_skip() { vr_warn "Registry check skipped for $REL_PATH: $1. The write goes ahead; $_VR_VALIDATE."; }
 _VR_TOOL=$(vr_row tool)
 case "$_VR_TOOL" in Write|Edit) ;; *) vr_skip "the hook rebuilds Write and Edit only, not $_VR_TOOL" ;; esac
@@ -97,7 +99,7 @@ case "$(vr_row new)" in
   *) vr_skip "the new content could not be rebuilt" ;;
 esac
 
-_VR_OUT=$(bash $DSH_UE_STUDIO_ROOT/scripts/registry.sh compare "$REG" "$REL_PATH" "$_VR_NEW" 2>/dev/null)
+_VR_OUT=$(bash "$DSH_STUDIO_ROOT/scripts/registry.sh" compare "$REG" "$REL_PATH" "$_VR_NEW" 2>/dev/null)
 
 # At most this many names per rule in the warning: a longer list buries the
 # point, and validate prints them all.

@@ -1,0 +1,6 @@
+# Extension protocol
+
+Classify first, author second, compile third, then run the runtime suite. If a capability lacks a clip, report the gap and keep the graph valid with an explicit authored fallback state.
+
+- **Clean-Room IK Retargeting**: Never raw-import external FBXs onto a mismatched skeleton. Import onto a matching transient skeleton, invoke `RetargetAnimSequencesCleanRoom` inside `GetTransientPackage()`, save the retargeted `AnimSequence`s, and verify resting pelvis/foot Z before curve baking.
+- **Slide Extension Checklist**: (1) Sprint-only entry (`> 450 cm/s`) when Sprint-gated; (2) smooth entry transition (`<= 28°/frame`); (3) pitch-only `FootOut` `SlideSlopeRot` alignment on `15°/30°` slopes (`<= 12°` coronal roll, zero ramp sink via local ramp-plane `floor_z`); (4) natural deceleration exit + downhill `SlopeBoostAccel`, interpolating `CapsuleHalfHeight`, actor `Z`, `Mesh.Z`, and `SlideSlopeAlpha` over `~0.18–0.22s` with `0.26–0.28s` crossfade (`<= 30°/frame`, zero 1-frame `40.5 cm` `StopSlide` snap); (5) `SpaceBar` during Slide cancels cleanly to `Stand/Move` (or `Crouch` if overhead ceiling-blocked) WITHOUT launching Jump / `InAir` (`air == False`, `jump_frames == 0`).

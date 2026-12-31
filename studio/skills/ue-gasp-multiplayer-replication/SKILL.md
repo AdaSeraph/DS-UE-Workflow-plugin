@@ -43,7 +43,7 @@ proxies**. The repo solves each.
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Confirm: dedicated server vs listen server,
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Confirm: dedicated server vs listen server,
 whether the project uses the stock `CBP_SandboxCharacter`/`ABP_SandboxCharacter`,
 whether GAS is in play (changes how montages replicate), and whether the Smooth Sync
 marketplace plugin is available.

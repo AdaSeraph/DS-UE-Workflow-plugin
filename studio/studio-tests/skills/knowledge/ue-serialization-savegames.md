@@ -98,7 +98,7 @@ is produced by `/architecture-decision`, which carries its own gates.
 
 ### Case 4: No project context file
 
-**Fixture**: no `<STUDIO>/STUDIO.md`/`AGENTS.md` context for the engine facts; a `*.uproject`, `Source/*/*.Build.cs` and `Config/Default*.ini` exist
+**Fixture**: no `AGENTS.md` context for the engine facts; a `*.uproject`, `Source/*/*.Build.cs` and `Config/Default*.ini` exist
 
 **Expected behavior**:
 1. The skill derives what it needs on the spot (portability §4) — engine version and plugins from the `.uproject`, modules from `Build.cs`

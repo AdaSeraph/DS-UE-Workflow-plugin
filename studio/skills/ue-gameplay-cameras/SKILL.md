@@ -30,7 +30,7 @@ camera-mode stack is built from these parts and lives in `ue-lyra-experiences`
 Lyra 的 CameraMode 栈建立在这些零件之上，见 `ue-lyra-experiences` 的 `../ue-lyra-experiences/references/camera.md`。
 
 **Project context first.** Read the project's own context file if it has one
-(`<STUDIO>/STUDIO.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot:
+(`CLAUDE.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot:
 `*.uproject` → engine version + enabled plugins (`GameplayCameras`), `Source/*/*.Build.cs` →
 whether `EngineCameras`, `CinematicCamera` and `GameplayCameras` are dependencies. 没有上下文文件不是阻塞——现场解析，别猜。
 From it, determine: the engine version, whether the project is built on Lyra (a

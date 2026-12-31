@@ -139,7 +139,7 @@ UnLua 覆写原理见 `Docs/CN/How_To_Implement_Overriding.md`：thunk 函数替
 升级引擎（尤其 5.8 → UE6）后重跑，逐条对新引擎源码复核：
 
 ```bash
-# Resolve <ENGINE> per $DSH_UE_STUDIO_ROOT/docs/skill-portability.md §2 (env var → project pin file →
+# Resolve <ENGINE> per "$DSH_UE_STUDIO_ROOT/docs/skill-portability.md" §2 (env var → project pin file →
 # .uproject EngineAssociation → registry), then validate Build.version exists before using it.
 ENGINE="${UE_SOURCE_PATH:?set UE_SOURCE_PATH or substitute the resolved engine root}"
 

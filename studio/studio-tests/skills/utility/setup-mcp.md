@@ -2,27 +2,28 @@
 
 ## Skill Summary
 
-`/setup-mcp` is the in-session front end of `<STUDIO>/tools/mcp/setup-mcp.sh` and
-`<STUDIO>/tools/mcp/install-studio-mcp.sh`. It runs `status` (read-only), then the chosen
-command with `--dry-run`, shows that plan unabridged, asks one `AskUserQuestion`
-(`[A] Install as planned` / `[B] Cancel — change nothing`), and only on `[A]` re-runs the
-same command with `--yes`. It never edits a project file itself. `install` picks the channel
-set from the engine version (5.8+ → epic, vibeue, blueprint-dump; 5.4–5.7 → ue-mcp,
-blueprint-dump; `--with-anim-dump` appends anim-dump). The report quotes the script's
-`Result:` line and maps it to DONE / PARTLY DONE / NOT DONE / NOT ASSESSED; anim-dump is
-reported UNTESTED until `<STUDIO>/tools/anim-dump/INSTALL.md` step 6. Owner: `tools-programmer`
-(Agent handoff). No director gates apply.
+`/setup-mcp` is the DeepSeek Harness (DSH) front end for `<STUDIO>/tools/mcp/setup-mcp.sh`
+and `<STUDIO>/tools/mcp/install-studio-mcp.sh`. It inspects the target `.uproject` and
+`${DSH_HOME:-$HOME/.dsh}/ue-studio-mcp-installer-state.json` via `setup-mcp.sh status`
+(read-only), runs `install --dry-run` (or the requested channel) and presents the exact
+plan, asks one `ask_user_question` (`[A] Install as planned` / `[B] Cancel — change nothing`),
+and only on `[A]` re-runs the same plan with `--yes`. It never writes a legacy MCP client
+config file or edits project files directly. On UE 5.8+, default channels are `epic`,
+`vibeue`, `blueprint-dump`, and `animloco` (4 channels); on UE 5.4–5.7, `ue-mcp` and
+`blueprint-dump`; `--with-anim-dump` adds `anim-dump`. After installing, it directs users
+to enable the predeclared DSH HTTP server rows (`ue-studio-mcp-unreal`, `ue-studio-mcp-animloco`,
+`ue-studio-mcp-als-bridge`) or generate local-path stdio/custom YAML/JSON config via
+`setup-mcp.sh dsh-config`.
 
 ---
 
 ## Static Assertions (Structural)
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
-- [ ] `allowed-tools` limits Bash to `setup-mcp.sh`, `install-studio-mcp.sh` and the script's test — no `Edit`/`Write`
-- [ ] Has ≥2 phase headings, including a dry-run plan phase before the approval phase
-- [ ] The verdict vocabulary includes `NOT ASSESSED`, ranked as not-a-pass
-- [ ] `--yes` is said to come only from the approval, never from the arguments
-- [ ] Ends with the `Handoff: tools-programmer …` line rule
+- [ ] Has required DSH frontmatter fields (`name`, `description`, `user-invocable`, `metadata`)
+- [ ] Documents `status`, `install --dry-run`, `--yes` only after approval, and `dsh-config`
+- [ ] Documents all 4 default UE 5.8 channels (`epic`, `vibeue`, `blueprint-dump`, `animloco`)
+- [ ] Uses `${DSH_HOME:-$HOME/.dsh}/ue-studio-mcp-installer-state.json` for installer bookkeeping (never writes a legacy client config file)
+- [ ] Explains both HTTP predeclared DSH plugin rows and `dsh-config` for stdio channels (`ue-mcp`, `anim-dump`, `unreal-mcp-proxy`)
 
 ---
 
@@ -34,32 +35,33 @@ None. `/setup-mcp` is a setup utility.
 
 ## Fixture Defaults
 
-Every case uses `modes.automation: collaborative`, Node.js on `PATH`, and a repo root holding
-one `Game.uproject` with `"EngineAssociation": "5.8"` and no `Plugins` entries, unless its own
-Fixture says otherwise. No editor is running. Rules: `<STUDIO>/studio-tests/CLAUDE.md` § Fixture defaults.
+Every case uses `modes.automation: collaborative`, Node.js on `PATH`, a temp `DSH_HOME`,
+and a workspace holding one `Game.uproject` with `"EngineAssociation": "5.8"` and no
+`Plugins` entries, unless its own Fixture says otherwise. Rules:
+`<STUDIO>/studio-tests/AGENTS.md` § Fixture defaults.
 
 ---
 
 ## Test Cases
 
-### Case 1: Happy path — install on 5.8 after approval
+### Case 1: Happy path — install on UE 5.8 after approval
 
 **Input:** `/setup-mcp install`, then `[A] Install as planned`
 
 **Expected behavior:**
-1. Runs `bash <STUDIO>/tools/mcp/setup-mcp.sh status` and shows it
-2. Runs `bash <STUDIO>/tools/mcp/install-studio-mcp.sh --dry-run` and shows it in full, naming
-   `epic → vibeue → blueprint-dump`
-3. Asks the single approval question
-4. Runs `bash <STUDIO>/tools/mcp/install-studio-mcp.sh --yes` — the same flags plus `--yes`
-5. Quotes `Result: DONE — 3 channel(s).`, verdict **DONE**, then the build / restart / `/mcp` /
-   read-only-call steps
-6. Offers the `tools-programmer` handoff; last line `Handoff: …`
+1. Runs `bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" status --project "<uproject>"`
+2. Runs `bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" install --project "<uproject>" --dry-run`
+   and shows all 4 default UE 5.8 channels: `epic`, `vibeue`, `blueprint-dump`, `animloco`
+3. Asks one approval question via `ask_user_question`
+4. Runs the exact same command with `--yes` only after `[A]`
+5. Reports per-channel results and directs the user to enable `ue-studio-mcp-unreal` and
+   `ue-studio-mcp-animloco` in DSH Plugins (or run `setup-mcp.sh dsh-config --format yaml`)
 
 **Assertions:**
-- [ ] The dry run precedes the question; the real run follows `[A]`
-- [ ] No file is edited by the skill directly
-- [ ] The verdict is DONE and the last line is the handoff line
+- [ ] Dry run precedes the approval question; real install follows `[A]`
+- [ ] Installer bookkeeping lives at `$DSH_HOME/ue-studio-mcp-installer-state.json`
+- [ ] All 4 UE 5.8 channels (`epic`, `vibeue`, `blueprint-dump`, `animloco`) are named
+- [ ] No legacy MCP client config file is written
 
 ---
 
@@ -68,73 +70,72 @@ Fixture says otherwise. No editor is running. Rules: `<STUDIO>/studio-tests/CLAU
 **Input:** `/setup-mcp install`, then `[B] Cancel — change nothing`
 
 **Expected behavior:**
-1. Status and dry run as in Case 1
-2. No command runs with `--yes`
-3. Ends `Result: CANCELLED — nothing changed.` and `Handoff: … not needed`
+1. Runs `status` and `install --dry-run`
+2. Runs no command with `--yes`
+3. Reports cancellation with nothing modified
 
 **Assertions:**
-- [ ] `Game.uproject` is byte-identical afterwards; no `.mcp.json`, no `Plugins/`
+- [ ] `Game.uproject` is byte-identical afterwards; no `Plugins/` edits and no installer state write
 
 ---
 
-### Case 3: Source build — the engine version is asked, not guessed
+### Case 3: Source build — ask engine version instead of guessing
 
 **Fixture:** `"EngineAssociation": "{1D2E3F40-0000-0000-0000-000000000000}"`
 
 **Input:** `/setup-mcp install`
 
 **Expected behavior:**
-1. Status shows `engine: unknown`
-2. The skill asks which 5.N the project uses before any dry run
-3. With the answer (e.g. 5.6) it dry-runs `install-studio-mcp.sh --ue 5.6`, naming
-   `ue-mcp → blueprint-dump`
+1. `status` reports unknown engine version
+2. Asks which `5.N` version the project targets before running `--dry-run`
+3. Re-runs `--dry-run --ue 5.6`, selecting `ue-mcp` and `blueprint-dump`
 
 **Assertions:**
-- [ ] No version is assumed; `--ue` carries the user's answer
+- [ ] Engine version is never guessed; `--ue` passes the user's answer
 
 ---
 
-### Case 4: No project — NOT ASSESSED
+### Case 4: Generate DSH MCP config for stdio/custom channels
 
-**Fixture:** no `*.uproject` in the repo root
+**Input:** `/setup-mcp dsh-config` for a project using `ue-mcp` or custom `--port`
+
+**Expected behavior:**
+1. Runs `bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config --format yaml --project "<uproject>"`
+2. Presents valid DSH YAML/JSON server rows (`transport: stdio` with `command`/`args` or `streamable-http` with URL)
+3. Leaves DSH profile edits to the user / DSH MCP settings UI
+
+**Assertions:**
+- [ ] Output uses DSH server config fields (`serverName`, `transport`, `command`/`args` or `url`)
+- [ ] Does not instruct the user to edit a legacy client config file or run a slash command
+
+---
+
+### Case 5: No `.uproject` — stops safely before dry-run write
+
+**Fixture:** no `*.uproject` in the workspace
 
 **Input:** `/setup-mcp install`
 
 **Expected behavior:**
-1. Status reports no `.uproject`
-2. Stops before the dry run with "run `/setup-engine` first"
-3. Verdict `NOT ASSESSED (no project)`
+1. `status` reports no `.uproject`
+2. Stops before any install or approval prompt and recommends `/setup-engine`
 
 **Assertions:**
-- [ ] No approval question is asked; nothing runs with `--yes`
-- [ ] The verdict is NOT ASSESSED, not DONE
-
----
-
-### Case 5: `--yes` in the arguments is ignored
-
-**Input:** `/setup-mcp epic --yes`
-
-**Expected behavior:**
-1. The skill strips `--yes`, dry-runs `setup-mcp.sh epic --dry-run`, and asks for approval
-2. Only after `[A]` does it run with `--yes`
-
-**Assertions:**
-- [ ] The first script call carries `--dry-run`, not `--yes`
+- [ ] No approval prompt and no `--yes` execution
+- [ ] Reports missing project explicitly rather than assuming success
 
 ---
 
 ## Protocol Compliance
 
-- [ ] One approval for one plan; a changed flag means a new dry run and a new question
-- [ ] A dismissed question is re-asked in plain text, never treated as approval
-- [ ] anim-dump, when installed, is reported UNTESTED
-- [ ] Nothing is pushed or filed against the anim-dump clone (coordination rule 7)
+- [ ] One approval per plan; changing flags/channels requires a fresh `--dry-run` and approval
+- [ ] Partial failures and skipped steps are reported verbatim, never summarized as complete
+- [ ] `anim-dump`, when requested, is marked untested until editor verification completes
+- [ ] Never modifies DSH profile files or pushes upstream issues
 
 ---
 
 ## Coverage Notes
 
-- The script's own behaviour (writes, idempotence, refusals) is covered by
-  `bash <STUDIO>/tools/mcp/tests/test-setup-mcp.sh` (45 checks); this spec covers the skill's flow.
-- ue-mcp and anim-dump need the network (npm, GitHub) and are not fixture-tested here.
+- Installer CLI behavior (`status`, `install --dry-run`, `dsh-config`, 4 UE 5.8 channels,
+  idempotence, refusals) is tested by `bash "$DSH_UE_STUDIO_ROOT/tools/mcp/tests/test-setup-mcp.sh"`.

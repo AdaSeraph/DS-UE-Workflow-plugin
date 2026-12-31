@@ -27,7 +27,7 @@ adopting rules runs P5 with an allow list; a build alone runs P9.
 # parent-side imports used by every procedure below (system python3)
 import sys
 SK = "/abs/skills"                     # where the the `scenario-*` reference folders skills live (no spaces is safest)
-sys.path[:0] = [SK + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts", SK + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-expert/scripts"]
+sys.path[:0] = [SK + "<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts", SK + "<STUDIO>/tools/scenario-unreal/scenario-unreal-expert/scripts"]
 import ue_pipeline as P
 import ue_env
 import ue_run
@@ -136,7 +136,7 @@ rows, the Interchange MI route), `test_offline_pure.py` (`pipeline_stack_problem
 PolicyAndRoutes).
 
 ```python
-job = SK + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline_job.py"
+job = SK + "<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_pipeline_job.py"
 d = ue_run.run_python(UPROJECT, job, args={"action": "describe"})        # real property names on 5.8
 p = ue_run.run_python(UPROJECT, job, args={"action": "preset", "dest": "/Game/MyGame/Pipelines/PL_PropsImport",
                                            "route": "post_import",      # or "interchange_mi" (below)
@@ -373,7 +373,7 @@ pr = ue_remote.PythonRemote(project="MyGame")
 pr.open()
 code = "\n".join([
     "import sys, json",
-    "sys.path.insert(0, %r)" % (SK + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts"),
+    "sys.path.insert(0, %r)" % (SK + "<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts"),
     "import importlib, ue_pipeline as P",
     "importlib.reload(P)",
     "r = P.run_import_plan(%r, chunk=25)" % "/abs/Staging/plan.json",
@@ -604,7 +604,7 @@ fallback path and through the lead's `ue_review`), `test_offline_pure.py` (`fram
 ```python
 import glob, os
 meshes = [r["mesh_path"] for r in P.read_json(REPORT_JSON)["records"] if r.get("status") in ("pass", "warn", "fail") and r.get("facts")]
-shots = ue_run.run_python(UPROJECT, SK + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_contact_sheet_job.py",
+shots = ue_run.run_python(UPROJECT, SK + "<STUDIO>/tools/scenario-unreal/scenario-unreal-pipeline-automation/scripts/ue_contact_sheet_job.py",
                           args={"meshes": meshes, "out_dir": "/abs/review/shots",
                                 "level": "/Game/MyGame/Dev/L_Lookdev"},          # from `/ue-materials-rendering` (scenario-lighting-rendering)
                           mode="latent", timeout=3600)

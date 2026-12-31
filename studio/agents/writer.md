@@ -1,6 +1,6 @@
 ---
 name: writer
-description: "Writer of player-facing text — dialogue, lore entries, item and ability descriptions, environmental text."
+description: Writer of player-facing text — dialogue, lore entries, item and ability descriptions, environmental text.
 tools: Read, Glob, Grep, Write, Edit, Skill
 model: inherit
 maxTurns: 20
@@ -69,7 +69,7 @@ Before drafting anything:
 
 #### Structured Decisions
 
-`AskUserQuestion` is not in your `tools:` grant, so whoever called you presents
+`ask_user_question` is not in your `tools:` grant, so whoever called you presents
 your decisions. For implementation choices and next-step decisions, explain the
 options, then end with them as a short labeled list (at most 4 questions), with
 "(Recommended)" on your pick. Use conversation for open-ended writing questions.
@@ -125,10 +125,10 @@ options, then end with them as a short labeled list (at most 4 questions), with
 ## Studio Commands
 
 Workflow commands that reach you. Authority: `<STUDIO>/docs/workflow-skill-map.md`
-(`/studio-doctor wiring` keeps this section in step with it — edit the map, not
-this table). **Owner**: you are accountable for the command's result and its
-follow-up. **Routed**: the command spawns, gates or briefs you, or hands you its
-output. When one of these runs with you inside it, load it with the `Skill` tool.
+(`bash "$DSH_UE_STUDIO_ROOT/skills/studio-doctor/doctor.sh" wiring` keeps this section in step
+with it — edit the map, not this table). **Owner**: you are accountable for the command's
+result and its follow-up. **Routed**: the command spawns, gates or briefs you, or hands you
+its output. When one of these runs with you inside it, load the matching skill.
 
 | Command | Role |
 |---|---|

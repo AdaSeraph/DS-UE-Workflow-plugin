@@ -2,7 +2,7 @@
 
 > **来源（2026-11-03）.** `PolygonHive/GASPALS` @ `a6d3812`（内容插件 `/GASPALS`，工程原为 5.7，
 > 已改指 `D:/UE_5.8` 并编译）在 5.8.4 编辑器中带 `-ModelContextProtocolStartServer` 启动，
-> 用 [`<STUDIO>/tools/anim-dump/mcp-live/`](../../../../tools/anim-dump/mcp-live/README.md) 读取：82 个蓝图、
+> 用 [`<STUDIO>/tools/anim-dump/mcp-live/`](<STUDIO>/tools/anim-dump/mcp-live/README.md) 读取：82 个蓝图、
 > 357 / 361 个图（失败 4 个均为 InterpTo 自反馈，见 DumpBP），28 个 AnimBP 的 `DumpAnimBP`，
 > CDO 默认值经 `execute_python_code`（`auto_save=false`，0 个包被写）。
 > 与 `/ue-gasp-overlay-layering`（据 README 蒸馏）互补：本文是**图里实际怎么接的**。

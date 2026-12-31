@@ -592,3 +592,25 @@ class AnimLocoAnimGraphTools(unreal.ToolsetDefinition):
             asset=abp_path,
             warnings=["BlueprintDumpTool console command DumpAnimBP was unavailable; transition boolean rule expressions omitted."],
         )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def describe_pins(blueprint_path: str, graph_name: str, node_id: str) -> str:
+        """L1: Return detailed pin descriptors (direction, type, default, links) for a node via AnimBuildGraphLibrary::DescribePins."""
+        bp = unreal.load_asset(blueprint_path)
+        if not bp:
+            return envelope("AnimLocoAnimGraphTools.describe_pins", {"error": f"Blueprint not found: {blueprint_path}"}, ok=False, asset=blueprint_path)
+        node = unreal.AnimBuildGraphLibrary.find_graph_node(bp, graph_name, node_id)
+        if not node:
+            return envelope(
+                "AnimLocoAnimGraphTools.describe_pins",
+                {"error": f"Node '{node_id}' not found in graph '{graph_name}'"},
+                ok=False,
+                asset=blueprint_path,
+            )
+        pins = [str(x) for x in unreal.AnimBuildGraphLibrary.describe_pins(node)]
+        return envelope(
+            "AnimLocoAnimGraphTools.describe_pins",
+            {"blueprint": blueprint_path, "graph": graph_name, "node_id": node_id, "pin_count": len(pins), "pins": pins},
+            asset=blueprint_path,
+        )

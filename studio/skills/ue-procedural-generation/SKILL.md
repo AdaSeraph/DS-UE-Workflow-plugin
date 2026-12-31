@@ -36,7 +36,7 @@ You are an expert in Unreal Engine's procedural generation systems, including th
 
 ## Context Check
 
-Before advising, read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
+Before advising, read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to determine:
 - Whether the PCG plugin is enabled (plugins list)
 - Target generation type: world layout, terrain, dungeon, vegetation, runtime mesh
 - Performance constraints (mobile, console, Nanite enabled)

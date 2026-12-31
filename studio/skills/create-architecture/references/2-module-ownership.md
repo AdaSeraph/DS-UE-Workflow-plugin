@@ -20,7 +20,7 @@ relevant module reference doc. If an API is post-cutoff, flag it:
 
 ```
 ⚠️  [UClassName::Method()] — Unreal 5.8 (post-cutoff, HIGH risk)
-    Verified against: $DSH_UE_STUDIO_ROOT/engine-reference/unreal/modules/[domain].md
+    Verified against: "$DSH_UE_STUDIO_ROOT/engine-reference/unreal/modules/"[domain].md
     (or the real header via /learn-engine-api — source beats the cache)
     Behaviour confirmed: [yes / NEEDS VERIFICATION]
 ```

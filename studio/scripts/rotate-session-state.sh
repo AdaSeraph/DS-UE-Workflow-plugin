@@ -15,16 +15,17 @@
 #
 # EXPLICIT INVOCATION ONLY. No hook calls this. session-start.sh observes that
 # the file is large and names this script; the user decides whether to run it.
-# Helpers here emit observations, never verdicts ($DSH_UE_STUDIO_ROOT/STUDIO.md) -- and silently
+# Helpers here emit observations, never verdicts (AGENTS.md) -- and silently
 # moving a user's working notes would be a verdict.
 #
 # Usage:
-#   bash $DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh            # rotate
-#   bash $DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh --dry-run  # show, change nothing
-#   bash $DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh --help
+#   bash "$DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh"            # rotate
+#   bash "$DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh" --dry-run  # show, change nothing
+#   bash "$DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh" --help
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
-cd "$(dirname "$0")/../.." || exit 1
+cd "${DSH_PROJECT_DIR:-$PWD}" || exit 1
 
 STATE="production/session-state/active.md"
 LOGDIR="production/session-logs"
@@ -55,7 +56,7 @@ if ! grep -q "$MARKER" "$STATE"; then
   echo "REFUSED: $STATE has no <!-- /CHECKPOINT --> marker."
   echo "  Rotation splits the file at that marker, so without it this script"
   echo "  cannot tell the checkpoint from the narrative and would move both."
-  echo "  Re-create the file from $DSH_UE_STUDIO_ROOT/docs/templates/session-state.md first."
+  echo "  Re-create the file from $STUDIO_ROOT/docs/templates/session-state.md first."
   exit 3
 fi
 

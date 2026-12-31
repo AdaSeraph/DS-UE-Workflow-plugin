@@ -124,7 +124,7 @@ USER_SCOPE_DECISIONS = {
     'landscape': '2026-10-02: raw landscape height samples may be declared as input data (inputs/extracted-inputs.json: '
                  'origin, dimensions, precision, coordinate/scale interpretation, hash). The Landscape objects and '
                  'configuration are reconstructed; no source Landscape asset or level package is copied. Weightmaps and '
-                 'other landscape data are audited separately (.claude/skills/als-reconstruct/references/landscape-audit.md).',
+                 'other landscape data are audited separately (skills/als-reconstruct/references/landscape-audit.md).',
 }
 
 

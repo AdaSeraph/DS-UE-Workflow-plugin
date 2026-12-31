@@ -31,7 +31,7 @@ The version of `<LYRA>` is the `Build.version` of the engine tree it sits in, el
 `.uproject`'s `EngineAssociation`.
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/skills/lyra-bootstrap/lyra-source.sh
+bash "$DSH_UE_STUDIO_ROOT/skills/lyra-bootstrap/lyra-source.sh"
 ```
 
 It prints every candidate and `lyra_source`, `lyra_version`, `pin`, `lyra_matches_pin`,

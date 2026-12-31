@@ -1,95 +1,99 @@
-# <STUDIO>/tools/mcp — opt in to an Unreal MCP channel on your machine
+# `$DSH_UE_STUDIO_ROOT/tools/mcp` — Unreal MCP installer & DSH config generator
 
-The repository ships with **no MCP configuration**: no `.mcp.json`, no `ue-mcp.yml`, no MCP
-plugins in the `.uproject`. Editor automation over MCP is optional, and each developer turns it
-on locally with this command once the Unreal project exists (`/setup-engine`).
+The studio bundle ships with **no MCP plugins enabled** in your Unreal project. DSH
+predeclares the three deterministic loopback HTTP MCP rows in `cordis.patch.yml`
+(all `disabled: true` by default):
 
-**One command for the studio's whole set** (picks the channels from the `.uproject`'s engine version):
+- `ue-studio-mcp-unreal` (`unreal-mcp`, `http://127.0.0.1:8000/mcp` — covers `epic` and `vibeue`)
+- `ue-studio-mcp-animloco` (`animloco`, `http://127.0.0.1:8017/mcp` — isolated range `8011..8029`)
+- `ue-studio-mcp-als-bridge` (`als-agent-bridge`, `http://127.0.0.1:8012/mcp` — target default; ref `8011` / H `8013` via `dsh-config`)
+
+Installer bookkeeping lives at `$DSH_HOME/ue-studio-mcp-installer-state.json`
+(defaulting to `~/.dsh/ue-studio-mcp-installer-state.json`). It never writes a
+project-level client config file and is not automatically loaded by DSH.
+
+**Install the studio's default set for your project's engine version:**
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/tools/mcp/install-studio-mcp.sh --dry-run
-```
-
-```bash
-bash $DSH_UE_STUDIO_ROOT/tools/mcp/install-studio-mcp.sh
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/install-studio-mcp.sh" --dry-run
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/install-studio-mcp.sh"
 ```
 
 | Engine | Installs, in order |
 |---|---|
-| UE 5.8+ | `epic` → `vibeue` → `blueprint-dump` |
+| UE 5.8+ | `epic` → `vibeue` → `blueprint-dump` → `animloco` |
 | UE 5.4–5.7 | `ue-mcp` → `blueprint-dump` |
 | + `--with-anim-dump` | … → `anim-dump` |
-| source build (no 5.x association) | nothing until you pass `--ue 5.N` |
+| source build (GUID `EngineAssociation`) | nothing until you pass `--ue 5.N` |
 
-`--channels epic,blueprint-dump` picks the set yourself. It is the same as `setup-mcp.sh install`,
-asks before every write, and ends with a per-channel summary and one result line.
+`--channels epic,blueprint-dump` picks the set yourself. `install-studio-mcp.sh`
+forwards directly to `setup-mcp.sh install`, asks before every write, and prints
+a per-channel summary line. AnimLoco deploys as a **physical copy** by default
+(use `--junction` on Windows only if you explicitly want an NTFS junction).
 
-One channel at a time:
+## Generate DSH configuration (`dsh-config`)
+
+For local-path stdio channels (`ue-mcp`, `anim-dump`, `unreal-mcp-proxy`) or
+custom HTTP ports, generate valid Cordis patch YAML or DSH Settings JSON:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh
+# Cordis patch YAML for all channels (with absolute .uproject path)
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config \
+  --format yaml --project "<abs .uproject>" --channels all
+
+# Settings JSON for stdio channels only
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config \
+  --format json --project "<abs .uproject>" --channels ue-mcp,anim-dump --host-dir "<abs dir>"
+
+# Custom isolated ports (validated in 8011..8029)
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config \
+  --format yaml --channels animloco,als-agent-bridge --animloco-port 8019 --als-port 8013
 ```
 
-With no arguments it prints the current state and offers a menu. On Windows run it from Git Bash.
-It needs Node.js for the JSON edits (ue-mcp needs Node 20+ anyway).
+`lib/dsh-mcp-config.mjs` is pure Node.js stdlib (no npm dependencies) and
+safely quotes paths containing spaces, quotes, backslashes, or Unicode.
+
+## Commands
+
+Run from your Unreal project directory (or pass `--project <path>`). On Windows
+use Git Bash. Requires Node.js 20+ (`anim-dump` also needs `git` and `uv`).
 
 | Command | What it does |
 |---|---|
-| `status` | Shows the `.uproject`, `.mcp.json` servers, MCP plugins, Epic auto-start, `ue-mcp.yml`, the bridge plugin, ue-mcp leftovers, and MCP files git would commit. Read-only |
-| `epic` | **Epic's official server** (UE 5.8+, Experimental): enables `ModelContextProtocol` + `AllToolsets` in the `.uproject`, sets `bAutoStartServer=True` in the per-user `Saved/Config/<Platform>Editor/EditorPerProjectUserSettings.ini`, and adds the `unreal-mcp` HTTP entry to `.mcp.json`. `--port <n>` for another port, `--proxy` to also install Epic's stdio proxy from the engine (`--engine <root>` or the `engine-path.local` pin) |
-| `ue-mcp` | **ue-mcp** (UE 5.4–5.8, community): copies `<STUDIO>/docs/templates/ue-mcp.yml` to the project if it has none, then runs `npx ue-mcp@1.4.11 init` with the studio flags `--pin --no-feedback --no-hook --no-skills`, and checks what `init` left. `--version <x.y.z>` to change the pin |
-| `vibeue` | **VibeUE** (UE 5.8+, an expansion of Epic's server): copies the repository's copy `<STUDIO>/tools/unreal-plugins/VibeUE/` into `<project>/Plugins/VibeUE/` and enables `VibeUE` in the `.uproject`. Nothing is downloaded. Refuses a project below 5.8, needs `epic` first, and never overwrites a `Plugins/VibeUE` that differs. Then build (`/ue-build`) and restart; guide: `<STUDIO>/skills/ue5-mcp/references/vibeue.md` |
-| `blueprint-dump` | **BlueprintDumpTool** (UE 5.4–5.8, editor only): copies `<STUDIO>/tools/unreal-plugins/BlueprintDumpTool/` into `<project>/Plugins/` and enables it — console commands `DumpAnimBP`, `DumpBP`, `DumpBPFolder`. Refuses a project below 5.4 |
-| `anim-dump` | The studio's **anim-dump** channel (needs `blueprint-dump`, git, uv): clones `chongdashu/unreal-mcp` at `4e5f00d` into `.studio-mcp/unreal-mcp` (`--host-dir` to move it), patches it with `<STUDIO>/tools/anim-dump/patch-host.mjs`, copies its `UnrealMCP` plugin into the project and enables it (+ `StructUtils` on 5.4), adds the `anim-dump` stdio entry (`uv … run unreal_mcp_server.py`) to `.mcp.json`. Refuses a clone at another commit and a drifted upstream. UNTESTED until `<STUDIO>/tools/anim-dump/INSTALL.md` step 6 |
-| `install` | The per-engine set above (`install-studio-mcp.sh` runs this). `--ue 5.N`, `--channels a,b`, `--with-anim-dump` |
-| `remove vibeue` | Disables `VibeUE` in the `.uproject`; `Plugins/VibeUE/` stays on disk |
-| `remove blueprint-dump` / `remove anim-dump` | Disables the plugin (anim-dump: also drops its `.mcp.json` entry); `Plugins/…` and the host clone stay on disk |
-| `remove epic` / `remove ue-mcp` | Takes that server out of `.mcp.json` (Epic: also turns auto-start off; ue-mcp: also removes its feedback hook). Plugins stay installed — the summary says how to remove them |
+| `status` | Read-only status of the `.uproject`, installer state, plugins, Epic auto-start, `ue-mcp.yml`, host clone, predeclared DSH rows, and `git status` in the project directory |
+| `dsh-config` | Emit DSH `cordis.patch.yml` YAML (`--format yaml`) or Settings JSON (`--format json`) to stdout; writes nothing |
+| `epic` | **Epic's official server** (UE 5.8+, Experimental): enables `ModelContextProtocol` + `AllToolsets` in the `.uproject`, sets `bAutoStartServer=True` in per-user `EditorPerProjectUserSettings.ini`, and records `unreal-mcp` in installer state. Options: `--port <n>`, `--proxy`, `--engine <root>` |
+| `ue-mcp` | **ue-mcp** (UE 5.4–5.8, community): copies `docs/templates/ue-mcp.yml` if absent, runs `npx ue-mcp@1.4.11 init` with `--pin --no-feedback --no-hook --no-skills`, imports the resulting stdio entry into DSH installer state (cleaning up any transient client file it created). Option: `--version <x.y.z>` |
+| `vibeue` | **VibeUE** (UE 5.8+, expands Epic's server): copies `tools/unreal-plugins/VibeUE/` into `<project>/Plugins/VibeUE/` and enables `VibeUE` in the `.uproject`. Refuses UE < 5.8, requires `epic` first, never overwrites a differing copy. Do not run `VibeUE.GenerateAgentConfig` (writes legacy `CLAUDE.md` instead of `AGENTS.md`) |
+| `blueprint-dump` | **BlueprintDumpTool** (UE 5.4–5.8, editor only): copies `tools/unreal-plugins/BlueprintDumpTool/` into `<project>/Plugins/` and enables it (`DumpAnimBP`, `DumpBP`, `DumpBPFolder`) |
+| `animloco` | **AnimLoco** (UE 5.8+): deploys `tools/unreal-plugins/AnimLoco/` (`--copy` default, `--junction` opt-in) via `sync_animloco_plugin.py` and enables it in the `.uproject`. Isolated port range `8011..8029` (default `8017`) |
+| `anim-dump` | Opt-in read-only dump server (needs `blueprint-dump`, `git`, `uv`): clones `chongdashu/unreal-mcp` at `4e5f00d`, patches via `tools/anim-dump/patch-host.mjs`, copies `UnrealMCP` plugin and enables it (+ `StructUtils` on 5.4), records `anim-dump` in installer state. UNTESTED until `tools/anim-dump/INSTALL.md` step 6 passes |
+| `install` | Runs the per-engine set above (`--ue 5.N`, `--channels a,b`, `--with-anim-dump`) |
+| `remove <ch>` | Removes `epic` / `ue-mcp` / `anim-dump` from installer state (and auto-start off for `epic`), or disables `vibeue` / `blueprint-dump` / `animloco` / `anim-dump` in the `.uproject`; folders stay on disk |
 
-Common options: `--project <path>` (default: the only `*.uproject` in the repo root), `--dry-run`
-(show the plan, write nothing — for `ue-mcp` it runs ue-mcp's own `init --dry-run`), `--yes`
-(approve every write without asking). `--help` prints the full usage.
+## Guarantees
 
-## What it guarantees
-
-- **Asks before every write**, naming the file. With no terminal to ask on and no `--yes`, it
-  writes nothing and names each skipped step. An agent passes `--yes` only after you approved
-  the listed changes in chat (<STUDIO>/STUDIO.md, *Collaboration Protocol*).
-- **Ends with a result line**: `DONE`, `PARTLY DONE` (named skips), `NOT DONE` (named failures)
-  or `DRY RUN`, plus the files it changed. Exit 0 only when every step ran.
-- **Keeps the files' format**: the `.uproject` keeps its tabs, line endings and BOM; the ini
-  keeps CRLF and its other sections; a re-run on a configured project changes nothing.
-- **Stops on a broken `.mcp.json`** before planning anything.
-
-## What stays out of git
-
-`.mcp.json` (machine-specific: ue-mcp's entry holds your absolute `.uproject` path), `.studio-mcp/`
-(the anim-dump host clone),
-`ue-mcp.local.yml`, `.ue-mcp/` and everything under `Saved/` are gitignored. The `.uproject`
-plugin entries, `ue-mcp.yml`, `Plugins/UE_MCP_Bridge/`, `Plugins/VibeUE/`, `Plugins/BlueprintDumpTool/` and `Plugins/UnrealMCP/` are ordinary project files: `status`
-lists them under *git* so you decide whether the repository should carry them. Committing the
-`UE_MCP_Bridge` plugin entry without the plugin folder makes every other checkout's editor ask
-to disable a missing plugin.
+- **Asks before every write** (and skips cleanly with exit 1 when stdin is non-interactive without `--yes`).
+- **Dry-run safe**: `--dry-run` writes nothing.
+- **Format-preserving**: `.uproject` keeps tabs, CRLF, and BOM; per-user INI keeps CRLF and unrelated sections; re-runs are idempotent.
+- **Never modifies the project's git-tracked files silently** and never writes a project-level client MCP config file.
+- **Stops before writing** if the installer state JSON is corrupted.
 
 ## Background
 
-- Which channel to pick: `<STUDIO>/skills/ue5-mcp/references/ue-mcp-server.md` §1.
-- Epic's server, by hand: `<STUDIO>/skills/ue5-mcp/references/epic-server-setup.md`.
-- ue-mcp, by hand, and why each flag: `<STUDIO>/skills/ue5-mcp/references/ue-mcp-server.md` §3.
-- Driving the editor once connected: `/ue5-mcp` §0 (Epic) and §0b (ue-mcp); VibeUE: `references/vibeue.md`.
-- Other Unreal MCP servers reviewed for the template (not wired): `<STUDIO>/skills/ue5-mcp/references/mcp-server-landscape.md`.
-- `detect-gaps.sh` reports the configured state at every session start (Checks 0e and 0f).
-- Which skills drive each channel and which agents operate it: `<STUDIO>/docs/workflow-skill-map.md` § MCP channels (`/studio-doctor wiring` fails on a channel this command can turn on that has no row there).
+- Channel selection and wiring: `docs/workflow-skill-map.md` § MCP channels
+- Epic's server: `skills/ue5-mcp/references/epic-server-setup.md`
+- ue-mcp: `skills/ue5-mcp/references/ue-mcp-server.md`
+- VibeUE: `skills/ue5-mcp/references/vibeue.md`
+- Blueprint distillation & `anim-dump`: `skills/ue5-mcp/references/blueprint-distillation.md`
 
 ## Checks
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/tools/mcp/tests/test-setup-mcp.sh
+bash "$DSH_UE_STUDIO_ROOT/tools/mcp/tests/test-setup-mcp.sh"
 ```
 
-45 offline checks of the Epic path, VibeUE, BlueprintDumpTool, `install` (plan, per-version set,
-source-build refusal, idempotence), the anim-dump guards, `patch-host.mjs` on a fixture host
-(including a drifted anchor), `status` and `remove`, against a throwaway copy with a tab-indented
-CRLF `.uproject`. The anim-dump clone itself needs the network — check it with
-`bash <STUDIO>/tools/mcp/setup-mcp.sh anim-dump --dry-run`. The ue-mcp path downloads ue-mcp from npm, so it is not in the
-offline suite — check it with `bash <STUDIO>/tools/mcp/setup-mcp.sh ue-mcp --dry-run`.
+Runs 65 offline checks against a throwaway project (including paths with spaces,
+tab-indented CRLF `.uproject`, all 4 default UE 5.8 channels, `dsh-config` YAML/JSON
+parsing, invalid-port rejection, `patch-host.mjs` fixture & drift guard, and zero
+legacy client config files created).

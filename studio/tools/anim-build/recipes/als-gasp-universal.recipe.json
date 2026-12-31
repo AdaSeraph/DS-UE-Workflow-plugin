@@ -1,0 +1,760 @@
+{
+  "schema": "animloco.recipe/1",
+  "recipe_id": "als-gasp-universal",
+  "version": "1.0.0",
+  "architecture": "als-gasp",
+  "description": "Zero-path-coupling, cross-species universal true-hybrid recipe combining a GASP Motion Matching + Warping + Traversal propulsion base with native UAnimLayerInterface linked overlay layers and 100% engine-native LayeredBoneBlend upper-domain isolation plus TwoBoneIK weapon grip.",
+  "rig_slots": {
+    "propulsion_root": "@propulsion.root",
+    "propulsion_body": "@propulsion.body",
+    "propulsion_limb_starts": "@propulsion.limb[*].start",
+    "propulsion_limb_ends": "@propulsion.limb[*].end",
+    "propulsion_limb_tips": "@propulsion.limb[*].tip",
+    "propulsion_wave": "@propulsion.wave[*]",
+    "propulsion_tail": "@propulsion.tail[*]",
+    "overlay_root": "@overlay.root",
+    "overlay_arm_starts": "@overlay.arm[*].start",
+    "overlay_arm_ends": "@overlay.arm[*].end",
+    "overlay_arm_tips": "@overlay.arm[*].tip",
+    "overlay_prop_primary": "@overlay.prop.primary",
+    "overlay_prop_secondary": "@overlay.prop.secondary",
+    "aim_head": "@aim.head",
+    "aim_chain": "@aim.chain[*]"
+  },
+  "clips": [
+    "@clip(role=idle)",
+    "@clip(role=turn_in_place)",
+    "@clip(role=loop, gait=walk)",
+    "@clip(role=start, gait=walk)",
+    "@clip(role=pivot, gait=walk)",
+    "@clip(role=stop, gait=walk)",
+    "@clip(role=loop, gait=run)",
+    "@clip(role=start, gait=run)",
+    "@clip(role=pivot, gait=run)",
+    "@clip(role=stop, gait=run)",
+    "@clip(role=loop, gait=sprint)",
+    "@clip(role=start, gait=sprint)",
+    "@clip(role=pivot, gait=sprint)",
+    "@clip(role=stop, gait=sprint)",
+    "@clip(role=idle, stance=crouch)",
+    "@clip(role=turn_in_place, stance=crouch)",
+    "@clip(role=loop, gait=walk, stance=crouch)",
+    "@clip(role=start, gait=walk, stance=crouch)",
+    "@clip(role=pivot, gait=walk, stance=crouch)",
+    "@clip(role=stop, gait=walk, stance=crouch)",
+    "@clip(role=jump_start)",
+    "@clip(role=fall_loop)",
+    "@clip(role=land)",
+    "@clip(role=traversal)",
+    "@clip(role=overlay_base)",
+    "@clip(role=overlay_pose, state=relaxed)",
+    "@clip(role=overlay_pose, state=ready)",
+    "@clip(role=overlay_pose, state=aiming)",
+    "@clip(role=aim_sweep)",
+    "@clip(role=get_up)"
+  ],
+  "runtime_contract": {
+    "native_character_base": "engine_character",
+    "native_anim_instance_base": "engine_anim_instance",
+    "native_layer_interface_base": "engine_anim_layer_interface",
+    "native_component_base": "engine_actor_component",
+    "native_controller_base": "engine_player_controller",
+    "native_game_mode_base": "engine_game_mode_base",
+    "forbid_private_runtime_parents": true,
+    "forbid_blackbox_anim_nodes": true,
+    "forbidden_node_classes": [
+      "custom_anim_build_layering_node"
+    ],
+    "forbid_als_blendspace_base_substitution": true,
+    "require_pose_search_motion_matching_base": true,
+    "input_bindings": {
+      "move_axis": "WASD",
+      "look_axis": "MouseXY",
+      "jump_or_traversal": "SpaceBar",
+      "crouch": "C",
+      "sprint": "LeftShift",
+      "walk_toggle": "LeftControl",
+      "aim_toggle_or_hold": "RightMouseButton",
+      "strafe_toggle": "Q",
+      "overlay_prev": "LeftBracket",
+      "overlay_next": "RightBracket",
+      "overlay_ready_toggle": "R",
+      "ragdoll_toggle": "X",
+      "cursor_toggle": "Tab"
+    },
+    "reserved_editor_keys_forbidden": [
+      "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12",
+      "Tilde", "Escape", "Shift+F1"
+    ],
+    "ab_hub_hotkeys": {
+      "distilled_hybrid": "9",
+      "original_reference": "O",
+      "overlay_prev": "LeftBracket",
+      "overlay_next": "RightBracket"
+    }
+  },
+  "state_dimensions": {
+    "movement_mode": ["OnGround", "InAir", "Swimming"],
+    "movement_state": ["Idle", "Moving"],
+    "stance": ["Stand", "Crouch"],
+    "rotation_mode": ["OrientToMovement", "Strafe"],
+    "overlay_sub_states_by_morphology": {
+      "biped": ["Relaxed", "Ready", "Aiming"],
+      "quadruped": ["Relaxed", "Alert", "AttackAiming"],
+      "aquatic_limbless": ["Cruise", "Alert", "BiteAiming"]
+    },
+    "gait_bands_by_morphology": {
+      "biped": ["Walk", "Run", "Sprint"],
+      "quadruped": ["Walk", "Trot", "Canter", "Gallop"],
+      "aquatic_limbless": ["Hover", "Cruise", "Burst"]
+    },
+    "overlay_base_styles_by_morphology": {
+      "biped": ["BaseStyleA", "BaseStyleB", "BaseStyleC", "BaseStyleD"],
+      "quadruped": ["Domestic", "Predator"],
+      "aquatic_limbless": ["NeutralSwim", "AggressiveSwim"]
+    },
+    "overlay_poses_by_morphology": {
+      "biped": [
+        "Default",
+        "Rifle",
+        "PistolOneHanded",
+        "PistolTwoHanded",
+        "Bow",
+        "Torch",
+        "Binoculars",
+        "Box",
+        "Barrel",
+        "Injured",
+        "Bound"
+      ],
+      "quadruped": [
+        "Default",
+        "Alert",
+        "BiteAiming",
+        "DorsalMount"
+      ],
+      "aquatic_limbless": [
+        "Default",
+        "AlertFlare",
+        "BiteAiming",
+        "DorsalFold"
+      ]
+    }
+  },
+  "movement_defaults": {
+    "owner": "character_movement",
+    "ground_2d": {
+      "max_walk_speed_walk": 200.0,
+      "max_walk_speed_run": 500.0,
+      "max_walk_speed_sprint": 700.0,
+      "max_walk_speed_crouched": 225.0,
+      "directional_speed_ratios": {
+        "walk": [1.0, 0.9, 0.75],
+        "run": [1.0, 0.7, 0.6],
+        "sprint": [1.0, 1.0, 1.0],
+        "crouch": [1.0, 0.9, 0.8]
+      },
+      "max_acceleration_base": 800.0,
+      "max_acceleration_sprint_min": 300.0,
+      "ground_friction_base": 5.0,
+      "ground_friction_high_speed": 3.0,
+      "braking_friction_factor": 0.0,
+      "braking_deceleration_moving": 500.0,
+      "braking_deceleration_stopping": 2000.0,
+      "jump_z_velocity": 500.0,
+      "air_control": 0.25,
+      "gravity_scale": 1.0,
+      "use_controller_desired_rotation": true,
+      "orient_rotation_to_movement": false,
+      "air_rotation_rate_yaw": 200.0,
+      "capsule_ratio_half_height": 0.48,
+      "capsule_ratio_radius": 0.20,
+      "crouched_ratio_half_height": 0.33,
+      "can_walk_off_ledges_crouching": true,
+      "use_flat_base_for_floor_checks": true
+    },
+    "aquatic_3d": {
+      "default_movement_mode": "Swimming",
+      "max_swim_speed_hover": 90.0,
+      "max_swim_speed_cruise": 320.0,
+      "max_swim_speed_burst": 640.0,
+      "braking_deceleration_swimming": 220.0,
+      "buoyancy": 1.0,
+      "gravity_scale": 0.0,
+      "allow_3d_pitch_yaw_steering": true,
+      "disable_ground_foot_ik": true
+    }
+  },
+  "base_locomotion_motion_matching": {
+    "aligned_with_recipe": "gasp-universal",
+    "trajectory_generation": {
+      "source": "anim_bp_generate_trajectory",
+      "history_sampling_interval": -1.0,
+      "history_sample_count": 30,
+      "prediction_sampling_interval": 0.1,
+      "prediction_sample_count": 15,
+      "world_collision_max_obstacle_height": 150.0,
+      "world_collision_floor_offset": 0.01,
+      "velocity_windows": {
+        "past": [-0.3, -0.2],
+        "current": [0.0, 0.2],
+        "future": [0.4, 0.5]
+      },
+      "idle_data": {
+        "rotate_towards_movement_speed": 0.0,
+        "max_controller_yaw_rate": 0.0,
+        "bend_velocity_towards_acceleration": 0.0
+      },
+      "moving_data": {
+        "rotate_towards_movement_speed": 10.0,
+        "max_controller_yaw_rate": 70.0,
+        "bend_velocity_towards_acceleration": 0.0
+      }
+    },
+    "pose_search_schemas": {
+      "default": {
+        "sample_rate": 30,
+        "data_preprocessor": "NormalizeWithCommonSchema",
+        "trajectory_weight": 1.0,
+        "trajectory_samples": [
+          {"offset": -0.05, "flags": 32, "weight": 0.3},
+          {"offset": 0.0, "flags": 144, "weight": 1.0},
+          {"offset": 0.35, "flags": 160, "weight": 1.0},
+          {"offset": 0.7, "flags": 176, "weight": 1.0},
+          {"offset": 1.0, "flags": 4, "weight": 1.5}
+        ],
+        "channel_templates": [
+          {"type": "position_relative", "source_slot": "@propulsion.limb[*].end", "weight": 1.0, "input_query_pose": "UseContinuingPose"},
+          {"type": "velocity", "source_slot": "@propulsion.limb[*].end", "weight": 0.3, "normalization_group": "TipVelZ", "input_query_pose": "UseContinuingPose"},
+          {"type": "heading", "source_slot": "@propulsion.body", "weight": 0.1, "component_stripping": "StripZ", "input_query_pose": "UseContinuingPose"}
+        ]
+      },
+      "idle": {
+        "sample_rate": 30,
+        "data_preprocessor": "NormalizeWithCommonSchema",
+        "trajectory_weight": 1.0,
+        "trajectory_samples": [
+          {"offset": -0.05, "flags": 32, "weight": 0.3},
+          {"offset": 0.0, "flags": 144, "weight": 1.0},
+          {"offset": 0.35, "flags": 160, "weight": 1.0},
+          {"offset": 0.7, "flags": 176, "weight": 1.0}
+        ],
+        "channel_templates": [
+          {"type": "position_relative", "source_slot": "@propulsion.limb[*].end", "weight": 1.0, "input_query_pose": "UseContinuingPose"},
+          {"type": "velocity", "source_slot": "@propulsion.limb[*].end", "weight": 0.3, "normalization_group": "TipVelZ", "input_query_pose": "UseContinuingPose"},
+          {"type": "pose", "source_slot": "@propulsion.body", "weight": 1.0, "input_query_pose": "UseContinuingPose"}
+        ]
+      },
+      "stop": {
+        "sample_rate": 30,
+        "data_preprocessor": "NormalizeWithCommonSchema",
+        "trajectory_weight": 5.0,
+        "trajectory_samples": [
+          {"offset": -0.05, "flags": 32, "weight": 0.3},
+          {"offset": 0.0, "flags": 148, "weight": 2.0},
+          {"offset": 0.35, "flags": 160, "weight": 1.0},
+          {"offset": 0.7, "flags": 176, "weight": 1.0}
+        ],
+        "channel_templates": [
+          {"type": "position_relative", "source_slot": "@propulsion.limb[*].end", "weight": 1.0, "input_query_pose": "UseContinuingPose"},
+          {"type": "velocity", "source_slot": "@propulsion.limb[*].end", "weight": 0.3, "normalization_group": "TipVelZ", "input_query_pose": "UseContinuingPose"},
+          {"type": "heading", "source_slot": "@propulsion.body", "weight": 0.3, "component_stripping": "StripZ", "input_query_pose": "UseContinuingPose"}
+        ]
+      },
+      "jump": {
+        "sample_rate": 30,
+        "data_preprocessor": "NormalizeWithCommonSchema",
+        "trajectory_weight": 10.0,
+        "trajectory_samples": [
+          {"offset": 0.0, "flags": 144, "weight": 1.0},
+          {"offset": 0.2, "flags": 176, "weight": 1.0},
+          {"offset": 0.5, "flags": 176, "weight": 1.0}
+        ],
+        "channel_templates": [
+          {"type": "position_relative", "source_slot": "@propulsion.limb[*].end", "weight": 1.0, "input_query_pose": "UseContinuingPose"},
+          {"type": "velocity_relative", "source_slot": "@propulsion.limb[*].end", "weight": 2.0, "input_query_pose": "UseContinuingPose"},
+          {"type": "velocity", "source_slot": "@propulsion.limb[*].end", "weight": 0.3, "normalization_group": "TipVelZ", "component_stripping": "StripXY", "input_query_pose": "UseContinuingPose"},
+          {"type": "heading", "source_slot": "@propulsion.body", "weight": 0.3, "component_stripping": "StripZ", "input_query_pose": "UseContinuingPose"}
+        ]
+      },
+      "aquatic_3d": {
+        "sample_rate": 30,
+        "data_preprocessor": "NormalizeWithCommonSchema",
+        "trajectory_weight": 2.0,
+        "trajectory_dimensions": 3,
+        "trajectory_samples": [
+          {"offset": -0.1, "flags": 32, "weight": 0.4},
+          {"offset": 0.0, "flags": 144, "weight": 1.0},
+          {"offset": 0.35, "flags": 160, "weight": 1.0},
+          {"offset": 0.7, "flags": 176, "weight": 1.2}
+        ],
+        "channel_templates": [
+          {"type": "position_relative", "source_slot": "@propulsion.wave[*]", "weight": 1.0, "input_query_pose": "UseContinuingPose"},
+          {"type": "velocity", "source_slot": "@propulsion.tail[*]", "weight": 0.5, "input_query_pose": "UseContinuingPose"},
+          {"type": "heading", "source_slot": "@propulsion.body", "weight": 0.3, "input_query_pose": "UseContinuingPose"}
+        ]
+      }
+    },
+    "normalization_set": {
+      "id": "PSN_Default_All",
+      "include_groups": "all_locomotion_and_air_databases"
+    },
+    "database_groups": [
+      {"id": "Stand_Idles", "schema": "idle", "query": "@clip(role=idle, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.1, "looping_cost_bias": -0.1, "disable_reselection": true, "tags": []},
+      {"id": "Stand_TurnInPlace", "schema": "default", "query": "@clip(role=turn_in_place, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.05, "base_cost_bias": -0.2, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["TurnInPlace"]},
+      {"id": "Stand_Walk_Loops", "schema": "default", "query": "@clip(role=loop, gait=walk, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.12, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Loops"]},
+      {"id": "Stand_Walk_Starts", "schema": "default", "query": "@clip(role=start, gait=walk, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Stand_Walk_Pivots", "schema": "default", "query": "@clip(role=pivot, gait=walk, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Pivots"]},
+      {"id": "Stand_Walk_Stops", "schema": "stop", "query": "@clip(role=stop, gait=walk, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.3, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Stops"]},
+      {"id": "Stand_Run_Loops", "schema": "default", "query": "@clip(role=loop, gait=run, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.12, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Loops"]},
+      {"id": "Stand_Run_Starts", "schema": "default", "query": "@clip(role=start, gait=run, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.05, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Stand_Run_Pivots", "schema": "default", "query": "@clip(role=pivot, gait=run, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.05, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Pivots"]},
+      {"id": "Stand_Run_Stops", "schema": "stop", "query": "@clip(role=stop, gait=run, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.3, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Stops"]},
+      {"id": "Stand_Sprint_Loops", "schema": "default", "query": "@clip(role=loop, gait=sprint, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.12, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Loops"]},
+      {"id": "Stand_Sprint_Starts", "schema": "default", "query": "@clip(role=start, gait=sprint, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.05, "base_cost_bias": -0.15, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Stand_Sprint_Pivots", "schema": "default", "query": "@clip(role=pivot, gait=sprint, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.05, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Pivots"]},
+      {"id": "Stand_Sprint_Stops", "schema": "stop", "query": "@clip(role=stop, gait=sprint, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.3, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Stops"]},
+      {"id": "Crouch_Idles", "schema": "idle", "query": "@clip(role=idle, stance=crouch)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Crouch_TurnInPlace", "schema": "default", "query": "@clip(role=turn_in_place, stance=crouch)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["TurnInPlace"]},
+      {"id": "Crouch_Walk_Loops", "schema": "default", "query": "@clip(role=loop, gait=walk, stance=crouch)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.12, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Loops"]},
+      {"id": "Crouch_Walk_Starts", "schema": "default", "query": "@clip(role=start, gait=walk, stance=crouch)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Crouch_Walk_Pivots", "schema": "default", "query": "@clip(role=pivot, gait=walk, stance=crouch)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.01, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Pivots"]},
+      {"id": "Crouch_Walk_Stops", "schema": "stop", "query": "@clip(role=stop, gait=walk, stance=crouch)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.3, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": ["Stops"]},
+      {"id": "Jumps", "schema": "jump", "query": "@clip(role=jump_start)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.5, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": false, "tags": []},
+      {"id": "Jumps_Far", "schema": "jump", "query": "@clip(role=jump_start, gait=sprint)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.3, "base_cost_bias": -0.3, "looping_cost_bias": -0.005, "disable_reselection": false, "tags": []},
+      {"id": "Stand_Idle_Lands_Light", "schema": "jump", "query": "@clip(role=land, stance=stand)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.15, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Stand_Run_Lands_Light", "schema": "jump", "query": "@clip(role=land, gait=run)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.1, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []},
+      {"id": "Stand_Sprint_Lands_Light", "schema": "jump", "query": "@clip(role=land, gait=sprint)", "mode": "PCAKDTree", "continuing_pose_cost_bias": -0.1, "base_cost_bias": 0.0, "looping_cost_bias": -0.005, "disable_reselection": true, "tags": []}
+    ],
+    "blend_stack_sample_graph": {
+      "blend_option": "Linear",
+      "chain": [
+        "BlendStackInput",
+        "LocalToComponent",
+        "OrientationWarping",
+        "ResetRootTransform",
+        "SteeringMoving",
+        "SteeringTurnInPlace",
+        "ComponentToLocal",
+        "OutputPose"
+      ],
+      "orientation_warping": {
+        "mode": "Graph",
+        "target_time": 0.8,
+        "angle_delta_threshold": 135.0,
+        "rotation_interp_speed": 8.0,
+        "warping_space": "RootBoneTransform",
+        "trunk_chain_slot": "@aim.chain[*]",
+        "tip_slot": "@propulsion.limb[*].end"
+      },
+      "steering_moving": {
+        "procedural_target_time": 0.2,
+        "animated_target_time": 2.0,
+        "disable_steering_below_speed": 10.0,
+        "blend_option": "Linear",
+        "blend_in_time": 0.1,
+        "blend_out_time": 0.1
+      },
+      "steering_turn_in_place": {
+        "procedural_target_time": 1000000.0,
+        "animated_target_time": 2.0,
+        "disable_steering_below_speed": -1.0,
+        "blend_option": "Linear",
+        "blend_in_time": 0.1,
+        "blend_out_time": 0.1
+      }
+    },
+    "motion_matching": {
+      "blend_option": "HermiteCubic",
+      "blend_time_on_ground": 0.5,
+      "blend_time_on_land": 0.2,
+      "blend_time_in_air_rise": 0.15,
+      "blend_time_in_air_fall": 0.35,
+      "play_rate_range": [0.85, 1.15],
+      "notify_recency_timeout_default": 0.2,
+      "notify_recency_timeout_sprint": 0.16,
+      "interrupt_on_mode_state_gait_change": true
+    },
+    "warping_and_ik": {
+      "offset_root_bone": {
+        "evaluation_mode": "Graph",
+        "rotation_half_life": 0.1,
+        "translation_half_life_idle": 0.1,
+        "translation_half_life_moving": 0.1,
+        "translation_radius_default": 15.0,
+        "rotation_mode_ground": "Accumulate",
+        "rotation_mode_slot_active": "Release",
+        "translation_mode_moving": "Interpolate",
+        "translation_mode_idle": "Release"
+      },
+      "stride_warping": {
+        "mode": "Graph",
+        "clamp_min": 0.6,
+        "clamp_max": 1.4,
+        "interp_speed_increasing": 5.0,
+        "interp_speed_decreasing": 15.0,
+        "body_slot": "@propulsion.body",
+        "limb_start_slot": "@propulsion.limb[*].start",
+        "limb_end_slot": "@propulsion.limb[*].end"
+      },
+      "foot_placement": {
+        "plant_speed_mode": "GraphOrContactCurve",
+        "speed_threshold": 1.0,
+        "distance_to_ground": 10.0,
+        "lock_type": "PivotAroundBall",
+        "unplant_radius": 35.0,
+        "replant_radius_ratio": 0.35,
+        "unplant_angle": 45.0,
+        "replant_angle_ratio": 0.5,
+        "max_extension_ratio": 0.98,
+        "min_extension_ratio": 0.2,
+        "ankle_twist_reduction": 0.75,
+        "max_pelvis_offset": 250.0,
+        "horizontal_rebalancing_weight": 0.3,
+        "max_pelvis_offset_horizontal": 10.0,
+        "heel_lift_ratio": 0.5,
+        "disable_offset_in_air": true,
+        "trace_start_offset": -75.0,
+        "trace_end_offset": 100.0,
+        "trace_sweep_radius": 5.0,
+        "max_ground_penetration": 2.0
+      },
+      "leg_ik": {
+        "reach_precision": 0.01,
+        "max_iterations": 12,
+        "soft_percent_length": 0.99,
+        "soft_alpha": 1.0,
+        "enable_rotation_limit": true
+      }
+    },
+    "pose_history": {
+      "tag": "PoseHistory",
+      "generate_trajectory": false,
+      "pose_count": 10,
+      "sampling_interval": 0.04,
+      "root_bone_recovery_time": 0.3,
+      "root_bone_translation_recovery_ratio": 1.0,
+      "root_bone_rotation_recovery_ratio": 1.0,
+      "collected_slots": [
+        "@propulsion.limb[*].end",
+        "@propulsion.limb[*].start",
+        "@propulsion.body"
+      ],
+      "placement": "downstream_of_warping_ik_and_prop_ik"
+    },
+    "traversal": {
+      "action_types": ["None", "Hurdle", "Vault", "Mantle", "Climb"],
+      "ground_forward_distance_range": [75.0, 350.0],
+      "air_forward_distance": 75.0,
+      "min_obstacle_height_cm": 40.0,
+      "max_obstacle_height_cm": 280.0,
+      "warp_targets": ["FrontLedge", "BackLedge", "BackFloor"],
+      "max_post_traversal_z_delta_cm": 5.0
+    }
+  },
+  "overlay_layer_architecture": {
+    "interfaces": {
+      "overlay_base": {
+        "name": "ALI_OverlayBase",
+        "layer_name": "OverlayBase",
+        "input_poses": [],
+        "transition_blend_time_sec": 0.1,
+        "transition_play_rate": 1.5
+      },
+      "overlay_pose": {
+        "name": "ALI_OverlayPose",
+        "layer_name": "OverlayPose",
+        "input_poses": [],
+        "transition_blend_time_sec": 0.2,
+        "transition_play_rate": 1.5
+      }
+    },
+    "layer_blending_subgraph": {
+      "name": "ABP_LayerBlending",
+      "parent_class": "engine_anim_instance",
+      "integration_node": "AnimGraphNode_LinkedAnimGraph",
+      "blend_node_class": "AnimGraphNode_LayeredBoneBlend",
+      "input_poses": ["LocomotionInput", "OverlayPose", "OverlayBase", "BasePose"],
+      "dynamic_additive_math": {
+        "pose_additive": "mesh_space_delta(base_neutral_pose -> overlay_base)",
+        "base_additive_ms": "mesh_space_delta(base_pose -> locomotion)",
+        "base_additive_ls": "local_space_delta(base_pose -> locomotion)"
+      },
+      "strict_propulsion_isolation": {
+        "overlay_domain_slot": "@overlay.root",
+        "propulsion_layer_curve": "Layering_Legs",
+        "propulsion_layer_weight": 0.0,
+        "body_anchor_layer_curve": "Layering_Pelvis",
+        "body_anchor_layer_weight": 0.0,
+        "propulsion_domain_curve_default_zero": true,
+        "max_crouch_aim_leg_angle_drift_deg": 1.0,
+        "lower_body_excluded_from_overlay_blend": true
+      },
+      "branch_filter_strategy": "derive_from_rig_profile_overlay_aim_domain_root",
+      "layered_branches": [
+        {
+          "part": "PropulsionLower",
+          "curve": "Layering_Legs",
+          "weight": 0.0,
+          "rotation_space": "mesh_space",
+          "isolation_enforced": true
+        },
+        {
+          "part": "BodyAnchor",
+          "curve": "Layering_Pelvis",
+          "weight": 0.0,
+          "rotation_space": "mesh_space",
+          "isolation_enforced": true
+        },
+        {
+          "part": "OverlayTrunk",
+          "root_slot": "@overlay.root",
+          "blend_depth": 5,
+          "curve": "Layering_Spine",
+          "additive_curve": "Layering_Spine_Add",
+          "rotation_space": "mesh_space"
+        },
+        {
+          "part": "AimNeckHead",
+          "root_slot": "@aim.head",
+          "blend_depth": 1,
+          "curve": "Layering_Head",
+          "additive_curve": "Layering_Head_Add",
+          "rotation_space": "mesh_space"
+        },
+        {
+          "part": "OverlayApparatusMS",
+          "root_slot": "@overlay.arm[*].start",
+          "blend_depth": 1,
+          "curve_prefix": "Layering_Arm_",
+          "rotation_space": "mesh_space"
+        },
+        {
+          "part": "OverlayApparatusLS",
+          "root_slot": "@overlay.arm[*].start",
+          "blend_depth": 1,
+          "curve_prefix": "Layering_Arm_",
+          "rotation_space": "local_space"
+        },
+        {
+          "part": "OverlayTips",
+          "root_slot": "@overlay.arm[*].tip",
+          "blend_depth": 0,
+          "curve_prefix": "Layering_Hand_",
+          "rotation_space": "local_space"
+        }
+      ],
+      "thread_safe_variables": [
+        "Apparatus_<Side>_LS",
+        "Apparatus_<Side>_MS",
+        "Tip_<Side>",
+        "Enable_TipIK_<Side>",
+        "Enable_TrunkRotation"
+      ],
+      "use_main_instance_montage_eval_data": true
+    },
+    "overlay_base_sub_abps": {
+      "base_template": "ABP_OverlayBase_Base",
+      "implements_interface": "ALI_OverlayBase",
+      "stance_movement_matrix": {
+        "axes": ["Stance", "MovementState"],
+        "stand_idle": "@clip(role=overlay_base, stance=stand)",
+        "stand_move": "@clip(role=overlay_base, stance=stand)",
+        "crouch_idle": "@clip(role=overlay_base, stance=crouch)",
+        "crouch_move": "@clip(role=overlay_base, stance=crouch)"
+      },
+      "transition_blend_time_sec": 0.1
+    },
+    "overlay_pose_sub_abps": {
+      "base_template": "ABP_OverlayPose_Base",
+      "implements_interface": "ALI_OverlayPose",
+      "state_machine": {
+        "name": "SM_OverlayPose",
+        "entry": "Relaxed",
+        "states": ["Relaxed", "Ready", "Aiming"],
+        "transitions": [
+          {"from": "Relaxed", "to": "Ready", "rule": "can_aim_and_ready_or_aim_input", "crossfade_sec": 0.20, "priority": 1},
+          {"from": "Ready", "to": "Aiming", "rule": "can_aim_and_aim_input", "crossfade_sec": 0.20, "priority": 1},
+          {"from": "Aiming", "to": "Ready", "rule": "aim_released_and_min_elapsed", "crossfade_sec": 0.50, "priority": 1},
+          {"from": "Ready", "to": "Relaxed", "rule": "elapsed_gt_3_0_or_holster", "crossfade_sec": 0.75, "priority": 1},
+          {"from": "Ready", "to": "Relaxed", "rule": "gait_equals_sprint", "crossfade_sec": 0.20, "priority": 2}
+        ]
+      },
+      "pose_slot_matrix": [
+        "Pose_Stand_Idle_Relax", "Pose_Stand_Idle_Ready", "Pose_Stand_Idle_Aim",
+        "Pose_Stand_Walk_Relax", "Pose_Stand_Walk_Ready", "Pose_Stand_Walk_Aim",
+        "Pose_Stand_Run_Relax", "Pose_Stand_Run_Ready", "Pose_Stand_Run_Aim",
+        "Pose_Stand_Sprint_Relax",
+        "Pose_Crouch_Idle_Relax", "Pose_Crouch_Idle_Ready", "Pose_Crouch_Idle_Aim",
+        "Pose_Crouch_Move_Relax", "Pose_Crouch_Move_Ready", "Pose_Crouch_Move_Aim"
+      ],
+      "aim_sweep": {
+        "stand_clip": "AO_Stand_Aim_Sweep",
+        "crouch_clip": "AO_Crouch_Aim_Sweep",
+        "pitch_range_deg": [-90.0, 90.0],
+        "yaw_range_deg": [-90.0, 90.0],
+        "normalized_time_map": [1.0, 0.0],
+        "apply_space": "mesh_space_additive",
+        "alpha_source": "state_weight_and_aim_enabled"
+      },
+      "distinct_pose_required_per_overlay": true
+    },
+    "aim_offset_and_spine_blend": {
+      "enabled_in_rotation_mode": "Strafe",
+      "max_yaw_idle_deg": 115.0,
+      "max_yaw_moving_deg": 180.0,
+      "blend_in_sec": 0.25,
+      "blend_out_sec": 0.35,
+      "disable_on_overlay_apparatus_via_layered_blend": true,
+      "spine_rotation_mode": "BMM_Additive",
+      "spine_rotation_space": "BCS_ComponentSpace",
+      "strict_isolation_above_slot": "@overlay.root"
+    },
+    "held_prop_and_two_bone_ik": {
+      "solver": "AnimGraphNode_TwoBoneIK",
+      "enabled_by_curve": "Enable_HandIK_L",
+      "secondary_ik_curve": "Enable_HandIK_R",
+      "primary_mount_slot": "@overlay.prop.primary",
+      "secondary_mount_slot": "@overlay.prop.secondary",
+      "effector_socket_name": "GripIK_Secondary",
+      "ik_chain_end_slot": "@overlay.arm[*].end",
+      "effector_space": "BCS_BoneSpace",
+      "joint_target_space": "BCS_ComponentSpace",
+      "allow_stretching": false,
+      "max_grip_error_cm": 1.5,
+      "apply_downstream_of_leg_ik_and_aim_offset": true,
+      "disable_during_default_slot_or_in_air": false
+    },
+    "ragdoll_and_getup": {
+      "snapshot_name": "RagdollPose",
+      "simulate_below_slot": "@propulsion.body",
+      "state_machine": ["InRagdoll", "BlendOutPose"],
+      "face_up_branch": "get_up_back",
+      "face_down_branch": "get_up_front",
+      "flail_rate_speed_range_cm_s": [0.0, 1000.0]
+    }
+  },
+  "anim_graph_topology": {
+    "main_pipeline": [
+      "MotionMatching_With_BlendStackSampleGraph",
+      "Slot_Transition",
+      "SaveCachedPose_LocomotionPose",
+      "LinkedAnimLayer_OverlayBase_Inertialization",
+      "LinkedAnimLayer_OverlayPose_Inertialization",
+      "LinkedAnimGraph_ABP_LayerBlending_StrictIsolation",
+      "ApplyMeshSpaceAdditive_Lean",
+      "AimOffset_Sweep_Or_ModifyBone_AboveOverlayRoot",
+      "Slot_DefaultSlot",
+      "OffsetRootBone",
+      "LocalToComponent",
+      "StrideWarping",
+      "FootPlacement",
+      "LegIK",
+      "TwoBoneIK_PropSecondaryGrip",
+      "ComponentToLocal",
+      "PoseHistory",
+      "RagdollBlend",
+      "OutputPose"
+    ],
+    "invariants": [
+      "propulsion_layer_weight_must_equal_0",
+      "custom_anim_build_layering_node_count_must_equal_0",
+      "motion_matching_and_pose_history_must_be_active",
+      "overlay_base_and_overlay_pose_must_use_native_anim_layer_interface",
+      "layer_blending_must_use_native_layered_bone_blend_rooted_at_overlay_domain",
+      "secondary_grip_ik_must_use_native_two_bone_ik",
+      "crouch_aim_sweep_leg_angle_drift_lt_1_deg",
+      "two_hand_prop_grip_ik_error_lt_1_5_cm"
+    ]
+  },
+  "morphology_branches": {
+    "biped": {
+      "locomotion_domain": "ground_2d",
+      "movement_mode": "Walking",
+      "trajectory_dimensions": 2,
+      "base_locomotion": {
+        "limb_count": 2,
+        "pose_search_schema": "default",
+        "enable_stride_warping": true,
+        "enable_orientation_warping": true,
+        "enable_foot_placement": true,
+        "enable_leg_ik": true,
+        "enable_motion_warping_traversal": true,
+        "gait_bands": ["Walk", "Run", "Sprint"]
+      },
+      "overlay_layer": {
+        "overlay_domain_slot": "@overlay.root",
+        "propulsion_isolation_weight": 0.0,
+        "sub_states": ["Relaxed", "Ready", "Aiming"],
+        "overlay_count_range": [9, 13],
+        "enable_ao_sweep": true,
+        "ao_axes": ["Pitch", "Yaw"],
+        "enable_two_bone_prop_ik": true,
+        "max_grip_error_cm": 1.5,
+        "max_leg_drift_deg": 1.0,
+        "enable_ragdoll_getup": true
+      }
+    },
+    "quadruped": {
+      "locomotion_domain": "ground_2d",
+      "movement_mode": "Walking",
+      "trajectory_dimensions": 2,
+      "base_locomotion": {
+        "limb_count": 4,
+        "pose_search_schema": "default",
+        "pair_relative_mode": "per_limb_to_body",
+        "enable_stride_warping": true,
+        "enable_orientation_warping": true,
+        "enable_foot_placement": true,
+        "enable_leg_ik": true,
+        "enable_control_rig_pbik": true,
+        "enable_motion_warping_traversal": true,
+        "traversal_actions": ["LeapVault", "Mantle"],
+        "gait_bands": ["Walk", "Trot", "Canter", "Gallop"]
+      },
+      "overlay_layer": {
+        "overlay_domain_slot": "@overlay.root",
+        "active_overlay_chains": ["neck_head_jaw", "dorsal_mount"],
+        "propulsion_isolation_weight": 0.0,
+        "sub_states": ["Relaxed", "Alert", "AttackAiming"],
+        "enable_ao_sweep": true,
+        "ao_axes": ["Pitch", "Yaw"],
+        "enable_two_bone_prop_ik": false,
+        "max_leg_drift_deg": 1.0,
+        "enable_ragdoll_getup": false
+      }
+    },
+    "aquatic_limbless": {
+      "locomotion_domain": "aquatic_3d",
+      "movement_mode": "Swimming",
+      "trajectory_dimensions": 3,
+      "base_locomotion": {
+        "limb_count": 0,
+        "pose_search_schema": "aquatic_3d",
+        "include_vertical_z_and_pitch_yaw": true,
+        "enable_stride_warping": false,
+        "enable_orientation_warping": true,
+        "enable_foot_placement": false,
+        "enable_leg_ik": false,
+        "disable_ground_lock_ik": true,
+        "enable_motion_warping_traversal": false,
+        "gait_bands": ["Hover", "Cruise", "Burst"]
+      },
+      "overlay_layer": {
+        "overlay_domain_slot": "@overlay.root",
+        "active_overlay_chains": ["anterior_head_mouth", "pectoral_dorsal_fins"],
+        "propulsion_isolation_weight": 0.0,
+        "tail_wave_chain_isolated": true,
+        "sub_states": ["Cruise", "Alert", "BiteAiming"],
+        "enable_ao_sweep": true,
+        "ao_axes": ["Pitch", "Yaw"],
+        "enable_two_bone_prop_ik": false,
+        "max_tail_phase_drift_deg": 1.0,
+        "enable_ragdoll_getup": false
+      }
+    }
+  },
+  "extensions": [
+    "als-gasp-combat-overlay"
+  ]
+}

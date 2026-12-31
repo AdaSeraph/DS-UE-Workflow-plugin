@@ -634,6 +634,207 @@ class AnimLocoALSStateMachineTools(unreal.ToolsetDefinition):
                 return _bridge_failure(tool, target, exc)
         return envelope(tool, data, ok=bool(data.get("ok", data.get("success", False))) and bool(_guard_result(guard).get("ok", False)), asset=target, guard=_guard_result(guard))
 
+    @toolset_registry.tool_call
+    @staticmethod
+    def bake_kinematic_curves_and_sync_markers(
+        source_sequence_path: str,
+        target_package_path: str,
+        target_asset_name: str,
+        stance: str = "stand",
+        gait: str = "",
+        is_overlay: bool = False,
+        is_turn_in_place: bool = False,
+        enable_transition: float = 0.0,
+        enable_foot_ik: bool = True,
+        hand_ik_l: float = 0.0,
+        hand_ik_r: float = 0.0,
+        layering_overrides_json: str = "{}",
+        extra_curves_json: str = "{}",
+        dry_run: bool = True,
+    ) -> str:
+        """T6: Invert contact velocity minima, torso speed, and root yaw rate to bake ALS curves & sync markers onto a copy under /Game/_AnimBuild/."""
+        from animloco.core import curve_baker, profile_rig
+        from animloco.toolsets.skeleton_assets_toolset import _sample_anim_dict, extract_single_skeleton
+
+        tool = "AnimLocoALSStateMachineTools.bake_kinematic_curves_and_sync_markers"
+        target = f"{target_package_path.rstrip('/')}/{target_asset_name}"
+        if not target.startswith("/Game/_AnimBuild/"):
+            return _bridge_failure(tool, target, ValueError(f"target must be under /Game/_AnimBuild/, got {target}"))
+
+        src = unreal.load_asset(source_sequence_path)
+        if not isinstance(src, unreal.AnimSequence):
+            return _bridge_failure(tool, source_sequence_path, ValueError(f"Not an AnimSequence: {source_sequence_path}"))
+        skel = src.get_editor_property("skeleton")
+        if not skel:
+            return _bridge_failure(tool, source_sequence_path, ValueError("Source AnimSequence has no USkeleton"))
+        prof = profile_rig.profile_skeleton(extract_single_skeleton(skel.get_path_name()))
+        kb = profile_rig.key_bones(prof)
+        sampled = _sample_anim_dict(src, key_bones=kb, rate=30, max_samples=360)
+        try:
+            layering_overrides = json.loads(layering_overrides_json) if layering_overrides_json else {}
+            extra_curves = json.loads(extra_curves_json) if extra_curves_json else {}
+        except Exception as exc:
+            return _bridge_failure(tool, target, exc)
+        baked = curve_baker.bake_curves_from_tracks(
+            sampled,
+            prof,
+            stance=stance,
+            gait=gait or None,
+            is_overlay=is_overlay,
+            is_turn_in_place=is_turn_in_place,
+            enable_transition=enable_transition,
+            enable_foot_ik=enable_foot_ik,
+            hand_ik_l=hand_ik_l,
+            hand_ik_r=hand_ik_r,
+            layering_overrides=layering_overrides,
+            extra_curves=extra_curves,
+        )
+
+        written_curves = 0
+        written_markers = 0
+        with guarded_write(tool, _roots_for_target(target), dry_run, target) as guard:
+            try:
+                ea = unreal.EditorAssetLibrary
+                if ea.does_asset_exist(target):
+                    ea.delete_asset(target)
+                copy = ea.duplicate_asset(src.get_path_name(), target)
+                if not copy:
+                    guard["force_rollback"] = True
+                    return _bridge_failure(tool, target, RuntimeError(f"Failed to duplicate {source_sequence_path} -> {target}"))
+                flt = unreal.RawCurveTrackTypes.RCT_FLOAT
+                times = [float(t) for t in baked["times"]]
+                for cname, vals in baked["curves"].items():
+                    try:
+                        if unreal.AnimationLibrary.does_curve_exist(copy, cname, flt):
+                            unreal.AnimationLibrary.remove_curve(copy, cname, False)
+                        unreal.AnimationLibrary.add_curve(copy, cname, flt, False)
+                        unreal.AnimationLibrary.add_float_curve_keys(copy, cname, times, [float(v) for v in vals])
+                        written_curves += 1
+                    except Exception:
+                        continue
+                if baked["sync_markers"] and not unreal.AnimationLibrary.get_animation_sync_markers(copy):
+                    if not unreal.AnimationLibrary.is_valid_anim_notify_track_name(copy, "Sync"):
+                        unreal.AnimationLibrary.add_animation_notify_track(copy, "Sync", unreal.LinearColor(1.0, 1.0, 1.0, 1.0))
+                    for mk in baked["sync_markers"]:
+                        try:
+                            unreal.AnimationLibrary.add_animation_sync_marker(copy, mk["name"], float(mk["time"]), "Sync")
+                            written_markers += 1
+                        except Exception:
+                            continue
+                if not dry_run:
+                    ea.save_asset(target, only_if_is_dirty=False)
+            except Exception as exc:
+                guard["force_rollback"] = True
+                return _bridge_failure(tool, target, exc)
+        return envelope(
+            tool,
+            {
+                "source": source_sequence_path,
+                "target": target,
+                "morphology": baked["morphology"],
+                "inferred_speed_cm_s": baked.get("inferred_speed_cm_s"),
+                "inferred_weight_gait": baked.get("inferred_weight_gait"),
+                "total_yaw_deg": baked.get("total_yaw_deg"),
+                "auto_turn_in_place": baked.get("auto_turn_in_place"),
+                "curves_computed": baked["curve_count"],
+                "curves_written": written_curves,
+                "markers_computed": baked["marker_count"],
+                "markers_written": written_markers,
+                "curve_names": sorted(baked["curves"].keys()),
+            },
+            ok=bool(_guard_result(guard).get("ok", False)),
+            asset=target,
+            guard=_guard_result(guard),
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def bake_kinematic_curves_to_copy(
+        source_sequence_path: str,
+        target_package_path: str,
+        target_asset_name: str,
+        stance: str = "stand",
+        gait: str = "walk",
+        is_overlay: bool = False,
+        enable_transition: float = 0.0,
+        dry_run: bool = True,
+    ) -> str:
+        """T6: Duplicate an AnimSequence under /Game/_AnimBuild/ and bake ALS kinematic curves & sync markers from bone motion."""
+        return AnimLocoALSStateMachineTools.bake_kinematic_curves_and_sync_markers(
+            source_sequence_path=source_sequence_path,
+            target_package_path=target_package_path,
+            target_asset_name=target_asset_name,
+            stance=stance,
+            gait=gait,
+            is_overlay=is_overlay,
+            enable_transition=enable_transition,
+            dry_run=dry_run,
+        )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def inject_als_state_extension(
+        abp_path: str,
+        state_machine_name: str,
+        extension_spec_json: str,
+        dry_run: bool = True,
+    ) -> str:
+        """T6: Incrementally inject a native ALS state (e.g. Slide) plus its entry/exit transitions and pose graph."""
+        tool = "AnimLocoALSStateMachineTools.inject_als_state_extension"
+        try:
+            spec = _load_spec(extension_spec_json)
+            state_name = str(spec.get("state_name") or spec.get("name") or "").strip()
+            if not state_name:
+                raise ValueError("extension spec requires 'state_name' or 'name'")
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            return _bridge_failure(tool, abp_path, exc)
+        if not str(abp_path).startswith("/Game/_AnimBuild/"):
+            return _bridge_failure(tool, abp_path, ValueError("abp_path must be under /Game/_AnimBuild/"))
+
+        with guarded_write(tool, _roots_for_target(abp_path), dry_run, abp_path) as guard:
+            try:
+                try:
+                    ag_svc = _service()
+                    nid = str(ag_svc.add_state(abp_path, state_machine_name, state_name, 520.0, 220.0))
+                    node_res = {"ok": bool(nid), "node": state_name, "node_id": nid, "via": "AnimGraphService.add_state"}
+                except Exception:
+                    node_res = _bridge_json_call(
+                        ("add_state_or_conduit_or_alias_to_json", "add_state_or_conduit_or_alias"),
+                        abp_path, state_machine_name, "state", state_name, json.dumps(spec.get("state_spec") or {}),
+                    )
+                pose_res = None
+                if spec.get("pose_graph"):
+                    pose_res = _bridge_json_call(
+                        ("populate_state_pose_graph_to_json", "populate_state_pose_graph"),
+                        abp_path, state_machine_name, state_name, json.dumps(spec["pose_graph"]),
+                    )
+                transitions_res = []
+                for tr in spec.get("transitions") or []:
+                    src = str(tr.get("from") or tr.get("source_state") or "")
+                    dst = str(tr.get("to") or tr.get("dest_state") or "")
+                    if not src or not dst:
+                        continue
+                    transitions_res.append(_bridge_json_call(
+                        ("add_state_transition_and_rule_to_json", "add_state_transition_and_rule"),
+                        abp_path, state_machine_name, src, dst, json.dumps(tr),
+                    ))
+            except Exception as exc:
+                guard["force_rollback"] = True
+                return _bridge_failure(tool, abp_path, exc)
+        return envelope(
+            tool,
+            {
+                "state_name": state_name,
+                "state_machine": state_machine_name,
+                "state_result": node_res,
+                "pose_result": pose_res,
+                "transitions": transitions_res,
+            },
+            ok=bool(_guard_result(guard).get("ok", False)),
+            asset=abp_path,
+            guard=_guard_result(guard),
+        )
+
 
 # Short alias keeps callers that refer to the generic T4 name source-compatible.
 AnimLocoStateMachineTools = AnimLocoALSStateMachineTools

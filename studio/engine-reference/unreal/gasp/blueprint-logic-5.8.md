@@ -5,7 +5,7 @@
 > `BlueprintTools.read_graph_dsl`（函数与事件图）、`ControlRigTools.list_graphs/list_nodes`
 > （RigVM 图）、`execute_python_code`（`auto_save=false`，CDO 默认值），并通过同一通道调用
 > BlueprintDumpTool 的 `DumpBPFolder` / `DumpAnimBP`（姿态链、状态机转换、结构体字段）。
-> 工具：[`<STUDIO>/tools/anim-dump/mcp-live/`](../../../../tools/anim-dump/mcp-live/README.md)。
+> 工具：[`<STUDIO>/tools/anim-dump/mcp-live/`](<STUDIO>/tools/anim-dump/mcp-live/README.md)。
 > 资产结构（Chooser / Schema / Database）见 [`asset-dump-5.8.md`](asset-dump-5.8.md)；本文只记
 > **蓝图里的逻辑与数值**。原始导出不入库（Epic Content Licence），只记录结构与数字。
 
@@ -170,6 +170,6 @@ ABP 侧开关：`AllowFootPinning` / `AllowSlopeWarping`（按 MovementMode）�
 
 ```bash
 "D:/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" <abs .uproject> -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -unattended -nosplash -RenderOffScreen -NoSound
-python $DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/mcp_distill.py --out <dir> --roots /Game
-python $DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/resolve_enums.py <Project>/Saved/BlueprintDumps <dir>/dsl <dir>/dsl_resolved
+python "$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/mcp_distill.py" --out <dir> --roots /Game
+python "$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/resolve_enums.py" <Project>/Saved/BlueprintDumps <dir>/dsl <dir>/dsl_resolved
 ```

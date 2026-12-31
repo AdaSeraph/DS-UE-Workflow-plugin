@@ -12,7 +12,7 @@ and `-NullRHI`, exports every Chooser / PoseSearch / AnimBP asset as T3D text, a
 | `chooser_t3d_to_md.py` | Offline: ChooserTable T3D → Markdown decision tables (nested choosers, enum display names via `--enums`, Bool `RowValuesWithAny`); test: `bash <STUDIO>/tools/anim-dump/tests/test-chooser-t3d.sh` |
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh --engine D:/UE_5.8 --project D:/AnmationBP/GameAnimationSample/GameAnimationSample.uproject
+bash "$DSH_UE_STUDIO_ROOT/tools/anim-dump/headless/run-headless.sh" --engine D:/UE_5.8 --project D:/AnmationBP/GameAnimationSample/GameAnimationSample.uproject
 ```
 
 Options: `--out <dir>` (default `<Project>/Saved/AnimDistill`, gitignored by every UE project),

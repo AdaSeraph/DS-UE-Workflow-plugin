@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-162 slash commands: 81 workflow skills organized by phase, plus 81 Unreal Engine
+169 slash commands: 84 workflow skills organized by phase, plus 85 Unreal Engine
 knowledge skills. Type `/` in DeepSeek Harness to access any of them. The machine-readable
 inventory of all of them (tier, risk, provenance, verification) is
 `<STUDIO>/docs/skills-index.json` — regenerate with `bash <STUDIO>/skills/studio-doctor/gen-index.sh`. Which agent owns
@@ -50,7 +50,10 @@ each workflow command, which agents it reaches and which MCP channels it touches
 
 | Command | Purpose |
 |---------|---------|
-| `/anim-architect` | Build and verify AnimLoco GASP, ALS, ALS-GASP, traversal, overlays, and combat-combo architecture |
+| `/anim-architect` | Coordinate cross-architecture AnimLoco work, physical isolation, and full compile/dependency/PIE matrix acceptance |
+| `/gasp-architect` | Build and verify native GASP Motion Matching, PoseSearch, warping, traversal, and runtime evidence |
+| `/als-architect` | Build and verify native ALS state machines, curves, BlendSpaces, overlays, IK, camera, and action extensions |
+| `/als-gasp-architect` | Build and verify the native ALS-GASP hybrid with a GASP Motion Matching base and linked overlay layers |
 | `/create-architecture` | Guided authoring of the master architecture document |
 | `/architecture-decision` | Create an Architecture Decision Record (ADR) |
 | `/architecture-review` | Validate all ADRs for completeness, dependency ordering, and GDD coverage |
@@ -188,6 +191,10 @@ dispatchers and tiers: `<STUDIO>/docs/ue-skill-map.md`. Grouped by owner:
 | `/ue-unlua` | UnLua scripting — moving Blueprint logic to Lua, hot reload, bindings | `ue-blueprint-specialist` |
 | `/ue-animation-system` | Animation — AnimInstance, montages, blend spaces, state machines, notifies, IK, linked layers, IK retargeting; technical-animation workflow (`scenario-animation`), ue-mcp Control Rig sessions | `ue-animation-specialist` |
 | `/ue-animation-transition-math` | Transition math — inertialization, dead blending, root motion vs code-driven displacement | `ue-animation-specialist` |
+| `/ue-als-blueprint-architecture` | Native ALS Blueprint state machines, curves, BlendSpaces, overlays, IK, and action extensions | `ue-animation-specialist` |
+| `/ue-als-gasp-hybrid-architecture` | Native ALS-GASP hybrid boundary between Motion Matching locomotion and linked overlay layers | `ue-animation-specialist` |
+| `/ue-anim-capability-extension` | Native incremental animation capabilities (Slide, Roll, traversal, aim) and semantic clip queries | `ue-animation-specialist` |
+| `/ue-anim-morphology-generalization` | Geometry- and motion-based rig morphology and semantic slots across biped, quadruped/multileg, and limbless aquatic rigs | `ue-animation-specialist` |
 | `/ue-gasp-animgraph-warping` | GASP AnimGraph topology and warping — stride/orientation warping, BlendStack, symptom table | `ue-animation-specialist` |
 | `/ue-gasp-asset-migration` | Migrating the GASP animation stack by dependency closure, with headless validation | `ue-asset-pipeline-specialist` |
 | `/ue-gasp-cpp-performance` | GASP thread-safe C++ animation update, game-thread cost | `ue-animation-specialist` |
@@ -279,5 +286,5 @@ that has nothing to do with a story.
 CCGS does **not** turn the bundled skills off. `disableBundledSkills` would
 remove all of them, including `/debug`, `/security-review` and `/simplify`,
 which are worth keeping. If you want a bundled skill hidden, use
-`skillOverrides` in your own `<STUDIO>/settings.local.json` rather than disabling
+DSH plugin/skill configuration (upstream `settings.local.json` removed in v2.0.0) rather than disabling
 the whole set.

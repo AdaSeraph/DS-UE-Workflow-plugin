@@ -4,7 +4,7 @@ description: New or updated sprint plan from the current milestone, completed wo
 user-invocable: true
 metadata:
   argument-hint: '[new|update|status] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/sprint-plan/../../hooks/yaml-helper.sh" resolve_config *), Bash(ls production/sprints/*)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(ls production/sprints/*)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/sprint-plan [new|update|status] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,story_granularity,workflow
@@ -27,7 +27,7 @@ defaults in `<STUDIO>/docs/config-resolution.md`.
 
 ## Existing Sprints
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > ls production/sprints/ 2>/dev/null || echo "(no production/sprints/ directory yet)"
@@ -45,7 +45,7 @@ Extract the mode argument (`new`, `update`, or `status`).
 See `<STUDIO>/docs/director-gates.md` for the full check pattern. Individual gate definitions live in `<STUDIO>/docs/director-gates/[gate-id].md` — the spawned agent reads its own gate file; do not read it in the parent session.
 
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -221,7 +221,7 @@ For `update`:
 
 1. Read the most recent sprint plan from `production/sprints/`.
 2. Present the current story list with their current statuses from `production/sprint-status.yaml`.
-3. Ask the user what to change: stories to add, remove, reprioritize, or re-estimate. Use `AskUserQuestion` to gather changes.
+3. Ask the user what to change: stories to add, remove, reprioritize, or re-estimate. Use `ask_user_question` to gather changes.
 4. Apply the changes and re-present the full revised plan for review. If the
    goal or the Must Have stories changed, check the goal's prerequisites again first.
 5. Re-run the producer feasibility gate (Phase 4) on the revised plan.
@@ -333,7 +333,7 @@ If UNREALISTIC: revise the story selection (defer stories to Should Have or Nice
 
 If NOT ASSESSED: name the missing input — it is not REALISTIC. Supply it and re-run PR-SPRINT, or record `NOT ASSESSED — [missing input]` for PR-SPRINT in the plan's header (`<STUDIO>/docs/director-gates.md`) and continue to Phase 5, repeating it at the write ask.
 
-If CONCERNS, use `AskUserQuestion`:
+If CONCERNS, use `ask_user_question`:
 - Prompt: "Producer flagged concerns with this sprint plan. How do you want to proceed?"
 - Options:
   - `[A] Proceed as planned — I accept the risk`
@@ -363,7 +363,7 @@ Use `Glob` for `production/qa/qa-plan-*.md` — `/qa-plan` writes `qa-plan-[spri
 >
 > Run `/qa-plan sprint` now, before starting any implementation. It takes one session and produces the test case requirements each story needs."
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - Prompt: "No QA plan found for this sprint. How do you want to proceed?"
 - Options:
   - `[A] Run /qa-plan sprint now — I'll do that before starting implementation (Recommended)`

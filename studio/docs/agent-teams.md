@@ -6,7 +6,7 @@
 
 Multiple independent DeepSeek Harness *sessions* running simultaneously, coordinated
 via a shared task list. Each session has its own context window and token budget.
-Requires the `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` environment variable.
+In DSH, Agent Teams coordination uses the `team_task_*` tools (no experimental Claude Code env var is needed).
 
 ## Use agent teams when
 
@@ -23,5 +23,4 @@ Requires the `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` environment variable.
 
 ## Current status
 
-Opt-in via `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Document first usage here
-when adopted.
+Available via DSH `team_task_*` tools (upstream Claude Code used an experimental opt-in flag, which is not used in DSH).

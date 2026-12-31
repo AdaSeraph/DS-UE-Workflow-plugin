@@ -1,8 +1,8 @@
 #!/bin/bash
 # Hook helper: update-check.sh
-# Purpose: one line at session start when a newer DeepSeek Harness Game Studios
+# Purpose: one line at session start when a newer DSH UE Studio
 # release is out. Sourced by session-start.sh; run directly as
-# `bash update-check.sh refresh` or `notice` (to see the line by hand).
+# `bash update-check.sh --check|refresh|notice` (to see the line by hand).
 #
 #   update_check_notice
 #     Prints the notice line when the cached latest release is newer than this
@@ -27,7 +27,7 @@
 # Not framework.version itself: that is the project's file, and an upgrade
 # that keeps your project.yaml leaves it on the old number (UPGRADING.md says
 # so), which would announce the release you already have. This file is replaced
-# with the rest of $DSH_UE_STUDIO_ROOT/hooks/ on every upgrade, so its number is the
+# with the rest of hooks/ on every upgrade, so its number is the
 # framework actually installed.
 #
 # UNREAL-ONLY EDITION. This edition is built on the upstream release named in
@@ -35,9 +35,9 @@
 # The notice compares upstream releases with the upstream base, so the edition's
 # `+ue.<n>` suffix never enters the plain x.y.z comparison below. set-stage.sh
 # stamps a new project.yaml with UPDATE_CHECK_EDITION.
-UPDATE_CHECK_VERSION="1.2.0"
-UPDATE_CHECK_EDITION="1.2.0+ue.6"
-UPDATE_CHECK_REPO="Donchitos/Claude-Code-Game-Studios"
+UPDATE_CHECK_VERSION="2.0.0"
+UPDATE_CHECK_EDITION="2.0.0+dsh"
+UPDATE_CHECK_REPO="AdaSeraph/DS-UE-Workflow-plugin"
 
 # This file's absolute path, taken before anything changes directory, so the
 # background refresh can always find it. Builtins only: this runs every session.
@@ -49,7 +49,7 @@ esac
 # Per user, outside every project: git status stays clean, and one check a day
 # covers every project on the machine.
 _update_check_cache() {
-  printf '%s' "${XDG_CACHE_HOME:-$HOME/.cache}/claude-code-game-studios/latest-release"
+  printf '%s' "${XDG_CACHE_HOME:-$HOME/.cache}/dsh-ue-studio/latest-release"
 }
 
 _update_check_now() {
@@ -119,12 +119,12 @@ update_check_notice() {
   # A stamp in the future (a clock that was wrong) counts as old, or it would
   # hold off every refresh until that date.
   now=$(_update_check_now)
-  if { [ $((now - checked)) -ge 86400 ] || [ "$checked" -gt "$now" ]; } && [ -f "$_UPDATE_CHECK_SELF" ]; then
+  if [ "${DSH_UPDATE_CHECK:-0}" = "1" ] && { [ $((now - checked)) -ge 86400 ] || [ "$checked" -gt "$now" ]; } && [ -f "$_UPDATE_CHECK_SELF" ]; then
     ( bash "$_UPDATE_CHECK_SELF" refresh </dev/null >/dev/null 2>&1 & ) >/dev/null 2>&1
   fi
 
   if [ -n "$latest" ] && _update_check_newer "$latest" "$UPDATE_CHECK_VERSION"; then
-    echo "Update: upstream DeepSeek Harness Game Studios $latest is out (this Unreal-only edition, $UPDATE_CHECK_EDITION, is built on $UPDATE_CHECK_VERSION). The edition merges upstream releases into itself: upgrade from the edition (UPGRADING.md), not from upstream directly. Upstream notes: https://github.com/$UPDATE_CHECK_REPO/releases/latest — to stop this notice: /settings --local updates.check=false"
+    echo "Update: DSH UE Studio $latest is out (installed: $UPDATE_CHECK_VERSION). Release notes: https://github.com/$UPDATE_CHECK_REPO/releases/latest — to disable checks: set updates.check: false in project.local.yaml"
   fi
   return 0
 }
@@ -174,21 +174,31 @@ update_check_refresh() {
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
-  # Run directly, work from the project root, in session-start.sh's order: a
-  # cwd that is a project root wins, then CLAUDE_PROJECT_DIR, then this file's
-  # own location. Sourced, it leaves the caller's directory alone.
-  if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-    CCGS_ROOT="$PWD"
-  elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-    CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+  # Run directly, work from the caller's project root (never the plugin dir).
+  _UC_ARG_ROOT=""
+  _UC_ARGS=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --project-root)
+        if [ $# -ge 2 ]; then _UC_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+      --project-root=*)
+        _UC_ARG_ROOT="${1#--project-root=}"; shift ;;
+      *) _UC_ARGS+=("$1"); shift ;;
+    esac
+  done
+  if [ ${#_UC_ARGS[@]} -gt 0 ]; then set -- "${_UC_ARGS[@]}"; else set --; fi
+  if [ -n "$_UC_ARG_ROOT" ] && [ -d "$_UC_ARG_ROOT" ]; then
+    PROJECT_ROOT="$(cd "$_UC_ARG_ROOT" 2>/dev/null && pwd)"
+  elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+    PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
   else
-    CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+    PROJECT_ROOT="$PWD"
   fi
-  [ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+  [ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
   case "${1:-}" in
-    refresh) update_check_refresh ;;
+    --check|refresh) update_check_refresh ;;
     notice)  update_check_notice ;;
-    *) echo "update-check.sh: usage: bash update-check.sh refresh|notice" ;;
+    *) echo "update-check.sh: usage: bash update-check.sh [--project-root DIR] --check|refresh|notice" ;;
   esac
   exit 0
 fi

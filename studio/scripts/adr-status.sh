@@ -10,13 +10,13 @@
 # owns the dependency graph and its cycles; this script reads the same
 # Depends On row the same way, so the two agree on every edge.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # Whether a Proposed ADR blocks a story, which sections an ADR must have, and
 # what a missing Layer row means are the calling skill's rules: the skills'
 # own lists of required sections disagree, so this script reports every
 # section of the shipped template that is missing and leaves the choice there.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/adr-status.sh [--root DIR] [ID|PATH ...]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/adr-status.sh" [--root DIR] [ID|PATH ...]
 #   ID          ADR-0003, adr-0003 or 0003: the ADR whose file name carries it
 #   PATH        an ADR file, relative to the root or absolute
 #   (none)      every docs/architecture/adr-*.md (one level, as adr-dep-graph.sh)
@@ -57,6 +57,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -81,11 +82,11 @@ done
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "adr-status: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "adr-status: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "adr-status: cannot read project root" >&2; exit 1; }
 fi
 
 ADR_DIR="docs/architecture"
-TEMPLATE="$DSH_UE_STUDIO_ROOT/docs/templates/architecture-decision-record.md"
+TEMPLATE="$STUDIO_ROOT/docs/templates/architecture-decision-record.md"
 # adr_id PATH — adr-dep-graph.sh's id: the first adr-<digits> in the name, lower case.
 adr_id() { printf '%s\n' "${1##*/}" | tr '[:upper:]' '[:lower:]' | grep -oE 'adr-[0-9]+' | head -1; }
 

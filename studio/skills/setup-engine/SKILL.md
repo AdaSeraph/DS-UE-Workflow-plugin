@@ -1,10 +1,10 @@
 ---
 name: setup-engine
-description: Configure the Unreal Engine version, language balance and specialists. Pins it in CLAUDE.md; WebSearch fills reference docs when the version is beyond LLM training data.
+description: Configure the Unreal Engine version, language balance and specialists. Pins it in AGENTS.md; WebSearch fills reference docs when the version is beyond LLM training data.
 user-invocable: true
 metadata:
   argument-hint: '[unreal] [version] | refresh | upgrade [old-version] [new-version] | no args for guided setup'
-  allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/setup-engine/../../hooks/yaml-helper.sh" resolve_config *), Bash(uname -s), Bash(bash .claude/scripts/project-coherence.sh*)
+  allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, web_fetch, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(uname -s), Bash(bash "<STUDIO>/scripts/project-coherence.sh"*)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -32,7 +32,7 @@ Source beats web. When the two disagree, `/learn-engine-api` wins and this skill
 
 ---
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys workflow

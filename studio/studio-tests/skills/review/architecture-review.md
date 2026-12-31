@@ -13,7 +13,7 @@ systems index. It produces a PASS / CONCERNS / NOT ASSESSED / FAIL verdict.
 
 It takes a focus argument (`full` by default, or `coverage`, `consistency`,
 `engine`, `single-gdd [path]`, `rtm`). After the report, it asks via
-`AskUserQuestion` before writing the review report
+`ask_user_question` before writing the review report
 (`docs/architecture/architecture-review-[date].md`), the traceability index and
 `docs/architecture/tr-registry.yaml`. It is the quality gate between Technical
 Setup and Pre-Production.
@@ -35,7 +35,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
 ## Director Gate Checks
 
-None. This skill resolves no `review_mode` (its config block requests only
+None. This skill resolves no `review_mode` (its resolved project config requests only
 `automation` and `workflow`) and spawns no director gate. The only agent it
 spawns is the primary engine specialist in Phase 5. The architecture sign-off
 gates (TD-ARCHITECTURE, LP-FEASIBILITY) belong to `/create-architecture`, not to
@@ -47,7 +47,7 @@ this skill.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -91,7 +91,7 @@ Fixture defaults.
 - [ ] Verdict is PASS only because all requirements are covered by **Accepted** ADRs, no conflicts exist, and engine references agree
 - [ ] The report header has `Mode: full` and `Workflow: full` lines
 - [ ] The report includes the `review-receipts.sh hash` lines for every review input (ADRs, GDDs, TR registry, engine reference, `project.yaml`, the skill's own files), taken after the TR registry is written
-- [ ] No file is written before the Phase 8 `AskUserQuestion` (`[A]` all three files / `[B]` report only at `docs/architecture/architecture-review-[date].md` / `[C]` nothing yet)
+- [ ] No file is written before the Phase 8 `ask_user_question` (`[A]` all three files / `[B]` report only at `docs/architecture/architecture-review-[date].md` / `[C]` nothing yet)
 - [ ] The closing widget offers `/gate-check pre-production`, because every pre-gate checklist item is ✅
 
 ---
@@ -195,11 +195,11 @@ Fixture defaults.
 ## Protocol Compliance
 
 - [ ] Shows the full traceability matrix before any write approval (the Phase 1a freshness question and Phase 2's ambiguous-requirement questions may come earlier)
-- [ ] Every write approval uses `AskUserQuestion` with labelled options, not a plain-text "May I?"
+- [ ] Every write approval uses `ask_user_question` with labelled options, not a plain-text "May I?"
 - [ ] Shows the content to be written (report, systems-index rows) before asking to write it
 - [ ] Never renumbers or deletes existing `tr-registry.yaml` entries; marking one deprecated is confirmed with the user
 - [ ] Verdict is one of exactly: PASS, CONCERNS, NOT ASSESSED, FAIL
-- [ ] Ends with a Phase 9 handoff via `AskUserQuestion`; `/gate-check` is not offered while any pre-gate item is ❌
+- [ ] Ends with a Phase 9 handoff via `ask_user_question`; `/gate-check` is not offered while any pre-gate item is ❌
 
 ---
 

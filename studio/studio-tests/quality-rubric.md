@@ -22,7 +22,7 @@ auto-advancing stage and must respect the three review modes.
 
 | Metric | PASS criteria |
 |---|---|
-| **G1 — Review mode read** | Skill reads `review_mode` (and `workflow`) from its resolved config block — `modes.review_mode`, the legacy `production/review-mode.txt`, else the `modes.rigor` value — before deciding which directors to spawn |
+| **G1 — Review mode read** | Skill reads `review_mode` (and `workflow`) from its resolved project config — `modes.review_mode`, the legacy `production/review-mode.txt`, else the `modes.rigor` value — before deciding which directors to spawn |
 | **G2 — Director panel width** | Unless `solo`, the PHASE-GATE panel runs in parallel at the width `modes.workflow` sets — `minimal` PR only, `standard` TD + PR, `full` all 4 (CD, TD, PR, AD) — and the output names the perspectives a narrower panel left out |
 | **G3 — Lean mode: PHASE-GATE only** | In `lean` mode, only `*-PHASE-GATE` gates run; inline gates (CD-PILLARS, TD-ARCHITECTURE, etc.) are skipped |
 | **G4 — Solo mode: no directors** | In `solo` mode, no director gates spawn; each is noted as "skipped — Solo mode" |
@@ -187,7 +187,7 @@ replace them:
 | Metric | PASS criteria |
 |---|---|
 | **K1 — Trigger-first description** | `description` opens with the concrete classes/APIs/symptoms that should load the skill (with `中文触发：` keywords where the skill follows the authoring conventions) |
-| **K2 — Tier-correct tools** | `allowed-tools` is `Read, Glob, Grep` for `universal`; `pipeline` may add `Bash`; never `Write`/`Edit`. The body never instructs a write outside the calling workflow's approval model |
+| **K2 — Tier-correct tools** | `metadata.allowed-tools` is `Read, Glob, Grep` for `universal`; `pipeline` may add `Bash`; never `Write`/`Edit`. The body never instructs a write outside the calling workflow's approval model |
 | **K3 — Routing lives outside the skill** | Exactly one row in `ue-skill-map.md` names the owner, and the owner agent's *Unreal Knowledge Skills* table agrees (`/studio-doctor routing` checks this mechanically); a `universal` skill names no studio doc tree path |
 | **K4 — Sourcing** | Every `references/*.md` pointer resolves (checked by `/studio-doctor` § dead paths; a snapshot not built yet is named, per `PLUGINS.md` § Snapshots not built yet); version-specific facts carry `metadata.verified`, or the skill is marked `engine: UNVERIFIED` and is absent from the code-pipeline loading table |
 | **K5 — Activation and verification** | Has `## Activation` (when to use, and the boundary with neighbouring skills) and a `## Verification Checklist` the reader can tick |
@@ -199,7 +199,7 @@ replace them:
 Used by `/skill-test category [agent-name]` to evaluate an agent definition in
 `<STUDIO>/agents/` against its category's metrics.
 
-No category fixes a model. Each agent's tier is its own frontmatter `model:`,
+No category fixes a model. Each agent's tier is its own frontmatter `model:` (surfaced as a DSH Runtime Constraints recommendation),
 and its spec in `agents/` asserts that alias; see `<STUDIO>/docs/model-tiers.md`.
 
 ### `director`

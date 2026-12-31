@@ -35,11 +35,14 @@ When debugging locomotion defects (wrong database selected, foot sliding, stop d
 
 @agent_skill
 class AnimLocoBuildOrExtendSystemSkill(unreal.AgentSkill):
-    """Build or extend a character animation state, overlay, or action safely under the server-side Write Guard."""
+    """Build or extend a 100% engine-native character animation state, overlay, physics asset, or action safely under the server-side Write Guard."""
 
     instructions = """
-When adding a new locomotion state, database, chooser row, overlay, or action:
-1. **Read First**: Always profile the skeleton (`AnimLocoSkeletonAssetTools.profile_skeleton`) and classify clips (`classify_anims_in_folder` / `coverage_report`) before creating assets.
-2. **Dry-Run First**: All AnimLoco write tools (`build_or_update_chooser`, `create_or_update_database`, `create_schema_from_profile`, `create_blend_space`, `set_cmc_movement_params`, `set_always_dynamic_properties`, `bind_pin_to_variable`, `set_cached_pose_and_add_use`, `set_control_rig_class_on_node`, `configure_layering_node`, `build_action_set`) default to `dry_run=True` and `allowed_roots=["/Game/_AnimBuild/"]`. Call with `dry_run=True` first to verify compilation and package audit (transient packages are automatically purged on rollback), then pass `dry_run=False` to commit.
-3. **Verify**: After writing, run `AnimLocoVerifyTools.compile_and_report`, `AnimLocoProjectTools.audit_dirty_packages`, and `AnimLocoChooserTools.evaluate_chooser` (plus `judge_pie_recording` on PIE tracks) to prove `DONE`.
+When creating or extending a native character, AnimBlueprint, overlay, PhysicsAsset, traversal action, or clean-room build:
+1. **Engine-Native Rule**: Always inherit Characters/Components/AnimBlueprints/LayerInterfaces/PlayerCameraManagers from `/Script/Engine.*` (NEVER parent to `AAnimBuild*` / `UAnimBuild*` or insert `AnimGraphNode_AnimBuild*` nodes). Profile the skeleton (`AnimLocoSkeletonAssetTools.profile_skeleton`) and classify clips (`classify_anims_in_folder` / `coverage_report`) before creating assets.
+2. **Clean-Room & Schema/SCS Authoring**:
+   - Use `AnimLocoCleanRoomTools` (`import_raw_fbx_batch`, `export_fbx_batch`, `sanitize_raw_asset`, `create_clean_material`, `create_physics_asset`, `retarget_anim_sequences_clean_room`, `create_synthetic_skeletal_asset`, `create_or_update_anim_sequence`) for pure clean-room intake & Ragdoll PhysicsAssets.
+   - Use `AnimLocoBlueprintK2Tools.manage_scs_components` (`attach_socket` supported on inherited native components such as `"Mesh"` socket `"root"` keeping `RootNodes` intact), `AnimLocoPoseSearchTools.add_schema_curve_channel` / `clear_schema_channels` (finalizes `PoseSearchSchema` cardinality), `AnimLocoChooserTools.create_chooser_with_struct`, and `AnimLocoLinkedLayerTools` + `AnimLocoHybridOverlayTools` for native linked layers (`Layering_Legs = 0`).
+3. **Dry-Run First**: Write tools default to `dry_run=True` and `allowed_roots=["/Game/_AnimBuild/"]` (pass `allowed_roots=["/Game/RawInputs/"]` only when intentionally staging raw inputs). Dry-run first, then pass `dry_run=False` to commit.
+4. **Gate Verification**: After writing, run `AnimLocoVerifyTools.audit_zero_crutches`, `AnimLocoVerifyTools.compile_all_project_blueprints`, `AnimLocoVerifyTools.audit_dependency_firewall`, `AnimLocoVerifyTools.audit_cold_boot_log`, `AnimLocoChooserTools.evaluate_chooser`, and live >=30Hz PIE verification (`simulate_pie_input`, `simulate_mouse_delta`, `inject_key`, `judge_pie_recording`).
 """

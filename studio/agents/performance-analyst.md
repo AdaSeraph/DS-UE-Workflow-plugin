@@ -1,6 +1,6 @@
 ---
 name: performance-analyst
-description: "Performance analyst — profiling, bottlenecks, memory analysis, frame time investigation, recommends optimizations, tracks metrics over time."
+description: Performance analyst — profiling, bottlenecks, memory analysis, frame time investigation, recommends optimizations, tracks metrics over time.
 tools: Read, Glob, Grep, Write, Edit, Bash, Skill
 model: inherit
 maxTurns: 20
@@ -117,10 +117,10 @@ for engine systems and hot-path code, and the programmer who owns any other syst
 ## Studio Commands
 
 Workflow commands that reach you. Authority: `<STUDIO>/docs/workflow-skill-map.md`
-(`/studio-doctor wiring` keeps this section in step with it — edit the map, not
-this table). **Owner**: you are accountable for the command's result and its
-follow-up. **Routed**: the command spawns, gates or briefs you, or hands you its
-output. When one of these runs with you inside it, load it with the `Skill` tool.
+(`bash "$DSH_UE_STUDIO_ROOT/skills/studio-doctor/doctor.sh" wiring` keeps this section in step
+with it — edit the map, not this table). **Owner**: you are accountable for the command's
+result and its follow-up. **Routed**: the command spawns, gates or briefs you, or hands you
+its output. When one of these runs with you inside it, load the matching skill.
 
 | Command | Role |
 |---|---|
