@@ -7,7 +7,7 @@ client ran against a local fake server (tests/code/unreal-expert/test_ue_remote_
 
 Channels, in order of preference for live work (see SKILL.md, capability matrix):
   1. Epic's Unreal MCP server (5.8, Experimental): the agent's MCP client talks to it
-     directly through .mcp.json (ModelContextProtocol.GenerateClientConfig ClaudeCode).
+     directly through DSH MCP configuration (`cordis.patch.yml` / `setup-mcp.sh dsh-config`).
      Tool calls run serially on the game thread: never overlap them. McpHttp below is only
      for scripted health checks and tests, not a replacement for the agent's MCP client.
   2. PythonRemote: Editor Python in the running editor through Python Remote Execution
@@ -597,7 +597,7 @@ def jsonrpc(method, params=None, id_=None):
 
 class McpHttp(object):
     """Minimal Streamable HTTP MCP client for health checks and tests. Not yet run
-    against Unreal. The agent's own MCP client (from .mcp.json) is the working channel."""
+    against Unreal. The agent's own DSH MCP client (via `cordis.patch.yml` / `dsh-config`) is the working channel."""
 
     def __init__(self, url=MCP_URL, timeout=30.0):
         self.url, self.timeout = url, timeout

@@ -45,7 +45,7 @@ Phase 4 rule summary and before the Phase 5 write ask.
 - `lean` → skipped; output notes "TD-MANIFEST skipped — Lean mode."
 - `solo` → skipped; output notes "TD-MANIFEST skipped — Solo mode."
 
-Verdict handling: APPROVE → proceed to the write ask; CONCERNS → `AskUserQuestion`
+Verdict handling: APPROVE → proceed to the write ask; CONCERNS → `ask_user_question`
 with `Revise flagged rules` / `Accept and proceed` / `Discuss further`; REJECT →
 the manifest is not written, flagged rules are fixed and the summary re-presented;
 NOT ASSESSED [missing input] → never read as APPROVE: the missing input is named,
@@ -58,7 +58,7 @@ then supplied and the gate re-run, or the run goes on with
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---

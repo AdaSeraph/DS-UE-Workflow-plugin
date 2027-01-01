@@ -8,6 +8,7 @@
 #include "Modules/ModuleManager.h"
 #include "PoseSearch/PoseSearchDerivedData.h"
 #include "PoseSearch/PoseSearchFeatureChannel.h"
+#include "PoseSearch/PoseSearchFeatureChannel_Curve.h"
 #include "PoseSearch/PoseSearchIndex.h"
 #include "PoseSearch/PoseSearchNormalizationSet.h"
 #include "PoseSearch/PoseSearchSchema.h"
@@ -120,6 +121,96 @@ UPoseSearchSchema* UAnimBuildPoseSearchLibrary::CreateSchemaAsset(const FString&
 		Schema->AddSkeleton(Skeleton);
 	}
 	return Schema;
+}
+
+UPoseSearchFeatureChannel_Curve* UAnimBuildPoseSearchLibrary::AddSchemaCurveChannel(
+	UPoseSearchSchema* Schema,
+	FName CurveName,
+	float Weight,
+	float SampleTimeOffset,
+	bool bUseCharacterPose,
+	FName NormalizationGroup)
+{
+	if (!Schema || CurveName.IsNone())
+	{
+		return nullptr;
+	}
+
+	UPoseSearchFeatureChannel_Curve* Channel = NewObject<UPoseSearchFeatureChannel_Curve>(
+		Schema, NAME_None, RF_Transactional);
+	if (!Channel)
+	{
+		return nullptr;
+	}
+
+	Channel->CurveName = CurveName;
+	Channel->SampleRole = Schema->GetDefaultRole();
+	Channel->SampleTimeOffset = SampleTimeOffset;
+	Channel->InputQueryPose = bUseCharacterPose
+		? EInputQueryPose::UseCharacterPose
+		: EInputQueryPose::UseContinuingPose;
+#if WITH_EDITORONLY_DATA
+	Channel->Weight = Weight;
+	Channel->NormalizationGroup = NormalizationGroup;
+#endif
+
+	Schema->Modify();
+	Schema->AddChannel(Channel);
+#if WITH_EDITOR
+	FProperty* ChannelsProp = FindFProperty<FProperty>(UPoseSearchSchema::StaticClass(), TEXT("Channels"));
+	FPropertyChangedEvent ChangedEvent(ChannelsProp, EPropertyChangeType::ArrayAdd);
+	Schema->PostEditChangeProperty(ChangedEvent);
+#endif
+	Schema->MarkPackageDirty();
+	return Channel;
+}
+
+int32 UAnimBuildPoseSearchLibrary::ClearSchemaChannels(UPoseSearchSchema* Schema, UClass* ChannelClass)
+{
+	if (!Schema)
+	{
+		return 0;
+	}
+
+	FArrayProperty* ChannelsProp = FindFProperty<FArrayProperty>(UPoseSearchSchema::StaticClass(), TEXT("Channels"));
+	if (!ChannelsProp)
+	{
+		return 0;
+	}
+
+	Schema->Modify();
+	FScriptArrayHelper ArrayHelper(ChannelsProp, ChannelsProp->ContainerPtrToValuePtr<void>(Schema));
+	int32 RemovedCount = 0;
+
+	if (!ChannelClass)
+	{
+		RemovedCount = ArrayHelper.Num();
+		ArrayHelper.EmptyValues();
+	}
+	else
+	{
+		FObjectPropertyBase* InnerObjProp = CastField<FObjectPropertyBase>(ChannelsProp->Inner);
+		if (!InnerObjProp)
+		{
+			return 0;
+		}
+		for (int32 Index = ArrayHelper.Num() - 1; Index >= 0; --Index)
+		{
+			UObject* ElemObj = InnerObjProp->GetObjectPropertyValue(ArrayHelper.GetRawPtr(Index));
+			if (ElemObj && ElemObj->IsA(ChannelClass))
+			{
+				ArrayHelper.RemoveValues(Index, 1);
+				++RemovedCount;
+			}
+		}
+	}
+
+#if WITH_EDITOR
+	FPropertyChangedEvent ChangedEvent(ChannelsProp, EPropertyChangeType::ArrayClear);
+	Schema->PostEditChangeProperty(ChangedEvent);
+#endif
+	Schema->MarkPackageDirty();
+	return RemovedCount;
 }
 
 UPoseSearchDatabase* UAnimBuildPoseSearchLibrary::CreateDatabaseAsset(const FString& PackagePath, const FString& AssetName, UPoseSearchSchema* Schema)

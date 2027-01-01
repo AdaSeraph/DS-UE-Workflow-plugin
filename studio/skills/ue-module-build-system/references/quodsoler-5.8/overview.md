@@ -14,7 +14,7 @@ This skill covers UnrealBuildTool (UBT) `ModuleRules` (`*.Build.cs`) and `Target
 
 ## Context
 
-**Project context first.** Read the project's own context file if it has one (`<STUDIO>/STUDIO.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot: `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies, `Config/Default*.ini` → subsystem and plugin settings. From it, determine: module names, conventions, enabled plugins, GAS/networking setup. A missing context file is not a blocker.
+**Project context first.** Read the project's own context file if it has one (`CLAUDE.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot: `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies, `Config/Default*.ini` → subsystem and plugin settings. From it, determine: module names, conventions, enabled plugins, GAS/networking setup. A missing context file is not a blocker.
 
 Identify the area from the request and the codebase. Ask only when two plausible readings would produce different code.
 
@@ -477,5 +477,5 @@ Full messages, causes, MSVC warning-level mapping, Live Coding limits and cookin
 - `ue-editor-tools` — editor-only modules, `UnrealEd`/`ToolMenus`/`PropertyEditor` dependencies, `UEditorSubsystem`
 - `ue-testing-debugging` — `UE_LOG` categories and `bUseLoggingInShipping`, automation test modules and targets
 - `ue-game-features` — Game Feature plugins, `UGameFeatureData`, `UGameFeatureAction`, Modular Gameplay
-- `ue-project-context` — the the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`) file that records module names, targets and enabled plugins
+- `ue-project-context` — the project's context file (`CLAUDE.md` / `AGENTS.md`) that records module names, targets and enabled plugins
 - `ue-data-assets-tables` — UDataAsset, UDataTable, soft references, Asset Manager and async loading

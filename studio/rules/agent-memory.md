@@ -1,9 +1,13 @@
 ---
 paths:
-  - "<STUDIO>/agent-memory/**"
+  - "production/**"
 ---
 
 # Agent Memory Rules
+
+> **DSH runtime note:** DeepSeek Harness (DSH) has no built-in per-agent memory directory.
+> Store durable project notes in workspace `production/` (e.g., `production/notes/`)
+> or `AGENTS.local.md`, and always disclose the path when writing.
 
 **Agent memory is one of three writes that need no "May I write?"** The other two
 are named in `<STUDIO>/STUDIO.md`:
@@ -15,7 +19,7 @@ are named in `<STUDIO>/STUDIO.md`:
   new file under `production/`, `docs/` or `tests/`, only at a path the skill's
   prompt names (never one you chose), and only inside a phase the user approved.
 
-`<STUDIO>/agent-memory/` is gitignored, per-agent, and never ships. Its exemption
+In DSH there is no built-in per-agent memory directory (`production/` workspace notes are used instead, and legacy upstream per-agent memory does not ship). Its exemption
 exists because the memory is the agent's own working notes about how to do its
 job, not a project artifact.
 

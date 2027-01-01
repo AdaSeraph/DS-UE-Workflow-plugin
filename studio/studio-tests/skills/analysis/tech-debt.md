@@ -15,7 +15,7 @@ skill's Debt Register Format (next `TD-NNN`, ten columns, an `Added` date). A
 scan over zero source files is `NOT ASSESSED — no source files to scan`, an
 unresolved code root is `NOT ASSESSED — code root unresolved`, and both write
 nothing. `add` collects an
-entry through prompts and three `AskUserQuestion` choices, then asks "May I append
+entry through prompts and three `ask_user_question` choices, then asks "May I append
 this entry to `docs/tech-debt-register.md`?". `prioritize` scores each register
 item as `impact ÷ effort` from its Impact and Effort columns, re-sorts
 and asks before writing it back; it recommends what goes in the next sprint, or at
@@ -50,7 +50,7 @@ invoked.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---

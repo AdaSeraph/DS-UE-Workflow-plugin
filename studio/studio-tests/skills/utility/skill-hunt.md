@@ -21,7 +21,7 @@ Verified automatically by `/skill-test static` — no fixture needed.
 - [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`, `portability`
 - [ ] Step 1 (local coverage check) precedes any network step
 - [ ] Has the three review gates (5a injection, 5b engine version, 5c dead paths) marked BLOCKING
-- [ ] Writing (Step 6) is behind `AskUserQuestion` approval
+- [ ] Writing (Step 6) is behind `ask_user_question` approval
 - [ ] Has `## Activation` and `## Verification Checklist` sections
 
 ---
@@ -45,7 +45,7 @@ None. This is a studio-tooling skill; it triggers no director gates.
 2. Stops without any network call or write
 
 **Assertions**:
-- [ ] No WebFetch happens
+- [ ] No web_fetch happens
 - [ ] No file is written
 
 **Case Verdict**: PASS / FAIL / PARTIAL

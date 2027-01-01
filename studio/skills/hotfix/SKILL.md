@@ -4,7 +4,7 @@ description: Emergency fix bypassing normal sprint process — hotfix branch, ap
 user-invocable: true
 metadata:
   argument-hint: '[bug-id or description]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(git rev-parse *), Bash(git tag --list*), Bash(git branch --list *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(git rev-parse *), Bash(git tag --list*), Bash(git branch --list *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -17,7 +17,7 @@ metadata:
 
 > **Confirm before running when auto-loaded**: this skill auto-loads like every other skill
 > (auto-invoke mode, `<STUDIO>/docs/ue-skill-map.md`). If the user did not type `/hotfix`,
-> first ask — with `AskUserQuestion` — whether they want the emergency hotfix workflow (hotfix branch, bypassed sprint process), and stop if they do not.
+> first ask — with `ask_user_question` — whether they want the emergency hotfix workflow (hotfix branch, bypassed sprint process), and stop if they do not.
 > No step below runs on context matching alone.
 
 ## Phase 1: Assess Severity
@@ -28,7 +28,7 @@ Read the bug description or ID. Assess severity on `/bug-triage`'s scale:
 - **S2 (High)**: Major feature broken, but the game is still playable
 - **S3 or lower**: Feature degraded with a workaround, or cosmetic — normal bug fix workflow applies
 
-Confirm with `AskUserQuestion`:
+Confirm with `ask_user_question`:
 - Prompt: "I've assessed this as **[assessed severity]** — [brief rationale]. Confirm severity to proceed:"
 - Options:
   - `[A] S1 (Critical) — crash, data loss, or complete feature failure`
@@ -91,7 +91,7 @@ the live build) — or its `release/*` branch, if one was cut to stabilise that
 release (`git branch --list 'release/*'`). Never the head of `main`: it may carry
 work that has not shipped.
 
-If the check passes, use `AskUserQuestion` before creating the branch:
+If the check passes, use `ask_user_question` before creating the branch:
 - Prompt: "Ready to create hotfix branch 'hotfix/[short-name]' from [base-ref]?"
 - Options:
   - `[A] Yes — create branch`
@@ -169,7 +169,7 @@ Do not skip this gate. A hotfix that breaks something else is worse than the ori
 > **STOP — deployment requires explicit approval, unconditionally.** Merging a
 > hotfix and tagging the patch release is the one irreversible act in this skill,
 > so it is gated even though branch creation (reversible) already is. Before any
-> merge, tag, or deploy, use `AskUserQuestion`:
+> merge, tag, or deploy, use `ask_user_question`:
 >
 > - Prompt: "Hotfix validated and approved. Merge to [targets], tag [patch tag]
 >   and deploy?" — `[targets]` is `main`, plus the release's `release/*` branch
@@ -255,7 +255,7 @@ sprint or milestone, not an incident: record the review with
 `<STUDIO>/docs/templates/incident-response.md`, and raise its lessons at the next
 `/retrospective`.
 
-Use `AskUserQuestion`:
+Use `ask_user_question`:
 - Prompt: "Hotfix complete. What's the next step?"
 - Options:
   - `[A] Run /smoke-check to verify the fix`

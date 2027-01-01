@@ -326,5 +326,23 @@ class AnimLocoMoverGasTools(unreal.ToolsetDefinition):
             guard=guard["result"],
         )
 
+    @toolset_registry.tool_call
+    @staticmethod
+    def resolve_reflected_class_path(candidate_class_path: str) -> str:
+        """L1: Resolve a Mover 2.0 or GameplayAbilities UClass path via runtime reflection without compile-time plugin dependency."""
+        bridge = getattr(unreal, "AnimLocoMoverGasLibrary", None)
+        if bridge is None or not hasattr(bridge, "resolve_reflected_class_path"):
+            return envelope(
+                "AnimLocoMoverGasTools.resolve_reflected_class_path",
+                {"candidate": candidate_class_path, "resolved": "", "error": "AnimLocoMoverGasLibrary.resolve_reflected_class_path unavailable"},
+                ok=False,
+            )
+        resolved = str(bridge.resolve_reflected_class_path(candidate_class_path) or "")
+        return envelope(
+            "AnimLocoMoverGasTools.resolve_reflected_class_path",
+            {"candidate": candidate_class_path, "resolved": resolved},
+            ok=bool(resolved),
+        )
+
 
 __all__ = ["AnimLocoMoverGasTools"]

@@ -6,11 +6,11 @@
 # Replaces the hand-run FOUND/ABSENT lists a skill builds from a Glob and a
 # Read per input.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # Which inputs are required, and whether an ABSENT one makes a section
 # NOT ASSESSED, is the calling skill's call. The exit code never says.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/inputs-check.sh [--root DIR] [--from FILE|-] [SPEC...]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/inputs-check.sh" [--root DIR] [--from FILE|-] [SPEC...]
 #   SPEC        a path relative to the root: a file, a folder, or a glob.
 #               `*` and `?` stay inside one folder, `**/` spans folders
 #               (bash 3.2 has no globstar, so globs go through find), and a
@@ -39,6 +39,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics: grep's [:space:] and sort order must not depend on the
 # user's locale, or two machines would sort and classify one tree differently.
@@ -83,7 +84,7 @@ fi
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "inputs-check: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "inputs-check: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "inputs-check: cannot read project root" >&2; exit 1; }
 fi
 
 # Validate every spec before checking any, so a usage error prints no rows.

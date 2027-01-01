@@ -4,7 +4,7 @@ description: Breaks one epic into implementable stories with acceptance criteria
 user-invocable: true
 metadata:
   argument-hint: '[epic-slug | epic-path] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/create-stories/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/adr-status.sh *), Bash(bash .claude/scripts/md-section.sh extract *), Bash(bash .claude/scripts/md-section.sh list *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/adr-status.sh" *), Bash(bash <STUDIO>/scripts/md-section.sh extract *), Bash(bash <STUDIO>/scripts/md-section.sh list *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/create-stories [epic-slug | epic-path] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,review_gate,automation,workflow,docs.density,story_granularity,qa.level,system_overrides
@@ -133,7 +133,7 @@ Read no GDD, control manifest, TR registry or ADR at `minimal`. Go to Phase 3.
 5. **The ADRs**, every one the epic names (governing, or in its requirements table,
    Proposed ones included), in one call:
    ```
-   bash $DSH_UE_STUDIO_ROOT/scripts/adr-status.sh ADR-0001 ADR-0003 ...
+   bash "$DSH_UE_STUDIO_ROOT/scripts/adr-status.sh" ADR-0001 ADR-0003 ...
    ```
    Each row gives the status, layer, `version` (the story's ADR Version stamp),
    `depends_on`, and missing sections. Then read only `Summary`, `Decision` (its

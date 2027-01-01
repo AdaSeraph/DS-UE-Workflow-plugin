@@ -4,7 +4,7 @@
 
 `/prototype [concept] [--path html|engine|paper] [--review full|lean|solo]
 [--spike]` runs a throwaway concept prototype before GDDs are written. It first
-confirms intent with `AskUserQuestion` (Prototype this concept / Skip — concept
+confirms intent with `ask_user_question` (Prototype this concept / Skip — concept
 already proven / Mid-production spike), forms a falsifiable hypothesis ("If the
 player [does X], they will feel [Y] — we will know this is true if [Z]") and asks
 for the riskiest assumption. It picks an HTML, Engine or Paper path (genre table,
@@ -68,7 +68,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -89,7 +89,7 @@ Fixture defaults.
 **Input:** `/prototype grapple-hook traversal`
 
 **Expected behavior:**
-1. `AskUserQuestion` confirms intent; user picks "Prototype this concept"
+1. `ask_user_question` confirms intent; user picks "Prototype this concept"
 2. Skill states a falsifiable hypothesis in the If / feel / know-if form and asks
    for the riskiest assumption
 3. Path widget pre-states an Engine recommendation (traversal feel is the
@@ -297,7 +297,7 @@ Fixture defaults.
 
 ## Protocol Compliance
 
-- [ ] Confirms intent with `AskUserQuestion` before building (unless `--spike`)
+- [ ] Confirms intent with `ask_user_question` before building (unless `--spike`)
 - [ ] Forms a falsifiable hypothesis and stops if the concept is too vague to form one
 - [ ] Presents the plan and gets confirmation before building
 - [ ] Asks before creating `prototypes/[concept-name]-concept/` and before writing REPORT.md (with its `prototypes/index.md` row), PIVOT-NOTE.md or GRAVEYARD.md

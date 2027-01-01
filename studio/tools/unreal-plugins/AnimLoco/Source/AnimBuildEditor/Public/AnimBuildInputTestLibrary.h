@@ -22,4 +22,11 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "AnimBuild|Test")
 	static bool SimulateKey(APlayerController* Controller, FName KeyName, const FString& Event, float Amount = 1.f);
+
+	/**
+	 * Injects real MouseX and MouseY axis deltas into PlayerController->InputKey so legacy
+	 * GetInputMouseDelta / InputAxis and EnhancedInput Mouse2D actions respond identically during PIE.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "AnimBuild|Test")
+	static bool SimulateMouseDelta(APlayerController* Controller, float DeltaX, float DeltaY);
 };

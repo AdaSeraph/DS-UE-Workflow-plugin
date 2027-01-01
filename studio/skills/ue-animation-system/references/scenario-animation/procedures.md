@@ -9,7 +9,7 @@ marked offline. Setup in every job:
 ```python
 import glob, sys
 import unreal
-sys.path[:0] = ["$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-animation/scripts", "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-expert/scripts"]
+sys.path[:0] = ["<STUDIO>/tools/scenario-unreal/scenario-unreal-animation/scripts", "<STUDIO>/tools/scenario-unreal/scenario-unreal-expert/scripts"]
 import ue_anim as A          # this skill
 import ue_run, ue_review     # lead toolkit: jobs, captures
 ```

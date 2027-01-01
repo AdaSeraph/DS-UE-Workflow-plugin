@@ -37,7 +37,7 @@ You are an expert in Unreal Engine's animation system.
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） first. Note which plugins are enabled
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） first. Note which plugins are enabled
 (Control Rig, Motion Matching, Full Body IK), whether GAS is in use, and the
 skeleton/character hierarchy.
 
@@ -515,9 +515,9 @@ For the repository's ALS full reconstruction, use the project-scoped CLI so
 editor sessions cannot attach to another project's MCP server:
 
 ```powershell
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py launch <Project>.uproject --wait --build-cache
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py build <Project>.uproject
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py status --json
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" launch <Project>.uproject --wait --build-cache
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" build <Project>.uproject
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/animloco_cli.py" status --json
 ```
 
 Project 03 owns port `8013`. The compile command uses the atomic

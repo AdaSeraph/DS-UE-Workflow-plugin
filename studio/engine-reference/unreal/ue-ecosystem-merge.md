@@ -18,7 +18,7 @@ reviewed on 2026-11-02.
 | # | 仓库 | 提交（日期） | 许可 | 形态 | 结果 |
 |---|---|---|---|---|---|
 | 1 | `quodsoler/unreal-engine-skills` | `f3742d7b6886`（2026-09-28，"Updated skills for Unreal Engine 5.8. Added new skills."） | MIT © 2025 quodsoler | 31 个 UE C++ skill，2.0.0，自述按 5.8 头文件核实 | **合入**：27 个本地同名 skill 的上游（本地取自 1.0 `231c857`，2026-03）；整份保留为 `references/quodsoler-5.8/`；4 个新 skill 见 §1a |
-| 2 | `EpicGames/unreal-engine-skills-for-claude-code-plugin` | `0e27bde2b55c`（2026-10-23，3.1.2） | MIT © 2026 Epic Games, Inc. | Epic 官方 DeepSeek Harness 插件 | **增量合入**：本地已有 3.1.1（`epic-ue-skills-plugin.md`），补 3.1.2 的 21 行 |
+| 2 | `EpicGames/unreal-engine-skills-for-claude-code-plugin` | `0e27bde2b55c`（2026-10-23，3.1.2） | MIT © 2026 Epic Games, Inc. | Epic 官方 Claude Code 插件 | **增量合入**：本地已有 3.1.1（`epic-ue-skills-plugin.md`），补 3.1.2 的 21 行 |
 | 3 | `UnrealXu/UnrealEngine5-Skills` | `c21bb876a128`（2026-08-26） | MIT © 2026 UnrealXu | 11 个 Codex skill，UE 5.6–5.8，自述 API 锚点在 5.7.4 / 5.8.2 源码上校验通过 | **合入**：`references/unrealxu-*/` + `<STUDIO>/tools/unrealxu/` |
 | 4 | `damien220/UnrealEngine_Agent` | — | — | — | **无法获取**：克隆要求认证、GitHub 代码/仓库搜索均无此仓库（该用户的公开仓库里没有它）、`add_repo` 返回无权访问。应为私有或已删除。未合入任何内容 |
 | 5 | `ibrews/ue5-mcp` | `93c9df2e4dde`（2026-10-29） | MIT © 2026 Alex Coulombe Presents | `ue5-mcp` 现场手册 3.3.0 + Blueprint Reader 0.4.0 | **合入**：`/ue5-mcp` 正文的上游（此前 2026-09 从 3.2.0 的 `skills/` 副本搬入、**未署名**，本次补署名）；补 8 个小节；Blueprint Reader 进 `<STUDIO>/tools/blueprint-reader/` |
@@ -118,7 +118,7 @@ reviewed on 2026-11-02.
 - 每个移植的 Markdown 文件开头加 **Provenance**（仓库、路径、提交、许可、本记录）+ **Engine: UNVERIFIED here**
   + **In this template**（Lyra 优先等工作室裁决）横幅；`overview.md` 是完整版，其余文件是指向它的短版。
 - `Read .agents/ue-project-context.md if it exists (…)` → 规范的 Project context 段落（`skill-portability.md` §4）；
-  其余 `.agents/ue-project-context.md` 提及 → 「the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`)」
+  其余 `.agents/ue-project-context.md` 提及 → 「the project's context file (`CLAUDE.md` / `AGENTS.md`)」
   （skill-hunt §5c 的 (a) 类外来约定）。
 - `references/x.md` 链接 → 同目录 `x.md`。
 - 兄弟 skill 名改写：`ue-mover` → `/ue-gasp-mover-pipeline` (quodsoler-5.8-mover)，
@@ -143,7 +143,7 @@ reviewed on 2026-11-02.
 | VibeUE `test_prompts/` 多处「Force delete without asking」「Save … without asking me」 | 上游自测用提示词，**不复制** |
 | VibeUE 的联网工具：`deep_research`（DuckDuckGo、`r.jina.ai`、OpenStreetMap Nominatim）、`terrain_data`（vibeue.com，需 API key）、Fab 目录客户端 | 保留（插件功能），`references/vibeue.md` 规定只在用户要求时调用、不传项目内容 |
 | VibeUE 控制台命令 `VibeUE.GenerateAgentConfig` 会往 `<STUDIO>/STUDIO.md` 写一个受管块 | 文档与安装脚本明确「不要运行」 |
-| Blueprint Reader 的浏览器版链接模式经第三方（Vercel）抓取 | 文档要求项目材料只用本地 CLI / 本地页面；不运行 `install-skill.mjs`（它装到用户的 `~/.claude/skills`） |
+| Blueprint Reader 的浏览器版链接模式经第三方（Vercel）抓取 | 文档要求项目材料只用本地 CLI / 本地页面；不运行 `install-skill.mjs`（DSH 版装到 `$DSH_SKILLS_DIR`，默认 `~/.dsh/skills`） |
 | mcp-unreal README 的「Recommended System Prompt」 | 内容无害（工具用法），未采用 |
 | 其余仓库 | 无红旗 |
 

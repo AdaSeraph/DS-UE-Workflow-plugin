@@ -88,8 +88,24 @@ OffsetRootBone: offset(t) = offset(0) · 2^(-t / Halflife)
 ```
 PoseSearchHistoryCollector → MotionMatching → BlendStack
   → OrientationWarping → StrideWarping → OffsetRootBone
-  → 分层 → FootPlacement / ControlRig → Output
+  → 分层 → CR_Biped_FootPlacement (ControlRig) / FootPlacement → Output
 ```
+
+> **纯粹逻辑状态机 + BlendStack**：用状态机作纯逻辑控制器（内不放动画资产），在 `On State Entry` 通过 Chooser + Pose Match 选出片段与起始帧后推入 `Blend Stack`，配合按移动/步态切换配置的 `Interrupt Mode` 与调优后的 `Continuing Pose Bias`（以及恢复 `MaxBlendInTimeToOverrideAnimation = 0.03`、`FastFeet+Root_Weight` 混合档），可同时根治状态重入权重跳变与 `Slide -> Stand` / 连跳粘滞。**严禁**把正常鼠标转向的 `ActorYaw` 增量（`gt_dy_tele`）当成瞬移复位去清零 `OffsetRootBone` / `FootPlacement` / `StrideWarping` 或强触发 `bMMForceInterrupt`；`InterruptOnDatabaseChange` 仅允许在 `MovementMode` 变更或接地态 `MovementState` / `Gait` 切换时触发。
+
+### 4d. 鼠标摆动防腿抖与 VSM 阴影铁律（`P0-28` / `P0-31`）
+
+- **`FootPlacement.PlantSettings.MaxExtensionRatio = 0.98`**：绝不可硬编码成 `0.50`（会强行折膝蹲缩并导致剧烈 `pelvis.Z` 跳变）。
+- **`Enable_OrientationWarping` 曲线门控与动态空间**：在稳态循环/平移片段烘 `Enable_OrientationWarping = 1.0`、在转身/Pivot/急停/Idle/Jump/Slide 片段烘 `0.0`，并将 `OrientationWarping.Alpha` 与动态 `WarpingSpace`（`RootBoneTransform` / `ComponentSpace`）绑定到曲线与状态，而非写死常量 `1.0`。
+- **`Steering` 与 `DesiredFacing` 绑定**：`DesiredFacing` 必须读取限速预测后的 `GetTransformTrajectorySampleAtTime(Trajectory, 0.50, false).Facing`（而非原始 `ControlRotation.Yaw`），且 `BlendStack` `BoundGraph` 内的双 `Steering` 节点必须绑定 `CurrentAnimAsset` 与 `CurrentAnimAssetTime`，并设置 `OrientationWarping.TargetTime = 0.8` 与 `Steering_Moving`（`ProceduralTargetTime = 0.2`、`AnimatedTargetTime = 2.0`、`DisableSteeringBelowSpeed = 10.0`、`BlendOption = Linear`）。
+- **`MotionMatching` `BoundGraph` `IsNodeRootSet()` 与子图遮蔽防线**：构建 `bs_graph` 前必须重命名旧 `AnimGraphNode_MotionMatching_*.AnimationBlendStackGraph_0` 子图并清空非默认节点；连接 `OrientationWarping → ResetRoot → Steering → ComponentToLocal → Result` 前**必须对 `BlendStackResult.Result` 与 `BlendStackInput.Pose` 调用 `disconnect_pin`**，否则 `UAnimGraphNode_BlendStackResult::IsNodeRootSet()` 返回 `false` 会导致 UE 编译期丢弃整张 `BoundGraph`，将 `WorldRootYaw` 锁死在 `0.0°`！K2 数组查找与转换须用 `FUNC KismetArrayLibrary::Array_Contains`（`K2Node_CallArrayFunction`）+ `Cast To AnimSequenceBase` + `connect_nodes`（传 `NodeGuid`），保证通配引脚正确解析。
+- **VSM 动态阴影防撕裂**：骨骼网格体组件设 `bounds_scale = 2.0`，避免高动态动作下包围盒裁切产生地面鞋/小腿阴影碎片。
+
+### 4c. 程序化修正、Root Damping 与相机防抖
+
+- **`CR_Biped_FootPlacement`（Control Rig / RigVM）**：在 `Mover`（无 CMC）或通用骨骼管线中替代依赖 `CMC` 的旧黑盒 `Foot Placement` 节点；采用 **`Null`（程序写入）+ `Control`（零偏移人工微调）成对模式**，避免人工修正被程序化节点覆盖。
+- **世界空间 Root Damping（仅沿地面法线）**：在世界空间对 `Root` 骨施加弹簧平滑时**仅沿地面法线方向生效**（吸收台阶与翻越瞬时高度跳变，避免上坡时把角色拖进地面）。
+- **相机挂接 `Root` 骨 + 新弹簧函数库**：将相机（`SpringArm`/Camera）挂接在骨骼网格体 **`Root` 骨** 而非 Actor 胶囊体上以消除台阶/落差抖动；使用 **`Critical Spring Damp`**（保留速度动量）或 **`Damp`**（无记忆，`Smoothing Time = 0.2`，帧率无关，首帧无 `FInterp`/`VInterp` 硬启动尖峰）。
 
 ### 4b. 第五条约束：根运动蒙太奇播放期间，OffsetRootBone 必须让位
 
@@ -154,6 +170,15 @@ MM 需要**任意时刻 N 个正在衰减的过渡叠加**。
 BlendStack **只发请求**，实际衰减由 `InertialBlendNodeTag` 指定的下游节点执行。
 请求与执行分离 → 同一个图里可以有多套独立惯性化域（身体 / 上半身 / 脸）。
 
+### 6b. Active Ragdoll 倒下与 4 步无缝起身
+
+基于 `Physics Control` Profile 解耦 `Kinematic` / `PhysicalAnimation` / `Ragdoll` 后，无缝起身按 4 步执行：
+
+1. 关闭 `CharacterCapsule` 物理 Profile（切换回碰撞/运动前准备）。
+2. `Set Physics Instance` + `Set Pose Snapshot (Ragdoll)` + **`Override Pose History from Owning Mesh`**（把当前布娃娃姿态注入 `PoseHistory`，保证后续 Pose Match 与惯性化零跳变）。
+3. 评估 `CHT_GetUpMontages`（Pose Match `PSD_GetUp`：`stand_F/B`, `roll_R/L`）→ `Play Montage`。
+4. `Set Control Datas in Set`（线/角速度倍率 `0.4`）→ Delay `0.04s` → 恢复移动模式与默认物理 Profile。
+
 ## 7. 诊断表
 
 | 症状 | 根因 |
@@ -173,12 +198,14 @@ BlendStack **只发请求**，实际衰减由 `InertialBlendNodeTag` 指定的�
 | 原地转身抖 | 低速仍在 steering（`DisableSteeringBelowSpeed`） |
 | 多人下远端角色抖 | 原始复制变换直接驱动姿势——MM 会**放大**微小位置修正为姿势跳变，必须先插值 |
 
-## 8. 实施顺序（重要）
+## 8. 实施顺序与调试（重要）
 
 **先不加任何 Warping，让 MM 裸跑，确认选对片段；再逐个叠修正层，每加一个跑一遍诊断表。**
 
 理由：Warping 会掩盖 MM 选错片段的症状——脚滑被 warp 修掉了，但选的片段是错的。
-先叠 warping 会让后面所有归因都不可靠。
+先叠 warping 会让后面所有归因都不可靠。精简数据库时优先砍过渡库与冗余起步角度（由 `Orientation Warping` 补偿），保留核心 18 条循环。
+
+**调试组合**：用 **Rewind Debugger** 逐帧核对 `PoseSearchStackTransition`、`OffsetRootBone`、`OrientationWarping`、`Steering`，并用 **Pose Search Debugger（`Channel Breakdown`）** 拆解 Trajectory / Heading / Phase / Pose 通道代价。
 
 ## 9. AnimModifier 烘焙链（有依赖顺序）
 
@@ -206,7 +233,11 @@ AM_FootSteps_Walk/Run  打脚步 Notify       ┤
 - [ ] `MinRootMotionSpeedThreshold` 已设，起步/急停段不做 warping
 - [ ] 位移只有一个所有者——根运动 / LayeredMove / 数据驱动位移没有同时作用于同一段
 - [ ] AnimModifier 烘焙链的执行顺序已确认，且每个 modifier 幂等
-- [ ] MM 在**未加 warping** 的状态下先验证过选片段正确
+- [ ] `FootPlacement.PlantSettings.MaxExtensionRatio == 0.98`（非 `0.50`），未把正常 `ActorYaw` 转向误判为 `gt_dy_tele` 瞬移复位，且 `bounds_scale = 2.0`
+- [ ] `Enable_OrientationWarping` 曲线按稳态循环(`1.0`)/转向急停(`0.0`)烘焙并绑定动态 `WarpingSpace`；`OrientationWarping.TargetTime == 0.8`，`DesiredFacing` 接 `GetTransformTrajectorySampleAtTime(..., 0.50, false).Facing`，`Steering_Moving` 配 `ProceduralTargetTime=0.2` / `AnimatedTargetTime=2.0` / `DisableSteeringBelowSpeed=10.0` / `BlendOption=Linear` 并绑定 `CurrentAnimAsset` / `CurrentAnimAssetTime`
+- [ ] 构建 `BoundGraph` 前已重命名旧 `AnimationBlendStackGraph_0`、清空非默认节点并对 `BlendStackResult.Result` / `BlendStackInput.Pose` 执行 `disconnect_pin`（保证 `IsNodeRootSet() == true`、非 `WorldRootYaw == 0.0°`）
+- [ ] `InterruptOnDatabaseChange` 仅限接地模式/状态/步态切换，不因 `TurnInPlace` / `bIsPivoting` / 鼠标摆动狂切片段
+- [ ] MM 在**未加 warping** 的状态下先验证过选片段正确，并补跑 Walk & Run 小/大鼠标摆动（`±15°–35°` / `±90°–180°`）核验
 
 ## Related / 相关
 
@@ -217,6 +248,6 @@ AM_FootSteps_Walk/Run  打脚步 Notify       ┤
 - `ue-uasset-forensics` —— 本篇公式的提取方法
 - 本仓库 `<STUDIO>/engine-reference/unreal/gasp/blueprint-logic-5.8.md` §3 —— GASP 的 Offset Root Bone 模式、Orientation Warping 空间、Strafe warp 方向与动态播放速率的实际公式（经官方 MCP 实时读取）
 
-## Project 01 MCP execution
+## AnimLoco MCP execution
 
-When authoring the GASP BlendStack Sample subgraph through AnimLoco, preserve the chain `BlendStackInput → LocalToComponent → OrientationWarping(TargetTime=0) → ResetRoot → Steering ×2 → ComponentToLocal → Output`. Write runtime node properties and exposed pin defaults together, then compile and dump the graph back through the port `8011` editor.
+When authoring the GASP BlendStack Sample subgraph (`bs_graph`) through AnimLoco, rename stale `AnimGraphNode_MotionMatching_*.AnimationBlendStackGraph_0` subgraphs, prune non-default nodes, call `disconnect_pin` on `BlendStackResult.Result` and `BlendStackInput.Pose` (required for `IsNodeRootSet()`), and wire `BlendStackInput → LocalToComponent → OrientationWarping(TargetTime=0.8) → ResetRoot → Steering ×2 (ProceduralTargetTime=0.2, AnimatedTargetTime=2.0, DisableSteeringBelowSpeed=10.0, BlendOption=Linear) → ComponentToLocal → Result`. Use `FUNC KismetArrayLibrary::Array_Contains` + `Cast To AnimSequenceBase` + `connect_nodes` (`NodeGuid`s) for K2 array wildcards, then compile and dump the graph back through the assigned isolated MCP port `<PORT>` (`8011..8029`).

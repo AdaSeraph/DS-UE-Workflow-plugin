@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: "Build pipelines, CI/CD configuration, version control workflow, branching strategy, automated test pipelines, deployment infrastructure."
+description: Build pipelines, CI/CD configuration, version control workflow, branching strategy, automated test pipelines, deployment infrastructure.
 tools: Read, Glob, Grep, Write, Edit, Bash, Skill
 model: sonnet
 maxTurns: 10
@@ -82,7 +82,7 @@ flake). Propose a fix that keeps the step in the pipeline, and name its trade-of
 
 ### Branching Strategy
 
-Trunk-based, as the project's <STUDIO>/STUDIO.md states under Version Control. If it
+Trunk-based, as the project's AGENTS.md (or legacy CLAUDE.md) states under Version Control. If it
 names a different model, follow that one and say which you followed.
 
 - `main` is the trunk -- always shippable, protected, and built and tested by
@@ -115,10 +115,10 @@ code quality gates
 ## Studio Commands
 
 Workflow commands that reach you. Authority: `<STUDIO>/docs/workflow-skill-map.md`
-(`/studio-doctor wiring` keeps this section in step with it — edit the map, not
-this table). **Owner**: you are accountable for the command's result and its
-follow-up. **Routed**: the command spawns, gates or briefs you, or hands you its
-output. When one of these runs with you inside it, load it with the `Skill` tool.
+(`bash "$DSH_UE_STUDIO_ROOT/skills/studio-doctor/doctor.sh" wiring` keeps this section in step
+with it — edit the map, not this table). **Owner**: you are accountable for the command's
+result and its follow-up. **Routed**: the command spawns, gates or briefs you, or hands you
+its output. When one of these runs with you inside it, load the matching skill.
 
 | Command | Role |
 |---|---|

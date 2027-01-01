@@ -14,7 +14,7 @@ This skill covers designer-authored game data and the loading paths that bring i
 
 ## Context
 
-**Project context first.** Read the project's own context file if it has one (`<STUDIO>/STUDIO.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot: `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies, `Config/Default*.ini` → subsystem and plugin settings. From it, determine: module names, conventions, enabled plugins, custom `UAssetManager` subclass, registered primary asset types. A missing context file is not a blocker.
+**Project context first.** Read the project's own context file if it has one (`CLAUDE.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot: `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies, `Config/Default*.ini` → subsystem and plugin settings. From it, determine: module names, conventions, enabled plugins, custom `UAssetManager` subclass, registered primary asset types. A missing context file is not a blocker.
 
 Identify the area from the request and the codebase. Ask only when two plausible readings would produce different code.
 

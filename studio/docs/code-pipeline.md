@@ -30,7 +30,7 @@ PLANNING       /dev-story Phase 3.5 → Implementation Plan (lead-programmer, Op
                + API verification list + skill references + test plan + scope guard
                §5 gap → /skill-hunt resolve (查询不落盘) → 候选写进 plan
                     |
-               ═══ ONE APPROVAL (AskUserQuestion) ═══   ← the only approval gate
+               ═══ ONE APPROVAL (ask_user_question) ═══   ← the only approval gate
                (计划 + skill 吸收同一轮决定；approval 记入 run journal)
                     |
 DISPATCH       lead-programmer routes to the senior tier (下发)
@@ -198,6 +198,9 @@ what the lead selected up front.
 | GAS: abilities, effects, attributes, tags | `ue-lyra-experiences` (ability sets via PawnData / Experiences), `ue-gameplay-abilities` (Lyra + GAS); `ue-action-system` reference only |
 | Movement — CMC or Mover, per the project's movement ADR | the movement ADR + the `<STUDIO>/engine-reference/unreal/modules/` snapshot, `ue-character-movement` (CMC), `ue-gasp-mover-pipeline` (Mover) |
 | Animation, montages, notifies, Motion Matching | `ue-animation-system`, `ue-gasp-cpp-performance`, `ue-gasp-overlay-layering`, `ue-gasp-multiplayer-replication` |
+| ALS native Blueprint architecture, curves, state machines, and action extensions | `ue-als-blueprint-architecture`, `ue-anim-capability-extension`, `ue-animation-system` |
+| ALS-GASP hybrid linked layers and weapon overlays | `ue-als-gasp-hybrid-architecture`, `ue-gasp-overlay-layering`, `ue-animation-system` |
+| Cross-species rig morphology and semantic slots | `ue-anim-morphology-generalization`, `ue-animation-system` |
 | Motion Matching / GASP locomotion — data, AnimGraph, warping, transitions | `ue-gasp-motion-matching-data`, `ue-gasp-animgraph-warping`, `ue-gasp-data-contracts`, `ue-animation-transition-math` (build order: `ue-gasp-rebuild`) |
 | **迁入/清点 GASP 动画资产（依赖闭包、包路径纪律、无头验收）** | `ue-gasp-asset-migration`（施工顺序见 `ue-gasp-rebuild`） |
 | Input | `ue-lyra-input` (Lyra layer), `ue-input-system` (underneath) |

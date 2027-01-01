@@ -1,0 +1,81 @@
+{
+  "schema": "animloco.extension/1",
+  "name": "als-gasp-combat-overlay",
+  "version": "1.0.0",
+  "architecture": "als-gasp",
+  "description": "Layered combat combo and aiming overlay extension for the ALS-GASP hybrid architecture. Runs combo montages and aim transitions strictly inside the overlay domain rooted at @overlay.root using native LayeredBoneBlend, keeping the GASP Motion Matching propulsion domain and PoseHistory uncontaminated.",
+  "clips": [
+    "@clip(role=attack)",
+    "@clip(role=overlay_pose, state=ready)",
+    "@clip(role=overlay_pose, state=aiming)",
+    "@clip(role=aim_sweep)",
+    "@clip(role=hit_react)"
+  ],
+  "overlay_combat_slots": {
+    "upper_body_slot_name": "UpperBodyCombatSlot",
+    "full_body_slot_name": "FullBodyCombatSlot",
+    "blend_node_class": "AnimGraphNode_LayeredBoneBlend",
+    "branch_root_slot": "@overlay.root",
+    "blend_depth": 4,
+    "mesh_space_rotation_blend": true,
+    "propulsion_isolation_weight": 0.0,
+    "body_anchor_isolation_weight": 0.0,
+    "placement": "downstream_of_layer_blending_upstream_of_prop_two_bone_ik",
+    "foot_ik_disable_curve": "Disable_FootIK"
+  },
+  "combo_chain_contract": {
+    "frames_per_second": 60,
+    "parent_component_base": "engine_actor_component",
+    "forbid_private_runtime_component_required": true,
+    "windows": {
+      "input_pre_buffer_ratio": [0.45, 0.72],
+      "hit_trace_ratio": [0.22, 0.45],
+      "early_move_cancel_ratio": [0.72, 0.92]
+    },
+    "notify_state_semantics": [
+      "combo_input_window",
+      "hit_trace_window",
+      "early_move_cancel_window"
+    ],
+    "chain_transitions": [
+      {"from": "OverlayCombo_1", "trigger": "light_input", "to": "OverlayCombo_2", "blend_sec": 0.12},
+      {"from": "OverlayCombo_2", "trigger": "light_input", "to": "OverlayCombo_3", "blend_sec": 0.12},
+      {"from": "OverlayCombo_1", "trigger": "heavy_input", "to": "OverlayCombo_Heavy", "blend_sec": 0.16},
+      {"from": "OverlayCombo_2", "trigger": "heavy_input", "to": "OverlayCombo_Heavy", "blend_sec": 0.16}
+    ],
+    "upper_body_combo_preserves_locomotion": true
+  },
+  "aim_overlay_contract": {
+    "states": ["Relaxed", "Ready", "Aiming"],
+    "aim_pitch_range_deg": [-90.0, 90.0],
+    "aim_yaw_range_deg": [-90.0, 90.0],
+    "ready_hold_timeout_sec": 3.0,
+    "sprint_forces_relaxed": true,
+    "secondary_prop_ik_locked_during_aim_and_move": true,
+    "max_grip_error_cm": 1.5,
+    "max_crouch_aim_leg_drift_deg": 1.0
+  },
+  "morphology_overrides": {
+    "biped": {
+      "enabled": true,
+      "overlay_root_slot": "@overlay.root",
+      "upper_body_attack_states": ["Slash1", "Slash2", "HeavyThrust", "AimShot"],
+      "enable_two_bone_prop_ik": true,
+      "propulsion_isolation_weight": 0.0
+    },
+    "quadruped": {
+      "enabled": true,
+      "overlay_root_slot": "@overlay.root",
+      "upper_body_attack_states": ["AlertGrowl", "BiteLunge", "HeadSwipe"],
+      "enable_two_bone_prop_ik": false,
+      "propulsion_isolation_weight": 0.0
+    },
+    "aquatic_limbless": {
+      "enabled": true,
+      "overlay_root_slot": "@overlay.root",
+      "upper_body_attack_states": ["AlertFlare", "BiteStrike", "FinDisplay"],
+      "enable_two_bone_prop_ik": false,
+      "propulsion_isolation_weight": 0.0
+    }
+  }
+}

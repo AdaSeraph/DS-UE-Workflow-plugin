@@ -4,7 +4,7 @@ description: Ready to advance between development phases? PASS/CONCERNS/NOT ASSE
 user-invocable: true
 metadata:
   argument-hint: '[target-phase: systems-design | technical-setup | pre-production | production | polish | release] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/gate-check/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/artifact-check.sh *), Bash(bash .claude/scripts/gdd-structure-check.sh*), Bash(bash .claude/scripts/adr-dep-graph.sh*), Bash(bash .claude/scripts/set-stage.sh *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *), Bash(bash "<STUDIO>/scripts/gdd-structure-check.sh"*), Bash(bash "<STUDIO>/scripts/adr-dep-graph.sh"*), Bash(bash "<STUDIO>/scripts/set-stage.sh" *)
   model: opus
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/gate-check [target-phase: systems-design | technical-setup | pre-production | production | polish | release] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,workflow,qa.level,testing.strict,performance.enforce,team.size,project.stage,system_overrides
@@ -94,7 +94,7 @@ get `individual`).
 - **No argument**: Auto-detect current stage using the same heuristics as
   `/project-stage-detect`, then **confirm with the user before running**:
 
-  Use `AskUserQuestion`:
+  Use `ask_user_question`:
   - Prompt: "Detected stage: **[current stage]**. Running gate for [Current] → [Next] transition. Is this correct?"
   - Options:
     - `[A] Yes — run this gate`

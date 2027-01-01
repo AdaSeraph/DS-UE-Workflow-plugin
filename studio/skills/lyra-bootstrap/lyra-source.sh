@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # lyra-source.sh — find the Lyra reference source on this machine, and map template files to it.
 #
-# Emits observations, never verdicts ($DSH_UE_STUDIO_ROOT/STUDIO.md § Context Management). /lyra-bootstrap and
-# unreal-specialist decide what they mean; $DSH_UE_STUDIO_ROOT/docs/lyra-source-resolution.md is the contract.
+# Emits observations, never verdicts ("$DSH_UE_STUDIO_ROOT/STUDIO.md" § Context Management). /lyra-bootstrap and
+# unreal-specialist decide what they mean; "$DSH_UE_STUDIO_ROOT/docs/lyra-source-resolution.md" is the contract.
 #
 # Usage:
 #   lyra-source.sh [resolve] [--lyra <dir>] [--pin <Major.Minor>]

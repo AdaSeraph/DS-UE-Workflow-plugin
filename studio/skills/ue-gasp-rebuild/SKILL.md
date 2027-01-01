@@ -56,6 +56,7 @@ metadata:
 必需：Idle × 1+、Walk/Run Loops（前后左右各一或用镜像）、Starts、Stops
 强烈建议：Pivots（转向）、TurnInPlace
 可后补：Jumps、Lands、Crouch 全套、Sprint
+注意：`Relaxed` 动画集（Slide / 任意朝向 Spins / 六向循环 + Switch / GaitTransitions）按 Mover 模型创作；用于 CMC 时需对齐入场速度、曲线与 Interrupt Mode。
 ```
 
 覆盖不足的症状是 MM 靠外插硬凑，表现为动作僵硬、方向不对——**这不是调参能修的，是数据缺口**。
@@ -125,14 +126,11 @@ metadata:
 4. 建 1 个 Normalization Set，三个库共享
 
 **先不做**：LOD 分档、20 张 schema 的精细拆分、`PoseSearchColumn`。
-那些是优化，不是跑通的前提。
+那些是优化，不是跑通的前提。日后按 `Dense -> Sparse -> Extreme_Sparse` 精简时，优先砍过渡库（`SpinTransition` / 轻重着地 / `FromTraversal`）和多余起步角度（由 `Orientation Warping` 补偿），保留核心 18 条循环。循环库建议采用 `Trajectory + Heading + 双 Phase 曲线采样`（当前值与 `0.033s` 前值，可省去 Pose 通道）防换腿滑步。
 
-> ⚠️ **本阶段的 Chooser 建表基本只能手做。** `ObjectTools` 能读写列定义
-> （绑定链、每行的区间值、`bWrapInput`），但 `resultsStructs`（哪行输出哪个库）
-> 与 `disabledRows` **不可反射**——增删行、改行结果都够不到。
-> 更要小心：往 `columnsStructs.rowValues` 加一项**不会**同步加结果行，
-> 会造出列 N+1 行、结果 N 行的**不一致资产**（已实测复现）。
-> 结论：**表的骨架在编辑器里搭，之后的批量调参才用 MCP。**
+> ⚠️ **选择 MCP 通道前先区分两套工具链**：
+> - 若仅启用引擎自带 `Experimental` Toolsets（`ObjectTools` / `BlueprintTools`），可读写列定义（绑定链、每行的区间值、`bWrapInput`），但原生无反射的 `resultsStructs` / `disabledRows` 无法直接增删结果行——需先在编辑器搭骨架或复制模板。
+> - **使用 `AnimLoco` 插件（`AnimBuildChooserLibrary` + `AnimLocoChooserTools`）时，Chooser 表全自动可编程构建**：通过 `create_chooser_table` / `create_chooser_table_with_struct`、`add_float_range_column`、`add_enum_column`、`add_bool_column`、`add_chooser_row` 与 `build_or_update_chooser` 即可端到端创建并写入结果行、Fallback 与嵌套表，**无需手工打开编辑器 UI 搭表**。
 
 **验证点 C**：Chooser 在不同游戏状态下返回不同的库（用 Chooser 编辑器的调试面板看）。
 **此时还没接 AnimGraph，只验决策层。**
@@ -175,7 +173,7 @@ PoseSearchHistoryCollector → MotionMatching → BlendStack → Output
 - 在两个片段间反复横跳 → 缺 `PoseSearchContinuingProperties` / `MMCostLimit` / `PoseReselectHistory`
 - 完全不动或卡在一帧 → PoseHistory 没接上，或 Chooser 返回了 null
 
-**查**：`ue-gasp-motion-matching-data`（选片段问题）、`ue-gasp-animgraph-warping`（节点问题）
+**查**：`ue-gasp-motion-matching-data`（选片段问题，用 **Pose Search Debugger `Channel Breakdown`** 查逐通道代价）、`ue-gasp-animgraph-warping`（节点问题，用 **Rewind Debugger** 追帧）
 
 ---
 
@@ -236,6 +234,7 @@ CopyBones / Footstep 生成器能覆盖大部分需求——参考实现 18 个 
 Falling / Slide 等自定义 MovementMode + Transition   → ue-gasp-mover-pipeline
 LOD 分档 + 20 张精细 Schema + NestedChooser           → ue-gasp-motion-matching-data
 Traversal（trace → PoseSearchColumn 选 Montage → warp）→ ue-gasp-motion-matching-data §6
+Active Ragdoll 4 步起身（Override Pose History + CHT_GetUpMontages / PSD_GetUp + 0.4 倍率/0.04s 恢复）→ ue-gasp-animgraph-warping §6b
 多角色运行时重定向（ABP_GenericRetarget + RTG 资产）    → 见 GASP 蒸馏文档
 网络化（transform smoothing / GetBaseAimRotation / force blend out）→ ue-gasp-multiplayer-replication
 ```
@@ -301,7 +300,7 @@ UE 5.8 自带 28 个 toolset 插件（`Engine/Plugins/Experimental/Toolsets/`）
 |---|---|
 | A 数据契约 | 蓝图接口用 `BlueprintTools`（create / add_function_graph / add_function_param）；枚举与结构体走 `AssetTools.duplicate` + `ObjectTools.set_properties` |
 | B Mover | `BlueprintTools` 全覆盖：建 Pawn 蓝图、加组件、写 `ProduceInput` 图、`compile_blueprint` |
-| C MM 数据层 | 走 `duplicate` 模板 + `ObjectTools.set_properties`。**实测：列可读写，结果行不可达**（`resultsStructs`/`disabledRows` 不可反射）——能调判定条件，改不了「哪行选哪个库」；增删行必须开编辑器 UI。**A~G 里自动化程度最低的一段** |
+| C MM 数据层 | **引擎原生 Toolsets**：走 `duplicate` 模板 + `ObjectTools.set_properties`（仅列可读写）。**`AnimLoco` 插件**：通过 `AnimBuildChooserLibrary`（`CreateChooserTableWithStruct` / `AddChooserRow` / `Add*Column`）与 `AnimLocoChooserTools.build_or_update_chooser` + `AnimLocoPoseSearchTools`（含 `AddSchemaCurveChannel` / `ClearSchemaChannels`）**全自动构建**。 |
 | D/E AnimGraph | 可达但**成本更高**：`read/write_graph_dsl` 对 AnimGraph 类图返回空，必须逐个 `create_node` + `connect_pins` + `set_pin_value`。读取分析无损失（`find_nodes` / `get_node_infos` 完整可用） |
 | F 烘焙链 | AnimModifier 批跑未验证；`EditorToolset` 可辅助选资产/开编辑器 |
 | 全程验证点 | `EditorAppToolset` 的 PIE 启停 + 截图 + CVar，`AutomationTestToolset` 跑测试 —— 阶段验证点可自动化 |
@@ -352,6 +351,6 @@ UE 5.8 自带 28 个 toolset 插件（`Engine/Plugins/Experimental/Toolsets/`）
 - `ue5-mcp` —— MCP 能力边界与陷阱
 - `/learn-engine-api` —— §0 第三条的核实入口
 
-## Project 01 MCP execution
+## AnimLoco MCP execution
 
-For the GASP core distillation workstream, use the AnimLoco toolsets through MCP port `8011`. Keep generated assets under `/Game/_AnimBuild/`, run mutating calls with `dry_run=True` first, and use `<STUDIO>/tools/anim-build/safe_ubt_build.py` for the module-only `AnimBuildRuntime` and `AnimBuildEditor` build. The project-specific tool contract is documented in `ue5-mcp/references/animloco-gasp-tools.md`.
+For GASP distillation workstreams, use the AnimLoco toolsets through the task's assigned isolated MCP port `<PORT>` in `8011..8029` (passed via `-ModelContextProtocolPort=<PORT>`, **never** default port `8000`). Keep generated assets under `/Game/_AnimBuild/`, run mutating calls with `dry_run=True` first, and use `<STUDIO>/tools/anim-build/safe_ubt_build.py` for the module-only `AnimBuildRuntime` and `AnimBuildEditor` build (`--modules AnimBuildRuntime AnimBuildEditor`). The AnimLoco tool contract is documented in `../ue5-mcp/references/animloco-gasp-tools.md`.

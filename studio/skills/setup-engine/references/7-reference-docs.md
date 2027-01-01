@@ -96,7 +96,7 @@ Do NOT create breaking-changes.md, deprecated-apis.md, etc. — they would
 add context cost with minimal value. The full layout, when it is needed:
 
 ```
-$DSH_UE_STUDIO_ROOT/engine-reference/unreal/
+"$DSH_UE_STUDIO_ROOT/engine-reference/unreal/"
 ├── VERSION.md                 # version pin + knowledge-gap analysis + timeline
 ├── breaking-changes.md        # version-by-version
 ├── deprecated-apis.md         # "don't use X → use Y"
@@ -126,7 +126,7 @@ Wait for confirmation before writing any files.
 
 3. **Create the full reference directory**:
    ```
-   $DSH_UE_STUDIO_ROOT/engine-reference/unreal/
+   "$DSH_UE_STUDIO_ROOT/engine-reference/unreal/"
    ├── VERSION.md              # Version pin + knowledge gap analysis
    ├── breaking-changes.md     # Version-by-version breaking changes
    ├── deprecated-apis.md      # "Don't use X → Use Y" tables

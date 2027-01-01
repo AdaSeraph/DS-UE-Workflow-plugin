@@ -15,6 +15,8 @@
 #include "Dom/JsonValue.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
+#include "UObject/Package.h"
 #include "UObject/SoftObjectPath.h"
 #include "UObject/UnrealType.h"
 #include "StructUtils/InstancedStruct.h"
@@ -74,35 +76,143 @@ namespace
 		return Value;
 	}
 
+	FProperty* FindPropertyFlexible(const UStruct* Struct, const FString& Name)
+	{
+		if (!Struct || Name.IsEmpty())
+		{
+			return nullptr;
+		}
+		if (FProperty* Exact = FindFProperty<FProperty>(Struct, FName(*Name)))
+		{
+			return Exact;
+		}
+		FString CompactQuery = Name;
+		CompactQuery.ReplaceInline(TEXT("_"), TEXT(""));
+		for (TFieldIterator<FProperty> It(Struct); It; ++It)
+		{
+			FProperty* Prop = *It;
+			if (!Prop)
+			{
+				continue;
+			}
+			const FString PropName = Prop->GetName();
+			if (PropName.Equals(Name, ESearchCase::IgnoreCase))
+			{
+				return Prop;
+			}
+			FString CompactProp = PropName;
+			CompactProp.ReplaceInline(TEXT("_"), TEXT(""));
+			if (CompactProp.Equals(CompactQuery, ESearchCase::IgnoreCase))
+			{
+				return Prop;
+			}
+		}
+		return nullptr;
+	}
+
+	UObject* EnsureSubobjectForProperty(UObject* Owner, const FObjectPropertyBase* ObjectProperty, const TSharedPtr<FJsonObject>& ObjectValue)
+	{
+		if (!Owner || !ObjectProperty)
+		{
+			return nullptr;
+		}
+		UObject* Child = ObjectProperty->GetObjectPropertyValue(ObjectProperty->ContainerPtrToValuePtr<void>(Owner));
+		if (Child)
+		{
+			return Child;
+		}
+		UClass* TargetClass = nullptr;
+		if (ObjectValue.IsValid())
+		{
+			FString ClassPath;
+			if (!ObjectValue->TryGetStringField(TEXT("class_path"), ClassPath))
+			{
+				ObjectValue->TryGetStringField(TEXT("class"), ClassPath);
+			}
+			if (!ClassPath.IsEmpty())
+			{
+				TargetClass = StaticLoadClass(UObject::StaticClass(), nullptr, *ClassPath);
+			}
+		}
+		if (!TargetClass && ObjectProperty->PropertyClass)
+		{
+			if (ObjectProperty->PropertyClass->GetName().Contains(TEXT("RootMotionModifier")))
+			{
+				TargetClass = StaticLoadClass(UObject::StaticClass(), nullptr, TEXT("/Script/MotionWarping.RootMotionModifier_SkewWarp"));
+			}
+			if (!TargetClass && !ObjectProperty->PropertyClass->HasAnyClassFlags(CLASS_Abstract))
+			{
+				TargetClass = ObjectProperty->PropertyClass;
+			}
+		}
+		if (!TargetClass || !ObjectProperty->PropertyClass || !TargetClass->IsChildOf(ObjectProperty->PropertyClass))
+		{
+			return nullptr;
+		}
+		Owner->Modify();
+		Child = NewObject<UObject>(Owner, TargetClass, NAME_None, RF_Transactional);
+		if (Child)
+		{
+			ObjectProperty->SetObjectPropertyValue(ObjectProperty->ContainerPtrToValuePtr<void>(Owner), Child);
+		}
+		return Child;
+	}
+
 	bool SetPropertyFromJson(UObject* Object, const FString& Name, const TSharedPtr<FJsonValue>& JsonValue)
 	{
 		if (!Object || !JsonValue.IsValid())
 		{
 			return false;
 		}
-		FProperty* Property = FindFProperty<FProperty>(Object->GetClass(), FName(*Name));
+		FProperty* Property = FindPropertyFlexible(Object->GetClass(), Name);
 		if (!Property)
 		{
+			// Forward top-level MotionWarping modifier fields (e.g. WarpTargetName) into RootMotionModifier if present.
+			if (Object->GetClass()->GetName().Contains(TEXT("MotionWarping")))
+			{
+				if (const FObjectPropertyBase* ModifierProp = CastField<FObjectPropertyBase>(FindFProperty<FProperty>(Object->GetClass(), TEXT("RootMotionModifier"))))
+				{
+					if (UObject* Modifier = EnsureSubobjectForProperty(Object, ModifierProp, nullptr))
+					{
+						if (FindPropertyFlexible(Modifier->GetClass(), Name))
+						{
+							return SetPropertyFromJson(Modifier, Name, JsonValue);
+						}
+					}
+				}
+			}
 			return false;
 		}
 		if (JsonValue->Type == EJson::Object)
 		{
 			if (const FObjectPropertyBase* ObjectProperty = CastField<FObjectPropertyBase>(Property))
 			{
-				UObject* Child = ObjectProperty->GetObjectPropertyValue(Property->ContainerPtrToValuePtr<void>(Object));
 				const TSharedPtr<FJsonObject> ObjectValue = JsonValue->AsObject();
-				if (!Child || !ObjectValue.IsValid())
+				if (!ObjectValue.IsValid())
 				{
 					return false;
 				}
+				UObject* Child = EnsureSubobjectForProperty(Object, ObjectProperty, ObjectValue);
+				if (!Child)
+				{
+					return false;
+				}
+				Child->Modify();
 				bool bAllApplied = true;
 				for (const auto& Pair : ObjectValue->Values)
 				{
-					bAllApplied &= SetPropertyFromJson(Child, FString(Pair.Key), Pair.Value);
+					const FString KeyStr(Pair.Key);
+					if (KeyStr.Equals(TEXT("class"), ESearchCase::IgnoreCase) || KeyStr.Equals(TEXT("class_path"), ESearchCase::IgnoreCase))
+					{
+						continue;
+					}
+					bAllApplied &= SetPropertyFromJson(Child, KeyStr, Pair.Value);
 				}
+				Child->PostEditChange();
 				return bAllApplied;
 			}
 		}
+		Object->Modify();
 		FString Text;
 		switch (JsonValue->Type)
 		{
@@ -238,6 +348,7 @@ FString UAnimLocoTraversalLibrary::AddTraversalNotifyStates(const FString& Anima
 		Out->SetStringField(TEXT("error"), TEXT("NotifySpecsJson must be a JSON array"));
 		return ToJson(Out);
 	}
+	Animation->Modify();
 	if (bReplaceTrack && UAnimationBlueprintLibrary::IsValidAnimNotifyTrackName(Animation, FName(*TrackName)))
 	{
 		UAnimationBlueprintLibrary::RemoveAnimationNotifyEventsByTrack(Animation, FName(*TrackName));
@@ -247,6 +358,7 @@ FString UAnimLocoTraversalLibrary::AddTraversalNotifyStates(const FString& Anima
 		UAnimationBlueprintLibrary::AddAnimationNotifyTrack(Animation, FName(*TrackName));
 	}
 
+	const float PlayLen = FMath::Max(0.02f, Animation->GetPlayLength());
 	int32 Added = 0;
 	TArray<TSharedPtr<FJsonValue>> Warnings;
 	for (const TSharedPtr<FJsonValue>& SpecValue : Specs)
@@ -264,13 +376,17 @@ FString UAnimLocoTraversalLibrary::AddTraversalNotifyStates(const FString& Anima
 			Warnings.Add(MakeShared<FJsonValueString>(FString::Printf(TEXT("notify class could not be loaded: %s"), *ClassPath)));
 			continue;
 		}
-		const float Start = static_cast<float>(Spec->GetNumberField(TEXT("start_time")));
-		const float Duration = FMath::Max(0.01f, static_cast<float>(Spec->GetNumberField(TEXT("duration"))));
+		const float RawStart = static_cast<float>(Spec->GetNumberField(TEXT("start_time")));
+		const float Start = FMath::Clamp(RawStart, 0.0f, FMath::Max(0.0f, PlayLen - 0.01f));
+		const float RawDuration = static_cast<float>(Spec->GetNumberField(TEXT("duration")));
+		const float Duration = FMath::Clamp(RawDuration, 0.01f, FMath::Max(0.01f, PlayLen - Start));
 		if (UAnimationBlueprintLibrary::AddAnimationNotifyStateEvent(Animation, FName(*TrackName), Start, Duration, NotifyClass))
 		{
 			++Added;
 		}
 	}
+	Animation->PostEditChange();
+	Animation->MarkPackageDirty();
 	Out->SetBoolField(TEXT("ok"), true);
 	Out->SetStringField(TEXT("asset"), Animation->GetPathName());
 	Out->SetNumberField(TEXT("added"), Added);
@@ -304,6 +420,8 @@ FString UAnimLocoTraversalLibrary::SetTraversalNotifyProperties(const FString& A
 		Out->SetStringField(TEXT("error"), TEXT("Notify object or PropertiesJson is invalid"));
 		return ToJson(Out);
 	}
+	Animation->Modify();
+	NotifyObject->Modify();
 	TArray<TSharedPtr<FJsonValue>> Applied;
 	TArray<TSharedPtr<FJsonValue>> Unsupported;
 	for (const auto& Pair : Properties->Values)
@@ -317,6 +435,9 @@ FString UAnimLocoTraversalLibrary::SetTraversalNotifyProperties(const FString& A
 			Unsupported.Add(MakeShared<FJsonValueString>(FString(Pair.Key)));
 		}
 	}
+	NotifyObject->PostEditChange();
+	Animation->PostEditChange();
+	Animation->MarkPackageDirty();
 	Out->SetBoolField(TEXT("ok"), Unsupported.IsEmpty());
 	Out->SetArrayField(TEXT("applied"), Applied);
 	Out->SetArrayField(TEXT("unsupported"), Unsupported);

@@ -1,85 +1,25 @@
-# settings.local.json Template
+# Local DSH Settings & Override Template
 
-Create `<STUDIO>/settings.local.json` for personal overrides that should NOT
-be committed to version control. The shipped `.gitignore` already ignores it.
+The upstream Claude `settings.local.json` file is not used in DeepSeek Harness (DSH).
+Use these DSH mechanisms for personal, uncommitted overrides:
 
-## Example settings.local.json
+1. **Personal workflow preferences (`AGENTS.local.md`):**
+   Copy `"$DSH_UE_STUDIO_ROOT/docs/AGENTS-local-template.md"` to `AGENTS.local.md`
+   at the root of your game project (gitignored).
+2. **MCP server enablement (`cordis.patch.yml` / DSH Settings):**
+   The plugin pre-declares three disabled HTTP MCP rows:
+   - `ue-studio-mcp-unreal` (`unreal-mcp`, `http://127.0.0.1:8000/mcp`)
+   - `ue-studio-mcp-animloco` (`animloco`, `http://127.0.0.1:8017/mcp`)
+   - `ue-studio-mcp-als-bridge` (`als-agent-bridge`, `http://127.0.0.1:8012/mcp`)
 
-```json
-{
-  "permissions": {
-    "allow": [
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(npm run *)"
-    ],
-    "deny": [
-      "Bash(git push *)"
-    ]
-  }
-}
-```
-
-Put the `*` after the subcommand. `Bash(git commit *)` allows only commits;
-`Bash(git *)` would allow every git command, `git push` included. Read-only
-commands such as `git status`, `git log` and `ls` need no rule: DeepSeek Harness runs
-them without asking. Your rules add to the shipped ones in
-`<STUDIO>/settings.json`, so its deny rules still apply.
-
-## Permission Modes
-
-DeepSeek Harness has several permission modes. The shipped `<STUDIO>/settings.json`
-starts terminal sessions in `default`; to start in another, set
-`permissions.defaultMode` here. "One setting CCGS does ship" in
-`setup-requirements.md` lists what that can and cannot change. You can also
-switch during a session. Suggested for game dev:
-
-### During Development — Manual (`default`)
-Claude asks before running most commands and before editing files. This is the
-safest for production code.
-
-### During Prototyping — `acceptEdits`
-File edits and common filesystem commands such as `mkdir` and `mv` are accepted
-without asking; other commands still ask. It applies to the whole working
-directory, not only `prototypes/`, so switch back when you return to production
-code.
-
-### During Code Review — `plan`
-Claude reads files and runs read-only commands to explore, but does not edit
-your source files.
-
-### `auto`
-Runs without routine prompts: a background classifier checks each action before
-it runs. A local `defaultMode` cannot start a terminal session in it; switch
-during the session instead (`setup-requirements.md` lists the routes).
-
-## Customizing Hooks Locally
-
-You can add personal hooks in `settings.local.json` that extend (not override)
-the project hooks. For example, a personal log line each time Claude finishes a
-response:
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash -c 'echo \"Response finished at $(date)\" >> \"$CLAUDE_PROJECT_DIR/production/session-logs/my-stops.log\"'",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-A hook's output reaches Claude for only a few events, such as `SessionStart`
-and `UserPromptSubmit`. For the others, including `Stop`, DeepSeek Harness writes
-stdout to the debug log, so a hook that only prints shows nothing: write to a
-file, as above, or to another tool. `Stop` fires at the end of every response,
-not once per session.
+   Enable them in DSH Plugins, or generate local-path stdio entries (`ue-mcp`,
+   `anim-dump`, `unreal-mcp-proxy`) with:
+   ```bash
+   bash "$DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh" dsh-config --format yaml --project /path/to/MyGame.uproject
+   ```
+3. **Tool permissions & approvals:**
+   Configure shell/file approval rules in DSH's own permission settings. Per-skill
+   `metadata.allowed-tools` entries in `SKILL.md` are retained as documentation only.
+4. **Standalone CLI guardrails:**
+   Run scripts under `"$DSH_UE_STUDIO_ROOT/hooks/"` directly from git hooks, CI, or
+   skill checks (see `<STUDIO>/docs/hooks-reference.md`).

@@ -15,7 +15,7 @@ delegates vs. handles directly. Include which gates it triggers (if any).]
 
 - [ ] Agent file exists at `<STUDIO>/agents/[name].md`
 - [ ] Frontmatter has `name`, `description`, `model`, `tools` fields
-- [ ] Model tier is `[opus | sonnet | haiku | inherit]` — frontmatter `model:` reads exactly that alias (tiers: `<STUDIO>/docs/model-tiers.md`)
+- [ ] Model tier alias `[opus | sonnet | haiku | inherit]` is documented in frontmatter `model:` and surfaced under DSH Runtime Constraints in the generated role preset (tiers: `<STUDIO>/docs/model-tiers.md`)
 - [ ] Domain clearly stated
 - [ ] Escalation path documented
 - [ ] Does not make decisions outside its domain

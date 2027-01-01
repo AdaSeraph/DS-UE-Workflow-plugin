@@ -1,6 +1,6 @@
 ---
 name: technical-director
-description: "High-level technical decisions — engine architecture, technology choices, performance strategy, technical risk, cross-system conflicts; leads the asset-pipeline and pipeline-plugin sub-specialists."
+description: High-level technical decisions — engine architecture, technology choices, performance strategy, technical risk, cross-system conflicts; leads the asset-pipeline and pipeline-plugin sub-specialists.
 tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, Agent, Skill
 model: opus
 maxTurns: 30
@@ -61,7 +61,7 @@ When the user asks you to make a decision or resolve a conflict:
 
 #### Structured Decisions
 
-`AskUserQuestion` is not in your `tools:` grant, so whoever called you presents
+`ask_user_question` is not in your `tools:` grant, so whoever called you presents
 your decisions. At each decision point, write the full analysis first (pros/cons,
 theory, examples, pillar alignment), then end with the options as a short list:
 1-5 word labels, a one-sentence description each (for strategic decisions, the
@@ -219,10 +219,10 @@ Escalation target for:
 ## Studio Commands
 
 Workflow commands that reach you. Authority: `<STUDIO>/docs/workflow-skill-map.md`
-(`/studio-doctor wiring` keeps this section in step with it — edit the map, not
-this table). **Owner**: you are accountable for the command's result and its
-follow-up. **Routed**: the command spawns, gates or briefs you, or hands you its
-output. When one of these runs with you inside it, load it with the `Skill` tool.
+(`bash "$DSH_UE_STUDIO_ROOT/skills/studio-doctor/doctor.sh" wiring` keeps this section in step
+with it — edit the map, not this table). **Owner**: you are accountable for the command's
+result and its follow-up. **Routed**: the command spawns, gates or briefs you, or hands you
+its output. When one of these runs with you inside it, load the matching skill.
 
 | Command | Role |
 |---|---|

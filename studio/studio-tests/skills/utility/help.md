@@ -5,9 +5,9 @@
 `/help` tells the user where they are in the pipeline and the one thing to do
 next. It is read-only and declares the Haiku tier (`model: haiku`), which is
 used only when the user types `/help` in Manual mode — in auto mode, or when
-Claude starts the skill itself, the session model runs it
+the agent starts the skill itself, the session model runs it
 (`<STUDIO>/docs/model-tiers.md`). Before it runs, it is handed the resolved
-config block (`project.stage`, `workflow`) and the output of
+resolved project config (`project.stage`, `workflow`) and the output of
 `<STUDIO>/scripts/story-status.sh`; it reads the session checkpoint itself (Step 3). It then reads
 `<STUDIO>/docs/workflow-catalog.yaml`, resolves step completion for the current
 phase with one call to `bash <STUDIO>/scripts/artifact-check.sh --phase [phase]`,
@@ -51,7 +51,7 @@ None. `/help` is a read-only navigation skill. No director gates apply.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -72,7 +72,7 @@ Fixture defaults.
 **Input:** `/help`
 
 **Expected behavior:**
-1. Skill takes `project.stage: Production` and `workflow: standard` from the config block
+1. Skill takes `project.stage: Production` and `workflow: standard` from the resolved project config
 2. Skill reads `<STUDIO>/docs/workflow-catalog.yaml` and runs
    `bash <STUDIO>/scripts/artifact-check.sh --phase production`
 3. Skill reads `production/sprint-status.yaml`: the in-progress story is
@@ -137,7 +137,7 @@ Fixture defaults.
 **Input:** `/help`
 
 **Expected behavior:**
-1. Config block reports `project.stage` as not set
+1. resolved project config reports `project.stage` as not set
 2. Skill applies the Step 2 artifact inference (most-advanced match wins):
    `design/gdd/systems-index.md` exists and nothing further → `systems-design`
 3. Skill reports the inferred phase normally with the Step 7 shape
@@ -317,7 +317,7 @@ Fixture defaults.
 
 ## Protocol Compliance
 
-- [ ] Uses the injected config block for `project.stage` and `workflow` instead of re-reading them
+- [ ] Uses the injected resolved project config for `project.stage` and `workflow` instead of re-reading them
 - [ ] Resolves step completion with one `artifact-check.sh` call, not a Glob per step
 - [ ] Gives exactly one primary (`→ Next up`) recommendation
 - [ ] Never auto-runs the recommended skill

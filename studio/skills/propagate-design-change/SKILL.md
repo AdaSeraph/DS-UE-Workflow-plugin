@@ -4,7 +4,7 @@ description: Finds architecture decisions (ADRs) made stale by a changed GDD and
 user-invocable: true
 metadata:
   argument-hint: '[path/to/changed-gdd.md] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/propagate-design-change/../../hooks/yaml-helper.sh" resolve_config *), Bash(git diff *), Bash(git log *), Bash(bash .claude/scripts/adr-status.sh*), Bash(bash .claude/scripts/md-section.sh *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(git diff *), Bash(git log *), Bash(bash "<STUDIO>/scripts/adr-status.sh"*), Bash(bash "<STUDIO>/scripts/md-section.sh" *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/propagate-design-change [path/to/changed-gdd.md] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,review_gate,automation,automation_always_ask,workflow,system_overrides
@@ -229,7 +229,7 @@ For each ADR marked Needs Review or Likely Superseded, one at a time, ask: "ADR-
 replace only the body of its `## Status` section:
 
 ```
-bash $DSH_UE_STUDIO_ROOT/scripts/md-section.sh replace docs/architecture/[adr-file].md "Status" <<'EOF'
+bash "$DSH_UE_STUDIO_ROOT/scripts/md-section.sh" replace docs/architecture/[adr-file].md "Status" <<'EOF'
 Superseded — replacement pending (see docs/architecture/change-impact-[date]-[system-slug].md)
 EOF
 ```

@@ -67,8 +67,7 @@ MM 最常见的误用是「把上千个片段丢进一个大库让它自己选�
 **② Idle 类必须用 `Pose` 通道。** idle 下轨迹约等于 0，**轨迹通道没有判别力**，
 只能靠全身姿势匹配。可额外加 `spine_05`（上身朝向）——idle 之间的差异主要在上身。
 
-**③ 循环动作用 `Curve` 通道 + 仅 pelvis。** 循环动画的匹配本质是**相位对齐**而非姿势对齐，
-用一个标量相位比一堆骨骼位置又准又便宜。相位曲线由 AnimModifier 从脚步 Notify 时间戳插值烘出。
+**③ 循环动作用双采样 `Curve` 相位通道（可省去 Pose 通道）。** 循环动画的匹配本质是**相位对齐**而非姿势对齐：如参考实现的 `PSS_Relaxed_Loops` **不含 Pose 通道**，仅用 `Trajectory + Heading + 两个 Phase 曲线通道`（采样**当前值**与 **`0.033s` 前值**），同时比较相位数值与变化斜率符号（上升段 vs 下降段，配合 `contact_l/r` 曲线），从根本上避免交叉淡入时左右腿互换与滑步。相位曲线由 AnimModifier 从脚步 Notify 时间戳插值烘出。
 
 **④ 特殊动作按语义加骨。** Slide 加 `root`（根骨相对位移是核心判据），
 SlideExit 再加 `hand_r`（撑地手）。**加骨骼要有语义理由，不是越多越准。**
@@ -96,6 +95,10 @@ SlideExit 再加 `hand_r`（撑地手）。**加骨骼要有语义理由，不�
 ```
 
 参考实现的 Dense 档约 27 个窄库。
+
+> **动画集与裁剪纪律（UFSH2026）**：
+> - **`Relaxed` vs `Neutral`**：`Relaxed` 动画集（包含 `Slide` 滑铲、任意朝向 `Spins`、六向循环 + `Switch` 过渡、走跑 `GaitTransitions`）是按 **`Mover` 运动模型**创作的；直接接 `CMC` 不保证轨迹匹配，需对齐进入速度、胶囊时机、曲线与 `Interrupt Mode`。
+> - **裁剪优先级（`Dense -> Sparse -> Extreme_Sparse`）**：优先砍过渡类库（`SpinTransition`、轻重着地、`FromTraversal`，例如 `35 -> 16` 库），其次削减类内起步角度变体（如 `28 -> 14 -> 3` 并由 `Orientation Warping` 补偿），**绝不优先砍核心 18 条 locomotion 循环**。
 
 ## 5. Chooser 列类型全集
 
@@ -168,6 +171,7 @@ ProxyTable  （实现绑定表） Entries: { ProxyAsset -> 具体 ChooserTable }
 **要点**：`UseMM` 与 `MMCostLimit` 是**两级闸门**。
 Chooser 先无条件给出候选与混合参数；只有 `UseMM` 为真时才让 MM 介入；
 即便介入了，`MMCostLimit > 0` 时代价超限仍会退回「无有效动画」而不是强行用一个烂匹配。
+在状态机解耦架构中，**状态机仅作纯逻辑控制器（状态内不直接放动画）**，由 `On State Entry` 评估 Chooser + Pose Match（亦可用于起身 `CHT_GetUpMontages` 匹配 `PSD_GetUp`）后交给 **`Blend Stack`** 从指定帧交叉淡入，消除状态重入的权重跳变。
 
 `MMCostLimit = 0` 表示不设上限（表达式里的 `> 0` 判断就是这个用途）。
 
@@ -186,12 +190,12 @@ Chooser 先无条件给出候选与混合参数；只有 `UseMM` 为真时才让
 这些是针对参考实现那套动画调出来的，**换动画必须重调**——但档位结构（落地更快、
 高速更快）是可以直接借鉴的。
 
-## 8. MM 反复横跳的解法
+## 8. MM 反复横跳、手感粘滞与调试
 
-给「当前正在播的片段」一个代价折扣，只有新候选明显更优时才切：
-`PoseSearchContinuingProperties` / `MMCostLimit` / `PoseReselectHistory`。
-
-不设的后果：两个代价接近的片段之间每帧重选，表现为高频抖动。
+- **防反复横跳**：给「当前正在播的片段」一个代价折扣，只有新候选明显更优时才切：`PoseSearchContinuingProperties`（`Continuing Pose Bias`：`Stand_Walk_Loops`/`Stand_Run_Loops`/`Stand_Sprint_Loops`/`Crouch_Walk_Loops` 设 `continuing_pose_cost_bias = -0.12`，`Slide_Exit_*` 设 `-0.50`）/ `MMCostLimit` / `PoseReselectHistory`，并保持 `MaxBlendInTimeToOverrideAnimation = 0.03` 与 `FastFeet+Root_Weight` 混合档。不设的后果是两个代价接近的片段每帧重选（高频抖动）；但 `Continuing Pose Bias` 过高又会导致操作粘滞。
+- **严格限制 `Interrupt Mode`（`InterruptOnDatabaseChange` / `bMMForceInterrupt`）**：仅在 `(MovementMode != Last) || ((MovementState != Last || Gait != Last) && MovementMode == OnGround)` 时打断重选（如连续起跳 `Jump`、`Ground <-> Air`）。**严禁**在正常鼠标摆动转向（`gt_dy_tele`）、`bIsPivoting` 或 `TurnInPlace` 时强行触发 `bMMForceInterrupt`，否则会导致 `Pivot`/`Start`/`Loop`/`Stop` 狂跳与腿部鬼畜抖动（`S03d` 小/大幅度鼠标摆动必测）。
+- **`Enable_OrientationWarping` 曲线与 `DesiredFacing`**：稳态循环/横移片段烘 `Enable_OrientationWarping = 1.0`，转身/Pivot/急停/Idle/Jump/Slide 烘 `0.0`；`DesiredFacing` 取 `GetTransformTrajectorySampleAtTime(Trajectory, 0.50, false).Facing`，且 `BlendStack` `BoundGraph`（构建前须清理旧 `AnimationBlendStackGraph_0` 并对 `BlendStackResult.Result`/`BlendStackInput.Pose` 调用 `disconnect_pin` 避免 `IsNodeRootSet() == false`）内设 `OrientationWarping.TargetTime = 0.8` 与 `Steering_Moving`（`ProceduralTargetTime = 0.2`、`AnimatedTargetTime = 2.0`、`DisableSteeringBelowSpeed = 10.0`、`BlendOption = Linear`）并绑定 `CurrentAnimAsset`、`CurrentAnimAssetTime`。
+- **调试工具**：先用 **Rewind Debugger** 追踪帧级选择与过渡栈，再用 **Pose Search Debugger** 的 **`Channel Breakdown`** 逐通道检查 Trajectory / Heading / Phase / Pose 的实际代价归因。
 
 ## Verification Checklist
 

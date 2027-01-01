@@ -3,12 +3,12 @@
 # 格式：<本地 skill 目录名>  ->  <编辑器内 AgentSkill 资产名>
 # 编辑器资产落在 /Game/Skills/<资产名>，类路径为 /Game/Skills/<资产名>.<资产名>_C
 #
-# ⚠️ 方向是单向的：.claude/skills/ 是源，Content/Skills/ 是生成物。
-#    移植到新工程时只搬 .claude/，Content/Skills/ 由新工程的编辑器重新生成。
+# ⚠️ 方向是单向的：<STUDIO>/skills/ 是源，Content/Skills/ 是生成物。
+#    移植到新工程时只搬 <STUDIO>/，Content/Skills/ 由新工程的编辑器重新生成。
 #    详见 SKILL.md §6。
 #
 # 只列「编辑器内 agent 真的用得上」的知识型 skill。
-# 工作流型 skill（/dev-story、/gate-check 之类）不推——它们依赖 Claude Code 侧的
+# 工作流型 skill（/dev-story、/gate-check 之类）不推——它们依赖 DeepSeek Harness 侧的
 # 文档树与工具，搬进编辑器只会产生死链。
 #
 # 用户没指定同步范围时以本表为准；用户指定了就以用户的为准。

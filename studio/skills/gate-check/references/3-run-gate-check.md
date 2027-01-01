@@ -26,7 +26,7 @@ For each item in the target gate:
 what exists:**
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh --phase [source-phase]
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh" --phase [source-phase]
 ```
 
 Pass the phase being advanced *from* (its steps are the work that must be
@@ -131,7 +131,7 @@ A report whose `Focus:` line names one pass only (a `consistency` or
   read the GDDs to count headings:
 
   ```
-  Bash: bash $DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh
+  Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh"
   ```
 
   It prints a `PRESENT:` / `ABSENT:` pair per GDD, plus a `PLACEHOLDER:` line

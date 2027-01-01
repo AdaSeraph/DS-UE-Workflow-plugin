@@ -44,7 +44,7 @@ None. `/reverse-document` is a documentation utility. No director gates apply.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -184,7 +184,7 @@ Fixture defaults.
 **Input:** `/reverse-document design Source/Game/`
 
 **Expected behavior:**
-1. The tier resolves to `minimal` from the config block; the path is the code root itself, so the target is the whole game, not one system
+1. The tier resolves to `minimal` from the resolved project config; the path is the code root itself, so the target is the whole game, not one system
 2. Findings are presented and answered before any draft
 3. The draft is a one-page game brief in the `<STUDIO>/docs/templates/game-brief.md` format covering the whole game (pitch, core loop, what is built), not a GDD and not a brief for one system
 4. The provenance banner sits directly under the title

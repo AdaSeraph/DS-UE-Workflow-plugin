@@ -40,7 +40,7 @@ After conflict detection, analyse the dependency graph across all ADRs.
 **Build the graph deterministically — do not trace it by hand:**
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/adr-dep-graph.sh
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/adr-dep-graph.sh"
 ```
 
 It collects every `Depends On` edge, finds the cycles and the order, and emits

@@ -34,7 +34,7 @@ You are an expert in Unreal Engine's networking and replication systems.
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） for this project's multiplayer configuration.
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） for this project's multiplayer configuration.
 Look for: server topology (dedicated, listen, P2P), player count, replicated classes,
 and any custom net drivers.
 

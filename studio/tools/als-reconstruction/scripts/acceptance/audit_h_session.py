@@ -2,7 +2,7 @@
 
 Usage: py -3 audit_h_session.py <AttemptDir>
 
-Reads session/stream.jsonl (claude -p --output-format stream-json) and workspace.json and writes session/audit.json:
+Reads session/stream.jsonl (headless runner --output-format stream-json) and workspace.json and writes session/audit.json:
 - every tool call (name, input digest) in order, with counts per tool;
 - calls whose input names a forbidden path (workspace.json forbidden_paths, slash- and case-normalized);
 - calls that write or edit files under the target's Content/ or Plugins/ALS/Content/ (hand edits of assets), that run

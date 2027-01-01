@@ -38,7 +38,7 @@ the weapon-feel patterns (crosshair, ADS, recoil).
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Confirm UE version, whether the project is GAS-
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Confirm UE version, whether the project is GAS-
 based (if so, reconsider — see scope note), and whether AI should use Behavior Trees
 (this framework) or State Trees (`ue-ai-navigation`).
 

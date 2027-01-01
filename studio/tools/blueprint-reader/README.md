@@ -80,12 +80,12 @@ If your machine has only a system drive and your storage policy permits it, expl
 | Install command | Skill location |
 |---|---|
 | `node scripts/install-skill.mjs codex` | `~/.agents/skills/blueprint-reader` |
-| `node scripts/install-skill.mjs claude` | `~/.claude/skills/blueprint-reader` |
+| `node scripts/install-skill.mjs dsh` | `$DSH_SKILLS_DIR/blueprint-reader` (default `~/.dsh/skills/blueprint-reader`) |
 | `node scripts/install-skill.mjs both` | Both locations above |
 
-`~` means your user profile directory. These locations follow the [Codex local-skill documentation](https://developers.openai.com/codex/skills/) and [DeepSeek Harness personal-skill documentation](https://code.claude.com/docs/en/skills). DeepSeek Harness's local installation does not install the reader into Cowork or a cloud chat environment.
+`~` means your user profile directory. The Codex path follows the [Codex local-skill documentation](https://developers.openai.com/codex/skills/). In this bundle, DeepSeek Harness already loads bundled studio skills from `$DSH_UE_STUDIO_ROOT/skills`; standalone installation targets `$DSH_SKILLS_DIR` (or `~/.dsh/skills`).
 
-If `CLAUDE_CONFIG_DIR` is set, the installer uses its `skills/blueprint-reader` directory. Codex continues to use `~/.agents/skills`; the legacy duplicate check also respects `CODEX_HOME`. Version 0.2.2 fixes command startup through Windows junctions and directory symlinks.
+If `DSH_SKILLS_DIR` is set, the installer places `blueprint-reader` inside it (default `~/.dsh/skills`). Codex continues to use `~/.agents/skills`; the legacy duplicate check also respects `CODEX_HOME`. Version 0.2.2 fixes command startup through Windows junctions and directory symlinks.
 
 ## 2. Try it in Codex or DeepSeek Harness
 
@@ -186,7 +186,7 @@ mv "$HOME/.agents/skills/blueprint-reader" "$HOME/.codex/skill-backups/blueprint
 node scripts/install-skill.mjs codex
 ```
 
-For a legacy copy, use its `.codex/skills/blueprint-reader` path as the `mv` source. Choose an unused backup name; do not overwrite an earlier backup. For Claude, use `<STUDIO>/skills/blueprint-reader` and the `claude` installer target. Restart the client session after an update.
+For a legacy copy, use its `.codex/skills/blueprint-reader` path as the `mv` source. Choose an unused backup name; do not overwrite an earlier backup. For DeepSeek Harness, use `$DSH_SKILLS_DIR/blueprint-reader` (or `~/.dsh/skills/blueprint-reader`) and the `dsh` installer target. Restart the client session after an update.
 
 ## Troubleshooting and limits
 

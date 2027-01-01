@@ -1,7 +1,7 @@
 {
   "name": "@adaseraph/dsh-ue-studio",
-  "version": "1.0.0",
-  "description": "Unreal Engine 5 game-studio workflow for DeepSeek Harness: 162 skills, 49 role agents, an optional Unreal MCP connection, and Unreal MCP extension tooling.",
+  "version": "2.0.0",
+  "description": "Unreal Engine 5 game-studio workflow for DeepSeek Harness: 169 skills, 52 role agents (8 delegating), 3 optional HTTP MCP servers, stdio config generator (dsh-config), and Unreal MCP extension tooling.",
   "license": "MIT",
   "author": "AdaSeraph",
   "type": "module",
@@ -60,6 +60,6 @@
     "agent-skills"
   ],
   "scripts": {
-    "test": "python tests/test_bundle.py"
+    "test": "python3 -B tests/test_bundle.py"
   }
 }

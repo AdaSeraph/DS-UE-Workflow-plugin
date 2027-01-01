@@ -39,7 +39,7 @@ Lyra 项目里新功能 / 新模式一律以 GameFeature 插件交付，不往�
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Determine:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞）. Determine:
 - the engine pin, and whether `GameFeatures` + `ModularGameplay` are enabled
 - the policy class (`DefaultGame.ini` `GameFeaturesManagerClassName`) and whether the AssetManager scans `GameFeatureData`
 - which actors are receivers (Modular* bases or explicit `AddReceiver`) and which InitState tags are registered

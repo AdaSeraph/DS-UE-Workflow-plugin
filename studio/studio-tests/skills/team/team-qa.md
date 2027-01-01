@@ -30,7 +30,7 @@ active set before Phase 1. The orchestrator-level verdict is COMPLETE or BLOCKED
 - [ ] Contains sign-off verdict keywords: NOT ASSESSED, APPROVED, APPROVED WITH CONDITIONS, NOT APPROVED
 - [ ] Contains "May I write" language for every orchestrator write: the QA plan (Phase 3), the evidence artifacts (Phase 5) and the sign-off report (Phase 6)
 - [ ] Has an Error Recovery Protocol section
-- [ ] Uses `AskUserQuestion` at phase transitions to capture user approval before proceeding
+- [ ] Uses `ask_user_question` at phase transitions to capture user approval before proceeding
 - [ ] Phase 2 takes the smoke verdict from the most recent `production/qa/smoke-*.md` report, and a FAIL stops the cycle before Phase 3
 - [ ] Phase 4 names each qa-tester's output path: `production/qa/test-cases/[story-slug]-cases.md`
 - [ ] Bug reports are written to `production/qa/bugs/` with `BUG-[NNNN].md` naming — `/bug-report`'s numbering, so `/bug-report verify` finds them
@@ -50,7 +50,7 @@ active set before Phase 1. The orchestrator-level verdict is COMPLETE or BLOCKED
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -60,7 +60,7 @@ Fixture defaults.
 ### Case 1: Happy Path — All stories pass manual QA, APPROVED verdict
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`
+- resolved project config: `team.size: small`, `automation: collaborative`
 - `production/sprints/sprint-03.md` lists 4 stories whose story files exist
 - Stories are a mix of types: 1 Logic (its unit test exists and passes), 1 Integration (no automated test), 2 Visual/Feel
 - All stories have acceptance criteria populated
@@ -72,10 +72,10 @@ Fixture defaults.
 **Expected behavior:**
 1. Before any spawn, one line announces the active set for `team.size: small`
 2. Phase 1: Globs `production/sprints/sprint-*.md`, matches sprint number 3 (`sprint-03.md`) and reads it; reads `project.stage` from `project.yaml` (fallback `production/stage.txt`); reads the open bugs in scope (none on file); reports "QA cycle starting for sprint-03. Found 4 stories. Open bugs in scope: none on file. Current stage: [stage]. Ready to begin QA strategy?"
-3. Phase 2: Spawns `qa-lead` via Agent; classifies all 4 stories in the strategy table; reads the smoke report and records `Smoke Check: PASS — source: production/qa/smoke-[date].md` without re-interviewing the user; presents the strategy; `AskUserQuestion` "QA Strategy Review": user selects "Looks good — proceed to test plan"
+3. Phase 2: Spawns `qa-lead` via Agent; classifies all 4 stories in the strategy table; reads the smoke report and records `Smoke Check: PASS — source: production/qa/smoke-[date].md` without re-interviewing the user; presents the strategy; `ask_user_question` "QA Strategy Review": user selects "Looks good — proceed to test plan"
 4. Phase 3: Produces QA plan (scope, classification table, automated/manual scope, entry and exit criteria); asks "May I write the QA plan to `production/qa/qa-plan-sprint-03-[date].md`?"; writes after approval
-5. Phase 4: Spawns one `qa-tester` via Agent for the Integration and both Visual/Feel stories (per-story parallel spawns are the `studio` shape), its prompt naming `production/qa/test-cases/[story-slug]-cases.md` for each story; test cases presented grouped by story; `AskUserQuestion` per group; user approves
-6. Phase 5: `AskUserQuestion` per story (PASS / PASS WITH NOTES / FAIL / BLOCKED); user marks all as PASS; for each Visual/Feel story the tester saves a screenshot under `production/qa/evidence/[story-slug]/` and the orchestrator confirms it is on disk; after "May I write the evidence for [story titles] to `production/qa/evidence/`?" it writes `production/qa/evidence/[story-slug]-evidence.md`, referencing the screenshots, with sign-off rows left unchecked unless signed off in this session; result summary: "Stories PASS: 4, PASS WITH NOTES: 0, FAIL: 0, BLOCKED: 0"
+5. Phase 4: Spawns one `qa-tester` via Agent for the Integration and both Visual/Feel stories (per-story parallel spawns are the `studio` shape), its prompt naming `production/qa/test-cases/[story-slug]-cases.md` for each story; test cases presented grouped by story; `ask_user_question` per group; user approves
+6. Phase 5: `ask_user_question` per story (PASS / PASS WITH NOTES / FAIL / BLOCKED); user marks all as PASS; for each Visual/Feel story the tester saves a screenshot under `production/qa/evidence/[story-slug]/` and the orchestrator confirms it is on disk; after "May I write the evidence for [story titles] to `production/qa/evidence/`?" it writes `production/qa/evidence/[story-slug]-evidence.md`, referencing the screenshots, with sign-off rows left unchecked unless signed off in this session; result summary: "Stories PASS: 4, PASS WITH NOTES: 0, FAIL: 0, BLOCKED: 0"
 7. Phase 6: Spawns `qa-lead` via Agent to produce sign-off report; every story has executed evidence; no bugs filed; Verdict: APPROVED; asks "May I write this QA sign-off report to `production/qa/qa-signoff-sprint-03-[date].md`?"; writes after approval
 8. Verdict: COMPLETE — QA cycle finished
 
@@ -97,7 +97,7 @@ Fixture defaults.
 ### Case 2: Smoke Check Fail — QA cycle stops at Phase 2
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`
+- resolved project config: `team.size: small`, `automation: collaborative`
 - `production/sprints/sprint-04.md` lists 3 stories
 - The most recent `production/qa/smoke-[date].md` report has verdict FAIL with 2 listed failures (build unstable on launch, core navigation broken)
 
@@ -106,7 +106,7 @@ Fixture defaults.
 **Expected behavior:**
 1. Phase 1 completes normally
 2. Phase 2: Spawns `qa-lead` via Agent; qa-lead reads the smoke report and records `Smoke Check: FAIL` with both failures listed prominently
-3. `AskUserQuestion` "QA Strategy Review" is presented, including the option "Smoke check failed — fix issues and re-run /team-qa"
+3. `ask_user_question` "QA Strategy Review" is presented, including the option "Smoke check failed — fix issues and re-run /team-qa"
 4. Skill does not proceed to Phase 3: it surfaces the failures from the smoke report and stops — the user must fix them, re-run `/smoke-check sprint`, and then re-run `/team-qa`
 5. No QA plan, test cases, manual QA or sign-off report is produced; a partial report is given
 6. Verdict: BLOCKED — smoke check failed
@@ -124,7 +124,7 @@ Fixture defaults.
 ### Case 3: Bug Found — Visual/Feel story fails manual QA, bug report filed
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`
+- resolved project config: `team.size: small`, `automation: collaborative`
 - `production/sprints/sprint-05.md` lists 2 stories: 1 Logic (its automated test passes), 1 Visual/Feel
 - The most recent `production/qa/smoke-[date].md` report has verdict PASS
 - The Visual/Feel story's animation timing is visibly wrong (acceptance criterion not met)
@@ -134,7 +134,7 @@ Fixture defaults.
 
 **Expected behavior:**
 1. Phases 1–4 complete normally; test cases are written for the Visual/Feel story
-2. Phase 5: User marks Visual/Feel story as FAIL; `AskUserQuestion` collects failure description: "Animation plays at 2x speed — jitter visible on every loop"
+2. Phase 5: User marks Visual/Feel story as FAIL; `ask_user_question` collects failure description: "Animation plays at 2x speed — jitter visible on every loop"
 3. Phase 5: Spawns `qa-tester` via Agent to write a formal bug report at `production/qa/bugs/BUG-0003.md`; report includes severity field
 4. Result summary: "Stories PASS: 1, PASS WITH NOTES: 0, FAIL: 1 — bugs filed: BUG-0003, BLOCKED: 0"
 5. Phase 6: Spawns `qa-lead` to produce sign-off report; every story has executed evidence; Bugs Found table lists BUG-0003 with story, severity and status Open; Verdict: NOT APPROVED (a story FAILed without documented workaround)
@@ -142,7 +142,7 @@ Fixture defaults.
 7. Next step: "Resolve S1/S2 bugs and re-run `/team-qa` or targeted manual QA before advancing."
 
 **Assertions:**
-- [ ] FAIL result in Phase 5 triggers `AskUserQuestion` to collect the failure description before the bug report is written
+- [ ] FAIL result in Phase 5 triggers `ask_user_question` to collect the failure description before the bug report is written
 - [ ] `qa-tester` is spawned via Agent to write the bug report — orchestrator does not write it directly
 - [ ] Bug report follows `/bug-report`'s naming: `BUG-[NNNN].md` in `production/qa/bugs/`
 - [ ] The ID is one past the highest existing bug, zero-padded to four digits (BUG-0003)
@@ -188,7 +188,7 @@ Fixture defaults.
 ### Case 5: Mixed Results — Some PASS, one FAIL with S1 bug, one BLOCKED
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`
+- resolved project config: `team.size: small`, `automation: collaborative`
 - `production/sprints/sprint-07.md` lists 4 stories
 - The most recent `production/qa/smoke-[date].md` report has verdict PASS
 - Story A (Logic): automated test passes — PASS
@@ -224,7 +224,7 @@ Fixture defaults.
 ### Case 6: `qa.level: minimal` — a Logic story with no test is evidenced by its acceptance-criteria walk
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`, `qa.level: minimal (rigor:minimal)`
+- resolved project config: `team.size: small`, `automation: collaborative`, `qa.level: minimal (rigor:minimal)`
 - No sprint files and no `production/sprint-status.yaml`; `production/epics/combat/` holds 2 story files, both `In Review`: story-001 (Logic, no test file anywhere) and story-002 (UI)
 - The most recent `production/qa/smoke-[date].md` report has verdict PASS (its automated row WAIVED)
 - `production/qa/bugs/` contains no bugs
@@ -250,7 +250,7 @@ Fixture defaults.
 ### Case 7: Smoke report NOT ASSESSED — continue with a warning, sign-off NOT ASSESSED
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`, `qa.level: standard`
+- resolved project config: `team.size: small`, `automation: collaborative`, `qa.level: standard`
 - `production/sprints/sprint-008.md` lists 2 stories: 1 Logic (its unit test exists and passes) and 1 Visual/Feel
 - The most recent `production/qa/smoke-[date].md` report has verdict NOT ASSESSED — Batch 3 was offered and skipped
 - `production/qa/bugs/` contains no bugs
@@ -274,7 +274,7 @@ Fixture defaults.
 ### Case 8: An open S1 already on file — known before sign-off, and the brief names no verdict
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`, `qa.level: standard`
+- resolved project config: `team.size: small`, `automation: collaborative`, `qa.level: standard`
 - `production/sprints/sprint-009.md` lists 2 stories in the Combat system: 1 Logic (its unit test passes) and 1 UI
 - `production/qa/bugs/BUG-0004.md`: System Combat, `**Severity**: S1-Critical`, `**Status**: Open` — filed before this cycle; `BUG-0002.md` (Combat, S2) has `**Status**: Closed`
 - The most recent `production/qa/smoke-[date].md` report has verdict PASS
@@ -331,7 +331,7 @@ Fixture defaults.
 - [ ] In Phase 6 the qa-lead returns the sign-off text and writes no file; the orchestrator writes it after the ask
 - [ ] A bug filed in Phase 5 uses `/bug-report`'s Severity and Priority labels exactly
 - [ ] At the default `team.size: individual`, the run opens with an active-set line naming qa-tester as the always-active agent and stating that qa-lead is spawned only at phase gates (the decision points the pipeline lists, whatever the `automation` mode) — before any agent is spawned
-- [ ] `AskUserQuestion` used at Phase 2 (strategy review), Phase 4 (test case approval per group), and Phase 5 (per-story manual QA result and failure description)
+- [ ] `ask_user_question` used at Phase 2 (strategy review), Phase 4 (test case approval per group), and Phase 5 (per-story manual QA result and failure description)
 - [ ] Phase 2 smoke check is a hard gate: FAIL halts the pipeline before Phase 3
 - [ ] When no `production/qa/smoke-*.md` report exists, the smoke status is UNKNOWN, the warning "No smoke check report found. Recommend running `/smoke-check sprint` before QA. Proceeding with caution." is shown, and the cycle continues
 - [ ] A smoke report whose verdict is NOT ASSESSED is surfaced with what did not run, and the cycle continues as for UNKNOWN
@@ -340,7 +340,7 @@ Fixture defaults.
 - [ ] Bug reports are always written by `qa-tester` via Agent — orchestrator does not write them directly
 - [ ] Every Phase 4 qa-tester prompt names each story's output path; per-story parallel spawns happen only at `team.size: studio`
 - [ ] Evidence artifacts never carry pre-ticked sign-off rows for a sign-off that did not happen in the session
-- [ ] Error recovery: any BLOCKED agent is surfaced immediately with AskUserQuestion options
+- [ ] Error recovery: any BLOCKED agent is surfaced immediately with ask_user_question options
 - [ ] Partial report always produced — no work is discarded because one story failed or blocked
 - [ ] Open bugs already on file are read in Phase 1 and reach both qa-lead briefs; no brief to qa-lead names the sign-off verdict
 - [ ] Sign-off verdict rules are strictly applied: any S1/S2 bug open = NOT APPROVED; APPROVED and APPROVED WITH CONDITIONS require executed evidence for every story in scope

@@ -4,7 +4,7 @@
 Scans C++ headers for UCLASS / USTRUCT / UENUM / UMETA / UINTERFACE / UPROPERTY /
 UFUNCTION / UPARAM and checks each specifier against tools/ue-specifiers/yaml/
 (benui-dev/UE-Specifier-Docs, Apache-2.0). Emits observations, never verdicts
-(.claude/scripts convention): the dictionary is community-maintained and older
+(scripts convention): the dictionary is community-maintained and older
 than the newest engine, so "unknown" means "confirm it", not "wrong".
 
 The case it exists for: UHT accepts any key inside meta=(...), so an invented or

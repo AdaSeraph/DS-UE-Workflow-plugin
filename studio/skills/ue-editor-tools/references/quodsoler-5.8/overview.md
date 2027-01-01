@@ -14,7 +14,7 @@ Editor extensions live in a module with `"Type": "Editor"` and depend on `Unreal
 
 ## Context
 
-**Project context first.** Read the project's own context file if it has one (`<STUDIO>/STUDIO.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot: `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies, `Config/Default*.ini` → subsystem and plugin settings. From it, determine: module names, conventions, enabled plugins, GAS/networking setup. A missing context file is not a blocker.
+**Project context first.** Read the project's own context file if it has one (`CLAUDE.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot: `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies, `Config/Default*.ini` → subsystem and plugin settings. From it, determine: module names, conventions, enabled plugins, GAS/networking setup. A missing context file is not a blocker.
 
 Identify the area from the request and the codebase. Ask only when two plausible readings would produce different code.
 
@@ -495,5 +495,5 @@ Find or focus an open editor with `IAssetEditorInstance* Instance = GEditor->Get
 - `ue-data-assets-tables` — `UDataAsset`, `UPrimaryDataAsset` and `UDataTable` types that these editors and definitions wrap
 - `ue-testing-debugging` — `UE_LOG` categories and verbosity, automation tests for editor code, Insights profiling
 - `ue-actor-component-architecture` — actor and component classes whose details panels you customize
-- `ue-project-context` — writing and consuming the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`)
+- `ue-project-context` — writing and consuming the project's context file (`CLAUDE.md` / `AGENTS.md`)
 - `/ue-k2node-custom-nodes` (quodsoler-5.8-blueprint-cpp-interop) — exposing C++ to Blueprint: UFUNCTION/UPROPERTY meta keys, latent actions and async nodes

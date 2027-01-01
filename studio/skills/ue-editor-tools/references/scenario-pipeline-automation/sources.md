@@ -56,7 +56,7 @@ notes; spoken names that captions garbled are marked.
 
 ## Sister skills this one reads from
 
-- scenario-maya-pipeline-scripting (`~/.claude/skills/scenario-maya-pipeline-scripting`): the export
+- scenario-maya-pipeline-scripting (`$DSH_SKILLS_DIR/scenario-maya-pipeline-scripting` or upstream skill path): the export
   side (`fbx_export` settings sidecar, `summary.json`, `export_manifest`, `publish_diff`, UCX
   naming, FBX 2020.2, cm).
 - scenario-zbrush-retopology-export and scenario-blender-uv-baking: OBJ and FBX exports, DirectX

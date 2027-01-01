@@ -18,7 +18,7 @@ helpers defined in the same module.
 
     python3 -I tools/ue-ecosystem/monolith_api_map.py <monolith clone> [out_dir]
 
-Default out_dir: .claude/skills/ue-editor-tools/references/monolith-editor-api-map/
+Default out_dir: skills/ue-editor-tools/references/monolith-editor-api-map/
 (only the generated `gen-*.md` files are replaced; hand-written files stay).
 Record: docs/engine-reference/unreal/ue-knowledge-distillation-merge.md.
 """
@@ -225,7 +225,7 @@ def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__); return 2
     src_root = Path(sys.argv[1]) / "Source"
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".claude/skills/ue-editor-tools/references/monolith-editor-api-map"
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "skills/ue-editor-tools/references/monolith-editor-api-map"
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("gen-*.md"):
         old.unlink()

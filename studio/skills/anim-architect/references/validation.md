@@ -1,21 +1,26 @@
 # AnimLoco validation reference
 
-Record checks as evidence with the project, editor port, map, architecture, and timestamp.
+Record checks as evidence with the project, isolated editor port (`8011..8029`), map, architecture, single-build provenance timestamp, and pass/fail breakdown.
 
-## Static checks
+## Static & Cold-Boot checks
 
-- The target plugin is enabled and its source deployment mode is recorded.
-- Generated packages stay under `/Game/_AnimBuild/`.
-- All generated Blueprints compile with zero errors. Warnings are listed individually.
-- `AnimGraphNode_AnimBuildLayering` is absent when the architecture requires native layering.
-- The traversal context contains authored fields for gait, action, obstacle dimensions, and speed.
+- The target plugin is enabled and synced via `--copy`; `AnimBuildEditor` builds under `ubt_compile.lock` with `--modules AnimBuildRuntime AnimBuildEditor`.
+- `100% AssetRegistry Blueprint Compile Sweep`: Every Blueprint, AnimBlueprint, and WidgetBlueprint across all mounted content roots compiles (`error_blueprints == []`).
+- Clean-Room Dependency Firewall: `/Game/RawInputs/**` contains `0` BP/ABP/PSD/Chooser/BlendSpace/Montage assets; `/Game/_AnimBuild/**` contains `0` references to external source BP/ABP/PSD/Chooser/BlendSpace packages.
+- `0` private runtime parents (`AnimBuildCharacter*`, `AnimBuildALS*`, `AnimBuildMotionMatching*`) and `0` `AnimGraphNode_AnimBuild*` nodes under `/Game/_AnimBuild/**`.
+- `0` forbidden editor hotkeys (`F1–F12`, Tilde, Escape, `Shift+F1`).
+- `Cold-Boot Log Audit`: Cold-launch to startup map, close cleanly, assert `LoadErrors: == 0`, `Blueprint failed to compile == 0`, `LogBlueprint: Error: == 0`.
 
-## PIE checks
+## Paired PIE & Visual checks (`P0-1..P0-31`)
 
-- Flat ground and slope continuity complete.
-- Traversal reaches a selected Montage and Motion Warping alignment completes for each supported height.
-- ALS state transitions cover moving, pivot, stopping, turn-in-place, jump/fall/land, and crouch.
-- ALS-GASP overlay switching preserves leg isolation and hand IK within the declared tolerance.
-- Hub hot switching preserves location and facing, and the HUD reports architecture, gait, stance, weapon, speed, and slot readiness.
+- **Single-Build Zero-Regression Provenance**: `matrix_pie_report.json`, `parity_all_frame_report.json`, `final_audit_gates23.json`, `cold_boot_audit.json`, and all character telemetry files MUST postdate the latest `.uasset`/`.umap` write under `Content/_AnimBuild/**` (`only_keys == []` for full closure, `0 UNVERIFIED`, `0 NOT_RUN`).
+- **Camera Pitch/Yaw (`S01`)**: Real simulated `MouseY`/`MouseX` deltas drive `ControlRotation` & active camera `[-75°, +75°]` without inversion or focus capture.
+- **Locomotion, Mouse Sway, Turns, Pivots, Slopes (`S02`, `S03`, `S03b/c/d`, `S04`, `S06/b`)**: `0` dead directions, stance foot-skate `<= 4.0 cm/s`, monotonic backward walk (`P0-G1`), fast/slow walk camera-turn re-orientation (`P0-9`), **`S03d_Mouse_Sway_Small_And_Large` (`P0-28`/`P0-31` Walk & Run, `±15°–35°` small & `±90°–180°` large sway: bounded MM switch thrash, no uncommanded `pelvis.Z` crouch drops, `thigh/calf/foot` `30 Hz` step/jerk parity, `OrientationWarping` parity, `bounds_scale = 2.0` VSM shadow integrity)**, `ALS` `thigh/calf` jerk (`P0-G2`), `15°/30°` uphill/downhill leg splay `<= 6°` (`P0-G7`), symmetric `TurnInPlace` `FootLock_L/R` (`P0-17`).
+- **Crouch & Bidirectional Transitions (`S05`, `S05b`)**: Crouch-aim leg isolation `< 1.0°`; `S05b` (`P0-G26`) tests idle & moving `Stand <-> Crouch` blend smoothness (`>= 0.15s`, `<= 18°/frame` or Round A bound, `pelvis.Z` continuity — `10/10 PASS` in `pie_snapshot_v3_fast`).
+- **Jumps, Falls, Traversal (`S07/b/c`, `S08..S08e`, `S09a/b`)**: Frame-0 moving jump without airborne walk frames (`P0-G16`, `P0-G23`); multi-variant `CHT_Traversal` (`>= 2` variants, `P0-G10`); `0.0 cm` multi-limb AABB clipping (`P0-G3`); post-vault restore timing (`P0-G4`), immediate walk (`P0-G11`), crouch/walk-vault grounded exit (`P0-G12`), `ALS` post-vault leg swing (`P0-G13`), `ALS` 2m Mantle `XY-Z` curve parity (`P0-G18`), and `GASP/Hybrid` wall-climb `FrontLedge` hand brace (`P0-G25`).
+- **Slides (`S10`, `S10_SlideCancel_Jump`, `S10b/30deg`, `S10c`)**: `GASP/Hybrid` grounded (`<= 6 cm` vs `8011 Mover`, `P0-8`) & smooth entry (`P0-6`, `P0-20`); `ALS` Sprint-gated `> 450 cm/s` natural-decel (`P0-14`), smooth entry (`P0-19`), smooth `InterpSpeed = 10.5` (`~0.18–0.22s`) `Slide -> Stand/Move` exit + `0.26–0.28s` crossfade without 1-frame `40.5 cm` `StopSlide` snap (`P0-29`), pitch-only `FootOut` slope alignment (`P0-24`, `<= 12°` coronal roll, `<= 8°` sagittal pitch, zero ramp sink); **`P0-30` (Rule Override of `P0-15`, `P0-G15`/`P0-G30`)**: `SpaceBar` during Slide across all 3 Humans cancels cleanly into `Stand/Move` (or `Crouch` if ceiling-blocked) with `air == False` and `jump_frames == 0`.
+- **Overlays & Ragdoll (`S11`, `S12`)**: Run `class_prewarm_overlays` (`12` steps before `S02_`) to pre-compile prop shaders before `S11`; `S11` cycles all `13` `ALS` (`0..12`) & `9` `Hybrid` (`0..8`) overlays, checking held-prop parity and `P0-G27` (`HandIK_Left` `<= 1.5/2.0 cm` on `Rifle/Pistol2H/Barrel`, `HandIK_Right` on `Bow`, `hand_l/lowerarm_l` rotation/twist `<= 6°`, `30 Hz+` steady arm jitter — `ALS S11` `13/13`, `med=1.324 cm` in R4); `S12` verifies `PA_*` physics collapse, capsule-to-pelvis tracking, `OverridePoseHistoryFromOwningMesh` / `SavePoseSnapshot`, and canonical `30 Hz+` Front/Back GetUp smoothness (`P0-G22`, `ALS S12 5/5 PASS` in R4).
+- **Multi-Species (`Dog_*`, `Fish_*`)**: `Dog_*` (`>= 50 Hz`) verifies 4-paw IK, `<= 14 cm/frame` paw delta (`240 FPS` IK upsampling), stance skate `<= 4.0 cm/s`, `Dog_Vault`/`Dog_Mantle`, and cross-arch A/B/C parity; `Fish_*` verifies `BS_Fish_Swim3D` 3D swimming pitch/yaw and zero foot-lock IK.
+- **4-View `SceneCapture2D` + `read` Visual Audit (`Gate P0-G5`)**: Capture synchronized `Front / Side / Back / Top-45°-Iso` comparison sheets across all actions & transitions (including `S03d` mouse sway, `S11` close-ups, `S05b` crouch transitions, `S09a/b` hand brace, `S10/S10b` slope slide, `S12` early/mid GetUp) and inspect every sheet via `read` before any `PASS` claim.
 
-Missing editor telemetry or a skipped PIE run is `UNTESTED`.
+Missing editor telemetry, uninspected PNGs, or a skipped PIE run is `UNTESTED` / `FAIL`.

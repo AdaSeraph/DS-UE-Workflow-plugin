@@ -1,42 +1,44 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness PreToolUse hook: warns when a Write or Edit would break one of the
+# DSH standalone PreToolUse guardrail: warns when a Write or Edit would break one of the
 # rules skills state in prose -- a file they never overwrite, the config guard,
 # the prototype boundary, the localization freeze, or the subagent write
 # exception. It runs BEFORE the write, while the old file can still be read.
 #
-# The logic is `$DSH_UE_STUDIO_ROOT/scripts/write-guard.sh check`, its helper twin; this
-# hook reads the payload through `$DSH_UE_STUDIO_ROOT/scripts/hook-input.sh` and calls it.
+# The logic is `"$DSH_STUDIO_ROOT/scripts/write-guard.sh" check`, its helper twin; this
+# hook reads the payload through `"$DSH_STUDIO_ROOT/scripts/hook-input.sh"` and calls it.
 # A skill that writes a guarded file runs write-guard.sh itself as its last
 # step, because hooks do not run in every tool.
 #
@@ -96,19 +98,19 @@ esac
 case "$_VW_REST" in *prototypes*) _vw_go=1 ;; esac
 [ "$_vw_go" = 1 ] || exit 0
 
-[ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+[ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
 vw_warn() {
   if command -v hook_warn >/dev/null 2>&1; then hook_warn PreToolUse "$1"
   else printf '%s\n' "$1" >&2; fi
   exit 0
 }
 for _vw_s in hook-input.sh write-guard.sh; do
-  [ -f "$DSH_UE_STUDIO_ROOT/scripts/$_vw_s" ] || vw_warn "Write check skipped: the helper $DSH_UE_STUDIO_ROOT/scripts/$_vw_s is missing, so the write goes ahead unchecked."
+  [ -f "$DSH_STUDIO_ROOT/scripts/$_vw_s" ] || vw_warn "Write check skipped: the helper "$DSH_STUDIO_ROOT/scripts/$_vw_s" is missing, so the write goes ahead unchecked."
 done
 
 _VW_NEW=$(mktemp 2>/dev/null) || exit 0
 trap 'rm -f "$_VW_NEW"' EXIT
-_VW_IN=$(printf '%s' "$INPUT" | bash $DSH_UE_STUDIO_ROOT/scripts/hook-input.sh --root . --new "$_VW_NEW" 2>/dev/null)
+_VW_IN=$(printf '%s' "$INPUT" | bash "$DSH_STUDIO_ROOT/scripts/hook-input.sh" --root "$PROJECT_ROOT" --new "$_VW_NEW" 2>/dev/null)
 vw_row() { printf '%s\n' "$_VW_IN" | awk -F '\t' -v k="$1" '$1 == k { print $2; exit }'; }
 _VW_WHERE=$(vw_row where); _VW_PATH=$(vw_row path); _VW_TOOL=$(vw_row tool)
 [ "$_VW_WHERE" = inside ] || exit 0
@@ -118,11 +120,11 @@ _VW_AGENT=$(vw_row agent); _VW_EXISTED=$(vw_row existed); _VW_GOT=$(vw_row new)
 set -- check "$_VW_PATH" --tool "$_VW_TOOL" --existed "$_VW_EXISTED"
 [ "$_VW_AGENT" != "-" ] && set -- "$@" --agent "$_VW_AGENT"
 if [ "$_VW_GOT" = ok ]; then
-  _VW_OUT=$(bash $DSH_UE_STUDIO_ROOT/scripts/write-guard.sh --root . "$@" "$_VW_NEW" 2>/dev/null)
+  _VW_OUT=$(bash "$DSH_STUDIO_ROOT/scripts/write-guard.sh" --root "$PROJECT_ROOT" "$@" "$_VW_NEW" 2>/dev/null)
 else
   # The content could not be rebuilt: the rules that read it (config,
   # prototype) say so below; the others still run on the path.
-  _VW_OUT=$(bash $DSH_UE_STUDIO_ROOT/scripts/write-guard.sh --root . "$@" 2>/dev/null)
+  _VW_OUT=$(bash "$DSH_STUDIO_ROOT/scripts/write-guard.sh" --root "$PROJECT_ROOT" "$@" 2>/dev/null)
 fi
 
 # At most this many findings in the warning: a longer list buries the point,
@@ -149,4 +151,4 @@ _VW_MSG=$(printf '%s\n' "$_VW_OUT" | VW_MAX="$_VW_MAX" VW_GOT="$_VW_GOT" VW_TOOL
 [ -n "$_VW_MSG" ] || exit 0
 vw_warn "Write check on $_VW_PATH (a warning; the write goes ahead):
 $_VW_MSG
-To see every finding: bash $DSH_UE_STUDIO_ROOT/scripts/write-guard.sh check $_VW_PATH"
+To see every finding: bash "$DSH_STUDIO_ROOT/scripts/write-guard.sh" check $_VW_PATH"

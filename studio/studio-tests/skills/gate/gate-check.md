@@ -13,7 +13,7 @@ verdict. On PASS with user confirmation it writes the new stage to
 `project.stage` in `project.yaml` and to the legacy `production/stage.txt`. It
 governs all 6 phase transitions.
 
-The resolved config block at the top of the skill decides the tier. With no
+The resolved project config at the top of the skill decides the tier. With no
 `project.yaml`, `modes.rigor` defaults to `minimal`, which resolves
 `workflow: minimal` and `review_mode: solo` — so every fixture below pins the
 keys it depends on.
@@ -36,7 +36,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -120,7 +120,7 @@ Fixture defaults.
 
 **Fixture:**
 - `project.yaml` sets `modes.workflow: full` and has no `project:` block;
-  `production/stage.txt` contains `Concept`, so the config block reports
+  `production/stage.txt` contains `Concept`, so the resolved project config reports
   `project.stage: Concept (production/stage.txt)` from the legacy mirror (with no
   `project.yaml` at all the tier would resolve to `minimal`, whose gate target is
   `design/game-brief.md`, not the concept doc below)
@@ -130,17 +130,17 @@ Fixture defaults.
 **Input:** `/gate-check` (no argument)
 
 **Expected behavior:**
-1. Skill takes the current stage from the resolved config block (legacy
+1. Skill takes the current stage from the resolved project config (legacy
    `production/stage.txt` mirror) / project-stage-detect heuristics
-2. Skill confirms with `AskUserQuestion`: "Detected stage: **Concept**. Running
+2. Skill confirms with `ask_user_question`: "Detected stage: **Concept**. Running
    gate for Concept → Systems Design transition. Is this correct?" with options
    `[A] Yes — run this gate` / `[B] No — pick a different gate`
 3. On `[A]`, skill runs the Concept → Systems Design checks
 4. Output header names the transition being validated
 
 **Assertions:**
-- [ ] Current stage comes from `production/stage.txt` (via the resolved config block) or project-stage-detect heuristics
-- [ ] Skill confirms the detected transition with `AskUserQuestion` before running checks — this step is never skipped when no argument is given
+- [ ] Current stage comes from `production/stage.txt` (via the resolved project config) or project-stage-detect heuristics
+- [ ] Skill confirms the detected transition with `ask_user_question` before running checks — this step is never skipped when no argument is given
 - [ ] The full list of six gates is shown only if the user picks `[B] No — pick a different gate`
 - [ ] Output header names both phases: "Gate Check: Concept → Systems Design"
 
@@ -241,7 +241,7 @@ CONCERNS or FAIL (FAIL and CONCERNS are evaluated before NOT ASSESSED), with
 
 **Assertions (5c):**
 - [ ] Exactly TD-PHASE-GATE and PR-PHASE-GATE are spawned — `review_mode: full` does not widen the panel
-- [ ] Output names the perspectives that did not run and how to get them: `modes.workflow: full`, the source the config block shows for `workflow`
+- [ ] Output names the perspectives that did not run and how to get them: `modes.workflow: full`, the source the resolved project config shows for `workflow`
 - [ ] Output never suggests `--review full` to widen the panel — `--review` decides whether the panel runs, not its width
 - [ ] The deliberately narrow panel does not by itself produce NOT ASSESSED
 

@@ -15,8 +15,8 @@ one template graph, hand linear EXRs, an edit and a color note to the grade. In 
 
 **REQUIRED BACKGROUND:** `/ue-editor-tools` (scenario-expert) (channels, review loop, 5.8 traps).
 
-**Status (2026-09-24):** [`<STUDIO>/tools/scenario-unreal/scenario-unreal-cinematics/scripts/ue_cine.py`](../../../../../tools/scenario-unreal/scenario-unreal-cinematics/scripts/ue_cine.py) and
-[`<STUDIO>/tools/scenario-unreal/scenario-unreal-cinematics/scripts/cine_render_callbacks.py`](../../../../../tools/scenario-unreal/scenario-unreal-cinematics/scripts/cine_render_callbacks.py) are **not yet run in
+**Status (2026-09-24):** [`<STUDIO>/tools/scenario-unreal/scenario-unreal-cinematics/scripts/ue_cine.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-cinematics/scripts/ue_cine.py) and
+[`<STUDIO>/tools/scenario-unreal/scenario-unreal-cinematics/scripts/cine_render_callbacks.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-cinematics/scripts/cine_render_callbacks.py) are **not yet run in
 Unreal**; offline tests pass (counts: [`references/scenario-cinematics/sources.md`](sources.md)). In the
 engine, run `<upstream-build>/tests/code/unreal-cinematics/job_00_probe_cine.py` first.
 

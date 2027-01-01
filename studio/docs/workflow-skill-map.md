@@ -44,7 +44,7 @@ names a new agent must update its row. **MCP** = the channels whose match tokens
 | `/onboard` | studio | `producer` | `producer` | — |
 | `/project-stage-detect` | studio | `producer` | `producer` | — |
 | `/settings` | studio | `devops-engineer` | `devops-engineer` | — |
-| `/setup-mcp` | studio | `tools-programmer` | `tools-programmer` | `epic`, `ue-mcp`, `vibeue`, `blueprint-dump`, `anim-dump` |
+| `/setup-mcp` | studio | `tools-programmer` | `tools-programmer` | `epic`, `ue-mcp`, `vibeue`, `als-agent-bridge`, `blueprint-dump`, `anim-dump`, `animloco` |
 | `/setup-engine` | studio | `unreal-specialist` | `qa-tester`, `technical-artist`, `ue-blueprint-specialist`, `ue-replication-specialist`, `unreal-specialist` | `ue-mcp` |
 | `/start` | studio | `producer` | `producer` | — |
 
@@ -85,7 +85,10 @@ names a new agent must update its row. **MCP** = the channels whose match tokens
 | `/architecture-review` | studio | `technical-director` | `technical-director`, `unreal-specialist` | — |
 | `/create-architecture` | studio | `technical-director` | `lead-programmer`, `technical-director` | — |
 | `/create-control-manifest` | studio | `technical-director` | `technical-director` | — |
-| `/anim-architect` | studio | `anim-blueprint-architect` | `anim-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist` | `animloco` |
+| `/anim-architect` | studio | `anim-blueprint-architect` | `als-blueprint-architect`, `als-gasp-blueprint-architect`, `anim-blueprint-architect`, `gasp-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist` | `animloco` |
+| `/gasp-architect` | studio | `gasp-blueprint-architect` | `gasp-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist` | `animloco` |
+| `/als-architect` | studio | `als-blueprint-architect` | `als-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist` | `animloco` |
+| `/als-gasp-architect` | studio | `als-gasp-blueprint-architect` | `als-gasp-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist` | `animloco` |
 
 ## Stories & Sprints
 
@@ -173,11 +176,11 @@ names a new agent must update its row. **MCP** = the channels whose match tokens
 | `/skill-hunt` | studio | `tools-programmer` | `lead-programmer`, `tools-programmer` | — |
 | `/skill-improve` | studio | `tools-programmer` | `tools-programmer` | — |
 | `/skill-test` | studio | `tools-programmer` | `tools-programmer` | — |
-| `/studio-doctor` | studio | `tools-programmer` | `tools-programmer` | `ue-mcp`, `anim-dump` |
+| `/studio-doctor` | studio | `tools-programmer` | `tools-programmer` | `epic`, `ue-mcp`, `anim-dump`, `animloco` |
 
 ## MCP channels
 
-The repository ships with no MCP configuration (`<STUDIO>/tools/mcp/README.md`); each
+The repository ships with no enabled MCP configuration (`cordis.patch.yml` pre-declares three disabled HTTP rows; see `<STUDIO>/tools/mcp/README.md`); each
 developer turns a channel on locally. **Match** lists the tokens (extended regex,
 any of them) that mark a file as touching the channel — the *Skills* column is
 every skill whose files match, derived, knowledge skills included. **Agents** are
@@ -188,14 +191,14 @@ mutable resource: parallel agents may read it, only one mutates it at a time
 
 | Channel | Match | Set up by | Skills | Agents |
 |---|---|---|---|---|
-| `epic` | `unreal-mcp`, `ModelContextProtocol`, `call_tool`, `list_toolsets` | `bash <STUDIO>/tools/mcp/setup-mcp.sh epic` | `/setup-mcp`, `/ue-editor-tools`, `/ue-gameplay-framework`, `/ue-gasp-asset-migration`, `/ue-gasp-rebuild`, `/ue-k2node-custom-nodes`, `/ue-lyra-interaction`, `/ue-materials-rendering`, `/ue-mcp-skill-sync`, `/ue-module-build-system`, `/ue-niagara-effects`, `/ue-performance-optimization`, `/ue-procedural-generation`, `/ue-save-game-system`, `/ue-sequencer-cinematics`, `/ue-testing-debugging`, `/ue-toolset-authoring`, `/ue-ui-umg-slate`, `/ue5-mcp` | `tools-programmer`, `unreal-specialist`, `ue-blueprint-specialist`, `ue-asset-pipeline-specialist` |
+| `epic` | `unreal-mcp`, `ModelContextProtocol`, `call_tool`, `list_toolsets` | `bash <STUDIO>/tools/mcp/setup-mcp.sh epic` | `/setup-mcp`, `/studio-doctor`, `/ue-editor-tools`, `/ue-gameplay-framework`, `/ue-gasp-asset-migration`, `/ue-gasp-rebuild`, `/ue-k2node-custom-nodes`, `/ue-lyra-interaction`, `/ue-materials-rendering`, `/ue-mcp-skill-sync`, `/ue-module-build-system`, `/ue-niagara-effects`, `/ue-performance-optimization`, `/ue-procedural-generation`, `/ue-save-game-system`, `/ue-sequencer-cinematics`, `/ue-testing-debugging`, `/ue-toolset-authoring`, `/ue-ui-umg-slate`, `/ue5-mcp` | `tools-programmer`, `unreal-specialist`, `ue-blueprint-specialist`, `ue-asset-pipeline-specialist` |
 | `ue-mcp` | `ue-mcp[^-]` | `bash <STUDIO>/tools/mcp/setup-mcp.sh ue-mcp` | `/setup-engine`, `/setup-mcp`, `/studio-doctor`, `/ue-animation-system`, `/ue-editor-tools`, `/ue-niagara-effects`, `/ue-testing-debugging`, `/ue5-mcp` | `tools-programmer`, `unreal-specialist`, `ue-blueprint-specialist`, `technical-artist`, `ue-animation-specialist`, `ue-niagara-specialist`, `ue-asset-pipeline-specialist` |
 | `vibeue` | `VibeUE` | `bash <STUDIO>/tools/mcp/setup-mcp.sh vibeue` (after `epic`) | `/setup-mcp`, `/ue5-mcp` | `tools-programmer`, `unreal-specialist` |
-| `als-agent-bridge` | `ALSAgentBridge` | `<STUDIO>/tools/als-reconstruction/procedures/README.md` (bootstrap) | `/als-reconstruct` | `als-reconstruction-engineer` |
+| `als-agent-bridge` | `ALSAgentBridge` | `<STUDIO>/tools/als-reconstruction/procedures/README.md` (bootstrap) | `/als-reconstruct`, `/setup-mcp` | `als-reconstruction-engineer` |
 | `blueprint-dump` | `BlueprintDumpTool` | `bash <STUDIO>/tools/mcp/setup-mcp.sh blueprint-dump` (copies `<STUDIO>/tools/unreal-plugins/BlueprintDumpTool`; console commands, reached by hand, by Epic's Python or by `anim-dump`) | `/setup-mcp`, `/ue-animation-system`, `/ue5-mcp` | `ue-animation-specialist`, `ue-blueprint-specialist`, `tools-programmer` |
 | `anim-dump` | `anim-dump`, `dump_chooser_table`, `DumpAnimBP` | `bash <STUDIO>/tools/mcp/setup-mcp.sh anim-dump` (after `blueprint-dump`; clones chongdashu/unreal-mcp at its pin and patches it — `<STUDIO>/tools/anim-dump/INSTALL.md`; opt-in, read-only, UNTESTED until its step 6) | `/setup-mcp`, `/studio-doctor`, `/ue-animation-system`, `/ue-gasp-motion-matching-data`, `/ue5-mcp` | `ue-animation-specialist`, `ue-blueprint-specialist`, `tools-programmer` |
 | `blueprint-reader` | `blueprint-reader`, `Blueprint Reader` | nothing to set up — offline, `<STUDIO>/tools/blueprint-reader/` | `/ue-uasset-forensics`, `/ue5-mcp` | `ue-blueprint-specialist`, `tools-programmer` |
-| `animloco` | `AnimLoco`, `animloco`, `AnimBuildRuntime`, `AnimBuildEditor`, `combat_combo_toolset` | `bash <STUDIO>/tools/mcp/setup-mcp.sh animloco --project <UPROJECT> --port <port> (copy or junction)` | `/anim-architect`, `/ue-animation-system`, `/ue-animation-transition-math`, `/ue-gasp-animgraph-warping`, `/ue-gasp-data-contracts`, `/ue-gasp-motion-matching-data`, `/ue-gasp-rebuild`, `/ue5-mcp` | `anim-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist` |
+| `animloco` | `AnimLoco`, `animloco`, `AnimBuildRuntime`, `AnimBuildEditor`, `combat_combo_toolset`, `als-blueprint-architect`, `als-gasp-blueprint-architect` | `bash <STUDIO>/tools/mcp/setup-mcp.sh animloco --project <UPROJECT> --port <port> (copy or junction)` | `/als-architect`, `/als-gasp-architect`, `/anim-architect`, `/gasp-architect`, `/setup-mcp`, `/studio-doctor`, `/ue-als-blueprint-architecture`, `/ue-animation-system`, `/ue-animation-transition-math`, `/ue-gasp-animgraph-warping`, `/ue-gasp-data-contracts`, `/ue-gasp-motion-matching-data`, `/ue-gasp-rebuild`, `/ue5-mcp` | `anim-blueprint-architect`, `ue-animation-specialist`, `ue-blueprint-specialist`, `als-blueprint-architect`, `als-gasp-blueprint-architect`, `gasp-blueprint-architect` |
 
 Install the set for the project's engine in one command: `bash <STUDIO>/tools/mcp/install-studio-mcp.sh`
 (= `setup-mcp.sh install`; `--with-anim-dump`, `--channels`, `--dry-run`). Field manual for driving any of them: `/ue5-mcp` (§0 Epic, §0b ue-mcp,

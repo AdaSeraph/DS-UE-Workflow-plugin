@@ -4,7 +4,7 @@ description: Security audit — save tampering, cheat vectors, network exploits,
 user-invocable: true
 metadata:
   argument-hint: '[full | network | save | input | quick]'
-  allowed-tools: Read, Glob, Grep, Write, Agent, Bash(bash "*/.claude/skills/security-audit/../../hooks/yaml-helper.sh" resolve_config *)
+  allowed-tools: Read, Glob, Grep, Write, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,14 +13,14 @@ metadata:
 
 > **DSH invocation:** `/security-audit [full | network | save | input | quick]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys automation,workflow
 > ```
 
 **Automation mode**: Resolve `modes.automation` (`project.local.yaml` →
-`project.yaml` → default `collaborative`). Every `AskUserQuestion` call and
+`project.yaml` → default `collaborative`). Every `ask_user_question` call and
 every file write follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
@@ -124,7 +124,7 @@ Categories to run, with their checks and grep patterns:
 {each Phase 3 category this scope runs, copied as written}
 No pattern confirmed for the pinned version: {categories, or "none"} — report each NOT ASSESSED; never call it reviewed, verified safe or passed
 Patterns UNVERIFIED FOR {engine.version}: {patterns, or "none"} — report them next to their category result
-Knowledge skills: {the Phase 3 list} — read $DSH_UE_STUDIO_ROOT/skills/ue-anti-cheat-surface/SKILL.md first
+Knowledge skills: {the Phase 3 list} — read <STUDIO>/skills/ue-anti-cheat-surface/SKILL.md first
 Skipped, with reason: {e.g. "Category 2 — platform.multiplayer and platform.online are false", or "none"}
 Report: production/security/security-audit-{date}-{scope}.md — return the report as text; /security-audit writes the file after asking
 

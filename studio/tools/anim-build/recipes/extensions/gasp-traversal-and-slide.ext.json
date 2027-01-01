@@ -1,0 +1,102 @@
+{
+  "schema": "animloco.extension/1",
+  "name": "gasp-traversal-and-slide",
+  "version": "1.0.0",
+  "architecture": "gasp",
+  "description": "Standard GASP extension recipe for Sprint, Slide (entry/loop/exit pose groups), and MotionWarping Traversal (Hurdle, Vault, Mantle, Climb).",
+  "clips": [
+    "@clip(role=loop, gait=sprint)",
+    "@clip(role=start, gait=sprint)",
+    "@clip(role=pivot, gait=sprint)",
+    "@clip(role=stop, gait=sprint)",
+    "@clip(role=slide)",
+    "@clip(role=slide_start)",
+    "@clip(role=slide_loop)",
+    "@clip(role=slide_exit)",
+    "@clip(role=traversal)"
+  ],
+  "sprint": {
+    "speed_multiplier_vs_run": 1.4,
+    "acceleration_clamp_range": [300.0, 800.0],
+    "max_facing_angle_deg": 50.0,
+    "notify_recency_timeout": 0.16,
+    "databases": ["Stand_Sprint_Loops", "Stand_Sprint_Starts", "Stand_Sprint_Pivots", "Stand_Sprint_Stops", "Jumps_Far"]
+  },
+  "slide": {
+    "lead_time_before_body_drop_sec": 0.2,
+    "min_entry_speed_ratio": 0.72,
+    "default_duration_sec": 0.75,
+    "friction_during_slide": 0.85,
+    "braking_deceleration_slide": 420.0,
+    "disable_reselection_during_slide": true,
+    "pose_search_schema": {
+      "entry_loop": {
+        "sample_rate": 30,
+        "trajectory_weight": 0.1,
+        "trajectory_offsets": [-0.15, 0.0, 0.5, 1.0],
+        "body_position_weight": 0.7,
+        "tip_position_weight": 0.7,
+        "tip_velocity_weight": 0.2
+      },
+      "exit": {
+        "sample_rate": 30,
+        "trajectory_weight": 0.3,
+        "trajectory_offsets": [-0.75, 0.0, 0.5, 1.5],
+        "body_position_weight": 0.5,
+        "tip_position_weight": 0.5,
+        "tip_velocity_weight": 0.3
+      }
+    },
+    "database_groups": [
+      {"id": "Slide_PoseA", "query": "@clip(role=slide_loop)", "disable_reselection": true},
+      {"id": "Slide_Exit_Idle", "query": "@clip(role=slide_exit)", "disable_reselection": true},
+      {"id": "Slide_Exit_Walk", "query": "@clip(role=slide_exit, gait=walk)", "disable_reselection": true},
+      {"id": "Slide_Exit_Run", "query": "@clip(role=slide_exit, gait=run)", "disable_reselection": true},
+      {"id": "Slide_Exit_Sprint", "query": "@clip(role=slide_exit, gait=sprint)", "disable_reselection": true}
+    ],
+    "crouch_capsule_ratio": 0.7
+  },
+  "traversal": {
+    "action_types": ["None", "Hurdle", "Vault", "Mantle", "Climb"],
+    "trace_rules": {
+      "ground_forward_distance_range": [75.0, 350.0],
+      "ground_speed_input_range": [0.0, 500.0],
+      "air_forward_distance": 75.0,
+      "air_end_offset_z": 50.0,
+      "trace_radius_ratio": 1.0,
+      "ground_half_height_ratio": 0.7,
+      "air_half_height_ratio": 1.0,
+      "clearance_padding_cm": 2.0,
+      "min_obstacle_height_cm": 50.0,
+      "max_obstacle_height_cm": 280.0
+    },
+    "chooser_decision_table": {
+      "columns": [
+        {"name": "HasFrontLedge", "type": "bool"},
+        {"name": "HasBackLedge", "type": "bool"},
+        {"name": "HasBackFloor", "type": "bool"},
+        {"name": "ObstacleHeight", "type": "float_range"},
+        {"name": "ObstacleDepth", "type": "float_range"},
+        {"name": "BackLedgeHeight", "type": "float_range"},
+        {"name": "ActionType", "type": "output_enum"}
+      ],
+      "rules": [
+        {"HasFrontLedge": true, "HasBackLedge": true, "HasBackFloor": true, "ObstacleDepth": [0.0, 59.0], "BackLedgeHeight": [50.0, null], "ActionType": "Hurdle"},
+        {"HasFrontLedge": true, "HasBackLedge": true, "HasBackFloor": true, "ObstacleDepth": [0.0, 59.0], "BackLedgeHeight": [0.0, 10.0], "ActionType": "Mantle"},
+        {"HasFrontLedge": true, "HasBackLedge": true, "HasBackFloor": false, "ObstacleDepth": [0.0, 59.0], "ActionType": "Vault"},
+        {"HasFrontLedge": true, "ObstacleHeight": [50.0, 210.0], "ObstacleDepth": [59.0, null], "ActionType": "Mantle"},
+        {"HasFrontLedge": true, "ObstacleHeight": [210.0, 290.0], "ObstacleDepth": [59.0, null], "ActionType": "Climb"}
+      ]
+    },
+    "motion_warping_targets": [
+      {"name": "FrontLedge", "warp_translation": true, "warp_rotation": true, "ignore_z_axis": false},
+      {"name": "BackLedge", "warp_translation": true, "warp_rotation": false, "ignore_z_axis": false},
+      {"name": "BackFloor", "warp_translation": true, "warp_rotation": false, "ignore_z_axis": false}
+    ],
+    "morphology_overrides": {
+      "biped": {"enabled": true, "height_scale": 1.0},
+      "quadruped": {"enabled": true, "supported_actions": ["LeapVault", "Mantle"], "height_scale": 0.65},
+      "aquatic_limbless": {"enabled": false}
+    }
+  }
+}

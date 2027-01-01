@@ -74,7 +74,7 @@
 
 ```powershell
 $env:ANIM_BUILD_MCP_PORT = "8012"
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/traversal_synthesizer.py `
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/traversal_synthesizer.py" `
   .\traversal-input.json --port 8012 --pretty `
   --output .\traversal-report.json
 ```
@@ -93,7 +93,7 @@ py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/traversal_synthesizer.py `
 先运行专属标准库测试。
 
 ```powershell
-py -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/tests/test_codex_02_gasp_parkour.py
+py -X utf8 "$DSH_UE_STUDIO_ROOT/tools/anim-build/tests/test_codex_02_gasp_parkour.py"
 ```
 
 进入 UE 后，使用 `run_editor.py --url http://127.0.0.1:8012/mcp` 运行 Chooser 与 Montage

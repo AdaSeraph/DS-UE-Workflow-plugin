@@ -1,6 +1,6 @@
 # Knowledge cards — D. Lyra Experience system
 # Source of truth: AdaSeraph/UnrealEngine5.8 @ f45729c (5.8.4), Samples/Games/Lyra. code_ref paths are relative
-# to that repo root. Schema and process: docs/engine-reference/unreal/lyra-gamefeatures-distill.md
+# to that repo root. Schema and process: <STUDIO>/engine-reference/unreal/lyra-gamefeatures-distill.md
 
 - id: D.def.fields
   topic: Experience / definition
@@ -137,7 +137,7 @@
   key_symbols: [ULyraExperienceManagerComponent::EndPlay]
   code_ref: [Samples/Games/Lyra/Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:24]
   ue_version: "5.8.4"
-  sources: ["studio:.claude/skills/ue-lyra-experiences/SKILL.md@864b227 Gotchas"]
+  sources: ["studio:<STUDIO>/skills/ue-lyra-experiences/SKILL.md@864b227 Gotchas"]
   confidence: conflict
 
 - id: D.pawndata.fields

@@ -260,8 +260,10 @@ def build_command(
 
 def _transient_output(output: str) -> bool:
     lowered = output.casefold()
+    if "othercompilationerror" in lowered or re.search(r":\s*(?:fatal\s+)?error\s+c\d+", lowered):
+        return False
     if "ubaserver" in lowered:
-        return any(token in lowered for token in ("error", "failed", "mutex", "used by", "unable"))
+        return any(token in lowered for token in ("mutex", "used by", "unable to start", "uba server failed"))
     return any(marker in lowered for marker in TRANSIENT_MARKERS if marker != "ubaserver")
 
 

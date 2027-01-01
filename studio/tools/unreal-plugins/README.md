@@ -16,7 +16,7 @@ under the project's `Plugins/`, so a plugin in this folder is inert until a deve
   removed (skill-hunt §5a). Nothing else was changed; line endings are upstream's.
 - Not copied: `test_prompts/` (upstream's QA prompt fixtures — several say "force delete without
   asking"), `FAB-*.md` (store listing copy), `Content/FabImages/` (store screenshots).
-- **Do not run `VibeUE.GenerateAgentConfig`**: it writes a managed block into `<STUDIO>/STUDIO.md`.
+- **Do not run `VibeUE.GenerateAgentConfig`**: it writes a managed block into the project's legacy `CLAUDE.md` (whereas DSH reads `AGENTS.md`).
 - Network-reaching tools (`deep_research`, `terrain_data`, the Fab client) run only when the user
   asked for that lookup.
 

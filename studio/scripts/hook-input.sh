@@ -6,9 +6,9 @@
 # (validate-read.sh) read the payload through this script, so the JSON
 # decoding and the Edit rebuild exist once.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/hook-input.sh [--root DIR] [--new FILE] < payload.json
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/hook-input.sh" [--root DIR] [--new FILE] < payload.json
 #   --new FILE   also write the content the file will hold to FILE: Write's
 #                content, or Edit's old_string replaced by new_string in the
 #                current file (first match, or every one with replace_all)
@@ -35,6 +35,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 LC_ALL=C
 export LC_ALL
@@ -57,7 +58,7 @@ INPUT=$(cat)
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "hook-input: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "hook-input: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "hook-input: cannot read project root" >&2; exit 1; }
 fi
 
 # Decodes the payload without jq. HI_MODE=head prints the tool name, the

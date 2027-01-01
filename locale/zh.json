@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "UE Studio 工作流",
-    "description": "把 DSH 变成一个 Unreal Engine 5 游戏工作室。新建会话并选择 UE Studio 预设后，可使用 162 个斜杠技能和 49 个可按名称委派的角色代理。插件随包提供工作室的命令行辅助脚本、模板、文档和 Unreal MCP 扩展安装器；它只注册一个 shell 环境变量和一段提示词，默认不发起网络连接。Unreal MCP 服务器默认关闭，需在插件页启用。Claude 专属的 hooks、按技能限制工具、模型层级和代理记忆未迁移；Unreal 侧的 MCP 扩展仍是 Unreal 插件，由工作室安装技能部署。",
+    "description": "把 DSH 变成一个 Unreal Engine 5 游戏工作室（v2.0.0，Snapshot v4）。新建会话并选择 UE Studio 预设后，可使用 169 个斜杠技能和 52 个角色代理（其中 8 个可继续委派）。随包提供独立 CLI 护栏脚本（studio/hooks/）、适配后的 studio-tests/、文档、引擎参考与 Unreal MCP 扩展源码；纯 Claude 宿主的 settings.json 和 statusline.sh 已移除。仅注册一个环境变量（DSH_UE_STUDIO_ROOT）和一段提示词，默认不发起网络连接。三条可选 HTTP MCP 服务行（unreal-mcp:8000、animloco:8017、als-agent-bridge:8012）默认禁用，并可通过 setup-mcp.sh dsh-config 生成本地 stdio 配置。按技能工具白名单、模型层级、maxTurns 与代理记忆以 DSH Runtime Constraints 文档化说明，而非宿主自动拦截。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

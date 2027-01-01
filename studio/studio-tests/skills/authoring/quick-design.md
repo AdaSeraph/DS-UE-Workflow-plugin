@@ -5,7 +5,7 @@
 `/quick-design [brief description of the change]` produces a lightweight Quick
 Design Spec for a change too small for a full GDD. It first classifies the
 change as **Tuning**, **Tweak**, **Addition** or **New Small System** and
-confirms the classification with an `AskUserQuestion` whose option `[F]`
+confirms the classification with an `ask_user_question` whose option `[F]`
 redirects to `/design-system`. A change that introduces a system with
 significant cross-system dependencies, needs more than about a week of work, or
 alters a system's core rules is redirected to `/design-system` instead (verdict
@@ -51,7 +51,7 @@ agent. The review mode setting has no effect on it.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -77,7 +77,7 @@ Fixture defaults.
 7. It prints the handoff block (path, type, system, GDD update status) and "Verdict: **COMPLETE**"
 
 **Assertions:**
-- [ ] The classification is confirmed via `AskUserQuestion` before any context scan or drafting
+- [ ] The classification is confirmed via `ask_user_question` before any context scan or drafting
 - [ ] The prior dash-cooldown spec is named in the context report even though it does not conflict
 - [ ] The draft uses the Tweak/Addition format, and its Design Delta quotes the current GDD text
 - [ ] The full draft is shown before the write approval is asked

@@ -1,18 +1,24 @@
 {
-  "schema": 1,
+  "schema": 2,
   "package": "@adaseraph/dsh-ue-studio",
-  "sourceCommit": "39466ca5d3767b3a203c83dede276c8933919db4",
+  "sourceCommit": "ec31413a5fffbe2ba1cb1066751a54332b1cc03f",
   "dshRange": "^0.3.0-rc.2",
   "rootPreset": "ue-studio",
   "rolePresetPrefix": "ue-studio-",
   "counts": {
-    "skills": 162,
+    "skills": 169,
     "skillsWithDSHPreflight": 68,
-    "agents": 49,
-    "rolePresets": 49
+    "agents": 52,
+    "rolePresets": 52,
+    "delegatingAgents": 8,
+    "hooks": 19,
+    "scripts": 34,
+    "studioTestSpecs": 221
   },
   "skills": [
     "adopt",
+    "als-architect",
+    "als-gasp-architect",
     "als-reconstruct",
     "anim-architect",
     "architecture-decision",
@@ -37,6 +43,7 @@
     "design-system",
     "dev-story",
     "estimate",
+    "gasp-architect",
     "gate-check",
     "help",
     "hotfix",
@@ -94,6 +101,10 @@
     "ue-actor-component-architecture",
     "ue-ai-combat-behavior",
     "ue-ai-navigation",
+    "ue-als-blueprint-architecture",
+    "ue-als-gasp-hybrid-architecture",
+    "ue-anim-capability-extension",
+    "ue-anim-morphology-generalization",
     "ue-animation-system",
     "ue-animation-transition-math",
     "ue-anti-cheat-surface",
@@ -247,455 +258,861 @@
   ],
   "agents": [
     {
+      "name": "accessibility-specialist",
       "role": "accessibility-specialist",
       "preset": "ue-studio-accessibility-specialist",
       "sourcePath": ".claude/agents/accessibility-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 10,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "ai-programmer",
       "role": "ai-programmer",
       "preset": "ue-studio-ai-programmer",
       "sourcePath": ".claude/agents/ai-programmer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "als-blueprint-architect",
+      "role": "als-blueprint-architect",
+      "preset": "ue-studio-als-blueprint-architect",
+      "sourcePath": ".claude/agents/als-blueprint-architect.md",
+      "agentTool": true,
+      "webSearch": false,
+      "webFetch": false,
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "als-architect",
+        "ue-als-blueprint-architecture",
+        "ue-animation-system",
+        "ue-animation-transition-math"
+      ]
+    },
+    {
+      "name": "als-gasp-blueprint-architect",
+      "role": "als-gasp-blueprint-architect",
+      "preset": "ue-studio-als-gasp-blueprint-architect",
+      "sourcePath": ".claude/agents/als-gasp-blueprint-architect.md",
+      "agentTool": true,
+      "webSearch": false,
+      "webFetch": false,
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "als-gasp-architect",
+        "ue-als-gasp-hybrid-architecture",
+        "ue-gasp-overlay-layering",
+        "ue-animation-system"
+      ]
+    },
+    {
+      "name": "als-reconstruction-engineer",
       "role": "als-reconstruction-engineer",
       "preset": "ue-studio-als-reconstruction-engineer",
       "sourcePath": ".claude/agents/als-reconstruction-engineer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 60,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "analytics-engineer",
       "role": "analytics-engineer",
       "preset": "ue-studio-analytics-engineer",
       "sourcePath": ".claude/agents/analytics-engineer.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "anim-blueprint-architect",
       "role": "anim-blueprint-architect",
       "preset": "ue-studio-anim-blueprint-architect",
       "sourcePath": ".claude/agents/anim-blueprint-architect.md",
       "agentTool": true,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "anim-architect",
+        "ue-animation-system",
+        "ue-anim-morphology-generalization",
+        "ue-anim-capability-extension"
+      ],
+      "relatedAgents": [
+        "ue-blueprint-specialist"
+      ]
     },
     {
+      "name": "art-director",
       "role": "art-director",
       "preset": "ue-studio-art-director",
       "sourcePath": ".claude/agents/art-director.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "audio-director",
       "role": "audio-director",
       "preset": "ue-studio-audio-director",
       "sourcePath": ".claude/agents/audio-director.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "community-manager",
       "role": "community-manager",
       "preset": "ue-studio-community-manager",
       "sourcePath": ".claude/agents/community-manager.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "sonnet",
+      "maxTurns": 10,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "creative-director",
       "role": "creative-director",
       "preset": "ue-studio-creative-director",
       "sourcePath": ".claude/agents/creative-director.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "opus",
+      "maxTurns": 30,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "devops-engineer",
       "role": "devops-engineer",
       "preset": "ue-studio-devops-engineer",
       "sourcePath": ".claude/agents/devops-engineer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 10,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "economy-designer",
       "role": "economy-designer",
       "preset": "ue-studio-economy-designer",
       "sourcePath": ".claude/agents/economy-designer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "engine-programmer",
       "role": "engine-programmer",
       "preset": "ue-studio-engine-programmer",
       "sourcePath": ".claude/agents/engine-programmer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "game-designer",
       "role": "game-designer",
       "preset": "ue-studio-game-designer",
       "sourcePath": ".claude/agents/game-designer.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": [
+        "balance-check"
+      ]
     },
     {
+      "name": "gameplay-programmer",
       "role": "gameplay-programmer",
       "preset": "ue-studio-gameplay-programmer",
       "sourcePath": ".claude/agents/gameplay-programmer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "gasp-blueprint-architect",
+      "role": "gasp-blueprint-architect",
+      "preset": "ue-studio-gasp-blueprint-architect",
+      "sourcePath": ".claude/agents/gasp-blueprint-architect.md",
+      "agentTool": true,
+      "webSearch": false,
+      "webFetch": false,
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "gasp-architect",
+        "ue-animation-system",
+        "ue-gasp-motion-matching-data",
+        "ue-gasp-animgraph-warping"
+      ]
+    },
+    {
+      "name": "lead-programmer",
       "role": "lead-programmer",
       "preset": "ue-studio-lead-programmer",
       "sourcePath": ".claude/agents/lead-programmer.md",
       "agentTool": true,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "opus",
+      "maxTurns": 25,
+      "memory": "project",
+      "isolation": null,
+      "skills": [
+        "tech-debt"
+      ]
     },
     {
+      "name": "level-designer",
       "role": "level-designer",
       "preset": "ue-studio-level-designer",
       "sourcePath": ".claude/agents/level-designer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "live-ops-designer",
       "role": "live-ops-designer",
       "preset": "ue-studio-live-ops-designer",
       "sourcePath": ".claude/agents/live-ops-designer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "localization-lead",
       "role": "localization-lead",
       "preset": "ue-studio-localization-lead",
       "sourcePath": ".claude/agents/localization-lead.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "narrative-director",
       "role": "narrative-director",
       "preset": "ue-studio-narrative-director",
       "sourcePath": ".claude/agents/narrative-director.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "network-programmer",
       "role": "network-programmer",
       "preset": "ue-studio-network-programmer",
       "sourcePath": ".claude/agents/network-programmer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "performance-analyst",
       "role": "performance-analyst",
       "preset": "ue-studio-performance-analyst",
       "sourcePath": ".claude/agents/performance-analyst.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "producer",
       "role": "producer",
       "preset": "ue-studio-producer",
       "sourcePath": ".claude/agents/producer.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "opus",
+      "maxTurns": 30,
+      "memory": "project",
+      "isolation": null,
+      "skills": [
+        "scope-check",
+        "estimate"
+      ]
     },
     {
+      "name": "prototyper",
       "role": "prototyper",
       "preset": "ue-studio-prototyper",
       "sourcePath": ".claude/agents/prototyper.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 25,
+      "memory": null,
+      "isolation": "worktree",
+      "skills": []
     },
     {
+      "name": "qa-lead",
       "role": "qa-lead",
       "preset": "ue-studio-qa-lead",
       "sourcePath": ".claude/agents/qa-lead.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": [
+        "bug-report",
+        "release-checklist"
+      ]
     },
     {
+      "name": "qa-tester",
       "role": "qa-tester",
       "preset": "ue-studio-qa-tester",
       "sourcePath": ".claude/agents/qa-tester.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 10,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "release-manager",
       "role": "release-manager",
       "preset": "ue-studio-release-manager",
       "sourcePath": ".claude/agents/release-manager.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "release-checklist",
+        "changelog",
+        "patch-notes"
+      ]
     },
     {
+      "name": "security-engineer",
       "role": "security-engineer",
       "preset": "ue-studio-security-engineer",
       "sourcePath": ".claude/agents/security-engineer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "sound-designer",
       "role": "sound-designer",
       "preset": "ue-studio-sound-designer",
       "sourcePath": ".claude/agents/sound-designer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 10,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "systems-designer",
       "role": "systems-designer",
       "preset": "ue-studio-systems-designer",
       "sourcePath": ".claude/agents/systems-designer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "technical-artist",
       "role": "technical-artist",
       "preset": "ue-studio-technical-artist",
       "sourcePath": ".claude/agents/technical-artist.md",
       "agentTool": true,
       "webSearch": true,
       "webFetch": true,
-      "bash": true
+      "bash": true,
+      "model": "opus",
+      "maxTurns": 40,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "technical-director",
       "role": "technical-director",
       "preset": "ue-studio-technical-director",
       "sourcePath": ".claude/agents/technical-director.md",
       "agentTool": true,
       "webSearch": true,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "opus",
+      "maxTurns": 30,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "tools-programmer",
       "role": "tools-programmer",
       "preset": "ue-studio-tools-programmer",
       "sourcePath": ".claude/agents/tools-programmer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "ue-animation-specialist",
       "role": "ue-animation-specialist",
       "preset": "ue-studio-ue-animation-specialist",
       "sourcePath": ".claude/agents/ue-animation-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-animation-system",
+        "ue-als-blueprint-architecture",
+        "ue-als-gasp-hybrid-architecture",
+        "ue-anim-morphology-generalization",
+        "ue-anim-capability-extension"
+      ]
     },
     {
+      "name": "ue-asset-pipeline-specialist",
       "role": "ue-asset-pipeline-specialist",
       "preset": "ue-studio-ue-asset-pipeline-specialist",
       "sourcePath": ".claude/agents/ue-asset-pipeline-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-editor-tools"
+      ]
     },
     {
+      "name": "ue-blueprint-specialist",
       "role": "ue-blueprint-specialist",
       "preset": "ue-studio-ue-blueprint-specialist",
       "sourcePath": ".claude/agents/ue-blueprint-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "ue-gas-specialist",
       "role": "ue-gas-specialist",
       "preset": "ue-studio-ue-gas-specialist",
       "sourcePath": ".claude/agents/ue-gas-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-gameplay-abilities"
+      ]
     },
     {
+      "name": "ue-materials-specialist",
       "role": "ue-materials-specialist",
       "preset": "ue-studio-ue-materials-specialist",
       "sourcePath": ".claude/agents/ue-materials-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-materials-rendering"
+      ]
     },
     {
+      "name": "ue-niagara-specialist",
       "role": "ue-niagara-specialist",
       "preset": "ue-studio-ue-niagara-specialist",
       "sourcePath": ".claude/agents/ue-niagara-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-niagara-effects"
+      ]
     },
     {
+      "name": "ue-pcg-specialist",
       "role": "ue-pcg-specialist",
       "preset": "ue-studio-ue-pcg-specialist",
       "sourcePath": ".claude/agents/ue-pcg-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-procedural-generation"
+      ]
     },
     {
+      "name": "ue-pipeline-plugin-specialist",
       "role": "ue-pipeline-plugin-specialist",
       "preset": "ue-studio-ue-pipeline-plugin-specialist",
       "sourcePath": ".claude/agents/ue-pipeline-plugin-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-module-build-system"
+      ]
     },
     {
+      "name": "ue-render-pipeline-specialist",
       "role": "ue-render-pipeline-specialist",
       "preset": "ue-studio-ue-render-pipeline-specialist",
       "sourcePath": ".claude/agents/ue-render-pipeline-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-stylized-render-pipeline"
+      ]
     },
     {
+      "name": "ue-render-plugin-specialist",
       "role": "ue-render-plugin-specialist",
       "preset": "ue-studio-ue-render-plugin-specialist",
       "sourcePath": ".claude/agents/ue-render-plugin-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 30,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-scene-view-extension"
+      ]
     },
     {
+      "name": "ue-replication-specialist",
       "role": "ue-replication-specialist",
       "preset": "ue-studio-ue-replication-specialist",
       "sourcePath": ".claude/agents/ue-replication-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "ue-umg-specialist",
       "role": "ue-umg-specialist",
       "preset": "ue-studio-ue-umg-specialist",
       "sourcePath": ".claude/agents/ue-umg-specialist.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-lyra-ui"
+      ]
     },
     {
+      "name": "ui-programmer",
       "role": "ui-programmer",
       "preset": "ue-studio-ui-programmer",
       "sourcePath": ".claude/agents/ui-programmer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "unreal-specialist",
       "role": "unreal-specialist",
       "preset": "ue-studio-unreal-specialist",
       "sourcePath": ".claude/agents/unreal-specialist.md",
       "agentTool": true,
       "webSearch": true,
       "webFetch": false,
-      "bash": true
+      "bash": true,
+      "model": "sonnet",
+      "maxTurns": 20,
+      "memory": null,
+      "isolation": null,
+      "skills": [
+        "ue-cpp-foundations"
+      ]
     },
     {
+      "name": "ux-designer",
       "role": "ux-designer",
       "preset": "ue-studio-ux-designer",
       "sourcePath": ".claude/agents/ux-designer.md",
       "agentTool": false,
       "webSearch": true,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "world-builder",
       "role": "world-builder",
       "preset": "ue-studio-world-builder",
       "sourcePath": ".claude/agents/world-builder.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     },
     {
+      "name": "writer",
       "role": "writer",
       "preset": "ue-studio-writer",
       "sourcePath": ".claude/agents/writer.md",
       "agentTool": false,
       "webSearch": false,
       "webFetch": false,
-      "bash": false
+      "bash": false,
+      "model": "inherit",
+      "maxTurns": 20,
+      "memory": "project",
+      "isolation": null,
+      "skills": []
     }
   ],
   "mcpServers": [
     "unreal-mcp",
-    "animloco"
+    "animloco",
+    "als-agent-bridge"
   ],
   "notes": {
-    "uncommittedSourceChangeExcluded": true,
-    "sourceCounts": "162 skills and 49 agent files; upstream prose still says 161/48.",
-    "hooksMigrated": false,
-    "perSkillToolAllowlistsEnforced": false
+    "hooksMode": "standalone-cli",
+    "settingsJsonRemoved": true,
+    "statuslineRemoved": true,
+    "upstreamDocsVerbatim": true,
+    "perSkillToolAllowlistsEnforced": false,
+    "uncommittedSourceChangeExcluded": false,
+    "sourceCounts": "169 skills and 52 agent files (8 delegating)."
   }
 }

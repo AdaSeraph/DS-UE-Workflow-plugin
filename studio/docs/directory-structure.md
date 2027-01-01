@@ -2,9 +2,9 @@
 
 ```text
 /
-├── $DSH_UE_STUDIO_ROOT/STUDIO.md                    # Master configuration
+├── <STUDIO>/STUDIO.md                    # Master configuration
 ├── project.yaml                 # Machine-readable project config — engine, modes, stage (source of truth)
-├── $DSH_UE_STUDIO_ROOT/                     # Agent definitions, skills, hooks, rules, docs
+├── <STUDIO>/                     # Agent definitions, skills, hooks, rules, docs
 ├── Source/<Module>/             # Game C++ source — THE CODE ROOT (UnrealBuildTool modules), see below
 ├── Content/                     # Unreal assets (.uasset/.umap) — editor-owned, never hand-written
 ├── Config/                      # Unreal .ini config (DefaultEngine.ini, DefaultGame.ini, ...)
@@ -20,7 +20,7 @@
 ├── production/                  # Production management (sprints, milestones, releases)
 │   ├── session-state/           # Ephemeral session state (active.md — gitignored)
 │   └── session-logs/            # Session audit trail (gitignored)
-└── $DSH_UE_STUDIO_ROOT/studio-tests/                # QA for the skills/agents themselves — /skill-test, /skill-improve
+└── <STUDIO>/studio-tests/                # QA for the skills/agents themselves — /skill-test, /skill-improve
 ```
 
 ## The code root is `Source/<Module>/`

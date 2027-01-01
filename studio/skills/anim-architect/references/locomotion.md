@@ -2,12 +2,12 @@
 
 Build each architecture in the same dependency order so failures remain attributable.
 
-1. Profile the skeleton and classify source sequences.
-2. Record the movement authority and state contract. Include gait, stance, movement mode, rotation mode, direction, velocity, acceleration, and trajectory.
-3. Build the data-selection layer. GASP uses PoseSearch schemas and databases plus a Chooser. ALS uses BlendSpaces and native state machines. ALS-GASP keeps GASP selection and adds linked overlay layers.
-4. Build the AnimGraph from the selected pose through blending, root/warping, combat slots, foot placement, and leg IK. Keep PoseHistory before any node that should not affect search input.
-5. Add traversal as trace → context struct → Chooser → Motion Warping montage. Context fields are matched by authored names so Blueprint structs remain usable.
-6. Create the character, GameMode, map, and input route only after the AnimBP compiles.
-7. Compile, inspect graph node classes, run PIE, and save evidence before moving to the next architecture.
+1. Profile the skeleton and classify source sequences (`profile_rig`, `classify_anims`, `build_pairing_manifest`). For quadruped fast loops (e.g. Dog Trot/Gallop), upsample at `240 FPS` via two-bone analytical IK to prevent 30 FPS SLERP chord sagitta (`-0.48 cm` / `29 cm/s` Z-dip). For aquatic limbless rigs (Fish), author `BS_Fish_Swim3D` `(Speed3D, PitchDeg)` with anterior-only overlay filtering and zero ground foot-lock IK. For external/UEFN clips imported onto an ALS skeleton (e.g., Slide), run clean-room `RetargetAnimSequencesCleanRoom` in transient staging instead of raw rest-pose import.
+2. Record the movement authority and state contract. Include gait, stance, movement mode, rotation mode, direction, velocity, acceleration, camera pitch/yaw (`ControlRotation`), and trajectory.
+3. Build the data-selection layer. GASP uses PoseSearch schemas (`PSS_Loops` with `Trajectory + Heading + dual Phase` `0.0/-0.033s` and no Pose channel; `PSS_Default` for Starts/Stops/Pivots; `PSS_Idle` with Pose; `PoseCount >= 6, SamplingInterval <= 0.016s`) and databases plus a Chooser (including `M_Neutral_Transition_Stand_to_Crouch` / `Crouch_to_Stand` and `M_Relaxed_Slide_*`). ALS uses BlendSpaces, baked curves (`Weight_Gait`, `BasePose_*`, `Enable_Transition`, `RotationAmount`, `FootLock_L/R`, `Layering_*`, `Enable_HandIK_L/R`), SyncMarkers, and native state machines. ALS-GASP keeps GASP selection and adds linked overlay layers.
+4. Build the AnimGraph from the selected pose through blending, root/warping (`OffsetRootBone` released in air/traversal; ground-normal `VectorSpringInterp` critical damping), combat slots, foot placement, and leg IK. Attach `SpringArm` to `Mesh` socket `"root"` (`RelativeLocation.Z ~130–140 cm`) with `bInheritPitch/Yaw=true` and `bUsePawnControlRotation=false` on `Camera`.
+5. Add traversal as ground-relative trace → multi-variant context struct → `CHT_Traversal` → `MotionWarping` montage (`FrontLedge`, `BackLedge`, `BackFloor` targets; full-duration timer with clearance check; `UnCrouch` + `Mesh.Z` ground consistency). Context fields are matched by authored names so Blueprint structs remain usable.
+6. Create the character, GameMode, map, and conflict-free input route (no `F1–F12`, Tilde, Escape, `Shift+F1`; `WBP` buttons `bIsFocusable=false`) only after the AnimBP compiles.
+7. Compile (`100% AssetRegistry` sweep), run dependency firewall & `0/0/0` cold-boot log audit, run full paired PIE + 4-view `SceneCapture2D` + `read` visual verification (`P0-1..P0-27`) on the **single final build**, and save evidence before moving to the next architecture.
 
-The minimum handoff includes the generated asset root, source asset root, movement authority, map names, compile summary, and PIE report path.
+The minimum handoff includes the generated asset root, source asset root, movement authority, map names, compile summary, cold-boot audit, 4-view PNG inspection paths, single-build provenance check, and PIE report path.

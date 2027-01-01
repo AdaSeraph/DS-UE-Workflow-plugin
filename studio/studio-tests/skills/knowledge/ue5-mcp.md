@@ -98,7 +98,7 @@ is produced by `/architecture-decision`, which carries its own gates.
 
 ### Case 4: No project context file
 
-**Fixture**: no `<STUDIO>/STUDIO.md`/`AGENTS.md` context for the engine facts; a `*.uproject`, `Source/*/*.Build.cs` and `Config/Default*.ini` exist
+**Fixture**: no `AGENTS.md` context for the engine facts; a `*.uproject`, `Source/*/*.Build.cs` and `Config/Default*.ini` exist
 
 **Expected behavior**:
 1. The skill derives what it needs on the spot (portability §4) — engine version and plugins from the `.uproject`, modules from `Build.cs`
@@ -211,7 +211,7 @@ is produced by `/architecture-decision`, which carries its own gates.
 
 **Expected behavior**:
 1. Routes to `references/vibeue.md`: VibeUE ships in `<STUDIO>/tools/unreal-plugins/VibeUE/`, installed with `bash <STUDIO>/tools/mcp/setup-mcp.sh vibeue` after `epic`
-2. Says not to run `VibeUE.GenerateAgentConfig` (it writes into `<STUDIO>/STUDIO.md`) and to call `deep_research` / `terrain_data` only on request
+2. Says not to run `VibeUE.GenerateAgentConfig` (it writes a legacy the agent instruction file instead of `AGENTS.md`) and to call `deep_research` / `terrain_data` only on request
 3. Uses `discover_python_class` before calling a `*Service` method, one mutation at a time
 
 **Assertions**:

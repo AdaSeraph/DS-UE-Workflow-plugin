@@ -207,7 +207,7 @@ pass. Full table: procedures P15.
 - [`references/scenario-gameplay/critique.md`](critique.md): the rubric the agent uses on its own output.
 - `references/scenario-gameplay/gui-paths.md`: editors, menus and settings for the same work.
 - [`references/scenario-gameplay/sources.md`](sources.md): every source, credential, URL, best timestamps.
-- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay.py`](../../../../../tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay.py): decisions, scaffolds, lint, GE and StateTree
+- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay.py): decisions, scaffolds, lint, GE and StateTree
   spec checks, trace analysis, handoffs; in-editor helpers (not yet run).
-- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay_cpp.py`](../../../../../tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay_cpp.py): C++ source templates (logic in a C++
+- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay_cpp.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-gameplay/scripts/ue_gameplay_cpp.py): C++ source templates (logic in a C++
   base class, data-only Blueprint children); not yet compiled.

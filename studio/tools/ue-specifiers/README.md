@@ -16,15 +16,15 @@ does nothing. The dictionary is benui's — the data behind
 | `tests/` | Offline fixture test (`Hallucinated.h`, one of each mistake) |
 
 ```bash
-python3 -I $DSH_UE_STUDIO_ROOT/tools/ue-specifiers/check_specifiers.py Source/MyGame
+python3 -I "$DSH_UE_STUDIO_ROOT/tools/ue-specifiers/check_specifiers.py" Source/MyGame
 ```
 
 ```bash
-python3 -I $DSH_UE_STUDIO_ROOT/tools/ue-specifiers/check_specifiers.py Source/MyGame --engine-root "C:/Program Files/Epic Games/UE_5.8"
+python3 -I "$DSH_UE_STUDIO_ROOT/tools/ue-specifiers/check_specifiers.py" Source/MyGame --engine-root "C:/Program Files/Epic Games/UE_5.8"
 ```
 
 ```bash
-python3 -I $DSH_UE_STUDIO_ROOT/tools/ue-specifiers/tests/test_check_specifiers.py
+python3 -I "$DSH_UE_STUDIO_ROOT/tools/ue-specifiers/tests/test_check_specifiers.py"
 ```
 
 For another engine version: `python3 -I <STUDIO>/tools/ue-specifiers/extract_uht_specifiers.py --engine-root <UE root>`, then re-run the generator.

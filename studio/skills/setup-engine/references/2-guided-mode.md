@@ -24,7 +24,7 @@ mode) and Read those ranges with offset and limit:
 
 ### Ask only what the concept did not already answer
 
-**Question 1 — Target platform** (via `AskUserQuestion`):
+**Question 1 — Target platform** (via `ask_user_question`):
 - Prompt: "What platforms are you targeting for this game?"
 - Options: `PC (Steam / Epic)` / `Console` / `Mobile (iOS / Android)` / `Web / Browser` / `Multiple platforms`
 - **Honest fit check, not a recommendation of another engine.** Unreal is strong
@@ -33,7 +33,7 @@ mode) and Read those ranges with offset and limit:
   note the cost (build size, device floor, iteration speed), and ask them to
   confirm before continuing. Never silently proceed on a poor-fit target.
 
-**Question 2 — Language balance** (via `AskUserQuestion`):
+**Question 2 — Language balance** (via `ask_user_question`):
 - Prompt: "How will gameplay code be split between C++ and Blueprint?"
 - Options:
   - `C++ primary, Blueprint for content (Recommended)` — systems in C++, designers extend via Blueprint

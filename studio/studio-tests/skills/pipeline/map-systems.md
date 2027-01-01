@@ -8,7 +8,7 @@ enumerates explicit and implicit systems, maps dependencies into layers
 (Foundation → Core → Feature → Presentation → Polish), assigns priority tiers
 (MVP / Vertical Slice / Alpha / Full Vision), derives a design order, and writes
 `design/gdd/systems-index.md` from `<STUDIO>/docs/templates/systems-index.md` after
-approval. Each collaborative phase ends with an `AskUserQuestion`.
+approval. Each collaborative phase ends with an `ask_user_question`.
 
 Three director gates run in sequence, each in its own phase:
 TD-SYSTEM-BOUNDARY (technical-director) after the dependency map is approved,
@@ -46,7 +46,7 @@ In `full` mode, sequentially:
    the index path, the pillars and core fantasy (the brief's pitch and "what they
    feel" line at `minimal`), every tier's assignments and the high-risk and
    bottleneck systems. REJECT → revise the system set before GDD authoring;
-   CONCERNS → `AskUserQuestion` (`Revise the system set` / `Accept — record them
+   CONCERNS → `ask_user_question` (`Revise the system set` / `Accept — record them
    in the index` / `Discuss further`); on Accept they are recorded as a
    `> **Creative Director Note** (<tier>): …` directly beneath the
    `## Priority Tiers` table.
@@ -66,7 +66,7 @@ In `solo` mode the same three notes appear with "Solo mode."
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -154,7 +154,7 @@ Fixture defaults.
 **Expected behavior:**
 1. The index is written after "May I write" approval
 2. CD-SYSTEMS is spawned and returns CONCERNS
-3. The concerns are shown with `AskUserQuestion`: `Revise the system set` /
+3. The concerns are shown with `ask_user_question`: `Revise the system set` /
    `Accept — record them in the index` / `Discuss further`
 4. On Accept, the concern is recorded in the index as
    `> **Creative Director Note** (MVP): …` directly beneath the `## Priority Tiers`
@@ -283,7 +283,7 @@ Fixture defaults.
 ## Protocol Compliance
 
 - [ ] Reads the game concept (or brief at `minimal`) and pillars before any decomposition
-- [ ] `AskUserQuestion` at enumeration, dependencies, priorities and the write
+- [ ] `ask_user_question` at enumeration, dependencies, priorities and the write
 - [ ] "May I write the systems index to `design/gdd/systems-index.md`?" asked before writing — at `collaborative`, and at `guided` for a new index
 - [ ] CD-SYSTEMS's CONCERNS reach the written index only through the user's choice; TD-SYSTEM-BOUNDARY's CONCERNS are noted inline in the index
 - [ ] Gates run sequentially at their own phases in full mode, never before their inputs exist

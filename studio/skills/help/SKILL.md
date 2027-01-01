@@ -4,7 +4,7 @@ description: What should I do next? Use when stuck or you don't know what to do.
 user-invocable: true
 metadata:
   argument-hint: '[optional: what you just finished, e.g. ''finished design-review'' or ''stuck on ADRs'']'
-  allowed-tools: Read, Glob, Grep, Agent, Bash(bash "*/.claude/skills/help/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash "*/.claude/skills/help/../../scripts/story-status.sh"), Bash(bash .claude/scripts/story-status.sh*), Bash(bash .claude/scripts/artifact-check.sh *), Bash(bash ".claude/scripts/artifact-check.sh" *), Bash(bash ./.claude/scripts/artifact-check.sh *), Bash(git log *)
+  allowed-tools: Read, Glob, Grep, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/story-status.sh"), Bash(bash "<STUDIO>/scripts/story-status.sh"*), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *), Bash(bash "<STUDIO>/scripts/artifact-check.sh" *), Bash(git log *)
   model: haiku
   portability: studio
   source-format: claude-code-skill
@@ -23,7 +23,7 @@ gap analysis, use `/project-stage-detect`.
 
 ## Live Project State
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys project.stage,workflow
@@ -31,11 +31,11 @@ gap analysis, use `/project-stage-detect`.
 
 Run the DSH preflight above now and use its output as-is:
 
-- **`project.stage`** from the config block is the authoritative phase for Step 2
+- **`project.stage`** from the preflight output is the authoritative phase for Step 2
   — it already applies the `project.yaml` → `production/stage.txt` fallback, and
   preserves values containing spaces (`Systems Design`).
-- **`workflow`** from the config block is the tier for Steps 2 and 5 — do not re-read it.
-- If the preflight produced no output, shell preprocessing is disabled; fall back to the
+- **`workflow`** from the preflight output is the tier for Steps 2 and 5 — do not re-read it.
+- If no preflight output rendered, shell preprocessing is disabled; fall back to the
   defaults in `<STUDIO>/docs/config-resolution.md`.
 
 ---
@@ -134,7 +134,7 @@ For each step in the current phase (from the catalog):
 **Resolve these deterministically — one call, not a glob per step:**
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh --phase [current-phase]
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh" --phase [current-phase]
 ```
 
 Run it exactly as written, here and below: from the project root, with the
@@ -191,7 +191,7 @@ At `minimal` the route is the catalog's `paths.minimal`, not a phase: engine →
 one call:
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh --path minimal
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/artifact-check.sh" --path minimal
 ```
 
 Map the statuses exactly as in Step 4. `implement` and `story-done` are
@@ -212,7 +212,7 @@ step is the first of these that applies:
    `Ready` or `Not Started` story) in build order — then `BLOCKED`, `OTHER`,
    `NO_STATUS` and the `COMPLETE` count:
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/scripts/story-status.sh"
@@ -368,7 +368,7 @@ Need more detail?
 - `/start` — re-orient from scratch
 - `/settings` — if the process feels mismatched to your project, adjust
   `modes.rigor`. Apply the change-triggers in
-  `$DSH_UE_STUDIO_ROOT/docs/settings-guidance.md § 4`: a **lower** tier when the user sounds
+  `"$DSH_UE_STUDIO_ROOT/docs/settings-guidance.md" § 4`: a **lower** tier when the user sounds
   overwhelmed by process (and rigor isn't already `minimal`), or a **higher** tier
   when the project has outgrown it (many systems, or in Production on
   `workflow: minimal`)

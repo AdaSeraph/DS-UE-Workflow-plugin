@@ -43,6 +43,11 @@ assert.ok(section.text.includes('agent_preset'));
 assert.ok(section.text.includes('ue-studio-'));
 assert.ok(section.text.includes('DSH preflight'));
 assert.ok(section.text.includes('not active'));
+assert.ok(section.text.includes('read_file') && section.text.includes('`read`'), 'context misses read_file -> read mapping');
+assert.ok(section.text.includes('dsh-config'), 'context misses setup-mcp.sh dsh-config guidance');
+assert.ok(section.text.includes('standalone') && section.text.includes('8011..8029'), 'context misses standalone CLI guardrail notes');
+assert.ok(section.text.includes('als-agent-bridge') && section.text.includes('8012'), 'context misses als-agent-bridge MCP row');
+assert.ok(section.text.includes('settings.json') && section.text.includes('statusline.sh'), 'context misses v2.0.0 removal note');
 
 // Self-reference from a preset patch must resolve this package. This is the
 // expression the generated presets use for their skill provider.

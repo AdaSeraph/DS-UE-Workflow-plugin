@@ -307,3 +307,37 @@ class AnimLocoProjectTools(unreal.ToolsetDefinition):
             },
             ok=len(outside) == 0,
         )
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_clean_room_purity(raw_root: str = "/Game/RawInputs", check_outside_animbuild: bool = True) -> str:
+        """T0 Hard Gate: Verify that raw_root (and optionally all non-/_AnimBuild/ content) contains 0 Blueprint/AnimBlueprint/Chooser/PoseSearch/BlendSpace/AnimMontage assets."""
+        from animloco.core import gate_audit
+
+        ar = get_ready_asset_registry()
+        raw_clean = raw_root.rstrip("/")
+        records = []
+        class_histogram: dict[str, int] = {}
+        for ad in ar.get_assets_by_path(raw_clean, recursive=True):
+            cls = str(ad.asset_class_path.asset_name)
+            pkg = str(ad.package_name)
+            records.append({"package": pkg, "class": cls})
+            class_histogram[cls] = class_histogram.get(cls, 0) + 1
+        result = gate_audit.audit_clean_room_records(records, raw_root=raw_clean)
+        result["class_histogram"] = dict(sorted(class_histogram.items()))
+
+        outside_bp_violations = []
+        if check_outside_animbuild:
+            bp_classes = ("Blueprint", "AnimBlueprint", "AnimLayerInterface", "WidgetBlueprint", "EditorUtilityWidgetBlueprint")
+            for ad in ar.get_assets_by_path("/Game", recursive=True):
+                pkg = str(ad.package_name)
+                if pkg.startswith("/Game/_AnimBuild/"):
+                    continue
+                cls = str(ad.asset_class_path.asset_name)
+                if cls in bp_classes:
+                    outside_bp_violations.append({"package": pkg, "class": cls})
+        result["outside_animbuild_blueprints"] = outside_bp_violations
+        result["outside_animbuild_blueprint_count"] = len(outside_bp_violations)
+        passed = (result["status"] == "PASS") and (len(outside_bp_violations) == 0)
+        result["status"] = "PASS" if passed else "FAIL"
+        return envelope("AnimLocoProjectTools.audit_clean_room_purity", result, ok=passed, asset=raw_clean)

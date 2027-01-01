@@ -24,7 +24,7 @@ Two regions, and the distinction is load-bearing:
 
 | Region | Who reads it | Rule |
 |--------|--------------|------|
-| `<!-- STATUS -->` … `<!-- /STATUS -->` | `statusline.sh` (breadcrumb, Production+ only) | Keep the markers even when empty |
+| `<!-- STATUS -->` … `<!-- /STATUS -->` | standalone scripts (`statusline.sh` removed in v2.0.0) | Keep the markers even when empty |
 | `<!-- CHECKPOINT -->` … `<!-- /CHECKPOINT -->` | `session-start.sh` (every start, including after a compaction) | **Overwrite, never append.** Under ~25 lines — shown verbatim |
 | Everything after `<!-- /CHECKPOINT -->` | humans, and an agent that wants detail | Free-form; no hook injects it |
 
@@ -42,7 +42,7 @@ anything else.
 `production/session-logs/`:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh            # --dry-run to preview
+bash "$DSH_UE_STUDIO_ROOT/scripts/rotate-session-state.sh"            # --dry-run to preview
 ```
 
 The checkpoint stays, the narrative is appended to a dated log, nothing is
@@ -112,7 +112,7 @@ Two directories, two purposes — reach for the right one:
 
 | Directory | Purpose | Invoked by |
 |---|---|---|
-| `<STUDIO>/hooks/` | Event-driven — wired into `settings.json` and fired by DeepSeek Harness | the harness |
+| `<STUDIO>/hooks/` | Standalone CLI guardrail scripts (upstream `settings.json` removed in v2.0.0) | manual CLI / git hooks / CI |
 | `<STUDIO>/scripts/` | Manually invoked from a skill body | `bash <STUDIO>/scripts/<name>.sh` |
 
 Current helpers:
@@ -125,11 +125,10 @@ Current helpers:
 
 Two rules for helpers:
 
-1. **Grant it the way `<STUDIO>/docs/config-resolution.md` shows.** `allowed-tools`
-   pre-approves commands; it does not restrict them — a skill without the grant
-   still runs the script, after a permission prompt. An injected `` !`cmd` `` in
-   the body is stricter: unapproved, it aborts the whole invocation, so it needs
-   the exact grant that doc gives.
+1. **Document permissions the way `<STUDIO>/docs/config-resolution.md` shows.**
+   *(Historical upstream host behavior: `allowed-tools` pre-approved commands and
+   unapproved `` !`cmd` `` preludes aborted skill load; in DSH, `metadata.allowed-tools`
+   is documentation only and shell commands run explicitly under DSH permissions.)*
 2. **Emit observations, not verdicts.** A script that scores or judges will
    eventually contradict a tier, mode, or per-system override it does not know
    about. Report what is on disk and let the caller decide what it means.

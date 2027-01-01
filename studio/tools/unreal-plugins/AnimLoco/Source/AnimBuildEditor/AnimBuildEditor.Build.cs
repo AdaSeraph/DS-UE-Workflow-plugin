@@ -13,7 +13,10 @@ public class AnimBuildEditor : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] {
 			"UnrealEd", "InputCore", "AssetRegistry", "AssetTools", "AnimGraph", "AnimGraphRuntime",
 			"AnimationBlueprintLibrary", "BlueprintGraph", "Kismet", "KismetCompiler", "Json", "JsonUtilities",
-			"AnimBuildRuntime", "ControlRig", "RigVMDeveloper", "ControlRigDeveloper", "ControlRigEditor"
+			"AnimBuildRuntime", "ControlRig", "RigVMDeveloper", "ControlRigDeveloper", "ControlRigEditor",
+			"SkeletalMeshUtilitiesCommon", "MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription",
+			"AnimationCore", "IKRig", "IKRigEditor", "Slate", "SlateCore", "ApplicationCore",
+			"PhysicsUtilities", "PhysicsCore"
 		});
 	}
 }

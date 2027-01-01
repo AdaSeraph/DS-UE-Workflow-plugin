@@ -88,7 +88,7 @@ narrative consistency check, not an optional review.
 **MANDATORY: apply the review mode before every gate spawn.**
 
 The value is already resolved — skills call
-`` !`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode` ``
+`bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode`
 (with the matching `allowed-tools` grant — see `config-resolution.md`)
 and read `review_mode` from the emitted block. Do **not** re-derive it here. The
 full chain (`project.local.yaml` → `project.yaml` → `production/review-mode.txt`
@@ -115,7 +115,7 @@ Apply the resolved mode:
 # Apply mode check, then:
 Spawn `[agent-name]` via `Agent`:
 - Gate: [GATE-ID] — `Agent` prompt instructs the agent to read
-  `$DSH_UE_STUDIO_ROOT/docs/director-gates/[gate-id].md` FIRST (parent must not read it)
+  `"$DSH_UE_STUDIO_ROOT/docs/director-gates/"[gate-id].md` FIRST (parent must not read it)
 - Context: [fields under that gate's **Context to pass**]
 - Await the verdict before proceeding.
 ```
@@ -138,7 +138,7 @@ every gate, so no Verdicts line lists it:
 | Verdict | Meaning | Default action |
 |---------|---------|----------------|
 | **APPROVE / READY** | No issues. Proceed. | Continue the workflow |
-| **CONCERNS [list]** | Issues present but not blocking. | Surface to user via `AskUserQuestion` — options: `Revise flagged items` / `Accept and proceed` / `Discuss further`. Revise flagged items: the specialist who drafted the section re-drafts it; the revision goes through the skill's normal approve-then-write step, and the header records `REVISED [date]`. |
+| **CONCERNS [list]** | Issues present but not blocking. | Surface to user via `ask_user_question` — options: `Revise flagged items` / `Accept and proceed` / `Discuss further`. Revise flagged items: the specialist who drafted the section re-drafts it; the revision goes through the skill's normal approve-then-write step, and the header records `REVISED [date]`. |
 | **REJECT / NOT READY [blockers]** | Blocking issues. Do not proceed. | Surface blockers to user. Do not write files or advance stage until resolved. |
 | **NOT ASSESSED [what was missing]** | An input the gate names was missing or unreadable, so no judgement was made. | Name what was missing. Never treat it as APPROVE/READY: supply the input and re-run the gate, or record NOT ASSESSED and let the skill's own verdict reflect it. |
 

@@ -22,7 +22,7 @@ before destructive steps (copy to `versions/vN YYYY-MM-DD label/`), never delete
 ```python
 import sys
 SKILLS = "/abs/path/skills"                                   # adjust
-sys.path[:0] = [SKILLS + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-world-building/scripts", SKILLS + "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-expert/scripts"]
+sys.path[:0] = [SKILLS + "<STUDIO>/tools/scenario-unreal/scenario-unreal-world-building/scripts", SKILLS + "<STUDIO>/tools/scenario-unreal/scenario-unreal-expert/scripts"]
 import ue_world as W, ue_run
 UPROJECT = "/Users/Shared/UEProjects/Valley/Valley.uproject"  # a path without spaces (Allar; version deltas)
 ```

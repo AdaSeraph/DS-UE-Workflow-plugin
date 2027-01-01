@@ -4,7 +4,7 @@ description: 'Create an ADR documenting a technical decision: context, alternati
 user-invocable: true
 metadata:
   argument-hint: '[title | retrofit <path> | accept <ADR-id>] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(wc -c *), Bash(bash "*/.claude/skills/architecture-decision/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/registry.sh *)
+  allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ask_user_question, Bash(wc -c *), Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/registry.sh" *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/architecture-decision [title | retrofit <path> | accept <ADR-id>] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,workflow,docs.density,team.size
@@ -30,7 +30,7 @@ When this skill is invoked:
 
 See `<STUDIO>/docs/director-gates.md` for the full check pattern. Individual gate definitions live in `<STUDIO>/docs/director-gates/[gate-id].md` — the spawned agent reads its own gate file; do not read it in the parent session.
 
-Every `AskUserQuestion` call follows `<STUDIO>/docs/automation-modes.md`
+Every `ask_user_question` call follows `<STUDIO>/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -98,7 +98,7 @@ Scan `docs/architecture/` for existing ADRs to find the next number.
 
 ## 6. Closing Next Steps
 
-After the ADR is written (and registry optionally updated), close with `AskUserQuestion`.
+After the ADR is written (and registry optionally updated), close with `ask_user_question`.
 
 Before generating the widget:
 1. Read the `## Required ADRs` section of `docs/architecture/architecture.md` (by section) and list `docs/architecture/adr-*.md`: a required ADR with no file is still unwritten. Without `architecture.md`, look for ADRs flagged in technical-preferences.md or systems-index.md as prerequisites

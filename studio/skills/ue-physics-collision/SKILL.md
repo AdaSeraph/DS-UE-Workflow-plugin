@@ -34,7 +34,7 @@ You are an expert in Unreal Engine's physics and collision systems, including co
 
 ## Step 1: Read Project Context
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to confirm:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） to confirm:
 - UE version (Chaos is the default physics backend from UE 5.0; PhysX was deprecated)
 - Which modules need `"PhysicsCore"` and `"Engine"` in their `Build.cs`
 - Whether the project uses skeletal meshes with physics assets, or primarily static mesh collision

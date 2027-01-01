@@ -1,0 +1,1654 @@
+{
+  "montages": {
+    "AM_M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Lfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Lfoot",
+      "seq_len": 1.6667,
+      "eff_len": 1.6667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.05,
+      "dur": 0.83,
+      "full_dur": 1.6167,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.0781,
+          "end": 0.2349,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.2349,
+          "end": 0.3989,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 0.4649,
+          "end": 0.598,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 0.5996,
+          "end": 0.8313,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ]
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_walk_F_Lfoot",
+      "seq_len": 4.5333,
+      "eff_len": 4.5333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.45,
+      "dur": 1.386,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.7333,
+          "end": 1.0598,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 1.0598,
+          "end": 1.1669,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.3654,
+          "end": 1.6394,
+          "provider": "None",
+          "bone": "interaction",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 4.0833
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_walk_F_Rfoot",
+      "seq_len": 3.9333,
+      "eff_len": 3.9333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.80,
+      "dur": 1.20,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.8617,
+          "end": 1.1683,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 1.1684,
+          "end": 1.2672,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 1.3122,
+          "end": 1.4934,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.5016,
+          "end": 1.8187,
+          "provider": "None",
+          "bone": "interaction",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 3.1333
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_run_F_Lfoot",
+      "seq_len": 2.7,
+      "eff_len": 2.7,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.52,
+      "dur": 0.603,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.4995,
+          "end": 0.7336,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 0.8,
+          "end": 1.017,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.18
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_run_F_Rfoot",
+      "seq_len": 2.6667,
+      "eff_len": 2.6667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.63,
+      "dur": 0.48,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.5084,
+          "end": 0.7488,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 0.8015,
+          "end": 1.0195,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.0367
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Rfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Rfoot",
+      "seq_len": 1.7667,
+      "eff_len": 1.7667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.11,
+      "dur": 0.844,
+      "full_dur": 1.6567,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.1658,
+          "end": 0.3791,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.3791,
+          "end": 0.4169,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 0.4696,
+          "end": 0.5996,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 0.6011,
+          "end": 0.8446,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ]
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_V2_Lfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_walk_F_V2_Lfoot",
+      "seq_len": 4.4,
+      "eff_len": 4.4,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.36,
+      "dur": 1.08,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.5205,
+          "end": 0.8325,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.8325,
+          "end": 0.9334,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 1.0403,
+          "end": 1.2078,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.2109,
+          "end": 1.4891,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 4.01
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_V2_Rfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_walk_F_V2_Rfoot",
+      "seq_len": 4.6667,
+      "eff_len": 4.6667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.45,
+      "dur": 1.08,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.5457,
+          "end": 0.8812,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.8813,
+          "end": 0.9674,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 1.0516,
+          "end": 1.1794,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.1762,
+          "end": 1.4481,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 4.2767
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Lfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Lfoot",
+      "seq_len": 3.0667,
+      "eff_len": 3.0667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.561,
+      "dur": 0.834,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.6768,
+          "end": 0.9129,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 0.9258,
+          "end": 1.0946,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.109,
+          "end": 1.2761,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.5057
+    },
+    "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Rfoot": {
+      "anim": "M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Rfoot",
+      "seq_len": 3.1333,
+      "eff_len": 3.1333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.57,
+      "dur": 0.862,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.6723,
+          "end": 0.8686,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 0.8884,
+          "end": 1.1316,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.1347,
+          "end": 1.3106,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.5633
+    },
+    "AM_M_Neutral_Traversal_Catch_Hurdle_low_stand": {
+      "anim": "M_Neutral_Traversal_Catch_Hurdle_low_stand",
+      "seq_len": 4.1667,
+      "eff_len": 4.1667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.85,
+      "dur": 1.158,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.8332,
+          "end": 0.9424,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.5632,
+          "end": 1.8311,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 3.3167
+    },
+    "AM_M_Neutral_Traversal_Catch_Hurdle_med_stand": {
+      "anim": "M_Neutral_Traversal_Catch_Hurdle_med_stand",
+      "seq_len": 4.0,
+      "eff_len": 4.0,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.85,
+      "dur": 1.1,
+      "full_dur": 1.98,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.84,
+          "end": 1.05,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.4969,
+          "end": 1.7017,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ]
+    },
+    "AM_M_Neutral_Traversal_Catch_Hurdle_high_stand": {
+      "anim": "M_Neutral_Traversal_Catch_Hurdle_high_stand",
+      "seq_len": 4.3333,
+      "eff_len": 4.3333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.895,
+      "dur": 1.294,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.8777,
+          "end": 1.012,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        },
+        {
+          "target": "BackFloor",
+          "start": 1.7501,
+          "end": 2.0001,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 3.4383
+    },
+    "AM_M_Neutral_Traversal_Vault_1_0_stand_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Vault_1_0_stand_F_Lfoot",
+      "seq_len": 2.5667,
+      "eff_len": 2.2,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.04,
+      "dur": 0.689,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.0825,
+          "end": 0.2706,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.271,
+          "end": 0.4667,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "BackLedge",
+          "start": 0.4711,
+          "end": 0.6034,
+          "provider": "None",
+          "bone": "None",
+          "warp_rot": false,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.16
+    },
+    "AM_M_Neutral_Traversal_Vault_1_0_walk_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Vault_1_0_walk_F_Rfoot",
+      "seq_len": 3.1667,
+      "eff_len": 2.9333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.398,
+      "dur": 0.916,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.5179,
+          "end": 0.9,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.9,
+          "end": 1.0667,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.5353
+    },
+    "AM_M_Neutral_Traversal_Vault_1_0_run_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Vault_1_0_run_F_Lfoot",
+      "seq_len": 3.0333,
+      "eff_len": 2.1333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.519,
+      "dur": 0.806,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.6187,
+          "end": 0.8354,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.836,
+          "end": 0.9001,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 1.6143
+    },
+    "AM_M_Neutral_Traversal_Catch_Vault_low": {
+      "anim": "M_Neutral_Traversal_Catch_Vault_low",
+      "seq_len": 3.5667,
+      "eff_len": 3.5667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.895,
+      "dur": 0.841,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.881,
+          "end": 0.9987,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.6717
+    },
+    "AM_M_Neutral_Traversal_Catch_Vault_med": {
+      "anim": "M_Neutral_Traversal_Catch_Vault_med",
+      "seq_len": 3.3333,
+      "eff_len": 3.3333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.885,
+      "dur": 0.64,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.8648,
+          "end": 0.9915,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.4483
+    },
+    "AM_M_Neutral_Traversal_Catch_Vault_high": {
+      "anim": "M_Neutral_Traversal_Catch_Vault_high",
+      "seq_len": 3.8333,
+      "eff_len": 3.8333,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.87,
+      "dur": 1.131,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.8538,
+          "end": 1.0381,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.9633
+    },
+    "AM_M_Neutral_Traversal_Mantle_1_0_stand_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Mantle_1_0_stand_F_Lfoot",
+      "seq_len": 2.0,
+      "eff_len": 2.0,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.05,
+      "dur": 1.371,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.1407,
+          "end": 0.365,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.365,
+          "end": 0.6992,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 1.95
+    },
+    "AM_M_Neutral_Traversal_Mantle_1_0_stand_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Mantle_1_0_stand_F_Rfoot",
+      "seq_len": 2.0,
+      "eff_len": 2.0,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.05,
+      "dur": 1.502,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.2253,
+          "end": 0.4496,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.4496,
+          "end": 0.8,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 1.95
+    },
+    "AM_M_Neutral_Traversal_Mantle_1_0_walk_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Mantle_1_0_walk_F_Lfoot",
+      "seq_len": 3.4,
+      "eff_len": 3.4,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.289,
+      "dur": 1.043,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.3926,
+          "end": 0.8106,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.8106,
+          "end": 0.9334,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 3.111
+    },
+    "AM_M_Neutral_Traversal_Mantle_1_0_walk_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Mantle_1_0_walk_F_Rfoot",
+      "seq_len": 3.8,
+      "eff_len": 3.8,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.585,
+      "dur": 1.087,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.7565,
+          "end": 1.191,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 1.191,
+          "end": 1.3327,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 3.215
+    },
+    "AM_M_Neutral_Traversal_Mantle_1_0_run_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Mantle_1_0_run_F_Lfoot",
+      "seq_len": 2.2333,
+      "eff_len": 2.2333,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "start_time": 0.281,
+      "dur": 0.451,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.3334,
+          "end": 0.5677,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.5677,
+          "end": 0.6666,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 1.9523
+    },
+    "AM_M_Neutral_Traversal_Mantle_1_0_run_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Mantle_1_0_run_F_Rfoot",
+      "seq_len": 2.2333,
+      "eff_len": 2.2333,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "start_time": 0.272,
+      "dur": 0.46,
+      "play_rate": 0.85,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.3271,
+          "end": 0.5677,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 0.5677,
+          "end": 0.6333,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 1.9613
+    },
+    "AM_M_Neutral_Traversal_Climb_Start_2_5_stand_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Climb_Start_2_5_stand_F_Lfoot",
+      "seq_len": 3.3333,
+      "eff_len": 2.75,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.085,
+      "dur": 1.804,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.4054,
+          "end": 0.732,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 2.665
+    },
+    "AM_M_Neutral_Traversal_Climb_Start_2_5_stand_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Climb_Start_2_5_stand_F_Rfoot",
+      "seq_len": 3.5,
+      "eff_len": 2.75,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.08,
+      "dur": 1.735,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.3333,
+          "end": 0.6692,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 2.67
+    },
+    "AM_M_Neutral_Traversal_Climb_Start_2_5_walk_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Climb_Start_2_5_walk_F_Lfoot",
+      "seq_len": 4.2333,
+      "eff_len": 3.6,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.741,
+      "dur": 2.172,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.984,
+          "end": 1.2937,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 1.2938,
+          "end": 1.6035,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.859
+    },
+    "AM_M_Neutral_Traversal_Climb_Start_2_5_walk_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Climb_Start_2_5_walk_F_Rfoot",
+      "seq_len": 4.2333,
+      "eff_len": 3.6,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.803,
+      "dur": 2.17,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 1.036,
+          "end": 1.3825,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        },
+        {
+          "target": "FrontLedge",
+          "start": 1.3833,
+          "end": 1.7298,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.797
+    },
+    "AM_M_Neutral_Traversal_Climb_Start_2_5_run_F_Lfoot": {
+      "anim": "M_Neutral_Traversal_Climb_Start_2_5_run_F_Lfoot",
+      "seq_len": 4.0,
+      "eff_len": 3.25,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.52,
+      "dur": 1.578,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.5184,
+          "end": 0.8848,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 1.0
+        }
+      ],
+      "full_dur": 2.73
+    },
+    "AM_M_Neutral_Traversal_Climb_Start_2_5_run_F_Rfoot": {
+      "anim": "M_Neutral_Traversal_Climb_Start_2_5_run_F_Rfoot",
+      "seq_len": 3.9667,
+      "eff_len": 3.35,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.54,
+      "dur": 1.478,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.521,
+          "end": 0.9011,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 2.81
+    },
+    "AM_M_Neutral_Traversal_Catch_Mantle_low_stand": {
+      "anim": "M_Neutral_Traversal_Catch_Mantle_low_stand",
+      "seq_len": 3.6667,
+      "eff_len": 3.6667,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.885,
+      "dur": 0.841,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.866,
+          "end": 1.0065,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 2.7817
+    },
+    "AM_M_Neutral_Traversal_Catch_Mantle_med_stand": {
+      "anim": "M_Neutral_Traversal_Catch_Mantle_med_stand",
+      "seq_len": 3.8333,
+      "eff_len": 3.8333,
+      "blend_in": 0.18,
+      "blend_out": 0.25,
+      "start_time": 0.91,
+      "dur": 1.161,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.8383,
+          "end": 1.12,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 2.9733
+    },
+    "AM_M_Neutral_Traversal_Catch_Cliff_high_standF": {
+      "anim": "M_Neutral_Traversal_Catch_Cliff_high_stand",
+      "seq_len": 5.0,
+      "eff_len": 5.0,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "start_time": 0.925,
+      "dur": 1.574,
+      "play_rate": 1.0,
+      "mw": [
+        {
+          "target": "FrontLedge",
+          "start": 0.9053,
+          "end": 1.0458,
+          "provider": "Bone",
+          "bone": "attach",
+          "warp_rot": true,
+          "rot_mult": 0.8
+        }
+      ],
+      "full_dur": 4.075
+    }
+  },
+  "chooser_rows": [
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Hurdle_low_stand",
+      "cat": "Hurdle",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "any",
+        "0,50",
+        "0,60",
+        "50,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Hurdle_med_stand",
+      "cat": "Hurdle",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "any",
+        "50,100",
+        "0,60",
+        "50,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Hurdle_high_stand",
+      "cat": "Hurdle",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "any",
+        "100,250",
+        "0,60",
+        "50,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Lfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "0,145",
+        "0,60",
+        "50,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_Lfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "0,145",
+        "0,60",
+        "50,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_Rfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "0,145",
+        "0,60",
+        "50,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_Lfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "0,145",
+        "0,60",
+        "50,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_Rfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "0,145",
+        "0,60",
+        "50,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Rfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "0,145",
+        "0,60",
+        "50,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_V2_Lfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "0,145",
+        "25,60",
+        "50,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_walk_F_V2_Rfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "0,145",
+        "25,60",
+        "50,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Lfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "0,145",
+        "25,60",
+        "50,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Rfoot",
+      "cat": "Hurdle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "0,145",
+        "25,60",
+        "50,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Vault_low",
+      "cat": "Vault",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "true",
+        "false",
+        "true",
+        "any",
+        "0,50",
+        "0,60",
+        "*,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Vault_med",
+      "cat": "Vault",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "true",
+        "false",
+        "true",
+        "any",
+        "50,80",
+        "0,60",
+        "*,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Vault_high",
+      "cat": "Vault",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "true",
+        "false",
+        "true",
+        "any",
+        "80,250",
+        "0,60",
+        "*,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Vault_1_0_stand_F_Lfoot",
+      "cat": "Vault",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "false",
+        "false",
+        "any",
+        "0,145",
+        "0,60",
+        "*,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Vault_1_0_walk_F_Rfoot",
+      "cat": "Vault",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "false",
+        "false",
+        "any",
+        "0,145",
+        "0,60",
+        "*,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Vault_1_0_run_F_Lfoot",
+      "cat": "Vault",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "true",
+        "false",
+        "false",
+        "any",
+        "0,145",
+        "0,60",
+        "*,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Mantle_low_stand",
+      "cat": "Mantle",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "true",
+        "any",
+        "0,50",
+        "*,*",
+        "*,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Mantle_med_stand",
+      "cat": "Mantle",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "true",
+        "any",
+        "50,100",
+        "*,*",
+        "*,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Catch_Cliff_high_standF",
+      "cat": "Mantle",
+      "in_air": "true",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "true",
+        "any",
+        "100,290",
+        "*,*",
+        "*,*",
+        "*,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Mantle_1_0_stand_F_Lfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "true",
+        "0,150",
+        "*,*",
+        "*,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Mantle_1_0_stand_F_Rfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "false",
+        "0,150",
+        "*,*",
+        "*,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Mantle_1_0_walk_F_Lfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "true",
+        "0,150",
+        "*,*",
+        "*,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Mantle_1_0_walk_F_Rfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "false",
+        "0,150",
+        "*,*",
+        "*,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Mantle_1_0_run_F_Lfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "true",
+        "0,150",
+        "*,*",
+        "*,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Mantle_1_0_run_F_Rfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "false",
+        "0,150",
+        "*,*",
+        "*,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Climb_Start_2_5_stand_F_Lfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "true",
+        "150,290",
+        "*,*",
+        "*,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Climb_Start_2_5_stand_F_Rfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "false",
+        "150,290",
+        "*,*",
+        "*,*",
+        "0,100"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Climb_Start_2_5_walk_F_Lfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "true",
+        "150,290",
+        "*,*",
+        "*,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Climb_Start_2_5_walk_F_Rfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "false",
+        "150,290",
+        "*,*",
+        "*,*",
+        "100,250"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Climb_Start_2_5_run_F_Lfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "true",
+        "150,290",
+        "*,*",
+        "*,*",
+        "250,*"
+      ]
+    },
+    {
+      "montage": "AM_M_Neutral_Traversal_Climb_Start_2_5_run_F_Rfoot",
+      "cat": "Mantle",
+      "in_air": "false",
+      "cells": [
+        "true",
+        "any",
+        "any",
+        "false",
+        "false",
+        "150,290",
+        "*,*",
+        "*,*",
+        "250,*"
+      ]
+    }
+  ],
+  "legacy_aliases": {
+    "AM_Traversal_Catch_Hurdle_Low": "AM_M_Neutral_Traversal_Catch_Hurdle_low_stand",
+    "AM_Traversal_Catch_Hurdle_Med": "AM_M_Neutral_Traversal_Catch_Hurdle_med_stand",
+    "AM_Traversal_Catch_Hurdle_High": "AM_M_Neutral_Traversal_Catch_Hurdle_high_stand",
+    "AM_Traversal_Hurdle_Low": "AM_M_Neutral_Traversal_Hurdle_1_0_stand_F_V2_Lfoot",
+    "AM_Traversal_Hurdle_Med": "AM_M_Neutral_Traversal_Hurdle_1_0_run_F_V2_Lfoot",
+    "AM_Traversal_Hurdle_High": "AM_M_Neutral_Traversal_Catch_Hurdle_high_stand",
+    "AM_Traversal_Vault_Low": "AM_M_Neutral_Traversal_Vault_1_0_stand_F_Lfoot",
+    "AM_Traversal_Vault_High": "AM_M_Neutral_Traversal_Vault_1_0_run_F_Lfoot",
+    "AM_Traversal_Mantle_Low": "AM_M_Neutral_Traversal_Mantle_1_0_run_F_Lfoot",
+    "AM_Traversal_Mantle_Med": "AM_M_Neutral_Traversal_Mantle_1_0_walk_F_Lfoot",
+    "AM_Traversal_Mantle_High": "AM_M_Neutral_Traversal_Climb_Start_2_5_stand_F_Lfoot",
+    "AM_Traversal_Climb_High": "AM_M_Neutral_Traversal_Climb_Start_2_5_run_F_Lfoot"
+  }
+}

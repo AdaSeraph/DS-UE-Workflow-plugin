@@ -1,19 +1,22 @@
 #!/usr/bin/env node
-// mcp-json.mjs — the JSON edits behind tools/mcp/setup-mcp.sh: plugin entries in a
-// .uproject and server entries in .mcp.json. Keeps the file's indentation, line
-// endings and BOM, so the diff shows only the entries that changed.
+// mcp-json.mjs — JSON helper behind tools/mcp/setup-mcp.sh: edits plugin entries in a
+// .uproject and bookkeeping entries in the DSH installer state JSON
+// ($DSH_HOME/ue-studio-mcp-installer-state.json). Never writes a project .mcp.json.
+// Keeps the file's indentation, line endings and BOM so diffs stay minimal.
 //
 // Usage: node mcp-json.mjs <command> <file> [args] [--dry-run]
 //   uproject-status <uproject> <Plugin>...       one line per plugin: <Plugin>\t<enabled|disabled|absent>
 //   uproject-enable <uproject> <Plugin>...       add or enable each; prints <Plugin>\t<added|enabled|unchanged>
 //   uproject-disable <uproject> <Plugin>...      disable each present entry; prints <Plugin>\t<disabled|unchanged|absent>
-//   mcp-list <mcp.json>                          one line per server: <name>\t<url or command + args>
-//   mcp-set <mcp.json> <name> <entry-json>       prints <name>\t<added|replaced|unchanged>
-//   mcp-remove <mcp.json> <name>                 prints <name>\t<removed|absent>
+//   mcp-list <state.json>                        one line per server: <name>\t<url or command + args>
+//   mcp-get <state.json> <name>                  print stored server entry JSON (exit 0 if present, 3 if absent)
+//   mcp-set <state.json> <name> <entry-json>     prints <name>\t<added|replaced|unchanged>
+//   mcp-remove <state.json> <name>               prints <name>\t<removed|absent>
 // --dry-run reports the same result lines and writes nothing.
-// Exit: 0 done, 1 unreadable or invalid input, 2 usage.
+// Exit: 0 done, 1 unreadable or invalid input, 2 usage, 3 absent (mcp-get).
 
 import fs from "node:fs";
+import path from "node:path";
 
 // Entries added (never edited) get these extra keys: the MCP server module stays out
 // of game, client and server targets (/ue5-mcp references/epic-server-setup.md §1).
@@ -30,7 +33,7 @@ function read(file, mustExist) {
     return { data: {}, style: { bom: "", eol: "\n", indent: "  " }, existed: false };
   }
   let text = fs.readFileSync(file, "utf8");
-  const bom = text.startsWith("﻿") ? "﻿" : "";
+  const bom = text.startsWith("\uFEFF") ? "\uFEFF" : "";
   if (bom) text = text.slice(1);
   const eol = text.includes("\r\n") ? "\r\n" : "\n";
   const m = text.match(/\n([ \t]+)\S/);
@@ -47,6 +50,8 @@ function read(file, mustExist) {
 
 function write(file, data, style, dry) {
   if (dry) return;
+  const dir = path.dirname(file);
+  if (dir && dir !== ".") fs.mkdirSync(dir, { recursive: true });
   const body = JSON.stringify(data, null, style.indent).replace(/\n/g, style.eol);
   fs.writeFileSync(file, style.bom + body + style.eol, "utf8");
 }
@@ -115,7 +120,22 @@ switch (cmd) {
   case "mcp-list": {
     if (!fs.existsSync(file)) break;
     const { data } = read(file, true);
+    if (data.mcpServers !== undefined && (!data.mcpServers || typeof data.mcpServers !== "object" || Array.isArray(data.mcpServers))) {
+      fail(`${file}: mcpServers must be a JSON object`);
+    }
     for (const [name, entry] of Object.entries(data.mcpServers || {})) console.log(`${name}\t${summary(entry)}`);
+    break;
+  }
+  case "mcp-get": {
+    const [name] = rest;
+    if (!name) fail("mcp-get needs <name>", 2);
+    if (!fs.existsSync(file)) process.exit(3);
+    const { data } = read(file, true);
+    if (data.mcpServers !== undefined && (!data.mcpServers || typeof data.mcpServers !== "object" || Array.isArray(data.mcpServers))) {
+      fail(`${file}: mcpServers must be a JSON object`);
+    }
+    if (!data.mcpServers || !(name in data.mcpServers)) process.exit(3);
+    console.log(JSON.stringify(data.mcpServers[name]));
     break;
   }
   case "mcp-set": {
@@ -128,7 +148,10 @@ switch (cmd) {
       fail(`entry is not valid JSON: ${e.message}`, 2);
     }
     const { data, style } = read(file, false);
-    if (!data.mcpServers || typeof data.mcpServers !== "object") data.mcpServers = {};
+    if (data.mcpServers !== undefined && (!data.mcpServers || typeof data.mcpServers !== "object" || Array.isArray(data.mcpServers))) {
+      fail(`${file}: mcpServers must be a JSON object`);
+    }
+    if (!data.mcpServers) data.mcpServers = {};
     const before = data.mcpServers[name];
     const state = before === undefined ? "added" : JSON.stringify(before) === JSON.stringify(entry) ? "unchanged" : "replaced";
     console.log(`${name}\t${state}`);
@@ -146,6 +169,9 @@ switch (cmd) {
       break;
     }
     const { data, style } = read(file, true);
+    if (data.mcpServers !== undefined && (!data.mcpServers || typeof data.mcpServers !== "object" || Array.isArray(data.mcpServers))) {
+      fail(`${file}: mcpServers must be a JSON object`);
+    }
     if (!data.mcpServers || !(name in data.mcpServers)) {
       console.log(`${name}\tabsent`);
       break;

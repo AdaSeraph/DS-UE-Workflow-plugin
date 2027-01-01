@@ -16,7 +16,7 @@ Three consequences, and none of them are optional reading:
    decides belongs in a hook — `<STUDIO>/hooks/` already enforces JSON validity
    and commit shape that way.
 3. **A rule with no `paths:` loads every session**, at the same priority as
-   `<STUDIO>/CLAUDE.md`. That is the lever for a rule that must always apply; it
+   `<STUDIO>/STUDIO.md`. That is the lever for a rule that must always apply; it
    costs context in every session, so it is a deliberate trade, not a default.
 
 Where a rule duplicates guidance an agent definition already carries, the two
@@ -34,7 +34,7 @@ To see which rules actually load, and why, wire the `InstructionsLoaded` hook �
 reason (`session_start`, `path_glob_match`, `nested_traversal`, `include`,
 `compact`) to `production/session-logs/instructions-loaded.log`.
 
-**Globs match regardless of case.** DeepSeek Harness 2.1.282 matches `paths:`
+**Globs match regardless of case.** upstream host 2.1.282 matches `paths:`
 gitignore-style and case-insensitively (observed; the docs do not say), so
 `Source/**/UI/**` also matches a lower-case `ui/` folder.
 
@@ -51,7 +51,7 @@ gitignore-style and case-insensitively (observed; the docs do not say), so
 | `test-standards.md` | `tests/**`, `Source/*Tests/**` | Test naming, coverage requirements, fixture patterns |
 | `prototype-code.md` | `prototypes/**` | Relaxed standards, README required, hypothesis documented |
 | `shader-code.md` | `assets/shaders/**`, `Shaders/**`, `Plugins/*/Shaders/**`, `**/*.{usf,ush}` | Naming conventions, performance targets, cross-platform rules |
-| `agent-memory.md` | `<STUDIO>/agent-memory/**` | The one place an agent may write unasked — and why a temporary absence must never be recorded as a durable fact |
+| `agent-memory.md` | workspace `production/` notes (no built-in `agent-memory/` in DSH) | The one place an agent may write unasked — and why a temporary absence must never be recorded as a durable fact |
 | `skill-authoring.md` | `<STUDIO>/skills/**`, `<STUDIO>/agents/**` | A check must be able to report that it did not run — the five obligations for verdicts, defaults, skips, sourcing and derived coverage |
 
 Two engine-facing rules match by file type rather than by folder alone:
@@ -61,7 +61,7 @@ Two engine-facing rules match by file type rather than by folder alone:
 - **`shader-code.md`** matches `.usf`/`.ush` shader source anywhere, plus `Shaders/**`
   and plugin `Shaders/` folders.
 - **Unreal scene and asset files** (`.uasset`, `.umap`) have no path rule: they are binary, so
-  `settings.json` denies `Edit` on them instead of a rule guiding the edit. (Upstream's
+  DSH permission settings govern `Edit` on them (upstream `settings.json` removed in v2.0.0) instead of a rule guiding the edit. (Upstream's
   `scene-files.md` covers only Godot and Unity text formats and is not shipped here.)
 
 > **`skill-authoring.md` is the odd one out and deliberately so.** Every other

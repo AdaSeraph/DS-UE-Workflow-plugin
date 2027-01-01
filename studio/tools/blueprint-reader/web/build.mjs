@@ -28,7 +28,7 @@ replace('</head>', `<link rel="canonical" href="https://ibrews.github.io/ue5-mcp
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blueprint Reader">
 <meta property="og:title" content="Blueprint Reader — Understand the graph. Keep the context small.">
-<meta property="og:description" content="Turn Unreal Blueprint text or a BlueprintUE link into a compact brief for Codex or Claude. Free and open source. Parsing stays in your browser.">
+<meta property="og:description" content="Turn Unreal Blueprint text or a BlueprintUE link into a compact brief for Codex or DeepSeek Harness. Free and open source. Parsing stays in your browser.">
 <meta property="og:url" content="https://ibrews.github.io/ue5-mcp/">
 <meta property="og:image" content="https://ibrews.github.io/ue5-mcp/social-card.png">
 <meta property="og:image:type" content="image/png">
@@ -45,7 +45,7 @@ replace('src="/local-app.js"', 'src="./app.js"');
 replace('href="/" class="brand"', 'href="./" class="brand"');
 replace('Runs on your computer', 'Parsing stays in your browser');
 replace('Paste an export, drop in its macros, or bring a BlueprintUE link.', 'Paste an export, add its macros, or bring a BlueprintUE link.');
-replace('</p></section>\n  <div class="workspace">', '</p><div class="actions"><button class="primary" type="button" id="try-example">Try a sample graph</button><a href="https://github.com/ibrews/ue5-mcp/tree/main/skills/blueprint-reader#readme" target="_blank" rel="noopener noreferrer">Get the Codex / Claude skill</a></div><p class="hint">Free and MIT licensed. No installation, account or AI API key.</p></section>\n  <div class="workspace">');
+replace('</p></section>\n  <div class="workspace">', '</p><div class="actions"><button class="primary" type="button" id="try-example">Try a sample graph</button><a href="https://github.com/ibrews/ue5-mcp/tree/main/skills/blueprint-reader#readme" target="_blank" rel="noopener noreferrer">Get the Codex / DSH skill</a></div><p class="hint">Free and MIT licensed. No installation, account or AI API key.</p></section>\n  <div class="workspace">');
 replace('Public or unlisted BlueprintUE URL', 'BlueprintUE source URL');
 replace('The export is fetched directly from BlueprintUE. Private or expired links need copied text.', 'Paste a link and click Read Blueprint. Our fetch helper retrieves the export; graph parsing stays in your browser. If a link fails, open BlueprintUE, copy its text, and choose Use copied text instead.');
 replace('</p></div>\n        <label class="file-zone"', '</p><button id="open-blueprintue" type="button" class="button">Open BlueprintUE ↗</button> <button id="use-copied-text" type="button" class="button">Use copied text instead</button></div>\n        <label class="file-zone"');

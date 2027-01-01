@@ -39,7 +39,7 @@ read them through this table.
 ## Using it
 
 ```bash
-py -X utf8 -c "import sys; sys.path.insert(0, '$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/scenario-unreal-expert/scripts'); import ue_env; print(ue_env.find_engine())"
+py -X utf8 -c "import os, sys; sys.path.insert(0, os.environ['DSH_UE_STUDIO_ROOT'] + '/tools/scenario-unreal/scenario-unreal-expert/scripts'); import ue_env; print(ue_env.find_engine())"
 ```
 
 On Windows use `py -X utf8` (the studio's Python, see `/skill-hunt` Step 2); elsewhere `python3`.
@@ -60,7 +60,7 @@ Studio rules that apply to every call:
 ## Checks
 
 ```bash
-python3 -I $DSH_UE_STUDIO_ROOT/tools/scenario-unreal/tests/test_family_imports.py -v
+python3 -I "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/tests/test_family_imports.py" -v
 ```
 
 Every module imports with system Python (a module that needs the editor's `unreal` is skipped,
@@ -71,8 +71,8 @@ layout, nothing in-engine.
 
 ```bash
 git clone --depth 1 https://github.com/scenario-labs/skills <dir>
-python3 -I $DSH_UE_STUDIO_ROOT/tools/scenario-unreal/port_from_upstream.py <dir>/skills/game-engines/unreal .
-python3 -I $DSH_UE_STUDIO_ROOT/tools/scenario-unreal/tests/test_family_imports.py
+python3 -I "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/port_from_upstream.py" <dir>/skills/game-engines/unreal .
+python3 -I "$DSH_UE_STUDIO_ROOT/tools/scenario-unreal/tests/test_family_imports.py"
 ```
 
 `port_from_upstream.py` rewrites the reference folders and replaces the `scripts/` folders here

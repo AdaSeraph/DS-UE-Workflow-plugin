@@ -4,8 +4,8 @@
 契约对两者一律生效）。**新写的必须符合；改存量时按本文对齐。**
 格式与结构约定见 `skill-authoring-conventions.md`——那篇管"长什么样"，本篇管"能不能拿去别的工程用"。
 
-`<STUDIO>/` 里唯一**不**通用化的是 `agent-memory/`：记忆天然有主，规则是搬迁时按类型清理，
-见 `<STUDIO>/agent-memory/README.md` 与 §5 第 2 步。
+DSH 中**无**内置 `agent-memory/` 目录，持久化笔记请写入工程 `production/`：记忆天然有主，规则是搬迁时按类型清理，
+见 `<STUDIO>/rules/agent-memory.md` 与 §5 第 2 步。
 
 ---
 
@@ -122,7 +122,7 @@ token 在正文里保持尖括号原样；agent 执行前按本节阶梯解析�
 
 ```markdown
 **Project context first.** Read the project's own context file if it has one
-(`$DSH_UE_STUDIO_ROOT/STUDIO.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot:
+(`CLAUDE.md` / `AGENTS.md`, plus anything it references); otherwise derive the facts on the spot:
 `*.uproject` → engine version + enabled plugins, `Source/*/*.Build.cs` → module names + dependencies,
 `Config/Default*.ini` → subsystem and plugin settings. 没有上下文文件不是阻塞——现场解析，别猜。
 From it, determine: <本技能实际需要的那几项>
@@ -141,8 +141,8 @@ From it, determine: <本技能实际需要的那几项>
 以下步骤 2026-08-10 实测过（造了一个名为 `NewGame` 的空 UE 骨架，拷入 `<STUDIO>/` 验证）。
 
 1. 把本仓库的 `<STUDIO>/` 整个拷进新工程根目录（与 `*.uproject` 同级）。
-2. **清掉上个项目的记忆**——`<STUDIO>/agent-memory/` 随 `<STUDIO>/` 一起走，但记忆是有主的。
-   照 `<STUDIO>/agent-memory/README.md` 的三步走：删 `type: project` 记忆 → 清 `MEMORY.md`
+2. **清掉上个项目的记忆**——DSH 无内置 `agent-memory/` 目录；工程持久化笔记位于工作区 `production/`，迁移时需单独清理。
+   按 `<STUDIO>/rules/agent-memory.md` 清理工程 `production/` 笔记：删 `type: project` 记忆 → 清 `MEMORY.md`
    悬空索引 → **人工**改 `user-profile.md` 里的旧项目名。
    `type: user` / `type: feedback` 保留（人和协作偏好跨项目成立）。
 
@@ -151,7 +151,7 @@ From it, determine: <本技能实际需要的那几项>
 3. 跑一次体检：`bash <STUDIO>/skills/studio-doctor/doctor.sh`
 4. **预期只有一条 FAIL**：`engine-path.local missing`。按提示跑 `/learn-engine-api doctor`
    指向本机引擎即可。这不是缺陷，是新机器必须做一次的初始化。
-   （若第 2 步漏了，会多一条 `agent-memory ... belongs to another project`。）
+   （若第 2 步漏了，会多一条 notes belonging to another project。）
 5. `universal` + `pipeline` 两层（72 条）**此时已经可用**，零额外配置——
    工程名、模块名、编辑器目标、测试命名空间全部从 `*.uproject` 现场解析。
 6. `studio` 层（75 条）需要文档树才有意义：要用 `/dev-story`、`/gate-check` 这类
@@ -169,7 +169,7 @@ From it, determine: <本技能实际需要的那几项>
 | `<EDITOR_TARGET>` | `NewGameEditor` |
 | `<TEST_FILTER>` | `NewGame` |
 
-> **用户级 skill 目录的坑**：`~/.claude/skills/` 里若有同名 skill，会与工程内的那份
+> **用户级 skill 目录的坑**：`~/.dsh/skills/` 里若有同名 skill，会与工程内的那份
 > 重名。本机 2026-08-10 清理过 27 个这样的重名项（它们是指向 `~/.agents/skills/` 的
 > 符号链接，删的是链接、原内容未动）。新机器上若再出现同名，**先删用户级那份**——
 > 否则你以为在用工程里改好的版本，实际加载的可能是另一份。
@@ -177,7 +177,7 @@ From it, determine: <本技能实际需要的那几项>
 ## 6. 审计 / Auditing
 
 ```bash
-cd $DSH_UE_STUDIO_ROOT/skills
+cd "$DSH_UE_STUDIO_ROOT/skills"
 # 禁止清单：应无输出（把 MyGame 换成你的工程名；/studio-doctor 会自动从 *.uproject 推导）
 grep -rlE 'ProjectZero|Hakoniwa|MyGame|[A-Z]:[\\/][\\/]?(UnrealEngine|Users)' . 
 # 缺 portability 标签的

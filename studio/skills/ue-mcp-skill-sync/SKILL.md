@@ -1,6 +1,6 @@
 ---
 name: ue-mcp-skill-sync
-description: Sync local .claude/skills into the UE editor as AgentSkill assets and back, and author Agent Skills (UAsset or Python @agent_skill). Triggers on AgentSkillToolset, CreateSkill, UpdateSkill, push skills into UE, write an Agent Skill. 中文触发：把 skill 推进编辑器/AgentSkill 资产/skill 同步/写编辑器内 skill。
+description: Sync local studio skills into the UE editor as AgentSkill assets and back, and author Agent Skills (UAsset or Python @agent_skill). Triggers on AgentSkillToolset, CreateSkill, UpdateSkill, push skills into UE, write an Agent Skill. 中文触发：把 skill 推进编辑器/AgentSkill 资产/skill 同步/写编辑器内 skill。
 user-invocable: true
 metadata:
   version: 1.1.0
@@ -123,7 +123,7 @@ MCP 调用返回成功不等于写入生效（UE 有多处静默失败边）。
 ## 5. 反向：从编辑器拉回本地
 
 ```
-ListSkills() → 挑出要拉的 → GetSkills([paths]) → 写成 $DSH_UE_STUDIO_ROOT/skills/<name>/SKILL.md
+ListSkills() → 挑出要拉的 → GetSkills([paths]) → 写成 "$DSH_UE_STUDIO_ROOT/skills/"<name>/SKILL.md
 ```
 
 写回本地时**必须补齐本地格式**：frontmatter（`name` / `description` / `portability` /
@@ -137,8 +137,8 @@ ListSkills() → 挑出要拉的 → GetSkills([paths]) → 写成 $DSH_UE_STUDI
 
 ```
 源（唯一真相）              生成物（不搬）
-$DSH_UE_STUDIO_ROOT/skills/*/SKILL.md   →  Content/Skills/*.uasset
-$DSH_UE_STUDIO_ROOT/skills/ue-mcp-skill-sync/sync-manifest.txt
+"$DSH_UE_STUDIO_ROOT/skills/*/SKILL.md"   →  Content/Skills/*.uasset
+"$DSH_UE_STUDIO_ROOT/skills/ue-mcp-skill-sync/sync-manifest.txt"
 ```
 
 `Content/Skills/` 里的 `.uasset` 是**本 skill 的输出**，不是输入。三条理由：
@@ -156,13 +156,13 @@ $DSH_UE_STUDIO_ROOT/skills/ue-mcp-skill-sync/sync-manifest.txt
 
 ### 复制清单 —— `<STUDIO>/` 不是全部
 
-**`.mcp.json` 在项目根，不在 `<STUDIO>/` 里。** 只搬 `<STUDIO>/` 会导致 MCP 完全连不上，
+**DSH MCP 配置在宿主侧（`cordis.patch.yml` / DSH Settings），不在 `<STUDIO>/` 里。** 只搬 `<STUDIO>/` 不会自动启用 MCP 连接，
 这是实测确认过的头号失败点。
 
 | 最小可用（只要引擎知识 + MCP 同步能力） | |
 |---|---|
 | `<STUDIO>/` | skill 库本体 |
-| `.mcp.json` | **必须**——没有它 MCP 连不上，本 skill 也就无从谈起 |
+| DSH MCP 配置 | **必须**——启用 `cordis.patch.yml` 中预声明的 HTTP 行，或用 `setup-mcp.sh dsh-config` 生成本地 stdio 配置 |
 
 | 完整（另含核实记录与长文档） | 不带的后果 |
 |---|---|
@@ -174,11 +174,11 @@ $DSH_UE_STUDIO_ROOT/skills/ue-mcp-skill-sync/sync-manifest.txt
 
 ```
 universal  只依赖 <PROJECT> / <UPROJECT> / Config/*.ini / Source/**/*.Build.cs
-           → 只搬 $DSH_UE_STUDIO_ROOT/ 即完全可用
+           → 只搬 "$DSH_UE_STUDIO_ROOT/" 即完全可用
 pipeline   还需要引擎源码路径 / 运行中的编辑器 / MCP 端点
-           → 搬 $DSH_UE_STUDIO_ROOT/ + .mcp.json，并在新工程现场解析引擎路径
+           → 使用 "$DSH_UE_STUDIO_ROOT/" + DSH MCP 配置（`cordis.patch.yml` / `dsh-config`），并在新工程现场解析引擎路径
 studio     依赖工作室文档树（design/ production/ docs/）
-           → 那些不在 $DSH_UE_STUDIO_ROOT/ 里，只搬 $DSH_UE_STUDIO_ROOT/ 会降级
+           → 那些不在 "$DSH_UE_STUDIO_ROOT/" 里，只搬 "$DSH_UE_STUDIO_ROOT/" 会降级
 ```
 
 > ⚠️ Windows 文件系统大小写不敏感：`docs/` 与 `Docs/` 是**同一个目录**。
@@ -187,19 +187,19 @@ studio     依赖工作室文档树（design/ production/ docs/）
 ### 步骤
 
 ```
-1. 复制 $DSH_UE_STUDIO_ROOT/ 与 .mcp.json 到新工程根目录（按上表决定要不要带 docs/）
-2. 按 $DSH_UE_STUDIO_ROOT/agent-memory/README.md 清理 agent-memory/（记忆天然有主，不跟着搬）
-3. 删掉 $DSH_UE_STUDIO_ROOT/engine-reference/unreal/engine-path.local（若带了 docs/）——那是本机路径，
+1. 在目标工程配置 DSH MCP 连接（启用预声明 HTTP 行或运行 `setup-mcp.sh dsh-config`）
+2. 清理工程自己的 `production/` 工作区笔记（DSH 无内置 `agent-memory/` 目录）
+3. 删掉 "$DSH_UE_STUDIO_ROOT/engine-reference/unreal/engine-path.local"（若带了 docs/）——那是本机路径，
    新机器上应由 /learn-engine-api doctor 重新生成
 4. 确认新工程启用了 MCP 插件（.uproject 的 Plugins 里有 ModelContextProtocol），
-   且编辑器正在运行、MCP 端点可达（.mcp.json 指向的地址）——首次配置的完整步骤
-   （插件、自启、生成 `.mcp.json`、proxy）见 `$DSH_UE_STUDIO_ROOT/skills/ue5-mcp/references/epic-server-setup.md`
+   且编辑器正在运行、MCP 端点可达（DSH MCP 配置指向的地址）——首次配置的完整步骤
+   （插件、自启、生成 DSH MCP 配置、proxy）见 `"$DSH_UE_STUDIO_ROOT/skills/ue5-mcp/references/epic-server-setup.md"`
 5. 在新工程里调用本 skill → 走 §1 探明 → §2 同步 → §3 提醒存盘
-6. 跑 $DSH_UE_STUDIO_ROOT/skills/studio-doctor/gen-index.sh 重建 skills-index.json
+6. 跑 "$DSH_UE_STUDIO_ROOT/skills/studio-doctor/gen-index.sh" 重建 skills-index.json
 ```
 
 第 4 步是最常见的失败点，三个前提**都要现场确认**，不能假设：
-`.mcp.json` 存在且端点正确、`ModelContextProtocol` 插件已启用、编辑器正在运行。
+DSH MCP 服务已启用且端点正确、`ModelContextProtocol` 插件已启用、编辑器正在运行。
 任一不满足时 `list_toolsets` 会直接失败——**明说并停，不要继续臆造工具名**。
 
 ## 7. 默认同步清单
@@ -246,7 +246,7 @@ Python 类路径对本篇的同步场景也有价值：它让「源 → 编辑�
 - [ ] **已提醒用户在编辑器里 Save All**（MCP 存不了盘）
 - [ ] 从编辑器拉回本地的 skill 补齐了 frontmatter 与必需小节
 - [ ] 新增/重命名 skill 后重跑了 `gen-index.sh`
-- [ ] 移植时**带上了 `.mcp.json`**（它在项目根，不在 `<STUDIO>/` 里；漏了 MCP 直接连不上）
+- [ ] 移植时**配置了 DSH MCP 连接**（`cordis.patch.yml` / `setup-mcp.sh dsh-config`；漏了 MCP 直接连不上）
 - [ ] 移植时**没有**搬 `Content/Skills/`（那是生成物，由新工程的编辑器重新生成）
 - [ ] 若带了 `<STUDIO>/engine-reference/`，已删掉 `engine-path.local` 并在新机器重跑 doctor
 

@@ -1,40 +1,43 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently write the WRONG TREE -- creating
-# stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness InstructionsLoaded hook: record WHICH instruction file loaded and
+# DSH standalone InstructionsLoaded guardrail: record WHICH instruction file loaded and
 # WHY.
 #
 # WHAT THIS ANSWERS
-# `$DSH_UE_STUDIO_ROOT/rules/*.md` files carry `paths:` frontmatter, and a path-scoped rule
-# loads only when Claude READS a file matching the pattern -- not on every tool
+# `"$DSH_STUDIO_ROOT/rules/*.md"` files carry `paths:` frontmatter, and a path-scoped rule
+# loads only when the agent reads a file matching the pattern -- not on every tool
 # use, and not when it CREATES one. This framework's agents predominantly create
 # files: a new GDD, a new source file, a new test. So "does the rule for
 # Source/**/Gameplay/** ever actually reach the model?" has a real answer, and before
@@ -44,7 +47,7 @@ fi
 # the load events replaces the inference with a record.
 #
 # WHAT IT RECORDS
-#   session_start     $DSH_UE_STUDIO_ROOT/STUDIO.md
+#   session_start     AGENTS.md
 #   include           its @-imports, each carrying parent_file_path
 #   path_glob_match   a path-scoped rule, after READING a file that matches one
 #                     of its declared paths
@@ -62,7 +65,7 @@ fi
 # NOT GATED ON features.session_state, deliberately. This is a diagnostic wired
 # up on purpose; silencing it from an unrelated flag would make it do nothing
 # while still looking installed -- the failure shape
-# `$DSH_UE_STUDIO_ROOT/rules/skill-authoring.md` exists to prevent.
+# `"$DSH_STUDIO_ROOT/rules/skill-authoring.md"` exists to prevent.
 #
 # The exit code is ignored for this event and it cannot block a load. Fail
 # silent, stay cheap: it fires once per instruction file per load.
@@ -105,7 +108,7 @@ PARENT_VAL=$(pick "$INPUT" parent_file_path parentFilePath parent)
 # Paths arrive as absolute Windows paths with JSON-escaped separators. Left raw,
 # the readable line is the least readable thing in the log. Unescape, normalise
 # to forward slashes, strip the repo prefix -- so the column reads
-# `$DSH_UE_STUDIO_ROOT/rules/gameplay-code.md`, which is what anyone scanning this is
+# `"$DSH_STUDIO_ROOT/rules/gameplay-code.md"`, which is what anyone scanning this is
 # looking for. The RAW line below keeps the original bytes untouched.
 # TWO forms of the repo root, because the payload and the shell disagree about
 # what a path looks like on Windows. Git Bash reports $PWD as `/c/Users/...`

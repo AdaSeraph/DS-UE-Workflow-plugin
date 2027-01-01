@@ -1,36 +1,38 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
-# DeepSeek Harness PostToolUse hook: Validates asset files after Write/Edit
+# DSH standalone PostToolUse guardrail: Validates asset files after Write/Edit
 # Checks JSON validity of data files and, in assets/, naming conventions.
 # Asset roots: assets/ (source files before import) and Content/ (Unreal assets).
 #
@@ -39,11 +41,11 @@ fi
 #   exit 2 = build-breaking issue (a data file that is not valid JSON)
 #
 # A PostToolUse hook CANNOT block -- the write has already happened by the time
-# this runs (see $DSH_UE_STUDIO_ROOT/docs/hooks-reference/hook-input-schemas.md). The only
+# this runs (see "$DSH_STUDIO_ROOT/docs/hooks-reference/hook-input-schemas.md"). The only
 # question is who hears about it, and that is what the exit code selects:
-#   exit 1 -> stderr goes to the USER only. Claude never sees it, so a JSON file
+#   exit 1 -> stderr goes to the USER only. the agent never sees it, so a JSON file
 #             it just corrupted looks like it wrote cleanly and it moves on.
-#   exit 2 -> stderr is fed back to CLAUDE as actionable feedback, so it can fix
+#   exit 2 -> stderr is fed back to the agent as actionable feedback, so it can fix
 #             the file it just wrote.
 # Exiting 1 while printing "ERRORS (Blocking) ... fix before proceeding" would be
 # a promise the hook cannot keep, delivered to the one party who cannot act on it.
@@ -68,7 +70,7 @@ fi
 # validates nothing on Windows.
 FILE_PATH=$(printf '%s' "$FILE_PATH" | sed 's|\\\\|/|g; s|\\|/|g')
 
-# Make the path project-relative. DeepSeek Harness sends a file tool's path
+# Make the path project-relative. Callers pass a file tool's path
 # ABSOLUTE, with native separators (C:\... on Windows), so an unanchored
 # `(^|/)assets/` matched every file in a project with any parent folder named
 # assets, and node_modules/*/assets/ too. Strip the project root in either
@@ -92,7 +94,7 @@ esac
 
 FILENAME=$(basename "$REL_PATH")
 WARNINGS=""   # Style/convention issues -- exit 0 with advisory message
-ERRORS=""     # Build-breaking issues -- exit 2 so Claude hears about it
+ERRORS=""     # Build-breaking issues -- exit 2 so the agent hears about it
 
 # ADVISORY: naming convention -- lowercase with underscores, for the source
 # files in assets/ only. Unreal names Content/ assets in PascalCase with type
@@ -140,7 +142,7 @@ if echo "$REL_PATH" | grep -qE '^(assets|Content)/(.*/)?[Dd]ata/.*\.[Jj][Ss][Oo]
     fi
 fi
 
-# Report build-breaking issues. exit 2 routes this to Claude, not just the user,
+# Report build-breaking issues. exit 2 routes this to the agent, not just the user,
 # so the file that was already written can actually be corrected. Any warnings
 # ride along on the same channel.
 if [ -n "$ERRORS" ]; then
@@ -150,11 +152,11 @@ if [ -n "$ERRORS" ]; then
 fi
 
 # Warnings alone do not need a fix now, but they must be seen: stderr on exit 0
-# reaches the debug log only. Hook JSON reaches the user and Claude -- see
+# reaches the debug log only. Hook JSON reaches the user and the agent -- see
 # hook_warn in yaml-helper.sh. stderr stays as the fallback without the helper.
 if [ -n "$WARNINGS" ]; then
     _VA_MSG=$(echo -e "=== Asset Validation: Warnings ===$WARNINGS\n==================================\n(Warnings are advisory. Fix before final commit.)")
-    [ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ] && . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+    [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ] && . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
     if command -v hook_warn >/dev/null 2>&1; then
         hook_warn PostToolUse "$_VA_MSG"
     else

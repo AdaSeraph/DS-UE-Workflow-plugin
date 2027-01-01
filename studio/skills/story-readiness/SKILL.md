@@ -4,7 +4,7 @@ description: 'Checks whether a story is ready to implement: clear acceptance cri
 user-invocable: true
 metadata:
   argument-hint: '[story-file-path or ''all'' or ''sprint''] [--review full|lean|solo]'
-  allowed-tools: Read, Glob, Grep, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/story-readiness/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/story-facts.sh *), Bash(bash .claude/scripts/adr-status.sh *)
+  allowed-tools: Read, Glob, Grep, ask_user_question, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_config *), Bash(bash "<STUDIO>/scripts/story-facts.sh" *), Bash(bash "<STUDIO>/scripts/adr-status.sh" *)
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -13,7 +13,7 @@ metadata:
 
 > **DSH invocation:** `/story-readiness [story-file-path or 'all' or 'sprint'] [--review full|lean|solo]`
 
-> **DSH preflight — run this before continuing.** DSH does not execute Claude Code's shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
+> **DSH preflight — run this before continuing.** DSH does not execute upstream shell preludes when a skill loads. Run the command below with the shell tool and use its output wherever this skill refers to resolved values.
 >
 > ```bash
 > bash "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" resolve_config --keys review_mode,review_gate,automation,workflow,qa.level,gate_level,story_granularity,system_overrides
@@ -78,7 +78,7 @@ Say "Checking [N] story files." before going on.
 1. **Stories.** Run the story helper over the scope, with the `story_granularity`
    resolved above:
    ```
-   bash $DSH_UE_STUDIO_ROOT/scripts/story-facts.sh --lint --granularity <story_granularity> [--sprint | --all | <path> ...]
+   bash "$DSH_UE_STUDIO_ROOT/scripts/story-facts.sh" --lint --granularity <story_granularity> [--sprint | --all | <path> ...]
    ```
    Each `STORY` row gives a story's status, type, layer, estimate, TR-IDs, ADRs,
    acceptance-criteria count, test-evidence line and dependencies. Each `LINT` row

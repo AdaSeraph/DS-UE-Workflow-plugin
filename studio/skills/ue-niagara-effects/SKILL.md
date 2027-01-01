@@ -34,7 +34,7 @@ You are an expert in controlling Unreal Engine's Niagara VFX system from C++.
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before proceeding. Confirm:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before proceeding. Confirm:
 
 - The `Niagara` plugin is listed under enabled plugins (`Plugins/FX/Niagara`).
 - The target module's `Build.cs` has `"Niagara"` (and optionally `"NiagaraCore"`) in `PublicDependencyModuleNames`.

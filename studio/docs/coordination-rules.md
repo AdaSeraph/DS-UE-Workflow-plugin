@@ -22,7 +22,7 @@
 
 ## Unreal Knowledge Skills
 
-The 81 `/ue-*` knowledge skills follow the same hierarchy: each has exactly one
+The 85 Unreal knowledge skills (84 `/ue-*` + `/ue5-mcp`) follow the same hierarchy: each has exactly one
 owning Tier-3 agent, and disputes about a skill's patterns escalate up that
 owner's chain (rules 1 and 3). Routing table and dispatch rules:
 `<STUDIO>/docs/ue-skill-map.md` — read the one row you need, on demand.
@@ -35,7 +35,7 @@ covers the rest. `/studio-doctor autoinvoke` guards the mode.
 
 ## Workflow Commands, Agents and MCP
 
-The 80 workflow commands route through `<STUDIO>/docs/workflow-skill-map.md`: one
+The 84 workflow commands route through `<STUDIO>/docs/workflow-skill-map.md`: one
 **owner** agent per command (the command names it — spawns, gates, briefs, or ends
 with an **Agent handoff** offered to it), the agents each command reaches, and the
 MCP channels it touches; § MCP channels gives each channel its skills and its
@@ -50,7 +50,7 @@ per-skill assignments and the authoring rule.
 
 **Key point:** whether a skill's `model:` is used
 depends on how the skill starts. Typed as `/skill-name`: yes, except a `haiku`
-pin in auto mode. Started by Claude through the Skill tool: no. Never tell a
+pin in auto mode. Started by the agent through the `skill` tool: no. Never tell a
 user a `haiku` skill saves money; an `opus` skill typed in a Sonnet session
 costs more. The agent-side `model:` is a different mechanism, and is applied.
 

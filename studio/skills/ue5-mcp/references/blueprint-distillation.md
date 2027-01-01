@@ -22,7 +22,7 @@ Behavior Tree as text — to document it, port it to C++, review it, or rebuild 
  2 DISTILL   turn the dump into a spec (GDD, ADR, C++ plan)  ── agent work, no editor
  3 REBUILD   author the asset from the spec                  ── one mutating channel, user-approved
  4 RE-DUMP   dump the rebuilt asset with the SAME tool as 1
- 5 DIFF      python3 -I $DSH_UE_STUDIO_ROOT/tools/anim-dump/dump_diff.py anim|chooser <step1> <step4>
+ 5 DIFF      python3 -I <STUDIO>/tools/anim-dump/dump_diff.py anim|chooser <step1> <step4>
 ```
 
 Step 5 is the proof. A rebuild with no re-dump is an assertion, the same way a parse check is

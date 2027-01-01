@@ -67,11 +67,11 @@ it for you, or you can run it yourself:
 
 ```bash
 # 1. Preview — writes nothing, just reports what it would do
-bash $DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh --dry-run
+bash "$DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh" --dry-run
 
 # 2. Migrate — writes project.yaml + production/migration-report.md
 #    Every legacy file is left in place, untouched.
-bash $DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh
+bash "$DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh"
 
 # 3. Read the report before finalizing
 cat production/migration-report.md
@@ -79,7 +79,7 @@ cat production/migration-report.md
 # 4. Finalize — deletes legacy files, ONLY after re-verifying each one's
 #    value made it into project.yaml. Refuses (exit 4) and deletes nothing
 #    on any mismatch.
-bash $DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh --finalize
+bash "$DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh" --finalize
 ```
 
 Step 4 is optional and separate on purpose. Skipping it is completely fine —

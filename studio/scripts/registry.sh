@@ -6,11 +6,11 @@
 # of writing its own grep per entity or per TR-ID, so every skill reads the
 # same entries the same way.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # validate lists what it found. Whether a missing path matters, or a story may
 # cite a deprecated TR-ID, is the calling skill's rule.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/registry.sh [--root DIR] COMMAND [ARGS]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/registry.sh" [--root DIR] COMMAND [ARGS]
 #   list [REGISTRY] [--system SLUG]
 #                   one row per entry; REGISTRY is entities, tr or architecture
 #                   (all three when left out); --system keeps the TR-IDs of
@@ -103,6 +103,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk and find.
 LC_ALL=C
@@ -215,7 +216,7 @@ esac
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "registry: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "registry: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "registry: cannot read project root" >&2; exit 1; }
 fi
 
 # --------------------------------------------------------- next-id, file kinds

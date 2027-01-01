@@ -1,6 +1,6 @@
 # Unreal Knowledge Skill Map
 
-The routing authority for the 81 Unreal Engine knowledge skills (`/ue-*`, plus
+The routing authority for the 85 Unreal Engine knowledge skills (`/ue-*`, plus
 `/ue5-mcp`). It answers **who owns a skill and which commands brief agents with
 it**. Its sibling, the **Domain → Skill Loading Table** in
 `<STUDIO>/docs/code-pipeline.md`, answers **which skills a code story must read
@@ -31,9 +31,8 @@ paths, the first three automatic:
 
 1. **Auto-invocation (default).** Every skill is model-invocable (no
    `disable-model-invocation`) and its `description` leads with its triggers
-   (English + 中文触发, ≤ 320 characters). `<STUDIO>/settings.json` sets
-   `skillListingBudgetFraction` so every description stays in the listing — over
-   budget, DeepSeek Harness silently drops the descriptions of the least-used skills,
+   (English + 中文触发, ≤ 320 characters). DSH loads every skill description from `studio/skills/` via
+   `dsh-skill-filesystem` (upstream `settings.json` is removed in v2.0.0) —
    and a skill without a description is rarely chosen. **Every agent carries the
    `Skill` tool**, so a spawned agent loads the skills its task matches without
    being told. `/studio-doctor` § auto-invoke guards all four conditions.
@@ -100,7 +99,7 @@ skill's patterns escalate up the owner's chain (Coordination Rules #1 and #3).
 | `ue-umg-specialist` | `/ue-lyra-ui`, `/ue-ui-umg-slate`, `/ue-umg-ui` |
 | `ue-replication-specialist` | `/ue-common-user-online`, `/ue-gasp-multiplayer-replication`, `/ue-network-replication`, `/ue-networking-replication` |
 | `ue-blueprint-specialist` | `/ue-k2node-custom-nodes`, `/ue-unlua` |
-| `ue-animation-specialist` | `/ue-animation-system`, `/ue-animation-transition-math`, `/ue-gasp-animgraph-warping`, `/ue-gasp-cpp-performance`, `/ue-gasp-data-contracts`, `/ue-gasp-motion-matching-data`, `/ue-gasp-overlay-layering`, `/ue-gasp-rebuild`, `/ue-procedural-terrain-animation` |
+| `ue-animation-specialist` | `/ue-animation-system`, `/ue-animation-transition-math`, `/ue-gasp-animgraph-warping`, `/ue-gasp-cpp-performance`, `/ue-gasp-data-contracts`, `/ue-gasp-motion-matching-data`, `/ue-gasp-overlay-layering`, `/ue-gasp-rebuild`, `/ue-procedural-terrain-animation`, `/ue-als-blueprint-architecture`, `/ue-als-gasp-hybrid-architecture`, `/ue-anim-morphology-generalization`, `/ue-anim-capability-extension` |
 | `anim-blueprint-architect` | `/anim-architect` (studio orchestration; see `workflow-skill-map.md`) |
 | `gameplay-programmer` | `/ue-action-system`, `/ue-character-movement`, `/ue-cpp-shooter-framework`, `/ue-gasp-mover-pipeline`, `/ue-input-system`, `/ue-physics-collision`, `/ue-projectiles`, `/ue-spawning-gamemode` |
 | `ai-programmer` | `/ue-ai-combat-behavior`, `/ue-ai-navigation`, `/ue-state-trees` |
@@ -160,6 +159,10 @@ in the loading table with that caveat noted in `code-pipeline.md`.
 | `/ue-k2node-custom-nodes` | Custom Blueprint nodes in C++ — UK2Node subclasses that expand at compile time | `ue-blueprint-specialist` | `tools-programmer`, `gameplay-programmer` | `/dev-story` | universal | K2Node, ExpandNode, AllocateDefaultPins, GetMenuActions, wildcard/dynamic pins, multiple exec outputs, latent nodes, UBlueprintAsyncActionBase |
 | `/ue-unlua` | UnLua scripting — moving Blueprint logic to Lua, hot reload, bindings | `ue-blueprint-specialist` | `gameplay-programmer`, `tools-programmer` | `/dev-story`, `/prototype` | universal | UnLua, Lua scripting, hot reload, UnLuaInterface, UnLua.Class, self.Overridden, LuaPanda |
 | `/ue-animation-system` | Animation — AnimInstance, montages, blend spaces, state machines, notifies, IK, linked layers, IK retargeting; technical-animation workflow (`references/scenario-animation/`) and ue-mcp IK/Control Rig edit sessions (`references/ue-mcp-control-rig.md`) | `ue-animation-specialist` | `gameplay-programmer`, `technical-artist` | `/dev-story`, `/team-combat`, `/team-polish` | universal | AnimInstance, AnimGraph, montage, blend space, anim state machine, anim notify, IK, IK Retargeter, retargeting, Control Rig, linked anim layers, skeletal mesh |
+| `/ue-als-blueprint-architecture` | Native ALS state machines, curve baking, BlendSpaces, overlays, IK, and action extensions | `ue-animation-specialist` | `gameplay-programmer`, `technical-artist` | `/dev-story`, `/team-polish` | universal | ALS, Slide, TurnInPlace, foot lock, curve bake, state machine |
+| `/ue-als-gasp-hybrid-architecture` | Native ALS-GASP boundary between Motion Matching locomotion and linked overlay layers | `ue-animation-specialist` | `ue-blueprint-specialist`, `technical-artist` | `/dev-story`, `/team-polish` | universal | ALS-GASP, linked layer, weapon overlay, leg isolation |
+| `/ue-anim-morphology-generalization` | Geometry and motion based morphology and semantic rig slots across biped, multileg, and aquatic rigs | `ue-animation-specialist` | `ue-asset-pipeline-specialist`, `technical-artist` | `/dev-story` | universal | morphology, biped, quadruped, fish, semantic bone, propulsion domain |
+| `/ue-anim-capability-extension` | Native incremental animation capabilities, clip queries, curve/marker authoring, and graph extensions | `ue-animation-specialist` | `ue-blueprint-specialist`, `gameplay-programmer` | `/dev-story` | universal | Slide injection, animation extension, capability query, curve baking |
 | `/ue-animation-transition-math` | Transition math — inertialization, dead blending, root motion vs code-driven displacement | `ue-animation-specialist` | `gameplay-programmer`, `technical-artist` | `/dev-story`, `/team-polish` | universal | FAnimNode_Inertialization, DeadBlending, blend profile, popping, PoseSearch, foot sliding, velocity mismatch |
 | `/ue-gasp-animgraph-warping` | GASP AnimGraph topology and warping — stride/orientation warping, BlendStack, symptom table | `ue-animation-specialist` | `gameplay-programmer`, `technical-artist` | `/dev-story`, `/team-polish` | universal | OrientationWarping, StrideWarping, OffsetRootBone, Steering, Inertialization, DeadBlending, BlendStack, AnimModifier, foot sliding, animation pop |
 | `/ue-gasp-asset-migration` | Migrating the GASP animation stack by dependency closure, with headless validation | `ue-asset-pipeline-specialist` | `ue-animation-specialist`, `tools-programmer`, `technical-artist` | `/dev-story` | pipeline | Migrate GASP, dependency closure, missing references after migrate, SandboxCharacter_Mover_ABP, headless validation |
@@ -212,7 +215,7 @@ in the loading table with that caveat noted in `code-pipeline.md`.
 | `/ue-slate-standalone-program` | Standalone desktop programs on UE — Program targets and a hand-written Slate loop | `tools-programmer` | `unreal-specialist` | `/dev-story` | universal | TargetType.Program, IMPLEMENT_APPLICATION, GEngineLoop.PreInit, Slate main loop, SCompoundWidget windows, FTabManager |
 | `/ue-toolset-authoring` | MCP toolsets that build assets — AICallable UFUNCTIONs, Python tool registration, Epic's toolset conventions and tests | `tools-programmer` | `unreal-specialist` | `/dev-story` | pipeline | MCP cannot create assets, add MCP tools, AICallable, ToolsetDefinition, ToolCallTestCase |
 | `/ue-uasset-forensics` | Reading .uasset binaries without the editor — graphs, components, dependencies, tooltips | `ue-asset-pipeline-specialist` | `tools-programmer`, `ue-animation-specialist`, `technical-artist` | `/dev-story`, `/reverse-document` | universal | Read uasset without the editor, inspect a blueprint offline, reverse-engineer an asset |
-| `/ue5-mcp` | Driving UE through MCP — Epic's call_tool dispatch and setup, the optional ue-mcp server (§0b, setup, workflow, Blueprint), gotchas, silent-fail edges, crash patterns, scene and Blueprint edits | `tools-programmer` | `unreal-specialist`, `ue-blueprint-specialist` | `/dev-story` | pipeline | When Unreal MCP tools are present (Epic's or ue-mcp's), on list_toolsets/call_tool, ue-mcp, .mcp.json, or editor automation; scene and Blueprint edits. |
+| `/ue5-mcp` | Driving UE through MCP — Epic's call_tool dispatch and setup, the optional ue-mcp server (§0b, setup, workflow, Blueprint), gotchas, silent-fail edges, crash patterns, scene and Blueprint edits | `tools-programmer` | `unreal-specialist`, `ue-blueprint-specialist` | `/dev-story` | pipeline | When Unreal MCP tools are present (Epic's or ue-mcp's), on list_toolsets/call_tool, ue-mcp, DSH MCP config, or editor automation; scene and Blueprint edits. |
 | `/ue-performance-optimization` | Runtime performance — bottleneck diagnosis and project audits, then Significance Manager, tick management, pooling; frame-rate rescue — honest captures, Insights, PSO stutter, scalability, before/after proof (`references/scenario-performance/`) | `performance-analyst` | `gameplay-programmer`, `engine-programmer` | `/perf-profile`, `/team-polish`, `/code-review` | universal | Which thread is the bottleneck, GPU-bound, stat unit, Insights, ShowFlag, PSO stutter, project audit, heavy assets, Significance Manager, actor pooling, spawn hitches, tick cost, frame spikes |
 | `/ue-testing-debugging` | Automation, functional and spec tests, logging, debugging tools, crash reports and in-editor diagnostics | `qa-tester` | `qa-lead`, `gameplay-programmer`, `engine-programmer` | `/test-setup`, `/test-helpers`, `/dev-story`, `/team-qa` | universal | Automation tests, functional tests, UE_LOG, log categories, check/ensure, DrawDebug, console commands, stat commands, Unreal Insights, profiling, crash report, ZenServer, editor Python |
 | `/ue-build` | UBT compile + Automation test gate with error triage — the code-story verification loop | `devops-engineer` | `lead-programmer`, `gameplay-programmer`, `engine-programmer`, `ai-programmer`, `network-programmer`, `ui-programmer`, `tools-programmer`, `technical-artist` | `/dev-story`, `/smoke-check`, `/team-qa`, `/test-setup` | pipeline | Build, compile, UBT, compile error, link error, run tests |
@@ -278,7 +281,7 @@ The skills are version-agnostic knowledge; version-specific facts live in
 | `plugins/animation-warping.md` (5.8 source-verified) | `/ue-gasp-animgraph-warping` |
 | `gasp/` (Game Animation Sample distillation) | the `/ue-gasp-*` family, `/ue-animation-system` |
 | `xg-course-distillation.md` (provenance + corrections) | `/ue-controlflows`, `/ue-http-json`, `/ue-slate-standalone-program`, `/ue-thirdparty-library`, `/ue-websocket-tcp` |
-| `epic-ue-skills-plugin.md` (Epic's DeepSeek Harness plugin — merge record, reconciliations, re-sync) | `/ue5-mcp` §0, `/ue-toolset-authoring` §6, `/ue-mcp-skill-sync` §8, `detect-gaps.sh` Checks 0d–0e |
+| `epic-ue-skills-plugin.md` (Epic's Claude Code plugin — merge record, reconciliations, re-sync) | `/ue5-mcp` §0, `/ue-toolset-authoring` §6, `/ue-mcp-skill-sync` §8, `detect-gaps.sh` Check 0e |
 | `scenario-ue-mcp-merge.md` (Scenario's Unreal expert skills + the ue-mcp server — merge record, mapping, reconciliations, what was left out, re-sync) | the `references/scenario-*/` folders under `/ue-editor-tools`, `/ue-animation-system`, `/ue-sequencer-cinematics`, `/ue-gameplay-framework`, `/ue-materials-rendering`, `/ue-performance-optimization`, `/ue-niagara-effects`, `/ue-world-level-streaming`; `<STUDIO>/tools/scenario-unreal/`; `/ue5-mcp` §0b and `references/ue-mcp-*.md`; `/ue-niagara-effects` `references/ue-mcp-niagara.md`; `/ue-animation-system` `references/ue-mcp-control-rig.md`; `detect-gaps.sh` Check 0f |
 | `ue-ecosystem-merge.md` (2026-11 merge of twelve UE skill / agent / MCP repositories — quodsoler 2.0, UnrealXu, VibeUE, ibrews, Epic 3.1.2, UnrealMCPHub, the MCP server landscape; mapping, licenses, what was left out, re-sync) | the `references/quodsoler-5.8*/` and `references/unrealxu-*/` folders, `/ue-gameplay-cameras`, `/ue5-mcp` (`vibeue.md`, `mcp-server-landscape.md`, `agent-qa-loop.md`, `unrealhub/`), `/ue-uasset-forensics` (`blueprint-reader.md`), `/ue-testing-debugging` (`unrealhub-benchmark/`), `<STUDIO>/tools/unreal-plugins/`, `<STUDIO>/tools/blueprint-reader/`, `<STUDIO>/tools/unrealxu/` |
 | `uebox-skills-merge.md` (UEBox UE skills — merge record, tool mapping, what was left out, re-sync) | the `references/` files it lists under `/ue-materials-rendering`, `/ue-sequencer-cinematics`, `/ue-animation-system`, `/ue-procedural-generation`, `/ue-performance-optimization`, `/ue-testing-debugging`, `/ue5-mcp`, `/ue-editor-tools`, `/ue-ui-umg-slate`, `/ue-module-build-system`; `/ue-build` §2; `/asset-spec` |
@@ -294,14 +297,13 @@ obligation 4).
 
 ## Account-synced copies
 
-Some of these skills may also be enabled on the user's claude.ai account (twenty
-are for some maintainers). DeepSeek Harness syncs those into
-`~/.claude/skills/synced/` and lists each one to Claude as `anthropic-skills:<name>`
+Upstream note: if duplicate skills also exist in a user's personal skill directory
+(historically synced account copies in upstream Claude Code hosts, listed as `anthropic-skills:<name>`),
 **alongside** the project skill, so the model sees two copies and can trigger
 either. The account copy may be an older revision and never reflects the
 project's own edits, so a hit on it silently runs stale guidance.
 
-`<STUDIO>/settings.json` hides the account copies for this project only:
+In upstream Claude Code hosts, `settings.json` hid account copies with:
 
 ```json
 "skillOverrides": { "anthropic-skills:ue-cpp-foundations": "off", … }
@@ -310,7 +312,7 @@ project's own edits, so a hit on it silently runs stale guidance.
 - **The key must be the qualified name.** A bare `"ue-cpp-foundations": "off"`
   hides the *project* copy and leaves the account one, which is the opposite of
   the goal. A wildcard key (`anthropic-skills:ue-*`) matches nothing. Both were
-  verified against DeepSeek Harness 2.1.281 by reading the `skills` list in a session's
+  historical upstream note from Claude Code 2.1.281:
   `init` message.
 - **Why it is a list.** `skillOverrides` accepts exact names only, so the covered
   set cannot be derived in settings. `detect-gaps.sh` derives it instead: at
@@ -319,12 +321,11 @@ project's own edits, so a hit on it silently runs stale guidance.
   `user-invocable-only` key. An entry for a skill the account does not have is a
   harmless no-op, so the list is safe on every machine.
 - **Scope.** The keys hide the account copies only in sessions in this repository.
-  The account keeps them for other projects and Cowork. To remove them everywhere,
-  turn them off in the claude.ai skills settings instead.
+  The account keeps them for other projects and Cowork. In DSH, remove or disable duplicate copies in your personal DSH skills directory.
 
-## Epic's DeepSeek Harness plugin (merged, not installed)
+## Epic's Claude Code plugin (merged, not installed)
 
-Epic publishes **Unreal Engine Skills for DeepSeek Harness**
+Epic publishes **Unreal Engine Skills for Claude Code**
 (`unreal-engine-skills-for-claude-code@claude-plugins-official`): three skills
 (`unreal-mcp`, `create-toolset`, `unreal-skill`) and a SessionStart note. The studio
 carries all of it, reconciled with its own measured MCP notes and routed to
@@ -343,20 +344,18 @@ Merge record, the eleven reconciliations and the re-sync procedure:
 **Don't install the plugin beside the studio.** Its skills would list as
 `unreal-engine-skills-for-claude-code:<skill>` next to the studio's and either could
 trigger — without the reconciliations or the owner riding along. Unlike account
-copies, **`skillOverrides` cannot hide plugin skills** (verified on DeepSeek Harness
+copies, **`skillOverrides` cannot hide plugin skills** (verified on Claude Code
 2.1.304: neither the qualified nor the bare key removed them from the session's
 skill list). What works is disabling the plugin for the project, so
-`<STUDIO>/settings.json` ships:
+Upstream Claude Code hosts shipped (not used in DSH v2.0.0):
 
 ```json
 "enabledPlugins": { "unreal-engine-skills-for-claude-code@claude-plugins-official": false }
 ```
 
-The plugin supplies no MCP connection of its own (no `.mcp.json`), so nothing is lost.
+The plugin supplies no MCP connection of its own, so nothing is lost.
 A copy installed from another source (`@synced`, another marketplace) is not covered
-by that key; `detect-gaps.sh` Check 0d derives what is installed under
-`~/.claude/plugins` and names any copy that is still enabled, with the key to add to
-`<STUDIO>/settings.local.json`.
+by that key; disable any duplicate external copy in DSH Plugins (DSH does not use `settings.local.json` or `detect-gaps.sh` Check 0d).
 
 ## UEBox's UE skills (merged, rewritten for this studio)
 
@@ -413,7 +412,7 @@ Domain → Skill Loading Table.
 ue-mcp (`db-lyon/ue-mcp`, MIT; npm `ue-mcp`) is a community MCP server for UE 5.4–5.8 with a C++
 bridge plugin. The studio integrates it as an optional channel beside Epic's: setup through the
 template `<STUDIO>/docs/templates/ue-mcp.yml` and `init` with `--pin --no-feedback --no-hook
---no-skills`, a `<STUDIO>/settings.json` deny on `mcp__ue-mcp__feedback`, and `detect-gaps.sh`
+--no-skills`, DSH permission settings denying `mcp__ue-mcp__feedback`, and `detect-gaps.sh`
 Check 0f. Its six skills are merged, not installed:
 
 | ue-mcp skill | Lives in |
@@ -477,10 +476,8 @@ merged from a project. It is what "integrate into the command dispatch" means he
 7. **Add it to the Domain → Skill Loading Table** in `<STUDIO>/docs/code-pipeline.md`
    — unless it is `engine: UNVERIFIED`, which stays out until `/learn-engine-api`
    has confirmed it against the pinned engine.
-8. **Hide the account copy** if the skill is also enabled on claude.ai: add
-   `"anthropic-skills:<name>": "off"` under `skillOverrides` in
-   `<STUDIO>/settings.json` (§ Account-synced copies). `detect-gaps.sh` names any
-   duplicate you miss at the next session start.
+8. **Check for duplicate local skills** if you also keep personal skills in your DSH profile.
+
 9. **Register it for QA** — a `catalog.yaml` entry with `category: knowledge` and
    a spec under `<STUDIO>/studio-tests/skills/knowledge/`.
 10. **Refresh the index and check the wiring**:

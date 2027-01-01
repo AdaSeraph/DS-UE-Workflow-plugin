@@ -31,7 +31,7 @@ AI agents that run directly on your machine. Security issues are primarily about
 contributed code that executes in users' environments without their awareness.
 
 ### High Severity
-- Hooks (`<STUDIO>/hooks/*.sh`) that execute malicious or undisclosed shell
+- Hooks (`.claude/hooks/*.sh`) that execute malicious or undisclosed shell
   commands on user machines
 - Skills or agents that exfiltrate environment variables, API keys, or secrets
 - Prompt injection via skill or agent definitions that causes Claude to bypass
@@ -46,9 +46,9 @@ contributed code that executes in users' environments without their awareness.
   approval step
 
 ### Out of Scope
-- The behavior of Claude or the DeepSeek Harness CLI itself
+- The behavior of Claude or the Claude Code CLI itself
   (report to [Anthropic](https://www.anthropic.com/security))
-- Bugs in the user's DeepSeek Harness installation or editor extension
+- Bugs in the user's Claude Code installation or editor extension
 - Theoretical vulnerabilities with no realistic attack path
 - Issues requiring physical access to the user's machine
 

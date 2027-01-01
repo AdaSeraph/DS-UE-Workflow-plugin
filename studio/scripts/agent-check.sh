@@ -3,23 +3,23 @@
 # hands work to one.
 #
 # /skill-test reads agents and skills as text and judges them. Some of what it
-# needs is mechanical and easy to miss by eye across 49 agent files: frontmatter
+# needs is mechanical and easy to miss by eye across all agent files: frontmatter
 # that does not parse, two descriptions close enough that the wrong agent gets
 # picked, an agent body that tells it to ask the user (an agent has no question
 # tool), a setting the tool ignores. This script finds those and prints them, so
 # every later change to an agent or a delegating skill is read the same way.
 #
-# OBSERVATIONS, NEVER VERDICTS ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers emit observations"). It
+# OBSERVATIONS, NEVER VERDICTS (AGENTS.md, "Helpers emit observations"). It
 # prints what it found, with denominators first, and always exits 0 once it has
 # run. Whether a tool list is beyond the job, whether two agents really overlap,
 # whether a brief is good enough: the reader decides. The delegation markers are
 # word counts, not grades.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/agent-check.sh [--agent <name>] [--skill <name>] [project-root]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/agent-check.sh" [--agent <name>] [--skill <name>] [studio-root]
 #   --agent <name>  one agent: its block, the overlap pairs it is in, and the
 #                   delegation blocks that name it
 #   --skill <name>  one skill: its delegation blocks only
-#   project-root    defaults to the repo root (the test suite passes fixtures)
+#   studio-root     defaults to DSH_PROJECT_DIR or cwd (never plugin root) (the test suite passes fixtures)
 #
 # Output:
 #   ROOT: <path>
@@ -68,14 +68,14 @@ done
 
 if [ -n "$ROOT_ARG" ]; then
   ROOT="$ROOT_ARG"
+elif [ -n "${DSH_PROJECT_DIR:-}" ]; then
+  ROOT="$DSH_PROJECT_DIR"
 else
-  cd "$(dirname "$0")/../.." || { echo "agent-check: cannot reach repo root" >&2; exit 1; }
-  # `pwd -W` (Git Bash) gives C:/... so the Windows Python below can open it.
   ROOT="$(pwd -W 2>/dev/null || pwd)"
 fi
 
-if [ ! -d "$DSH_UE_STUDIO_ROOT/agents" ]; then
-  echo "agent-check: no $DSH_UE_STUDIO_ROOT/agents folder under $ROOT" >&2
+if [ ! -d "$ROOT/agents" ]; then
+  echo "agent-check: no agents folder under $ROOT (pass the studio root or run from it)" >&2
   exit 1
 fi
 
@@ -120,7 +120,7 @@ used uses using via what when where which while who will with within without you
 """.split())
 
 ASKS_USER = re.compile(
-    r"AskUserQuestion"
+    r"ask_user_question"
     r"|\bask(?:ing)? (?:the )?user\b"
     r"|\bask(?:ing)? (?:the user |them )?(?:clarifying |architecture |design |follow-up )?questions?\b"
     r"|\bMay I (?:write|create|edit|save|update|proceed|delete)\b"
@@ -129,10 +129,10 @@ ASKS_USER = re.compile(
     r"|\bconfirm with the user\b",
     re.IGNORECASE)
 
-NO_TOOL = re.compile(r"AskUserQuestion`? is not\b|\bno (?:question tool|`?AskUserQuestion`?)\b|\bwithout (?:a question tool|`?AskUserQuestion`?)", re.I)
+NO_TOOL = re.compile(r"ask_user_question`? is not\b|\bno (?:question tool|`?ask_user_question`?)\b|\bwithout (?:a question tool|`?ask_user_question`?)", re.I)
 
 CUE = re.compile(
-    r"\bspawn|\bsub-?agents?\b|`Agent`|\bAgent tool\b|\bsubagent_type\b"
+    r"\bspawn|\bsub-?agents?\b|`Agent`|\bAgent tool\b|\bsubagent\b"
     r"|\bdelegat|\bhand (?:it|this|them|each|the [\w-]+) (?:\w+ )?to\b|\bbrief\b",
     re.IGNORECASE)
 
@@ -209,8 +209,8 @@ def words(text):
 
 
 # --- agents ---------------------------------------------------------------
-agent_dir = os.path.join(root, "$DSH_UE_STUDIO_ROOT", "agents")
-skill_dir = os.path.join(root, "$DSH_UE_STUDIO_ROOT", "skills")
+agent_dir = os.path.join(root, "agents")
+skill_dir = os.path.join(root, "skills")
 agents = {}
 for fn in sorted(os.listdir(agent_dir)):
     if fn.endswith(".md"):
@@ -265,7 +265,7 @@ for name, path in agents.items():
         for sk in split_list(fm.get("skills", "")):
             off = model_invocation_off(sk)
             if off is None:
-                rec["notes"].append("preload-off skills: lists %s, which is not a skill in $DSH_UE_STUDIO_ROOT/skills/" % sk)
+                rec["notes"].append("preload-off skills: lists %s, which is not a skill in skills/" % sk)
             elif off:
                 rec["notes"].append("preload-off skills: lists %s, which sets disable-model-invocation: true" % sk)
     body = text.splitlines()[body_start:]
@@ -302,7 +302,7 @@ def names_in(text):
     found = []
     for n in agents:
         if n in weak:
-            pat = r"(?:`%s`|\*\*%s\*\*|subagent_type:\s*%s\b)" % ((re.escape(n),) * 3)
+            pat = r"(?:`%s`|\*\*%s\*\*|role:\s*%s\b)" % ((re.escape(n),) * 3)
         else:
             pat = r"(?<![\w-])%s(?![\w-])" % re.escape(n)
         if re.search(pat, text):
@@ -352,10 +352,10 @@ print("ROOT: %s" % root)
 print("AGENTS: %d  SKILLS: %d  SKILL_FILES: %d  DELEGATION_BLOCKS: %d"
       % (len(agents), len(skills), len(skill_files), len(blocks)))
 if agent_filter and agent_filter not in agents:
-    print("NOT FOUND: agent %s is not a file in $DSH_UE_STUDIO_ROOT/agents/" % agent_filter)
+    print("NOT FOUND: agent %s is not a file in agents/" % agent_filter)
     show_agents = []
 if skill_filter and skill_filter not in skills:
-    print("NOT FOUND: skill %s is not a folder in $DSH_UE_STUDIO_ROOT/skills/" % skill_filter)
+    print("NOT FOUND: skill %s is not a folder in skills/" % skill_filter)
 
 for name in show_agents:
     r = records[name]

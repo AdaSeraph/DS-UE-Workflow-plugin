@@ -5,7 +5,7 @@
 # finds the most recent cross-review report, lists GDDs changed since it, and
 # lists each changed GDD's declared dependencies (which must also be in scope).
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/review-scope.sh
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/review-scope.sh"
 #
 # Output:
 #   PRIOR_REVIEW: <path>          (or "NONE (full review required)")
@@ -27,9 +27,10 @@
 #      filename contains a space was split into two nonexistent paths and
 #      silently discarded. Fixed with `while IFS= read -r`.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 
-cd "$(dirname "$0")/../.." || { echo "review-scope: cannot reach repo root" >&2; exit 1; }
+cd "${DSH_PROJECT_DIR:-$PWD}" || { echo "review-scope: cannot read project root" >&2; exit 1; }
 
 GDD_GLOB=':(glob)design/gdd/*.md'
 

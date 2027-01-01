@@ -4,7 +4,7 @@ description: View or change project config — effective merged values, or set l
 user-invocable: true
 metadata:
   argument-hint: '[key | key=value | --local key=value]'
-  allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/settings/../../hooks/yaml-helper.sh" resolve_setting *), Bash(bash "*/.claude/skills/settings/../../hooks/yaml-helper.sh" get_yaml_key *), Bash(bash "*/.claude/skills/settings/../../hooks/yaml-helper.sh" validate_yaml_enum *), Bash(bash "*/.claude/skills/settings/../../hooks/yaml-helper.sh" validate_enum_value *), Bash(bash "*/.claude/skills/settings/../../hooks/yaml-helper.sh" is_locally_overridable *), Bash(bash .claude/scripts/config-set.sh *), Bash(grep -B14 '^>
+  allowed-tools: Read, Glob, Grep, Write, Edit, ask_user_question, Agent, Bash(bash "<STUDIO>/hooks/yaml-helper.sh" resolve_setting *), Bash(bash "<STUDIO>/hooks/yaml-helper.sh" get_yaml_key *), Bash(bash "<STUDIO>/hooks/yaml-helper.sh" validate_yaml_enum *), Bash(bash "<STUDIO>/hooks/yaml-helper.sh" validate_enum_value *), Bash(bash "<STUDIO>/hooks/yaml-helper.sh" is_locally_overridable *), Bash(bash "<STUDIO>/scripts/config-set.sh" *), Bash(grep -B14 '^>
   model: sonnet
   portability: studio
   source-format: claude-code-skill
@@ -86,7 +86,7 @@ exactly like one that works — `<STUDIO>/rules/skill-authoring.md` obligation 3
 Derive the set; do not hardcode it (obligation 5):
 
 ```bash
-grep -B14 '^> ### RESERVED' $DSH_UE_STUDIO_ROOT/docs/effects-map.md | grep -E '^## '
+grep -B14 '^> ### RESERVED' "$DSH_UE_STUDIO_ROOT/docs/effects-map.md" | grep -E '^## '
 ```
 
 **Match the banner HEADING (`> ### RESERVED`), never the bare word "RESERVED".**
@@ -230,7 +230,7 @@ It does NOT mean fixed: a derived value can still be set explicitly with
 /settings <key>=<value>, and an explicit value wins over rigor.
 ```
 
-Print that two-line legend after the config block whenever any rendered
+Print that two-line legend after the preflight output whenever any rendered
 line carries `locked`. Without it users read `locked` as "immutable" and
 conclude a rigor-derived knob cannot be changed — the opposite of what
 Phase 3's view-one tells them for the same knob ("an explicit value wins
@@ -242,7 +242,7 @@ explicit `project.yaml` value keeps winning over the level `rigor` would
 otherwise derive, so "comprehensive but compact" stays expressible.
 
 If schema errors exist, print them in this form before the effective
-config block:
+preflight output:
 
 ```
 Schema validation: ERRORS
@@ -322,7 +322,7 @@ When the effective value is empty (key not set anywhere), print just:
    `bash <STUDIO>/scripts/config-set.sh <key> <value> --dry-run` and read its
    `known` row. If it says `yes`, proceed. If it says `no`, nothing in CCGS reads
    that key, so writing it changes nothing; it is most often a typo. Do not
-   write yet: say so, and ask via `AskUserQuestion` with the options
+   write yet: say so, and ask via `ask_user_question` with the options
    `Use <nearest> instead` (only when the row ends `nearest: <key>`),
    `Write <key> anyway`, `Cancel`. Continue only on an explicit choice; with
    `Use <nearest> instead`, start this phase again with that key. A skipped or
@@ -341,7 +341,7 @@ When the effective value is empty (key not set anywhere), print just:
    it returns a non-empty value, print BEFORE the approval prompt:
    > "Note: this setting is currently locally overridden in `project.local.yaml` (value: `<localvalue>`). Writing to `project.yaml` will not change your effective value."
 
-4. **Approval gate**: use `AskUserQuestion`:
+4. **Approval gate**: use `ask_user_question`:
    - Prompt: ``Set `<key>=<value>` in `project.yaml`?``
    - Options: `[A] Yes, write` / `[B] No, cancel`
 
@@ -376,7 +376,7 @@ When the effective value is empty (key not set anywhere), print just:
 
    **Case D — file structure is unusual** (commented-out keys with the
    same name, ambiguous nesting, malformed YAML): STOP and ask via
-   `AskUserQuestion`:
+   `ask_user_question`:
    > "Couldn't find a clean insertion point for `<key>` in `project.yaml`. Show me what to do."
 
 6. Confirm: ``Set `<key>=<value>` in `project.yaml`.``
@@ -426,7 +426,7 @@ When the effective value is empty (key not set anywhere), print just:
    > "Cannot create `project.local.yaml` — `project.yaml` is missing. Run `/start` to create one first."
    Exit. (Local overrides require a base, per spec.)
 
-4. **Approval gate**: use `AskUserQuestion`:
+4. **Approval gate**: use `ask_user_question`:
    - Prompt: ``Set `<key>=<value>` in `project.local.yaml` (your personal override, gitignored)?``
    - Options: `[A] Yes, write` / `[B] No, cancel`
 

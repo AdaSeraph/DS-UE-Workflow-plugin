@@ -12,7 +12,7 @@ the `ENGINE-REFERENCE-IMPORT` marker. This step only confirms the result.
 Read `<STUDIO>/STUDIO.md` and confirm the line under the marker reads:
 
 ```markdown
-@$DSH_UE_STUDIO_ROOT/engine-reference/unreal/VERSION.md
+@<STUDIO>/engine-reference/unreal/VERSION.md
 ```
 
 If it points anywhere else, Section 4 did not complete — go back and finish it
@@ -37,7 +37,7 @@ Neither is fixed by adding more instructions. They are fixed by verifying the
 files after writing them:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/scripts/project-coherence.sh
+bash "$DSH_UE_STUDIO_ROOT/scripts/project-coherence.sh"
 ```
 
 It compares `project.yaml` against `<STUDIO>/engine-reference/unreal/VERSION.md`,

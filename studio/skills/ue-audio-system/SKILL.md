@@ -34,7 +34,7 @@ spatial attenuation, concurrency management, submix routing, MetaSounds, and run
 
 ## Context Check
 
-Before implementing audio, read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） for:
+Before implementing audio, read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） for:
 
 - **Audio plugins** enabled (Resonance Audio, Steam Audio, Wwise, FMOD, MetaSound plugin version)
 - **Target platforms** — mobile has strict voice limits; consoles differ from PC

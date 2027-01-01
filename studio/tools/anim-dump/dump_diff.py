@@ -15,7 +15,7 @@ Exit 0 = no structural difference, 1 = differences printed (wins over partial),
 2 = NOT ASSESSED: unreadable input, a file that is not a dump, or a partial comparison
 (truncated chooser rows, members the engine lacks) that found nothing in the part compared.
 
-This is an observation, not a verdict (CLAUDE.md, Context Management): a difference can be
+This is an observation, not a verdict (STUDIO.md / AGENTS.md, Context Management): a difference can be
 intended (a renamed state, a re-tuned blend time). Read the lines; decide with the user.
 
 What "structure" means for an AnimBP dump: header (skeleton, parent class), variables

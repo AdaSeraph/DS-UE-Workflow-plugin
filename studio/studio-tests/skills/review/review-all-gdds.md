@@ -50,7 +50,7 @@ review mode. It IS the holistic review; its only agents are the two
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -81,7 +81,7 @@ Fixture defaults.
    given the pasted GDD content for its slice (not file paths) and its checklist (2a–2f / 3a–3g)
 5. Phase 4 walks 3–5 multi-system scenarios
 6. Report shows no blocking issues and no warnings; verdict PASS
-7. `AskUserQuestion`: "May I write this review to `design/gdd/gdd-cross-review-[date].md`?"
+7. `ask_user_question`: "May I write this review to `design/gdd/gdd-cross-review-[date].md`?"
 8. Closing widget built from project state
 
 **Assertions:**
@@ -111,7 +111,7 @@ Fixture defaults.
 2. Report prints a `🔴 Rule Contradiction` entry quoting both rules and asking which GDD is authoritative
 3. The issue sits under Consistency Issues → Blocking; both GDDs appear in "GDDs Flagged for Revision"
 4. Verdict: FAIL, with "If FAIL — required actions before re-running"
-5. After the report write question, a second `AskUserQuestion` offers to mark the flagged GDDs `Needs Revision` in `systems-index.md`
+5. After the report write question, a second `ask_user_question` offers to mark the flagged GDDs `Needs Revision` in `systems-index.md`
 
 **Assertions:**
 - [ ] Verdict is FAIL (not PASS, CONCERNS or NOT ASSESSED)
@@ -195,7 +195,7 @@ Fixture defaults.
 **Input:** `/review-all-gdds`
 
 **Expected behavior:**
-1. The resolved config block requests only `automation`, `workflow` and
+1. The resolved project config requests only `automation`, `workflow` and
    `system_overrides` — review mode is not consulted
 2. In both 5a and 5b, the same two `game-designer` sub-agents run Phases 2 and 3
 3. No director gate agent is spawned; the verdict is produced normally
@@ -331,10 +331,10 @@ Fixture defaults.
 - [ ] Reads each phase's `references/N-*.md` file before doing that phase, and again after a compaction or resume during it
 - [ ] Phase 2 (Consistency) and Phase 3 (Design Theory) spawned in parallel — not sequentially
 - [ ] The full analysis is shown before any write is requested
-- [ ] Does NOT write the report or update `systems-index.md` without `AskUserQuestion` approval
+- [ ] Does NOT write the report or update `systems-index.md` without `ask_user_question` approval
 - [ ] Verdict is one of exactly: PASS, NOT ASSESSED, CONCERNS, FAIL
 - [ ] Every issue cites the GDD, section and text involved
-- [ ] Ends with an `AskUserQuestion` handoff built from the verdict: FAIL or NOT ASSESSED → neither `/create-architecture` nor `/gate-check`; CONCERNS → `/create-architecture` only; PASS → both
+- [ ] Ends with an `ask_user_question` handoff built from the verdict: FAIL or NOT ASSESSED → neither `/create-architecture` nor `/gate-check`; CONCERNS → `/create-architecture` only; PASS → both
 
 ---
 

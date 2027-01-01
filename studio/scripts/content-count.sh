@@ -9,7 +9,7 @@
 # and Phase 3) and the "planned content" count /consistency-check and
 # /asset-spec make from the same registry.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # A band name is the rule row that matched. Whether a system is HIGH PRIORITY
 # (the skill's text does not say whether "NOT STARTED or EARLY, AND tagged MVP
 # or Vertical Slice, OR blocking" groups as (A AND B) OR C or A AND (B OR C))
@@ -17,7 +17,7 @@
 # (NOT STARTED or EARLY). The counts are of files and entries; whether a scene
 # is a gameplay level or a UI scene is not known here (see by levels).
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/content-count.sh [--root DIR] COMMAND [ARGS]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/content-count.sh" [--root DIR] COMMAND [ARGS]
 #   registry        the planned named content: the entries of design/registry/
 #                   entities.yaml's entities and items sections, read through
 #                   registry.sh, deprecated ones left out
@@ -107,6 +107,7 @@
 # a one-character separator also splits on newlines, so split() is used here
 # only on a single line (a path, a TSV row).
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk, sort and tolower.
 LC_ALL=C
@@ -221,7 +222,7 @@ fi
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "content-count: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "content-count: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "content-count: cannot read project root" >&2; exit 1; }
 fi
 
 # ------------------------------------------------------------------- registry

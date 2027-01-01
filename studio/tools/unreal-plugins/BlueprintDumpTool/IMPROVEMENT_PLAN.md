@@ -652,7 +652,7 @@ values print as themselves instead of the tool's `(empty)` placeholder:
 + bUseSeparateBrakingFriction = True     (default: False)
 ```
 
-The host project's `<STUDIO>/STUDIO.md` carried `⚠ StartRotationOWThreshold "(empty)" vs default 0.7
+The host project's `CLAUDE.md` carried `⚠ StartRotationOWThreshold "(empty)" vs default 0.7
 — verify intent` as an open item. It is answered: the BP deliberately overrides it to **0.0**.
 Remaining `(empty)` values are legitimate — genuinely empty arrays on the default side.
 

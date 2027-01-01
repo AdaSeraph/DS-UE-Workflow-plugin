@@ -17,6 +17,7 @@ from animloco.toolsets.als_statemachine_toolset import AnimLocoALSStateMachineTo
 from animloco.toolsets.linked_layer_toolset import AnimLocoLinkedLayerTools
 from animloco.toolsets.hybrid_overlay_toolset import AnimLocoHybridOverlayTools
 from animloco.toolsets.mover_gas_toolset import AnimLocoMoverGasTools
+from animloco.toolsets.clean_room_toolset import AnimLocoCleanRoomTools
 from animloco import agent_skills  # noqa: F401 - registers @agent_skill classes
 
 _registration = Registration([
@@ -37,6 +38,7 @@ _registration = Registration([
     AnimLocoLinkedLayerTools,
     AnimLocoHybridOverlayTools,
     AnimLocoMoverGasTools,
+    AnimLocoCleanRoomTools,
 ])
 
 __all__ = [
@@ -59,4 +61,5 @@ __all__ = [
     "AnimLocoLinkedLayerTools",
     "AnimLocoHybridOverlayTools",
     "AnimLocoMoverGasTools",
+    "AnimLocoCleanRoomTools",
 ]

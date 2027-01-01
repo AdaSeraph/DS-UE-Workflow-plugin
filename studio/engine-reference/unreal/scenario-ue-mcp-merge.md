@@ -67,8 +67,8 @@ studio skill 之下。领域 skill 的 `description`、`Activation`、`Verificat
 | `skills/ue-mcp-blueprint` | `/ue5-mcp` `references/ue-mcp-blueprint.md`（上游正文原样 + 本模板一节） |
 | `skills/ue-mcp-niagara` | `/ue-niagara-effects` `references/ue-mcp-niagara.md`（同上） |
 | `skills/ue-mcp-animation` | `/ue-animation-system` `references/ue-mcp-control-rig.md`（同上） |
-| `init` 写 `.mcp.json` / 装反馈 hook / 拷 skill 的行为 | `<STUDIO>/hooks/detect-gaps.sh` **Check 0f**：报告 `ue-mcp` 条目、是否锁定版本、`Plugins/UE_MCP_Bridge` 与 `ue-mcp.yml` 是否存在、反馈是否关闭、`<STUDIO>/skills/` 里有没有 6 个副本、`<STUDIO>/settings*.json` 里有没有反馈 hook；只观察不改动 |
-| `feedback` 工具 | `<STUDIO>/settings.json` 拒绝 `mcp__ue-mcp__feedback`（lean / full 策略下的工具名；micro 策略靠 `ue-mcp.yml` 的 `disable: [feedback]`） |
+| `init` 写 MCP 配置 / 装反馈 hook / 拷 skill 的行为 | `<STUDIO>/hooks/detect-gaps.sh` **Check 0f**：报告 `ue-mcp` 条目、是否锁定版本、`Plugins/UE_MCP_Bridge` 与 `ue-mcp.yml` 是否存在、反馈是否关闭、`<STUDIO>/skills/` 里有没有 6 个副本、`<STUDIO>/settings*.json` 里有没有反馈 hook；只观察不改动 |
+| `feedback` 工具 | DSH 权限设置拒绝 `mcp__ue-mcp__feedback`（lean / full 策略下的工具名；micro 策略靠 `ue-mcp.yml` 的 `disable: [feedback]`） |
 | `ue-mcp.local.yml`、`.ue-mcp/`（flow 的 git 快照） | `.gitignore` |
 
 ### 1c. Agent
@@ -85,10 +85,10 @@ studio skill 之下。领域 skill 的 `description`、`Activation`、`Verificat
 | 上游内容 | 原因 |
 |---|---|
 | ue-mcp 的 TypeScript 服务器源码（`src/`，5.8 MB）与 C++ 桥接插件源码（`plugin/`，13 MB） | npm 包本身携带插件，`npx ue-mcp init` 把它部署进**游戏工程**的 `Plugins/UE_MCP_Bridge/`；`--pin` 让服务器与插件同版本前进。在模板里 vendor 一份会把 2,114 个动作冻结在一个版本、要自己维护一个分叉，而模板此时还没有 `.uproject`。需要源码级分叉时另行决定（仍可放 `tools/` 下，`<STUDIO>/tools/als-reconstruction/ALSAgentBridge` 是先例） |
-| 已提交的根 `.mcp.json` | `.mcp.json` 由编辑器（Epic）或 `init`（ue-mcp）按本机工程路径生成，参数里是 `.uproject` 的绝对路径；模板里写死会在每个会话启动一个连不上的服务器 |
+| 已提交的宿主 MCP 配置 | 本地 stdio/项目路径由 `setup-mcp.sh dsh-config` 或 `init` 按本机工程路径生成，参数里是 `.uproject` 的绝对路径；模板里写死会在每个会话启动一个连不上的服务器 |
 | PostToolUse 反馈 hook（`npx ue-mcp hook post-tool-use`）、`feedback(submit)`、`npx ue-mcp auth` | 往 `db-lyon/ue-mcp` 或插件仓库提 GitHub issue —— 协作规则 7「Nothing Goes Upstream」禁止。工具缺口写成 `/bug-report` 草稿，由用户提交 |
 | `init` 拷进 `<STUDIO>/skills/` 的 6 个 skill 副本 | 已合入本 studio；副本会绕开路由、owner 与裁决同时触发（与 Epic 插件同理，见 `epic-ue-skills-plugin.md`）。安装用 `--no-skills` |
-| ue-mcp 仓库自身的 `<STUDIO>/STUDIO.md`、`<STUDIO>/settings.json`（`defaultMode: bypassPermissions`）、release / handler-conventions / plugin-authoring 等开发文档、`tests/ue_mcp` 测试工程 | 是维护 ue-mcp 本身的规则；`bypassPermissions` 与本 studio 的先问后写相冲突 |
+| ue-mcp 仓库自身的说明文件与主机设置（v2.0.0 已移除 `settings.json`）（`defaultMode: bypassPermissions`）、release / handler-conventions / plugin-authoring 等开发文档、`tests/ue_mcp` 测试工程 | 是维护 ue-mcp 本身的规则；`bypassPermissions` 与本 studio 的先问后写相冲突 |
 | ue-mcp 的 Neon Shrine 演示、`tool-reference.md`（882 KB） | 通过服务器的 `demo` 工具与 https://ue-mcp.com/docs/ 获取；参考文件只链过去 |
 | Scenario 的非 UE 内容：Blender / Maya / ZBrush DCC skill、Unity / Godot / Roblox skill、`scenario-*` 生成类 skill（图像、视频、3D、音频，依赖 Scenario 平台） | 不在「UE 相关」范围。DCC skill 里「导出给 Unreal」的段落属于 DCC 一侧；接收一侧（导入、单位、轴向、sidecar）在 `scenario-pipeline-automation` 里 |
 | Scenario 的仓库维护件（`.agents/skills/*`、`<STUDIO>/agents/*`、`scripts/`、CI 工作流、`skills.sh.json`、插件 marketplace） | 维护 Scenario 自己的 skill 仓库 |

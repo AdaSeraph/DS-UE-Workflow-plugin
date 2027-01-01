@@ -11,7 +11,7 @@
 - [ ] The body contains `## Activation`, `## Verification checklist`, and `## Agent handoff`.
 - [ ] `CONTRACT.md` and every file named in `references/` exist.
 - [ ] The owner is named exactly as `anim-blueprint-architect`.
-- [ ] No workflow writes `.mcp.json`.
+- [ ] No workflow writes a legacy MCP client config file (DSH uses `cordis.patch.yml` / installer state).
 
 ## Test Cases
 

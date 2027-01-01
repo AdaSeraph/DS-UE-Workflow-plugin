@@ -1,67 +1,16 @@
 #!/usr/bin/env bash
-# compat-inventory.sh — every place the framework depends on something only
-# DeepSeek Harness provides, listed per file with the feature it belongs to.
+# compat-inventory.sh — inventory DSH runtime constructs across a studio tree.
 #
-# A skill, agent, hook or setting can lean on a DeepSeek Harness mechanism without
-# saying so: a question tool named in a body, a `!` line, a `${CLAUDE_...}`
-# substitution, a frontmatter key, a hook payload field, an `@` import. Read one
-# file at a time, these are easy to miss. This script finds each one and prints
-# where it is, so a change to any of them can be seen and planned for.
+# Scans skills, agents, instruction files, rules, docs, and standalone CLI
+# guardrail scripts, reporting counts per construct family.
 #
-# OBSERVATIONS, NEVER VERDICTS ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers emit observations"). A
-# construct found here is not a defect: DeepSeek Harness runs every one of them. It
-# prints what it found, with denominators first, and always exits 0 once it has
-# run. Whether a construct should stay, move to frontmatter or be reworded is the
-# reader's call.
+# OBSERVATIONS, NEVER VERDICTS (AGENTS.md, "Helpers emit observations").
+# Always exits 0 once it has scanned a valid studio/project root.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/compat-inventory.sh [--skill <name> | --agent <name>] [project-root]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/compat-inventory.sh" [--skill <name> | --agent <name>] [studio-root]
 #   --skill <name>  one skill's files only (SKILL.md and everything in its folder)
 #   --agent <name>  one agent file only
-#   project-root    defaults to the repo root (the test suite passes fixtures)
-#
-# Files read, in groups:
-#   skills        $DSH_UE_STUDIO_ROOT/skills/<name>/**/*.md
-#   agents        $DSH_UE_STUDIO_ROOT/agents/*.md
-#   instructions  $DSH_UE_STUDIO_ROOT/STUDIO.md, CLAUDE.local.md, $DSH_UE_STUDIO_ROOT/CLAUDE.md, <top-level folder>/CLAUDE.md,
-#                 $DSH_UE_STUDIO_ROOT/rules/*.md
-#   docs          $DSH_UE_STUDIO_ROOT/docs/**/*.md
-#   hooks         $DSH_UE_STUDIO_ROOT/hooks/*.sh and $DSH_UE_STUDIO_ROOT/statusline.sh
-#   settings      $DSH_UE_STUDIO_ROOT/settings.json (settings.local.json is personal and not read)
-#
-# Output:
-#   ROOT: <path>
-#   FILES: skills=<n> skill_files=<n> agents=<n> instructions=<n> docs=<n> hooks=<n> settings=<n>
-#   FOUND_LINES: <n> in <n> of <n> files read
-#   COUNT: <feature> <construct> files=<n> hits=<n>    every catalogued construct, zero included;
-#                                                      a family with nothing found prints <family>:*
-#   FOUND: <feature> <construct> <file>:<line>         one line per construct per source line
-#
-# Features and their constructs:
-#   questions      AskUserQuestion
-#   subagents      Agent-tool (`Agent`, "Agent tool", Agent in a tools list), Task-tool (the
-#                  old name, on a line about agents), subagent_type, agent-type-list (Agent(...)
-#                  in an agent's tools), cc-path:$DSH_UE_STUDIO_ROOT/agents, cc-path:$DSH_UE_STUDIO_ROOT/agent-memory
-#   skill-loading  var:CLAUDE_SKILL_DIR and the other skill substitutions, skillOverrides,
-#                  cc-path:$DSH_UE_STUDIO_ROOT/skills, cc-path:$DSH_UE_STUDIO_ROOT/commands
-#   shell-lines    shell-line (!`cmd` or a ```! block), shared-path:$DSH_UE_STUDIO_ROOT/scripts
-#   arguments      $ARGUMENTS, $N (skills only: the text DeepSeek Harness substitutes them in)
-#   frontmatter    fm:<key> (a skill key beyond name, description, license, compatibility and
-#                  metadata; an agent key beyond name and description), tools-string (an
-#                  agent's tools written as one comma string)
-#   instructions   $DSH_UE_STUDIO_ROOT/STUDIO.md (each instruction file), @import (outside code), rule-file,
-#                  rule-paths, cc-path:$DSH_UE_STUDIO_ROOT/rules, cc-path:$DSH_UE_STUDIO_ROOT/CLAUDE.md,
-#                  shared-path:$DSH_UE_STUDIO_ROOT/docs and other framework folders under $DSH_UE_STUDIO_ROOT/
-#   hooks          hook:<Event>[<matcher>] (a registration in settings), hook-payload:<field>
-#                  and hook-answer:<token> (in hook scripts), var:CLAUDE_PROJECT_DIR,
-#                  shared-path:$DSH_UE_STUDIO_ROOT/hooks
-#   settings       permission:<allow|deny|ask|...> (one per rule), settings:<key>,
-#                  statusline-payload:<field>, cc-path:$DSH_UE_STUDIO_ROOT/settings*.json, other var:CLAUDE_*
-#   tools          TodoWrite, task-tools (TaskCreate, TaskGet, TaskList, TaskUpdate, ...)
-#
-# cc-path is a folder or file DeepSeek Harness itself reads; shared-path is one of the
-# framework's own folders that happens to live under $DSH_UE_STUDIO_ROOT/. Paths are reported
-# where a skill, agent, instruction file, doc or the settings name them, not
-# inside hook scripts.
+#   studio-root     defaults to DSH_PROJECT_DIR or cwd (never plugin root)
 
 set -u
 
@@ -88,18 +37,17 @@ fi
 
 if [ -n "$ROOT_ARG" ]; then
   ROOT="$ROOT_ARG"
+elif [ -n "${DSH_PROJECT_DIR:-}" ]; then
+  ROOT="$DSH_PROJECT_DIR"
 else
-  cd "$(dirname "$0")/../.." || { echo "compat-inventory: cannot reach repo root" >&2; exit 1; }
-  # `pwd -W` (Git Bash) gives C:/... so the Windows Python below can open it.
   ROOT="$(pwd -W 2>/dev/null || pwd)"
 fi
 
-if [ ! -d "$DSH_UE_STUDIO_ROOT" ]; then
-  echo "compat-inventory: no $DSH_UE_STUDIO_ROOT folder under $ROOT" >&2
+if [ ! -d "$ROOT/skills" ] && [ ! -d "$ROOT/agents" ]; then
+  echo "compat-inventory: no skills/ or agents/ folder under $ROOT (pass the studio root)" >&2
   exit 1
 fi
 
-# Python fallback chain: python -> python3 -> py (matches yaml-helper.sh).
 PYBIN=""
 for candidate in python python3 py; do
   if command -v "$candidate" >/dev/null 2>&1; then
@@ -114,7 +62,6 @@ if [ -z "$PYBIN" ]; then
 fi
 
 "$PYBIN" - "$ROOT" "$SKILL_FILTER" "$AGENT_FILTER" <<'PYEOF'
-import json
 import os
 import re
 import sys
@@ -126,70 +73,47 @@ try:
 except (AttributeError, ValueError):
     pass
 
-# Constructs that always print a COUNT line, zero included.
 STATIC = [
-    ("questions", "AskUserQuestion"),
-    ("subagents", "Agent-tool"), ("subagents", "Task-tool"), ("subagents", "subagent_type"),
-    ("subagents", "agent-type-list"),
-    ("subagents", "cc-path:$DSH_UE_STUDIO_ROOT/agents"), ("subagents", "cc-path:$DSH_UE_STUDIO_ROOT/agent-memory"),
-    ("skill-loading", "var:CLAUDE_SKILL_DIR"), ("skill-loading", "var:CLAUDE_SESSION_ID"),
-    ("skill-loading", "var:CLAUDE_PLUGIN_ROOT"), ("skill-loading", "var:CLAUDE_PLUGIN_DATA"),
-    ("skill-loading", "skillOverrides"),
-    ("skill-loading", "cc-path:$DSH_UE_STUDIO_ROOT/skills"), ("skill-loading", "cc-path:$DSH_UE_STUDIO_ROOT/commands"),
-    ("shell-lines", "shell-line"),
-    ("arguments", "$ARGUMENTS"), ("arguments", "$N"),
-    ("frontmatter", "tools-string"),
-    ("instructions", "$DSH_UE_STUDIO_ROOT/STUDIO.md"), ("instructions", "@import"),
-    ("instructions", "rule-file"), ("instructions", "rule-paths"),
-    ("instructions", "cc-path:$DSH_UE_STUDIO_ROOT/rules"), ("instructions", "cc-path:$DSH_UE_STUDIO_ROOT/CLAUDE.md"),
-    ("hooks", "var:CLAUDE_PROJECT_DIR"),
-    ("settings", "cc-path:$DSH_UE_STUDIO_ROOT/settings.json"), ("settings", "cc-path:$DSH_UE_STUDIO_ROOT/settings.local.json"),
-    ("settings", "cc-path:$DSH_UE_STUDIO_ROOT/output-styles"),
-    ("tools", "TodoWrite"), ("tools", "task-tools"),
+    ("questions", "ask_user_question"),
+    ("subagents", "subagent-tool"),
+    ("subagents", "path:agents"),
+    ("skill-loading", "var:DSH_UE_STUDIO_ROOT"),
+    ("skill-loading", "path:skills"),
+    ("shell-lines", "path:scripts"),
+    ("instructions", "AGENTS.md"),
+    ("instructions", "STUDIO.md"),
+    ("instructions", "@import"),
+    ("instructions", "rule-file"),
+    ("instructions", "rule-paths"),
+    ("instructions", "path:rules"),
+    ("hooks", "var:DSH_PROJECT_DIR"),
+    ("hooks", "path:hooks"),
+    ("tools", "web_fetch"),
 ]
-# Families whose members are named by what was found; "<family>:*" prints when none was.
-DYNAMIC = [("hooks", "hook"), ("hooks", "hook-payload"), ("hooks", "hook-answer"),
-           ("frontmatter", "fm"), ("settings", "permission"), ("settings", "settings"),
-           ("settings", "statusline-payload"), ("instructions", "shared-path"), ("settings", "var")]
-STATIC_FEATURE = dict((c, f) for f, c in STATIC)
-
-# Under $DSH_UE_STUDIO_ROOT/: what DeepSeek Harness itself reads, and the feature each belongs to.
-CC_PATHS = {"skills": "skill-loading", "commands": "skill-loading", "agents": "subagents",
-            "agent-memory": "subagents", "rules": "instructions", "$DSH_UE_STUDIO_ROOT/STUDIO.md": "instructions",
-            "settings.json": "settings", "settings.local.json": "settings", "output-styles": "settings"}
-# The framework's own folders under $DSH_UE_STUDIO_ROOT/ (anything else defaults to instructions).
-SHARED_FEATURE = {"hooks": "hooks", "scripts": "shell-lines", "statusline.sh": "settings"}
-SKILL_VARS = {"CLAUDE_SKILL_DIR", "CLAUDE_SESSION_ID", "CLAUDE_PLUGIN_ROOT", "CLAUDE_PLUGIN_DATA"}
-SKILL_PORTABLE = {"name", "description", "license", "compatibility", "metadata"}
-AGENT_PORTABLE = {"name", "description"}
+DYNAMIC = [
+    ("hooks", "hook-payload"),
+    ("hooks", "hook-answer"),
+    ("frontmatter", "fm"),
+    ("instructions", "shared-path"),
+]
+STATIC_FEATURE = {c: f for f, c in STATIC}
 
 RX = {
-    "AskUserQuestion": re.compile(r"\bAskUserQuestion\b"),
-    "Agent-tool": re.compile(r"`Agent`|\bAgent tool\b"),
-    "subagent_type": re.compile(r"\bsubagent_type\b"),
-    "TodoWrite": re.compile(r"\bTodoWrite\b"),
-    "task-tools": re.compile(r"\bTask(?:Create|Get|List|Update|Output|Stop)\b"),
-    "shell-line": re.compile(r"(?:^|\s)!`[^`]+`|^\s*```!"),
-    "skillOverrides": re.compile(r"\bskillOverrides\b"),
-    "$ARGUMENTS": re.compile(r"\$ARGUMENTS\b"),
-    "$N": re.compile(r"(?<![\w$\\])\$\d\b"),
+    "ask_user_question": re.compile(r"\bask_user_question\b"),
+    "subagent-tool": re.compile(r"\bsubagent\b|`Agent`|\bAgent tool\b"),
+    "web_fetch": re.compile(r"\bweb_fetch\b"),
+    "var:DSH_UE_STUDIO_ROOT": re.compile(r"\$\{?DSH_UE_STUDIO_ROOT\}?"),
+    "var:DSH_PROJECT_DIR": re.compile(r"\$\{?DSH_PROJECT_DIR\}?"),
 }
-# `Task` is also a C# type: count it only on a line about agents.
-TASK_TOOL = re.compile(r"\bTask tool\b|\bTask\(\s*(?:subagent_type|description|prompt)\b")
-TASK_TICKED = re.compile(r"`Task`")
-TASK_CONTEXT = re.compile(r"(?i)\bsub-?agents?\b|\bagents?\b|\balias\b|\bsubagent_type\b")
-VAR = re.compile(r"\$\{?(CLAUDE_[A-Z][A-Z0-9_]*)\}?")
-PATH = re.compile(r"\$DSH_UE_STUDIO_ROOT/([A-Za-z0-9_.-]+)")
+STUDIO_PATH = re.compile(r"(?:\$DSH_UE_STUDIO_ROOT|<STUDIO>)/([A-Za-z0-9_.-]+)")
 IMPORT = re.compile(r"(?:^|(?<=\s))@([~\w.-]*/[\w./-]+|[\w-]+\.[A-Za-z]{1,5})\b")
 CODE_SPAN = re.compile(r"`[^`]*`")
-HOOK_PAYLOAD = re.compile(
-    r"\b(tool_input|tool_name|tool_response|hook_event_name|session_id|transcript_path|agent_id"
-    r"|agent_type|agent_transcript_path|stop_hook_active|last_assistant_message|permission_mode"
-    r"|notification_type|custom_instructions)\b")
-HOOK_ANSWER = re.compile(
-    r"\b(hookSpecificOutput|permissionDecision(?:Reason)?|additionalContext|systemMessage"
-    r"|suppressOutput|stopReason)\b|\b(exit 2)\b|(\"decision\")")
-STATUS_PAYLOAD = re.compile(r"\.(model|workspace|context_window|cost|output_style)\.([a-z_]+)")
+HOOK_PAYLOAD = re.compile(r"\b(tool_input|tool_name|tool_response|hook_event_name|session_id|agent_id|agent_type)\b")
+HOOK_ANSWER = re.compile(r"\b(hookSpecificOutput|additionalContext|systemMessage)\b|\b(exit 2)\b")
+PATH_MAP = {"skills": "skill-loading", "agents": "subagents", "rules": "instructions",
+            "hooks": "hooks", "scripts": "shell-lines"}
+SKILL_PORTABLE = {"name", "description", "user-invocable", "disable-model-invocation", "metadata"}
+AGENT_PORTABLE = {"name", "description"}
 
 
 def read_lines(path):
@@ -203,13 +127,15 @@ def rel(path):
 
 def md_files(folder):
     out = []
+    if not os.path.isdir(folder):
+        return out
     for dirpath, dirs, files in os.walk(folder):
         dirs.sort()
-        out += [os.path.join(dirpath, f) for f in sorted(files) if f.endswith(".md")]
+        out.extend(os.path.join(dirpath, f) for f in sorted(files) if f.endswith(".md"))
     return out
 
 
-found = set()   # (feature, construct, file, line)
+found = set()
 
 
 def add(feature, construct, path, line):
@@ -217,7 +143,6 @@ def add(feature, construct, path, line):
 
 
 def frontmatter_lines(lines):
-    """[(line number, key, value)] for the leading --- block; [] when there is none."""
     if not lines or lines[0].strip() != "---":
         return []
     out = []
@@ -227,292 +152,133 @@ def frontmatter_lines(lines):
         m = re.match(r"^([A-Za-z][\w-]*):(.*)$", lines[n])
         if m:
             out.append((n + 1, m.group(1), m.group(2).strip()))
-    return []   # never closed: not frontmatter
-
-
-def list_entries(value):
-    v = value.strip().strip("\"'")
-    if v.startswith("[") and v.endswith("]"):
-        v = v[1:-1]
-    out, depth, cur = [], 0, ""
-    for ch in v:
-        depth += ch == "("
-        depth -= ch == ")"
-        if ch == "," and depth == 0:
-            out.append(cur.strip().strip("\"'"))
-            cur = ""
-        else:
-            cur += ch
-    if cur.strip():
-        out.append(cur.strip().strip("\"'"))
-    return [e for e in out if e]
+    return []
 
 
 def imports_in(lines):
-    """[(line number, target)] for each @path import. DeepSeek Harness skips code fences and code
-    spans, and strips block HTML comments before it reads the file, so an @path in any of
-    them is text about imports, not one."""
-    out, fenced, comment = [], False, False
+    out, fenced = [], False
     for n, line in enumerate(lines, start=1):
-        if not comment and line.lstrip().startswith("```"):
+        if line.lstrip().startswith("```"):
             fenced = not fenced
             continue
         if fenced:
             continue
-        text = ""
-        while line:
-            if comment:
-                end = line.find("-->")
-                if end == -1:
-                    line = ""
-                else:
-                    comment, line = False, line[end + 3:]
-            else:
-                start = line.find("<!--")
-                if start == -1:
-                    text, line = text + line, ""
-                else:
-                    text, comment, line = text + line[:start], True, line[start + 4:]
-        for target in IMPORT.findall(CODE_SPAN.sub("", text)):
+        for target in IMPORT.findall(CODE_SPAN.sub("", line)):
             out.append((n, target))
     return out
 
 
-def scan_text(path, lines, skill=False, paths=True, imports=False):
-    """The line constructs every text group shares."""
+def scan_text(path, lines, imports=False):
     if imports:
-        for n, target in imports_in(lines):
+        for n, _ in imports_in(lines):
             add("instructions", "@import", path, n)
     for n, line in enumerate(lines, start=1):
         for name, rx in RX.items():
-            if name in ("$ARGUMENTS", "$N") and not skill:
-                continue
             if rx.search(line):
                 add(STATIC_FEATURE[name], name, path, n)
-        if TASK_TOOL.search(line) or (TASK_TICKED.search(line) and TASK_CONTEXT.search(line)):
-            add("subagents", "Task-tool", path, n)
-        for var in VAR.findall(line):
-            add(var_feature(var), "var:" + var, path, n)
-        if paths:
-            for seg in PATH.findall(line):
-                seg = seg.rstrip(".")
-                if not seg:
-                    continue
-                if seg in CC_PATHS:
-                    add(CC_PATHS[seg], "cc-path:$DSH_UE_STUDIO_ROOT/" + seg, path, n)
-                else:
-                    add(SHARED_FEATURE.get(seg, "instructions"), "shared-path:$DSH_UE_STUDIO_ROOT/" + seg, path, n)
+        for seg in STUDIO_PATH.findall(line):
+            seg = seg.rstrip(".")
+            if not seg:
+                continue
+            if seg in PATH_MAP:
+                add(PATH_MAP[seg], "path:" + seg, path, n)
+            else:
+                add("instructions", "shared-path:" + seg, path, n)
 
 
-def var_feature(var):
-    if var in SKILL_VARS:
-        return "skill-loading"
-    if var == "CLAUDE_PROJECT_DIR":
-        return "hooks"
-    return "settings"
-
-
-def import_targets(path, lines):
-    out = []
-    for _, target in imports_in(lines):
-        if target.startswith("~"):
-            out.append(os.path.normpath(os.path.join(os.path.expanduser("~"), target.lstrip("~/"))))
-        else:
-            out.append(os.path.normpath(os.path.join(os.path.dirname(path), target)))
-    return out
-
-
-claude = os.path.join(root, "$DSH_UE_STUDIO_ROOT")
-
-# --- groups ----------------------------------------------------------------
-skill_dir = os.path.join(claude, "skills")
+skill_dir = os.path.join(root, "skills")
 skills = {}
 if os.path.isdir(skill_dir):
     for d in sorted(os.listdir(skill_dir)):
         if os.path.isfile(os.path.join(skill_dir, d, "SKILL.md")):
             skills[d] = md_files(os.path.join(skill_dir, d))
-agent_dir = os.path.join(claude, "agents")
+
+agent_dir = os.path.join(root, "agents")
 agents = {}
 if os.path.isdir(agent_dir):
     for f in sorted(os.listdir(agent_dir)):
         if f.endswith(".md"):
             agents[f[:-3]] = os.path.join(agent_dir, f)
 
-instruction_files = [p for p in (os.path.join(root, "$DSH_UE_STUDIO_ROOT/STUDIO.md"), os.path.join(root, "CLAUDE.local.md"),
-                                 os.path.join(claude, "$DSH_UE_STUDIO_ROOT/STUDIO.md")) if os.path.isfile(p)]
-for d in sorted(os.listdir(root)):
-    p = os.path.join(root, d, "$DSH_UE_STUDIO_ROOT/STUDIO.md")
-    if not d.startswith(".") and os.path.isfile(p):
-        instruction_files.append(p)
-rules_dir = os.path.join(claude, "rules")
-rule_files = [os.path.join(rules_dir, f) for f in sorted(os.listdir(rules_dir))
-              if f.endswith(".md")] if os.path.isdir(rules_dir) else []
-doc_files = md_files(os.path.join(claude, "docs")) if os.path.isdir(os.path.join(claude, "docs")) else []
-hook_dir = os.path.join(claude, "hooks")
-hook_files = [os.path.join(hook_dir, f) for f in sorted(os.listdir(hook_dir))
-              if f.endswith(".sh")] if os.path.isdir(hook_dir) else []
-statusline = os.path.join(claude, "statusline.sh")
-if os.path.isfile(statusline):
-    hook_files.append(statusline)
-settings_file = os.path.join(claude, "settings.json")
-settings_files = [settings_file] if os.path.isfile(settings_file) else []
+instr_files = [
+    p for p in (
+        os.path.join(root, "AGENTS.md"),
+        os.path.join(root, "AGENTS.local.md"),
+        os.path.join(root, "STUDIO.md"),
+    ) if os.path.isfile(p)
+]
+rule_files = md_files(os.path.join(root, "rules"))
+doc_files = md_files(os.path.join(root, "docs"))
+hook_dir = os.path.join(root, "hooks")
+hook_files = [
+    os.path.join(hook_dir, f) for f in sorted(os.listdir(hook_dir)) if f.endswith(".sh")
+] if os.path.isdir(hook_dir) else []
 
-scope_note = ""
 if skill_filter:
     picked_skills = {skill_filter: skills[skill_filter]} if skill_filter in skills else {}
-    picked_agents, read_instr, read_rules, read_docs, read_hooks, read_settings = {}, [], [], [], [], []
-    scope_note = "SCOPE: skill %s only; agents, instructions, docs, hooks and settings not read" % skill_filter
+    picked_agents, read_instr, read_rules, read_docs, read_hooks = {}, [], [], [], []
 elif agent_filter:
     picked_agents = {agent_filter: agents[agent_filter]} if agent_filter in agents else {}
-    picked_skills, read_instr, read_rules, read_docs, read_hooks, read_settings = {}, [], [], [], [], []
-    scope_note = "SCOPE: agent %s only; skills, instructions, docs, hooks and settings not read" % agent_filter
+    picked_skills, read_instr, read_rules, read_docs, read_hooks = {}, [], [], [], []
 else:
     picked_skills, picked_agents = skills, agents
-    read_instr, read_rules, read_docs = instruction_files, rule_files, doc_files
-    read_hooks, read_settings = hook_files, settings_files
+    read_instr, read_rules, read_docs, read_hooks = instr_files, rule_files, doc_files, hook_files
 
-notes = []
-
-# --- skills ----------------------------------------------------------------
 for name, files in picked_skills.items():
     for path in files:
         lines = read_lines(path)
-        scan_text(path, lines, skill=True)
+        scan_text(path, lines)
         if os.path.basename(path) == "SKILL.md" and os.path.dirname(path) == os.path.join(skill_dir, name):
-            for n, key, value in frontmatter_lines(lines):
+            for n, key, _ in frontmatter_lines(lines):
                 if key not in SKILL_PORTABLE:
                     add("frontmatter", "fm:" + key, path, n)
-                if key == "allowed-tools":
-                    for e in list_entries(value):
-                        if e == "Agent" or e.startswith("Agent("):
-                            add("subagents", "Agent-tool", path, n)
-                        elif e == "Task" or e.startswith("Task("):
-                            add("subagents", "Task-tool", path, n)
 
-# --- agents ----------------------------------------------------------------
 for name, path in picked_agents.items():
     lines = read_lines(path)
     scan_text(path, lines)
-    for n, key, value in frontmatter_lines(lines):
+    for n, key, _ in frontmatter_lines(lines):
         if key not in AGENT_PORTABLE:
             add("frontmatter", "fm:" + key, path, n)
-        if key == "tools":
-            v = value.strip()
-            if v and not v.startswith("["):
-                add("frontmatter", "tools-string", path, n)
-            for e in list_entries(value):
-                if e.startswith("Agent("):
-                    add("subagents", "agent-type-list", path, n)
-                if e == "Agent" or e.startswith("Agent("):
-                    add("subagents", "Agent-tool", path, n)
-                elif e == "Task" or e.startswith("Task("):
-                    add("subagents", "Task-tool", path, n)
-
-# --- instructions and docs -------------------------------------------------
-imported, queue = set(), [(p, 0) for p in read_instr]
-while queue:   # DeepSeek Harness follows imports four hops deep at most
-    path, depth = queue.pop(0)
-    if depth >= 4:
-        continue
-    for target in import_targets(path, read_lines(path)):
-        if target not in imported and os.path.isfile(target):
-            imported.add(target)
-            queue.append((target, depth + 1))
-# An imported file no other group reads (an engine reference, say) is instruction text too.
-grouped = {os.path.normpath(p) for p in read_instr + read_rules + read_docs}
-read_instr = read_instr + sorted(p for p in imported if os.path.normpath(p) not in grouped)
 
 for path in read_instr:
     lines = read_lines(path)
-    if os.path.basename(path) in ("$DSH_UE_STUDIO_ROOT/STUDIO.md", "CLAUDE.local.md"):
-        add("instructions", "$DSH_UE_STUDIO_ROOT/STUDIO.md", path, 1)
+    base = os.path.basename(path)
+    if base in ("AGENTS.md", "STUDIO.md"):
+        add("instructions", base, path, 1)
     scan_text(path, lines, imports=True)
 for path in read_rules:
     lines = read_lines(path)
     add("instructions", "rule-file", path, 1)
-    scan_text(path, lines, imports=os.path.normpath(path) in imported)
-    for n, key, value in frontmatter_lines(lines):
+    scan_text(path, lines)
+    for n, key, _ in frontmatter_lines(lines):
         if key == "paths":
             add("instructions", "rule-paths", path, n)
 for path in read_docs:
-    scan_text(path, read_lines(path), imports=os.path.normpath(path) in imported)
-
-# --- hooks -----------------------------------------------------------------
+    scan_text(path, read_lines(path))
 for path in read_hooks:
-    is_status = os.path.normpath(path) == os.path.normpath(statusline)
     for n, line in enumerate(read_lines(path), start=1):
-        for var in VAR.findall(line):
-            add(var_feature(var), "var:" + var, path, n)
-        if is_status:
-            for a, b in STATUS_PAYLOAD.findall(line):
-                add("settings", "statusline-payload:%s.%s" % (a, b), path, n)
-            continue
+        for name, rx in RX.items():
+            if name.startswith("var:") and rx.search(line):
+                add(STATIC_FEATURE[name], name, path, n)
         for field in HOOK_PAYLOAD.findall(line):
             add("hooks", "hook-payload:" + field, path, n)
-        for token, exit2, decision in HOOK_ANSWER.findall(line):
-            add("hooks", "hook-answer:" + (token or ("exit-2" if exit2 else "decision")), path, n)
+        for token, exit2 in HOOK_ANSWER.findall(line):
+            add("hooks", "hook-answer:" + (token or "exit-2"), path, n)
 
-# --- settings --------------------------------------------------------------
-for path in read_settings:
-    lines = read_lines(path)
-    scan_text(path, lines)
-
-    def line_of(needle, start=0):
-        for i in range(start, len(lines)):
-            if needle in lines[i]:
-                return i + 1
-        return 0
-
-    try:
-        data = json.loads("\n".join(lines))
-    except ValueError as exc:
-        notes.append("%s does not parse as JSON (%s); only its text was read" % (rel(path), exc))
-        continue
-    if not isinstance(data, dict):
-        notes.append("%s is not a JSON object; only its text was read" % rel(path))
-        continue
-    hooks_at = line_of('"hooks"')
-    for event, groups in (data.get("hooks") or {}).items():
-        at = line_of('"%s"' % event, max(hooks_at - 1, 0)) or hooks_at
-        for group in groups if isinstance(groups, list) else []:
-            matcher = (group.get("matcher") or "") if isinstance(group, dict) else ""
-            add("hooks", "hook:%s%s" % (event, "[%s]" % matcher if matcher else ""), path, at)
-    perms = data.get("permissions") or {}
-    perms_at = line_of('"permissions"')
-    cursor = max(perms_at - 1, 0)
-    for kind, value in perms.items():
-        if isinstance(value, list):
-            for rule in value:
-                at = line_of(json.dumps(rule, ensure_ascii=False), cursor) or perms_at
-                cursor = max(at, cursor)
-                add("settings", "permission:" + kind, path, at)
-        else:
-            add("settings", "permission:" + kind, path, line_of('"%s"' % kind, max(perms_at - 1, 0)) or perms_at)
-    for key in data:
-        if key not in ("$schema", "hooks", "permissions"):
-            add("skill-loading" if key == "skillOverrides" else "settings", "settings:" + key, path,
-                line_of('"%s"' % key) or 1)
-
-# --- report ----------------------------------------------------------------
 n_skill_files = sum(len(v) for v in picked_skills.values())
-read_count = (n_skill_files + len(picked_agents) + len(read_instr) + len(read_rules) + len(read_docs)
-              + len(read_hooks) + len(read_settings))
+read_count = n_skill_files + len(picked_agents) + len(read_instr) + len(read_rules) + len(read_docs) + len(read_hooks)
 print("ROOT: %s" % root)
-print("FILES: skills=%d skill_files=%d agents=%d instructions=%d docs=%d hooks=%d settings=%d"
+print("FILES: skills=%d skill_files=%d agents=%d instructions=%d docs=%d hooks=%d"
       % (len(picked_skills), n_skill_files, len(picked_agents), len(read_instr) + len(read_rules),
-         len(read_docs), len(read_hooks), len(read_settings)))
+         len(read_docs), len(read_hooks)))
 print("FOUND_LINES: %d in %d of %d files read" % (len(found), len({f[2] for f in found}), read_count))
-if scope_note:
-    print(scope_note)
 if skill_filter and skill_filter not in skills:
-    print("NOT FOUND: skill %s is not a folder in $DSH_UE_STUDIO_ROOT/skills/" % skill_filter)
+    print("NOT FOUND: skill %s is not a folder in skills/" % skill_filter)
 if agent_filter and agent_filter not in agents:
-    print("NOT FOUND: agent %s is not a file in $DSH_UE_STUDIO_ROOT/agents/" % agent_filter)
-for note in notes:
-    print("NOTE: %s" % note)
+    print("NOT FOUND: agent %s is not a file in agents/" % agent_filter)
 
 counts = {}
-for feature, construct, path, line in found:
+for feature, construct, path, _ in found:
     c = counts.setdefault((feature, construct), [set(), 0])
     c[0].add(path)
     c[1] += 1

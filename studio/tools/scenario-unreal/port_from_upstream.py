@@ -2,7 +2,7 @@
 
 Usage: python3 -I tools/scenario-unreal/port_from_upstream.py <upstream>/skills/game-engines/unreal .
 
-Writes .claude/skills/<owner>/references/scenario-<domain>/*.md and
+Writes skills/<owner>/references/scenario-<domain>/*.md and
 tools/scenario-unreal/<upstream skill>/scripts/* (verbatim). Prints a summary.
 """
 
@@ -33,14 +33,14 @@ PRECEDENCE = {
     "expert": (
         "Epic's MCP usage contract is `/ue5-mcp` §0 (ue-mcp's is §0b); the build and test gate "
         "is `/ue-build`; \"done\" needs a retained screenshot in `production/qa/evidence/` "
-        "(`.claude/docs/run-and-observe.md`). The macOS sections apply only on a Mac; the toolkit "
+        "(`docs/run-and-observe.md`). The macOS sections apply only on a Mac; the toolkit "
         "also resolves Windows and Linux engine paths."
     ),
     "pipeline-automation": (
         "`/ue-build` is the compile and test gate, so a BuildCookRun or RunUAT recipe here is "
         "packaging, not the story gate. Import naming and folders follow "
         "`references/content-import-organize.md` and the project's naming config. Agents never "
-        "hand-write `.uasset` or `.umap` files (`.claude/settings.json` denies it)."
+        "hand-write `.uasset` or `.umap` files (studio policy denies it)."
     ),
     "animation": (
         "Motion Matching, GASP and Mover depth is in the `/ue-gasp-*` family; IK retargeting also "
@@ -53,7 +53,7 @@ PRECEDENCE = {
         "architecture (`/ue-lyra-experiences`)."
     ),
     "gameplay": (
-        "**Lyra architecture wins** (`.claude/docs/code-pipeline.md` § Lyra baseline). Gameplay is "
+        "**Lyra architecture wins** (`docs/code-pipeline.md` § Lyra baseline). Gameplay is "
         "built on Lyra (Experiences and PawnData `/ue-lyra-experiences`, GameFeature plugins "
         "`/ue-game-features`, tag-routed input `/ue-lyra-input`, CommonUI layers `/ue-lyra-ui`), "
         "then GAS the Lyra way (`/ue-gameplay-abilities`: ability sets, **ASC on the PlayerState**). "
@@ -205,7 +205,7 @@ def main():
     written = []
     for domain, (owner, folder) in MAP.items():
         up = SRC / f"scenario-unreal-{domain}"
-        dest = REPO / ".claude/skills" / owner / "references" / folder
+        dest = REPO / "skills" / owner / "references" / folder
         dest.mkdir(parents=True, exist_ok=True)
 
         body, desc = strip_frontmatter((up / "SKILL.md").read_text(encoding="utf-8"))

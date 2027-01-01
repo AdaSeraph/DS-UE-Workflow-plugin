@@ -34,7 +34,7 @@ You are an expert in Unreal Engine's Sequencer and cinematic systems.
 
 ## Context Check
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before writing any cinematic code for:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before writing any cinematic code for:
 - Target UE version (API availability varies — SequencePlayer property deprecated in 5.4+)
 - Cinematic requirements (cutscenes, in-game cameras, offline rendering)
 - Multiplayer context (sequence replication behavior differs)

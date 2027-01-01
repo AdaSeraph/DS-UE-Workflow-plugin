@@ -14,9 +14,9 @@ BlueprintDumpTool).
 ```bash
 "<UE>/Engine/Binaries/Win64/UnrealEditor.exe" "<abs .uproject>" -ModelContextProtocolStartServer \
   -ModelContextProtocolPort=8000 -unattended -nosplash -RenderOffScreen -NoSound
-python $DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/mcp_distill.py --out <dir> --roots "/Game;/MyPlugin"
-python $DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/resolve_enums.py "<Project>/Saved/BlueprintDumps" <dir>/dsl <dir>/dsl_resolved
-bash $DSH_UE_STUDIO_ROOT/tools/anim-dump/tests/test-resolve-enums.sh
+python "$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/mcp_distill.py" --out <dir> --roots "/Game;/MyPlugin"
+python "$DSH_UE_STUDIO_ROOT/tools/anim-dump/mcp-live/resolve_enums.py" "<Project>/Saved/BlueprintDumps" <dir>/dsl <dir>/dsl_resolved
+bash "$DSH_UE_STUDIO_ROOT/tools/anim-dump/tests/test-resolve-enums.sh"
 ```
 
 ## Rules

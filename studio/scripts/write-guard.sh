@@ -11,10 +11,10 @@
 # release actions). The hooks only call it. A skill that writes a guarded file
 # runs it itself as its last step, because hooks do not run in every tool.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # Whether a row stops the work is the calling skill's call, or the user's.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/write-guard.sh [--root DIR] COMMAND [ARGS]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/write-guard.sh" [--root DIR] COMMAND [ARGS]
 #   check PATH [NEW] [--tool Write|Edit] [--agent TYPE] [--existed yes|no]
 #                    every rule below that applies to PATH. NEW is a file
 #                    holding the content about to be written; without it the
@@ -68,6 +68,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk.
 LC_ALL=C
@@ -119,7 +120,7 @@ esac
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "write-guard: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$HERE/../.." 2>/dev/null || { echo "write-guard: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "write-guard: cannot read project root" >&2; exit 1; }
 fi
 
 # rel PATH — project-relative, slashes forward, ./ dropped; an absolute path
@@ -187,7 +188,7 @@ overwrite_why() {
     # layout, Source/<Module>/Private/Tests/) does not list.
     Source/*Tests/*Tests.Build.cs|Source/*Tests/Private/*Tests.cpp|Source/*Tests/Private/Unit/README.md|Source/*Tests/Private/Integration/README.md) echo "/test-setup only creates the files that are missing" ;;
     docs/tech-debt-register.md) echo "/tech-debt appends to the register and never rewrites it" ;;
-    $DSH_UE_STUDIO_ROOT/engine-reference/*) echo "/setup-engine never overwrites an engine reference doc without asking" ;;
+    docs/engine-reference/*) echo "/setup-engine never overwrites an engine reference doc without asking" ;;
   esac
 }
 rule_overwrite() {
@@ -376,8 +377,8 @@ rule_agent() {
   applied agent
   case "$1" in
     # Agent memory and session-state appends need no approval
-    # ($DSH_UE_STUDIO_ROOT/rules/agent-memory.md); they are not the subagent exception.
-    $DSH_UE_STUDIO_ROOT/agent-memory/*|production/session-state/active.md) return 0 ;;
+    # (project notes; see DSH runtime note in studio rules); they are not the subagent exception.
+    production/notes/*|production/session-state/active.md) return 0 ;;
   esac
   case "$1" in
     production/*|docs/*|tests/*) ;;

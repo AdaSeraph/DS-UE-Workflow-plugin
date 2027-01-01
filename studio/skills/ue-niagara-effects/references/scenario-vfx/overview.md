@@ -220,5 +220,5 @@ Unreal**; `job_00_vfx_probe.py` answers the `[verify]` names.
 - [`references/scenario-vfx/gui-paths.md`](gui-paths.md): editor menus for the same work.
 - [`references/scenario-vfx/sources.md`](sources.md): every source, credential, URL, best timestamps,
   revision history.
-- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-vfx/scripts/ue_vfx.py`](../../../../../tools/scenario-unreal/scenario-unreal-vfx/scripts/ue_vfx.py): offline verdicts and metrics; in-editor helpers (not yet
+- [`<STUDIO>/tools/scenario-unreal/scenario-unreal-vfx/scripts/ue_vfx.py`](<STUDIO>/tools/scenario-unreal/scenario-unreal-vfx/scripts/ue_vfx.py): offline verdicts and metrics; in-editor helpers (not yet
   run).

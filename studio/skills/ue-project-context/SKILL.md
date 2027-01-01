@@ -30,7 +30,7 @@ The document is stored at `.agents/ue-project-context.md`.
 - Trigger —— 反复重复说明项目配置
 - Trigger —— 要 UE 5.8 口径的全文，或「Deprecated — do not use」替换表（上游 quodsoler 2.0 重写版） → `references/quodsoler-5.8/overview.md`
 
-**⚠️ 先查工程有没有等价物。** 如果 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链已经覆盖了本 skill 要产出的内容（引擎版本、模块结构、插件依赖、编码约定、构建配置），**不要另建 `.agents/ue-project-context.md`**——那会造成两份互相漂移的事实来源，而漂移的那份不会报错，只会让 agent 按过期事实写代码。本 skill 适用于**尚无任何上下文文档**的工程。
+**⚠️ 先查工程有没有等价物。** 如果 `CLAUDE.md` / `AGENTS.md` 及其引用链已经覆盖了本 skill 要产出的内容（引擎版本、模块结构、插件依赖、编码约定、构建配置），**不要另建 `.agents/ue-project-context.md`**——那会造成两份互相漂移的事实来源，而漂移的那份不会报错，只会让 agent 按过期事实写代码。本 skill 适用于**尚无任何上下文文档**的工程。
 
 > 本仓库属于前者：`<STUDIO>/STUDIO.md` + `<STUDIO>/docs/*` + `<STUDIO>/engine-reference/unreal/VERSION.md` 已覆盖，无需运行本 skill。
 

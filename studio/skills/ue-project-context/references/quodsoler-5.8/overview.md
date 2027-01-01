@@ -4,17 +4,17 @@
 >
 > **In this template.** This template's project context is `<STUDIO>/STUDIO.md` and the files it references; only write the upstream context file for a project that has none. The parent `SKILL.md` grew from upstream 1.0 (March 2026); this folder is the upstream 2.0 rewrite for UE 5.8 kept whole, including its "Deprecated — do not use" list. Where the two disagree on an API, the engine source decides. Upstream sibling names are rewritten to the skill that holds them here. Large file: find a heading with Grep (`^#`) and read that range.
 
-**Upstream triggers.** Use when creating, refreshing or repairing the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`), the project document every other UE skill reads first. Also use when the user says 'project context', 'set up context', 'UE context', 'scan my project', 'onboard the agent to my project', 'update project context', 'configure project', 'what engine version is this project on', 'which plugins do we have enabled', or complains that UE advice keeps coming out generic. For Build.cs and Target.cs mechanics, see ue-module-build-system; for naming and API-macro conventions, see ue-cpp-foundations; for GAS specifics, see ue-gameplay-abilities.
+**Upstream triggers.** Use when creating, refreshing or repairing the project's context file (`CLAUDE.md` / `AGENTS.md`), the project document every other UE skill reads first. Also use when the user says 'project context', 'set up context', 'UE context', 'scan my project', 'onboard the agent to my project', 'update project context', 'configure project', 'what engine version is this project on', 'which plugins do we have enabled', or complains that UE advice keeps coming out generic. For Build.cs and Target.cs mechanics, see ue-module-build-system; for naming and API-macro conventions, see ue-cpp-foundations; for GAS specifics, see ue-gameplay-abilities.
 
 # UE Project Context
 
 Target engine: **UE 5.8**. APIs below are verified against the 5.8 headers; older forms are listed under "Deprecated — do not use".
 
-This skill produces and maintains the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`) — the single file the other UE skills read to learn the project's engine version, module layout, enabled plugins, coding conventions, gameplay framework classes, networking model and build targets. It reads project files only (`.uproject`, `*.Build.cs`, `*.Target.cs`, `Config/Default*.ini`, `Plugins/*/*.uplugin`); it calls no engine API. This is the one skill in this set that is deliberately a conversation: every line it writes must come from the codebase or from the user, never from a guess.
+This skill produces and maintains the project's context file (`CLAUDE.md` / `AGENTS.md`) — the single file the other UE skills read to learn the project's engine version, module layout, enabled plugins, coding conventions, gameplay framework classes, networking model and build targets. It reads project files only (`.uproject`, `*.Build.cs`, `*.Target.cs`, `Config/Default*.ini`, `Plugins/*/*.uplugin`); it calls no engine API. This is the one skill in this set that is deliberately a conversation: every line it writes must come from the codebase or from the user, never from a guess.
 
 ## Context
 
-Read the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`) if it exists (module names, conventions, enabled plugins, GAS/networking setup). Do not stop if it is missing — this skill is what creates it.
+Read the project's context file (`CLAUDE.md` / `AGENTS.md`) if it exists (module names, conventions, enabled plugins, GAS/networking setup). Do not stop if it is missing — this skill is what creates it.
 
 The default path is **scan first, then interview**. Build a draft from the codebase before asking anything, then let the user correct it. Do not open with a menu of options.
 
@@ -30,7 +30,7 @@ The default path is **scan first, then interview**. Build a draft from the codeb
 
 ## Step 1: Scan and draft
 
-1. Check whether the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`) exists. If it does, read it and treat it as the previous draft rather than starting over.
+1. Check whether the project's context file (`CLAUDE.md` / `AGENTS.md`) exists. If it does, read it and treat it as the previous draft rather than starting over.
 2. Scan the files in [What to scan](#what-to-scan). Fill every field you can prove from a file.
 3. Mark anything the files cannot answer as `[unknown]` in the draft. Never invent a team size, a coding rule or a networking model.
 4. Present the whole draft in one message, then move to [Step 2](#step-2-correct-the-draft).
@@ -93,7 +93,7 @@ Fill the `[unknown]` fields the same way, a few at a time, highest value first:
 
 ## Step 3: Save and confirm
 
-- Write the file to the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`), creating `.agents/` if needed.
+- Write the file to the project's context file (`CLAUDE.md` / `AGENTS.md`), creating `.agents/` if needed.
 - Stamp the engine version and the date at the top.
 - Tell the user the other UE skills now read this file automatically, and that re-running this skill refreshes it as the project changes.
 - On a refresh, keep the sections the user did not revisit and update the date.
@@ -134,7 +134,7 @@ Use this only when there is no `Source/` tree to scan (Blueprint-only project, o
 
 ## Document template
 
-Write the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`) in this shape. Drop any section the project genuinely has nothing to say about.
+Write the project's context file (`CLAUDE.md` / `AGENTS.md`) in this shape. Drop any section the project genuinely has nothing to say about.
 
 ```markdown
 # UE Project Context
@@ -266,7 +266,7 @@ Old forms an agent is likely to write into a context document, or into the code 
 
 ## Related Skills
 
-Skills that read the project's context file (`<STUDIO>/STUDIO.md` / `AGENTS.md`), and what each takes from it:
+Skills that read the project's context file (`CLAUDE.md` / `AGENTS.md`), and what each takes from it:
 
 - `ue-module-build-system` — module list, host types, Build.cs dependency lists, target types
 - `ue-cpp-foundations` — naming prefixes, `TObjectPtr` policy, API macro style, assertion policy

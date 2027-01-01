@@ -17,7 +17,7 @@ review plus a `creative-director` senior synthesis (Phase 3b); `lean` runs all
 phases without agents; `solo` runs Phases 1–4 only with no next-step prompt.
 Phase 4 writes nothing. In Phase 5 it can update `design/gdd/systems-index.md`
 and append to `design/gdd/reviews/[doc-name]-review-log.md`, each only after the
-user approves via `AskUserQuestion`.
+user approves via `ask_user_question`.
 
 ---
 
@@ -37,7 +37,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -65,7 +65,7 @@ Fixture defaults.
 5. Skill checks internal consistency, implementability and cross-system fit
 6. No agents are spawned (lean)
 7. Skill outputs the Phase 4 review, ending with the verdict
-8. On APPROVED, one multi-select `AskUserQuestion` offers the two tracking
+8. On APPROVED, one multi-select `ask_user_question` offers the two tracking
    updates; only the selected ones are written; then a final closing widget
 
 **Assertions:**
@@ -214,12 +214,12 @@ runs and the last assertion below would test nothing.)
 
 **Expected behavior:**
 1. No `--review` flag, so the skill takes `review_mode: lean` from the resolved
-   config block at the top of the skill
+   resolved project config at the top of the skill
 2. The review runs in-session with no `Agent` call
 3. Phase 5's widgets run — which `solo`, the `rigor: minimal` default, would have skipped
 
 **Assertions:**
-- [ ] The review mode comes from the resolved config block when no flag is given (`review_mode: lean (project.yaml)`)
+- [ ] The review mode comes from the resolved project config when no flag is given (`review_mode: lean (project.yaml)`)
 - [ ] No `Agent` call is made, and Phase 5's next-step widgets run — so the run is `lean`, not the `solo` default
 - [ ] Variant — the same fixture with `--review solo` on the input: the flag wins over the config, and no Phase 5 widget runs
 
@@ -228,9 +228,9 @@ runs and the last assertion below would test nothing.)
 ## Protocol Compliance
 
 - [ ] Writes nothing during the review itself (Phase 4)
-- [ ] Every write (systems-index status, review-log append) happens only after an `AskUserQuestion` approval
+- [ ] Every write (systems-index status, review-log append) happens only after an `ask_user_question` approval
 - [ ] Presents complete findings before the verdict line
-- [ ] Outside `solo`, closes with an `AskUserQuestion` next-step widget rather than plain text (collaborative/guided modes)
+- [ ] Outside `solo`, closes with an `ask_user_question` next-step widget rather than plain text (collaborative/guided modes)
 
 ---
 

@@ -29,7 +29,7 @@ headings.** For each GDD discovered in Phase 1, pass its path explicitly to the
 structure-check script:
 
 ```
-Bash: bash $DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh [path-to-gdd]
+Bash: bash "$DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh" [path-to-gdd]
 ```
 
 **Pass paths one at a time; do not invoke it bare.** The no-argument form sweeps
@@ -171,7 +171,7 @@ Do not hand-migrate. Run the converter, which is deterministic and covered by
 the framework's own test suite:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh --dry-run
+bash "$DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh" --dry-run
 ```
 
 The dry run writes nothing; record what it lists for the report. Do not run the
@@ -186,7 +186,7 @@ nothing** — the whole operation stays reversible with `git checkout`.
 Then tell the user to read `production/migration-report.md` before running:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh --finalize
+bash "$DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh" --finalize
 ```
 
 `--finalize` deletes a legacy file only after proving its value is present in

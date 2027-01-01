@@ -1,6 +1,6 @@
-# Contributing to DeepSeek Harness Game Studios
+# Contributing to Claude Code Game Studios
 
-CCGS is a coordination framework for indie game development using DeepSeek Harness.
+CCGS is a coordination framework for indie game development using Claude Code.
 Contributions are welcome — bug fixes, new skills that fill a real gap, agent
 improvements, and hook fixes. PRs that don't fit the framework's direction will
 be closed without lengthy explanation.
@@ -25,8 +25,8 @@ merged here — keep those in your own repo.
 These are the things that will get your PR rejected if you miss them.
 
 **Skill files**
-- Skills live in `<STUDIO>/skills/<name>/SKILL.md` — the subdirectory format is
-  required. Flat `.md` files are silently ignored by DeepSeek Harness.
+- Skills live in `.claude/skills/<name>/SKILL.md` — the subdirectory format is
+  required. Flat `.md` files are silently ignored by Claude Code.
 - SKILL.md must include YAML frontmatter: `name`, `description`,
   `argument-hint`, `allowed-tools`, and `model`
 - Model tier: `haiku` for read-only status checks, `opus` for multi-document
@@ -61,7 +61,7 @@ or writing files unilaterally, it won't be merged.
 
 ## Testing Your Changes
 
-Run it in a DeepSeek Harness session and confirm it works end-to-end. For skills,
+Run it in a Claude Code session and confirm it works end-to-end. For skills,
 invoke the skill and verify the output matches what the skill claims to do.
 For hooks, trigger the relevant event and confirm the hook fires correctly
 and exits cleanly.

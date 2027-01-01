@@ -1,12 +1,12 @@
 # Studio Tests
 
-Quality assurance infrastructure for the **DeepSeek Harness Game Studios** framework.
+Quality assurance infrastructure for the **DSH UE Studio** framework.
 Tests the skills and agents themselves — not any game built with them.
 
 **This ships as part of the template, and it is meant to.** CCGS is a template
 you are expected to customize — edit a skill, add your own, retune an agent. This
 folder is how you check that what you changed still holds up: `catalog.yaml`
-tracks all 161 skills and 48 agents, `quality-rubric.md` defines per-category
+tracks all 169 skills and 52 agents, `quality-rubric.md` defines per-category
 pass/fail metrics, and `templates/` gives you the spec format for anything new
 you write. Driven by `/skill-test` and `/skill-improve`.
 
@@ -28,13 +28,13 @@ you write. Driven by `/skill-test` and `/skill-improve`.
 ## What's in here
 
 ```
-$DSH_UE_STUDIO_ROOT/studio-tests/
+"$DSH_UE_STUDIO_ROOT/studio-tests/"
 ├── README.md              ← you are here
-├── $DSH_UE_STUDIO_ROOT/STUDIO.md              ← tells Claude how to use this framework
-├── catalog.yaml           ← master registry: all 161 skills + 48 agents, coverage tracking
+├── AGENTS.md              ← tells the agent how to use this framework
+├── catalog.yaml           ← master registry: all 169 skills + 52 agents, coverage tracking
 ├── quality-rubric.md      ← category-specific pass/fail metrics for /skill-test category
 │
-├── skills/                ← behavioral spec files (160 of 161 skills — als-reconstruct has none yet)
+├── skills/                ← behavioral spec files (169 of 169 skills)
 │   ├── gate/              ← gate category specs
 │   ├── review/            ← review category specs
 │   ├── authoring/         ← authoring category specs
@@ -46,12 +46,12 @@ $DSH_UE_STUDIO_ROOT/studio-tests/
 │   ├── knowledge/         ← Unreal knowledge skill specs (/ue-*)
 │   └── utility/           ← utility category specs
 │
-├── agents/                ← behavioral spec files (47 of 48 agents — als-reconstruction-engineer has none yet)
+├── agents/                ← behavioral spec files (52 of 52 agents)
 │   ├── directors/         ← creative-director, technical-director, producer, art-director
 │   ├── leads/             ← lead-programmer, narrative-director, audio-director, game-designer, systems-designer, level-designer, qa-lead
 │   ├── specialists/       ← gameplay/engine/network/AI/tools/UI programmers, technical-artist, sound-designer, ux-designer, performance-analyst, prototyper, writer, world-builder
 │   ├── engine/            ← engine specialists
-│   │   └── unreal/        ← unreal-specialist and the six ue-* sub-specialists
+│   │   └── unreal/        ← unreal-specialist, ue-* sub-specialists, als-blueprint-architect, als-gasp-blueprint-architect, gasp-blueprint-architect, and als-reconstruction-engineer
 │   ├── operations/        ← devops, release, live-ops, community, analytics, economy, localization
 │   └── qa/                ← qa-tester, security-engineer, accessibility-specialist
 │
@@ -72,7 +72,7 @@ All testing is driven by two skills already in the framework:
 
 ```
 /skill-test static [skill-name]     # Check one skill (7 checks)
-/skill-test static all              # Check all 161 skills
+/skill-test static all              # Check all 169 skills
 ```
 
 ### Run a behavioral spec test
@@ -118,7 +118,7 @@ All testing is driven by two skills already in the framework:
 | `team` | team-combat, team-narrative, team-audio, … | All required agents spawned, blocked surfaced |
 | `sprint` | sprint-plan, sprint-status, milestone-review, … | Reads sprint data, status keywords present |
 | `utility` | start, adopt, hotfix, localize, setup-engine, … | Passes static checks |
-| `knowledge` | the 81 `ue-*` Unreal knowledge skills | Trigger-first description, tier-correct tools (read-only unless `pipeline`), routing lives in `ue-skill-map.md` not in the skill, sourcing (references resolve, `metadata.verified` or `engine: UNVERIFIED`), Activation + Verification Checklist |
+| `knowledge` | the 85 `ue-*` Unreal knowledge skills | Trigger-first description, tier-correct tools (read-only unless `pipeline`), routing lives in `ue-skill-map.md` not in the skill, sourcing (references resolve, `metadata.verified` or `engine: UNVERIFIED`), Activation + Verification Checklist |
 
 ---
 
@@ -129,7 +129,7 @@ All testing is driven by two skills already in the framework:
 | `directors` | creative-director, technical-director, producer, art-director |
 | `leads` | lead-programmer, narrative-director, audio-director, game-designer, systems-designer, level-designer, qa-lead |
 | `specialists` | gameplay-programmer, engine-programmer, network-programmer, ai-programmer, tools-programmer, ui-programmer, ux-designer, technical-artist, sound-designer, performance-analyst, prototyper, writer, world-builder |
-| `engine/unreal` | unreal-specialist, ue-gas-specialist, ue-replication-specialist, ue-umg-specialist, ue-blueprint-specialist, ue-animation-specialist |
+| `engine/unreal` | unreal-specialist, anim-blueprint-architect, als-blueprint-architect, als-gasp-blueprint-architect, gasp-blueprint-architect, als-reconstruction-engineer, ue-gas-specialist, ue-replication-specialist, ue-umg-specialist, ue-blueprint-specialist, ue-animation-specialist |
 | `operations` | devops-engineer, release-manager, live-ops-designer, community-manager, analytics-engineer, economy-designer, localization-lead |
 | `qa` | qa-tester, security-engineer, accessibility-specialist |
 
@@ -164,7 +164,7 @@ No hook or import in the main project depends on this folder, but `/skill-test`
 and `/skill-improve` read it by path. To remove:
 
 ```bash
-rm -rf $DSH_UE_STUDIO_ROOT/studio-tests
+rm -rf "$DSH_UE_STUDIO_ROOT/studio-tests"
 ```
 
 Afterwards `/skill-test static` works as before, `spec` and `category` stop

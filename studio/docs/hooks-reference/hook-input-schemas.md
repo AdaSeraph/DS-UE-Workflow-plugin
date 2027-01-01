@@ -1,10 +1,10 @@
 # Hook Input/Output Schemas
 
-This documents the JSON payloads each DeepSeek Harness hook receives on stdin for every
-event type, and how a hook's output reaches the user and Claude. Every payload
+This documents the historical upstream Claude Code hook JSON payloads received on stdin for
+each event type (kept as reference for the standalone CLI scripts in `studio/hooks/`). Every payload
 also carries the common fields `session_id`, `transcript_path`, `cwd` and
 `hook_event_name`; the examples below show the event-specific ones. The full
-reference is the DeepSeek Harness hooks documentation (https://code.claude.com/docs/en/hooks).
+reference for the original payload schema is https://code.claude.com/docs/en/hooks (DSH runs `studio/hooks/*.sh` as standalone CLI scripts).
 
 ## PreToolUse
 
@@ -69,13 +69,13 @@ In real payloads a file tool's `file_path` is absolute, with the platform's own
 separators — backslashes on Windows. Strip the project root first, then match
 from the start of what is left (`assets/data/`). A segment such as
 `/assets/data/` matched anywhere also fires on a parent folder of the same name
-and on files outside the project, such as the user's own `~/.claude/skills/`.
+and on files outside the project, such as the user's own personal skills directory (`~/.dsh/skills/`).
 `validate-assets.sh` shows the stripping.
 
 ## PostToolUse
 
 Fired after a tool completes. **Cannot block** — the tool already ran. Exit 2
-shows stderr to Claude, so it can fix what it just wrote. stderr on exit 0 goes to
+prints stderr to the caller/agent so it can fix what it just wrote. stderr on exit 0 goes to
 the debug log only, so an advisory warning must be hook JSON on stdout.
 
 ### PostToolUse: Write
@@ -111,7 +111,7 @@ the debug log only, so an advisory warning must be hook JSON on stdout.
 ## SubagentStart
 
 Fired when a subagent is spawned via the `Agent` tool (named `Task` before
-DeepSeek Harness 2.1.63; `Task` still works as an alias in permission rules and
+upstream host 2.1.63; `Task` still works as an alias in permission rules and
 `tools:` frontmatter, but the hook payload's `tool_name` is now `Agent`). The
 agent's name is in `agent_type` — there is no `agent_name` field.
 
@@ -126,20 +126,20 @@ agent's name is in `agent_type` — there is no `agent_name` field.
 
 Fired when a session starts, resumes, is cleared with `/clear`, or is compacted.
 Stdin carries `source`: `startup`, `resume`, `clear`, `compact` or `fork`. Plain stdout is
-added to Claude's context — this is the event that restores context after a
+added to the agent's context — this is the event that restores context after a
 compaction.
 
 ## PreCompact
 
 Fired before context compaction. Stdin carries `trigger` (`manual` or `auto`).
-**Its output does not reach Claude**: stdout goes to the debug log and
+**Its output does not reach the agent**: stdout goes to the debug log and
 `systemMessage` is discarded. Exit 2 blocks the compaction.
 
 ## Stop
 
-Fired **every time Claude finishes a response**, not once when the session ends.
+Fired **every time the agent finishes a response**, not once when the session ends.
 Stdin carries the common fields plus `stop_hook_active` and
-`last_assistant_message`. Exit 2 keeps Claude working instead of stopping.
+`last_assistant_message`. Exit 2 keeps the agent working instead of stopping.
 
 ## Output: warnings someone sees
 
@@ -151,7 +151,7 @@ no one**. Print a JSON object on stdout instead:
   "systemMessage": "Shown to the user",
   "hookSpecificOutput": {
     "hookEventName": "PostToolUse",
-    "additionalContext": "Given to Claude next to the tool result"
+    "additionalContext": "Given to the agent next to the tool result"
   }
 }
 ```
@@ -165,7 +165,7 @@ CCGS hooks use `hook_warn` from `<STUDIO>/hooks/yaml-helper.sh`, which builds th
 object and escapes the message without needing `jq`:
 
 ```bash
-. $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh
+. "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh"
 hook_warn PostToolUse "Asset names must be lowercase: $FILE_PATH"
 exit 0
 ```
@@ -174,16 +174,16 @@ exit 0
 
 | Exit Code | Meaning |
 |-----------|---------|
-| 0 | Success. A JSON object on stdout is read as hook output; other stdout goes to the debug log, except on UserPromptSubmit, UserPromptExpansion, SessionStart and PostModelSwitch, where it is added to Claude's context. stderr goes to the debug log only. |
-| 2 | Blocks on PreToolUse (Claude sees stderr as the reason), UserPromptSubmit (the prompt is erased), UserPromptExpansion, Stop, SubagentStop (the subagent keeps working) and PreCompact. On PostToolUse it shows stderr to Claude — the tool already ran. On SessionStart, SubagentStart, PostCompact and PostModelSwitch it shows stderr to the user only. On Notification it is ignored. The full per-event table is in the DeepSeek Harness hooks documentation. |
+| 0 | Success. A JSON object on stdout is read as hook output; other stdout goes to the debug log, except on UserPromptSubmit, UserPromptExpansion, SessionStart and PostModelSwitch, where it is added to the agent's context. stderr goes to the debug log only. |
+| 2 | Blocks on PreToolUse (the agent sees stderr as the reason), UserPromptSubmit (the prompt is erased), UserPromptExpansion, Stop, SubagentStop (the subagent keeps working) and PreCompact. On PostToolUse it shows stderr to the agent — the tool already ran. On SessionStart, SubagentStart, PostCompact and PostModelSwitch it shows stderr to the user only. On Notification it is ignored. The full per-event table is in the upstream Claude Code hooks documentation (DSH runs `studio/hooks/*.sh` as standalone CLI scripts). |
 | Other | Non-blocking error; the action proceeds. |
 
-**Output is capped at 10,000 characters (observed; the DeepSeek Harness hooks documentation does not state it).**
+**Output was capped at 10,000 characters in upstream Claude Code hosts (historical origin note).**
 Plain stdout, and each of `additionalContext`, `systemMessage` and
-`initialUserMessage`, is measured on its own. Past the cap DeepSeek Harness saves
-the text to a file and passes a path
-plus a 2,000-character preview, and nothing tells Claude to read the file. Keep
-what Claude must see inside the cap — `session-start.sh` caps its checkpoint
+`initialUserMessage`, is measured on its own. Past that cap, upstream Claude Code hosts saved
+the text to a file and passed a path
+plus a 2,000-character preview, and nothing tells the agent to read the file. Keep
+what the agent must see inside the cap — `session-start.sh` caps its checkpoint
 preview for this reason.
 
 ## Notes

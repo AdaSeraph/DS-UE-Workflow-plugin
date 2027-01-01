@@ -14,11 +14,13 @@ async function sandbox(t) {
   return path;
 }
 
-test('fresh Codex and Claude installations include licenses, docs and working dependencies', async t => {
+test('fresh Codex and DSH installations include licenses, docs and working dependencies', async t => {
   const userRoot = await sandbox(t);
   await installSkill('both', { userRoot, allowSystemDrive: true });
-  for (const client of ['.agents', '.claude']) {
-    const installed = join(userRoot, client, 'skills', 'blueprint-reader');
+  for (const installed of [
+    join(userRoot, '.agents', 'skills', 'blueprint-reader'),
+    join(userRoot, '.dsh', 'skills', 'blueprint-reader'),
+  ]) {
     assert.equal(await readFile(join(installed, 'LICENSE'), 'utf8'), await readFile(join(root, 'LICENSE'), 'utf8'));
     assert.match(await readFile(join(installed, 'README.md'), 'utf8'), /Things to Try/);
     await access(join(installed, 'node_modules/ueblueprint/LICENSE'));
@@ -35,7 +37,7 @@ test('legacy Codex installation blocks a duplicate before either destination is 
   await mkdir(join(userRoot, '.codex/skills/blueprint-reader'), { recursive: true });
   await assert.rejects(installSkill('both', { userRoot, allowSystemDrive: true }), /Legacy Codex installation/);
   await assert.rejects(access(join(userRoot, '.agents/skills/blueprint-reader')));
-  await assert.rejects(access(join(userRoot, '.claude/skills/blueprint-reader')));
+  await assert.rejects(access(join(userRoot, '.dsh/skills/blueprint-reader')));
 });
 
 test('CLI runs through a directory symlink or Windows junction', async t => {
@@ -48,9 +50,9 @@ test('CLI runs through a directory symlink or Windows junction', async t => {
   assert.match(result.stdout, /BLUEPRINT BRIEF/);
 });
 
-test('installer supports a relocated Claude config directory', async t => {
-  const userRoot = await sandbox(t), claudeRoot = join(userRoot, 'relocated-claude');
-  await installSkill('claude', { userRoot, claudeRoot, allowSystemDrive: true });
-  await access(join(claudeRoot, 'skills/blueprint-reader/SKILL.md'));
-  await assert.rejects(access(join(userRoot, '.claude/skills/blueprint-reader')));
+test('installer supports a relocated DSH skills directory', async t => {
+  const userRoot = await sandbox(t), dshSkillsDir = join(userRoot, 'relocated-dsh', 'skills');
+  await installSkill('dsh', { userRoot, dshSkillsDir, allowSystemDrive: true });
+  await access(join(dshSkillsDir, 'blueprint-reader/SKILL.md'));
+  await assert.rejects(access(join(userRoot, '.dsh/skills/blueprint-reader')));
 });

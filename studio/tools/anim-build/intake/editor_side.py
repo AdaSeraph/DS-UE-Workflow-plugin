@@ -32,13 +32,27 @@ def quat(t):
 
 
 def mesh_for(skel_path):
-    """A SkeletalMesh using this skeleton: inside the pack first, then anywhere."""
+    """A SkeletalMesh using this skeleton with the most bones (avoids 1-bone Proxy meshes)."""
     in_pack = [ad for r in PARAMS["roots"] for ad in assets_under(r, {"SkeletalMesh"})]
     anywhere = AR.get_assets_by_class(unreal.TopLevelAssetPath("/Script/Engine", "SkeletalMesh"))
+    best_mesh, best_bones = None, -1
+    seen = set()
     for ad in in_pack + list(anywhere):
+        p = obj_path(ad)
+        if p in seen:
+            continue
+        seen.add(p)
         if skel_path in str(ad.get_tag_value("Skeleton") or ""):
-            return obj_path(ad)
-    return None
+            try:
+                m = unreal.load_asset(p)
+                mod = unreal.SkeletonModifier()
+                mod.set_skeletal_mesh(m)
+                nb = len(mod.get_all_bone_names())
+            except Exception:
+                nb = 0
+            if nb > best_bones:
+                best_mesh, best_bones = p, nb
+    return best_mesh
 
 
 def write(name, data):

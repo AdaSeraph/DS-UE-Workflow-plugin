@@ -1,9 +1,9 @@
 # Dead-path baseline — known-OK path references, frozen so the doctor reports only NEW ones.
 # Format: <skill-relative-path>|<referenced-path>
 #
-# Every line here was triaged per .claude/skills/skill-hunt/SKILL.md §5c as either:
+# Every line here was triaged per <STUDIO>/skills/skill-hunt/SKILL.md §5c as either:
 #   (b) a project artifact that legitimately does not exist yet (art bible, control
-#       manifest, sprint files) — it fits .claude/docs/directory-structure.md, so it
+#       manifest, sprint files) — it fits <STUDIO>/docs/directory-structure.md, so it
 #       will exist once that phase runs; or
 #   (c) engine-relative, external-repo, or an illustrative template name.
 # Class (a) — a foreign convention this project will never have — is NEVER baselined.
@@ -51,7 +51,7 @@ launch-checklist/SKILL.md|design/live-ops/content-calendar.md
 localize/SKILL.md|assets/data/strings/strings-en.json
 localize/SKILL.md|production/localization/freeze-status.md
 map-systems/SKILL.md|design/gdd/game-pillars.md
-patch-notes/SKILL.md|.claude/docs/templates/patch-notes-template.md
+patch-notes/SKILL.md|<STUDIO>/docs/templates/patch-notes-template.md
 patch-notes/SKILL.md|design/community/tone-guide.md
 patch-notes/SKILL.md|docs/CHANGELOG.md
 patch-notes/SKILL.md|docs/PATCH-NOTES-STYLE.md
@@ -123,7 +123,7 @@ vertical-slice/SKILL.md|docs/architecture/control-manifest.md
 vertical-slice/SKILL.md|prototypes/GRAVEYARD.md
 vertical-slice/SKILL.md|prototypes/index.md
 ue-common-user-online/SKILL.md|Config/Custom/EOS/DefaultEngine.ini
-learn-engine-api/SKILL.md|docs/engine-reference/unreal/PLUGINS.md
+learn-engine-api/SKILL.md|<STUDIO>/engine-reference/unreal/PLUGINS.md
 ue-gasp-asset-migration/SKILL.md|.agents/ue-project-context.md
 # Added on the Unreal-edition merge (2026-09-24). All class (b): project artifacts a fresh
 # template has not produced yet (game brief, session checkpoint, traceability,
@@ -177,5 +177,4 @@ team-level/SKILL.md|design/game-brief.md
 team-ui/SKILL.md|design/game-brief.md
 vertical-slice/SKILL.md|design/game-brief.md
 architecture-decision/SKILL.md|docs/architecture/architecture.md
-dev-story/SKILL.md|.claude/settings.local.json
 setup-mcp/SKILL.md|production/session-state/active.md

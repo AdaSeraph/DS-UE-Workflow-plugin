@@ -22,8 +22,8 @@
 # caller decides what it means at the project's tier.
 #
 # Usage:
-#   bash $DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh                    # all system GDDs
-#   bash $DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh design/gdd/foo.md  # one GDD
+#   bash "$DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh"                    # all system GDDs
+#   bash "$DSH_UE_STUDIO_ROOT/scripts/gdd-structure-check.sh" design/gdd/foo.md  # one GDD
 #
 # Output (per GDD; the ABSENT and PLACEHOLDER lines are omitted when empty):
 #   combat.md PRESENT: Overview,Player Fantasy,Detailed Rules,...
@@ -31,9 +31,10 @@
 #   loot.md   ABSENT:  Player Fantasy,Formulas,Tuning Knobs
 #   loot.md   PLACEHOLDER: Edge Cases
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 
-cd "$(dirname "$0")/../.." || { echo "gdd-structure-check: cannot reach repo root" >&2; exit 1; }
+cd "${DSH_PROJECT_DIR:-$PWD}" || { echo "gdd-structure-check: cannot read project root" >&2; exit 1; }
 
 # Each MATCH entry is an ERE alternation of every accepted heading for one
 # required section; LABEL is the canonical name reported to the caller.

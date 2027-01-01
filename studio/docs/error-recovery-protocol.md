@@ -51,7 +51,7 @@ If any spawned agent returns BLOCKED, errors, or cannot complete:
 2. **Assess dependencies** — check whether the blocked agent's output is required
    by subsequent phases. If yes, do not proceed past that dependency point without
    user input.
-3. **Offer options** via `AskUserQuestion`:
+3. **Offer options** via `ask_user_question`:
    - Skip this agent and note the gap in the final report — never fill the skipped agent's section with content of your own
    - Retry with narrower scope
    - Stop here and resolve the blocker first

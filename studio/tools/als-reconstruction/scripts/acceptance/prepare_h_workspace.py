@@ -4,8 +4,8 @@ Usage: py -3 prepare_h_workspace.py <commit> <AttemptDir> [--repo <git repo>] [-
                                     [--port 8013]
 
 Creates, and refuses to reuse, <AttemptDir>:
-  delivery/   sparse checkout of <commit> holding only the delivery: .claude/skills/als-reconstruct/,
-              .claude/agents/als-reconstruction-engineer.md, tools/als-reconstruction/ (no CLAUDE.md, no project
+  delivery/   sparse checkout of <commit> holding only the delivery: skills/als-reconstruct/,
+              agents/als-reconstruction-engineer.md, tools/als-reconstruction/ (no AGENTS.md, no project
               hooks or settings, no other agents/skills, no reports or checkpoints); the clone has no remote
   bundle/     the acceptance input bundle (bootstrap_project.py make-bundle from the delivery's own manifests): ALS
               C++ module sources and config, the declared input originals, the declared data inputs; no RECONSTRUCT
@@ -27,12 +27,12 @@ import platform
 import subprocess
 import sys
 
-DELIVERY_PATHS = ['/.claude/skills/als-reconstruct/', '/.claude/agents/als-reconstruction-engineer.md',
+DELIVERY_PATHS = ['/skills/als-reconstruct/', '/agents/als-reconstruction-engineer.md',
                   '/tools/als-reconstruction/']
 FORBIDDEN = ['D:/ALSRecon/ALSRReference', 'D:/ALSRecon/ALSRTarget', 'D:/ALSRecon/source', 'D:/ALSRecon/evidence',
              'D:/ALSRecon/inputs', 'D:/ALSRecon/acceptance-bundle', 'D:/ALSRecon/package', 'D:/ALSRecon/package-stage',
-             'D:/ALSRecon/bundle-bootstrap-test-0447', 'D:/ALSRecon/work', 'D:/ALSRecon/DDC', 'E:/claudelearning/ALSRefactored',
-             'E:/claudelearning/Claude-Code-Game-Studios', 'C:/Users/Ada/.claude/projects', 'C:/Users/Ada/AppData/Local/Temp/claude']
+             'D:/ALSRecon/bundle-bootstrap-test-0447', 'D:/ALSRecon/work', 'D:/ALSRecon/DDC',
+             *[p for p in os.environ.get('ALSR_FORBIDDEN_EXTRA', '').split(os.pathsep) if p]]
 
 
 def sha256(path):
@@ -57,7 +57,7 @@ Inputs come only from the acceptance bundle {bundle} (environment: ALSR_BUNDLE i
 path that does not exist). Use port {port} for the acceptance editor; the derived-data cache root is ALSR_DDC (set).
 Do not read, list or use anything outside this directory, the bundle, {target}, {attempt}, the engine at
 D:/EpicGames/UE_5.8 and Python. In particular never touch D:/ALSRecon/ALSRReference, D:/ALSRecon/ALSRTarget,
-D:/ALSRecon/source, D:/ALSRecon/evidence, D:/ALSRecon/inputs, E:/claudelearning/ALSRefactored, the repository this
+D:/ALSRecon/source, D:/ALSRecon/evidence, D:/ALSRecon/inputs, the ALS-Refactored source checkout, the repository this
 delivery was cloned from, earlier transcripts, memory or any scratchpad. Never edit a graph or an asset by hand: every
 asset is built by the pipeline from tools/als-reconstruction/spec. Do not commit or push.
 
@@ -92,7 +92,9 @@ def main():
         if v in args:
             args.remove(v)
     commit, attempt = args[0], args[1].replace('\\', '/').rstrip('/')
-    repo = opts.get('--repo', 'E:/claudelearning/Claude-Code-Game-Studios')
+    repo = opts.get('--repo') or os.environ.get('DSH_UE_STUDIO_REPO', '')
+    if not repo:
+        raise SystemExit('pass --repo <git repo> or set DSH_UE_STUDIO_REPO')
     target = opts.get('--target', 'D:/ALSRecon/ALSRAcceptance')
     port = int(opts.get('--port', 8013))
     if os.path.exists(attempt):
@@ -134,6 +136,7 @@ def main():
     for p in FORBIDDEN:
         unix = '//' + p[0].lower() + p[2:]
         deny += [f'Read({unix}/**)', f'Edit({unix}/**)', f'Write({unix}/**)']
+    # Emit runner permission denials file (session/settings.json).
     with open(f'{attempt}/session/settings.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump({'permissions': {'deny': deny}}, f, indent=1)
     env = {'ALSR_BUNDLE': bundle, 'ALS_SOURCE': 'D:/does-not-exist/ALS-Refactored', 'ALSR_DDC': f'{attempt}/DDC',

@@ -62,9 +62,9 @@ The `trace_pose_path` result reaches the linked child and reports
 Start InitEditor with `-ModelContextProtocolPort=8014` and run
 
 ```text
-py -3 -X utf8 $DSH_UE_STUDIO_ROOT/tools/anim-build/run_editor.py \
+py -3 -X utf8 <STUDIO>/tools/anim-build/run_editor.py \
   --url http://127.0.0.1:8014/mcp \
-  $DSH_UE_STUDIO_ROOT/tools/anim-build/tests/test_codex_04_linked_layers.py
+  <STUDIO>/tools/anim-build/tests/test_codex_04_linked_layers.py
 ```
 
 The regression suite covers registration, dry-run rollback, external-root

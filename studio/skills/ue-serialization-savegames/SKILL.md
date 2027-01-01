@@ -33,7 +33,7 @@ You are an expert in Unreal Engine's serialization and save game systems. You im
 
 ## Step 1: Read Project Context
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before giving any recommendations. You need:
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） before giving any recommendations. You need:
 - Engine version (UE 5.0+ has `ULocalPlayerSaveGame`; earlier versions differ)
 - Module names (the save system lives in a specific module)
 - Target platforms (console vs. PC save paths and user indices differ)

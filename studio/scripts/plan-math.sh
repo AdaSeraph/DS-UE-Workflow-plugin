@@ -7,12 +7,12 @@
 # Replaces the arithmetic a sprint or milestone planning step would otherwise
 # do by hand.
 #
-# EMITS OBSERVATIONS, NOT A VERDICT ($DSH_UE_STUDIO_ROOT/STUDIO.md, "Helpers in $DSH_UE_STUDIO_ROOT/scripts/").
+# EMITS OBSERVATIONS, NOT A VERDICT (AGENTS.md, "Helpers in scripts/").
 # `progress` prints which /sprint-status band its numbers fall in, as the
 # rule row that matched; On Track, At Risk or Behind is still the skill's to
 # say. Velocity is not computed: no skill defines it yet.
 #
-# Usage: bash $DSH_UE_STUDIO_ROOT/scripts/plan-math.sh <command> [args] [--root DIR] [--today YYYY-MM-DD]
+# Usage: bash "$DSH_UE_STUDIO_ROOT/scripts/plan-math.sh" <command> [args] [--root DIR] [--today YYYY-MM-DD]
 #   days START END          whole days from START to END (negative if END is earlier)
 #   pct PART WHOLE [--places N]
 #                           PART / WHOLE * 100, rounded half up to N places
@@ -50,6 +50,7 @@
 #
 # bash 3.2 and BWK awk safe, no Python.
 
+STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 set -u
 # Byte semantics for awk and sort.
 LC_ALL=C
@@ -160,7 +161,7 @@ esac
 if [ -n "$ROOT_ARG" ]; then
   cd "$ROOT_ARG" 2>/dev/null || { echo "plan-math: cannot read root $ROOT_ARG" >&2; exit 1; }
 else
-  cd "$(dirname "$0")/../.." 2>/dev/null || { echo "plan-math: cannot reach the repo root" >&2; exit 1; }
+  cd "${DSH_PROJECT_DIR:-$PWD}" 2>/dev/null || { echo "plan-math: cannot read project root" >&2; exit 1; }
 fi
 
 if [ "$CMD" = sprint ]; then

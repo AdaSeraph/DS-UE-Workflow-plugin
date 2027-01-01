@@ -280,14 +280,37 @@ def profile(skel):
 
     # forward sign: feet point forward (tip ahead of the leg's end bone), head/neck ahead of pelvis
     score = 0.0
+    has_legs = any(c.get("role") == "leg" for c in chains)
     for c in chains:
         if c.get("role") == "leg" and c["tip"] != c["end"]:
             score += dot(sub(pos[c["tip"]], pos[c["end"]]), fwd_axis)
     # the highest unpaired terminal chain is the head (a tail sits lower and behind; counting both cancels out)
     centre_terms = [c for c in chains if c.get("role") is None and c["terminal"] and not c.get("pairs")]
-    if centre_terms:
-        top = max(centre_terms, key=lambda c: pos[c["tip"]][2])
-        score += dot(sub(pos[top["tip"]], pos[pelvis]), fwd_axis)
+    if has_legs:
+        if centre_terms:
+            top = max(centre_terms, key=lambda c: pos[c["tip"]][2])
+            score += dot(sub(pos[top["tip"]], pos[pelvis]), fwd_axis)
+    elif centre_terms:
+        # Limbless / aquatic rig: head and tail share similar Z. Paired side fins sit nearer the anterior
+        # (front) end, while the trailing propulsion/tail chain is typically longer and extends posteriorly.
+        paired_fins = [c for c in chains if c.get("role") is None and c.get("pairs")]
+        if paired_fins:
+            fin_centroid = [
+                sum(pos[c["start"] if "start" in c else c["bones"][0]][i] for c in paired_fins) / len(paired_fins)
+                for i in range(3)
+            ]
+            # The unpaired central chain whose tip is farther from the fin centroid along the longest axis is the tail.
+            tail_cand = max(centre_terms, key=lambda c: (c["length"], norm(sub(pos[c["tip"]], fin_centroid))))
+            head_cands = [c for c in centre_terms if c is not tail_cand]
+            if head_cands:
+                head_cand = max(head_cands, key=lambda c: pos[c["tip"]][2])
+                score += dot(sub(pos[head_cand["tip"]], pos[tail_cand["tip"]]), fwd_axis)
+            else:
+                # Only a trailing chain exists: point forward opposite to the tail.
+                score -= dot(sub(pos[tail_cand["tip"]], pos[pelvis]), fwd_axis)
+        else:
+            tail_cand = max(centre_terms, key=lambda c: c["length"])
+            score -= dot(sub(pos[tail_cand["tip"]], pos[pelvis]), fwd_axis)
     forward = fwd_axis if score >= 0 else [-v for v in fwd_axis]
     right = cross([0.0, 0.0, 1.0], forward)  # Unreal: X forward, Y right, Z up => right = up x forward
 
@@ -310,12 +333,29 @@ def profile(skel):
     head_chain = None
     centre = [c for c in chains if c.get("role") is None and c["terminal"] and c["side"] == "C"]
     if centre:
-        # head: the central terminal chain whose tip is highest + furthest forward
-        head_chain = max(centre, key=lambda c: pos[c["tip"]][2] + 0.5 * dot(pos[c["tip"]], forward))
+        if has_legs:
+            # head: the central terminal chain whose tip is highest + furthest forward
+            head_chain = max(centre, key=lambda c: pos[c["tip"]][2] + 0.5 * dot(pos[c["tip"]], forward))
+        else:
+            # limbless / aquatic: prefer the central chain furthest forward (even if Z matches tail)
+            head_chain = max(centre, key=lambda c: dot(sub(pos[c["tip"]], pos[pelvis]), forward) + 0.1 * pos[c["tip"]][2])
         head_chain["role"] = "neck_head"
         for c in centre:
             if c is not head_chain and dot(sub(pos[c["tip"]], pos[pelvis]), forward) < 0:
                 c["role"] = "tail"
+    elif not has_legs:
+        # Limbless rig whose tail is a non-terminal chain (e.g., spine branching into tail segments):
+        # pick the most posterior chain as tail and the most anterior chain as neck_head if distinct.
+        unpaired = [c for c in chains if c.get("role") is None and c["side"] == "C"]
+        if unpaired:
+            front_c = max(unpaired, key=lambda c: dot(sub(pos[c["tip"]], pos[pelvis]), forward))
+            back_c = min(unpaired, key=lambda c: dot(sub(pos[c["tip"]], pos[pelvis]), forward))
+            if front_c is not back_c:
+                front_c["role"] = "neck_head"
+                back_c["role"] = "tail"
+                head_chain = front_c
+            elif dot(sub(pos[back_c["tip"]], pos[pelvis]), forward) < 0:
+                back_c["role"] = "tail"
     # spine = the non-terminal chains on the path from the pelvis to the head
     on_head_path = set()
     if head_chain:
@@ -367,13 +407,139 @@ def profile(skel):
     counts = {}
     for c in out_chains:
         counts[c["role"]] = counts.get(c["role"], 0) + 1
+    legs_out = [c for c in out_chains if c["role"] == "leg"]
+    arms_out = [c for c in out_chains if c["role"] == "arm"]
+    tails_out = [c for c in out_chains if c["role"] == "tail"]
+    spine_out = [c for c in out_chains if c["role"] == "spine"]
+    head_out = [c for c in out_chains if c["role"] == "neck_head"]
+    fin_out = [c for c in out_chains if c["role"] == "other" and c["side"] in ("L", "R")]
+
+    # --- geometry-only morphology classification (zero bone-name assumptions)
+    n_legs = len(legs_out)
+    if n_legs == 0:
+        morphology = "aquatic_limbless"
+        locomotion_domain = "aquatic_3d"
+        confidence = 0.85 if (tails_out or spine_out) else 0.6
+    elif n_legs == 2:
+        morphology = "biped"
+        locomotion_domain = "ground_2d"
+        confidence = 0.95 if (spine_out and head_out) else 0.8
+    elif n_legs == 4:
+        morphology = "quadruped"
+        locomotion_domain = "ground_2d"
+        confidence = 0.95 if len(foot_sets) == 2 else 0.8
+    else:
+        morphology = "multileg"
+        locomotion_domain = "ground_2d"
+        confidence = 0.9 if len(foot_sets) >= 3 else 0.75
+
+    # --- semantic domain partitioning (PropulsionDomain vs OverlayAimDomain)
+    wave_bones = []
+    for c in spine_out + tails_out:
+        for b in c["bones"]:
+            if b not in wave_bones:
+                wave_bones.append(b)
+    if morphology == "aquatic_limbless" and not wave_bones:
+        # Fallback for ultra-simple limbless rigs: every non-helper chain except head.
+        for c in out_chains:
+            if c["role"] not in ("helper", "neck_head"):
+                for b in c["bones"]:
+                    if b not in wave_bones:
+                        wave_bones.append(b)
+
+    overlay_boundary = (
+        spine_out[0]["bones"][0]
+        if spine_out
+        else (head_out[0]["bones"][0] if head_out else pelvis)
+    )
+    aim_chain = []
+    for c in spine_out + head_out:
+        for b in c["bones"]:
+            if b not in aim_chain:
+                aim_chain.append(b)
+
+    domains = {
+        "propulsion": {
+            "domain": "PropulsionDomain",
+            "mode": locomotion_domain,
+            "root": root,
+            "body": pelvis,
+            "limbs": [
+                {
+                    "slot": f"@propulsion.limb[{i}]",
+                    "side": c["side"],
+                    "start": c["start"],
+                    "end": c["end"],
+                    "tip": c["tip"],
+                    "bones": c["bones"],
+                }
+                for i, c in enumerate(legs_out)
+            ],
+            "fins": [
+                {
+                    "slot": f"@propulsion.fin[{i}]",
+                    "side": c["side"],
+                    "start": c["start"],
+                    "end": c["end"],
+                    "tip": c["tip"],
+                    "bones": c["bones"],
+                }
+                for i, c in enumerate(fin_out)
+            ],
+            "spine_wave": [
+                {"slot": f"@propulsion.wave[{i}]", "bone": b}
+                for i, b in enumerate(wave_bones)
+            ],
+            "tail": [b for c in tails_out for b in c["bones"]],
+        },
+        "overlay_aim": {
+            "domain": "OverlayAimDomain",
+            "boundary_bone": overlay_boundary,
+            "overlay_root": overlay_boundary,
+            "aim_bones": aim_chain,
+            "head": head_chain["tip"] if head_chain else None,
+            "arms": [
+                {
+                    "slot": f"@overlay.arm[{i}]",
+                    "side": c["side"],
+                    "start": c["start"],
+                    "end": c["end"],
+                    "tip": c["tip"],
+                    "bones": c["bones"],
+                }
+                for i, c in enumerate(arms_out)
+            ],
+            "pelvis_isolated": locomotion_domain == "ground_2d",
+        },
+    }
+
+    semantic_slots = {
+        "@propulsion.root": root,
+        "@propulsion.body": pelvis,
+        "@propulsion.limb[*].start": [c["start"] for c in legs_out],
+        "@propulsion.limb[*].end": [c["end"] for c in legs_out],
+        "@propulsion.limb[*].tip": [c["tip"] for c in legs_out],
+        "@propulsion.wave[*]": wave_bones,
+        "@propulsion.tail[*]": [b for c in tails_out for b in c["bones"]],
+        "@overlay.root": overlay_boundary,
+        "@overlay.arm[*].end": [c["end"] for c in arms_out],
+        "@overlay.arm[*].tip": [c["tip"] for c in arms_out],
+        "@aim.head": head_chain["tip"] if head_chain else None,
+        "@aim.chain[*]": aim_chain,
+    }
+
     return {"path": skel.get("path"), "root": root, "body": body, "pelvis": pelvis,
             "spine_base": spine[0]["bones"][0] if spine else None,
             "head": head_chain["tip"] if head_chain else None,
             "height": round(height, 2), "pelvis_height": round(pos[pelvis][2] - zmin, 2), "forward": [round(v, 3) for v in forward],
             "right": [round(v, 3) for v in right], "counts": counts, "chains": out_chains,
-            "legs": [c for c in out_chains if c["role"] == "leg"],
-            "arms": [c for c in out_chains if c["role"] == "arm"],
+            "legs": legs_out,
+            "arms": arms_out,
+            "morphology": morphology,
+            "locomotion_domain": locomotion_domain,
+            "confidence": round(confidence, 3),
+            "domains": domains,
+            "semantic_slots": semantic_slots,
             "foot_sets": foot_sets, "notes": notes}
 
 
@@ -395,7 +561,7 @@ def key_bones(prof: dict) -> list[str]:
             if f and f not in out:
                 out.append(f)
     for c in prof.get("chains", []):
-        if c.get("role") == "arm":
+        if c.get("role") in ("arm", "tail", "spine"):
             for b in (c.get("end"), c.get("tip")):
                 if b and b not in out:
                     out.append(b)

@@ -37,7 +37,7 @@ You are an expert in testing, debugging, and profiling Unreal Engine C++ project
 
 ## Context
 
-Read the project context（工程自带的 `<STUDIO>/STUDIO.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） for engine version, existing log categories, test infrastructure (automation modules, test maps), and project-specific conventions before providing guidance.
+Read the project context（工程自带的 `CLAUDE.md` / `AGENTS.md` 及其引用链；没有就现场从 `<UPROJECT>` 与 `Source/*/*.Build.cs` 解析，不阻塞） for engine version, existing log categories, test infrastructure (automation modules, test maps), and project-specific conventions before providing guidance.
 
 ## Before You Start
 

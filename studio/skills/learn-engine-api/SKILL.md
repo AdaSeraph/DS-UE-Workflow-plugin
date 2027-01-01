@@ -4,7 +4,7 @@ description: 'Learn, fix and reconcile engine APIs against the installed engine 
 user-invocable: true
 metadata:
   argument-hint: learn <engine-path> [plugin-or-class] (default) | fix [paste build warnings/errors] | doctor. Engine path is per-machine — asked, or read from a local gitignored hint.
-  allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion
+  allowed-tools: Read, Glob, Grep, Write, Edit, Bash, ask_user_question
   model: sonnet
   portability: pipeline
   source-format: claude-code-skill
@@ -88,7 +88,7 @@ The engine path differs per machine and must never be committed.
 ## 3. Select the target — one per run  *(learn mode)*
 
 If `[plugin-or-class]` was passed, use it. Otherwise list the enabled plugins, flag the
-post-cutoff/experimental/HIGH-risk ones per `VERSION.md`, and `AskUserQuestion` which to learn.
+post-cutoff/experimental/HIGH-risk ones per `VERSION.md`, and `ask_user_question` which to learn.
 **One plugin per run** — depth per plugin is the point; do several in sequence if asked.
 
 ---

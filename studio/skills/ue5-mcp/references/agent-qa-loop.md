@@ -64,7 +64,7 @@ use a channel with real Python (`execute_python` where enabled, VibeUE's
 |---|---|
 | "Unable to connect" | The server is not running in the project that is open now: plugin not enabled in *this* project, `bAutoStartServer` false (enabling the plugin alone does not start it), editor not fully restarted, or another editor already holds the port |
 | Only `AgentSkillToolset` in `list_toolsets` | `AllToolsets` not enabled in the `.uproject` (the building toolsets ship disabled) |
-| Port 8000 taken | Another app owns it: set `ServerPortNumber` (`setup-mcp.sh epic --port <n>`) and point `.mcp.json` at it |
+| Port 8000 taken | Another app owns it: set `ServerPortNumber` (`setup-mcp.sh epic --port <n>`) and emit the matching DSH row via `setup-mcp.sh dsh-config --port <n>` |
 | Right tool, wrong project | A stale editor answers: identify it (`epic-server-operations.md` § Identify the editor) and quit it |
 | Port dead after a crash | The crash reporter process can keep the port: end it, then relaunch |
 | macOS editor hangs at boot, no log | `bRemoteExecution=True` (Python remote execution's multicast listener) — turn it off for that machine |

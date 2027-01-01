@@ -1,6 +1,7 @@
 #include "AnimBuildHubPlayerController.h"
 
 #include "AnimBuildHubGameMode.h"
+#include "Engine/World.h"
 #include "InputCoreTypes.h"
 #include "Components/InputComponent.h"
 

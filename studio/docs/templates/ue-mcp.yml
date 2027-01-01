@@ -4,7 +4,7 @@
 #   npx -y --min-release-age=0 ue-mcp@1.4.11 init --yes --project=<abs .uproject> \
 #     --clients=claude-code --pin --no-feedback --no-hook --no-skills
 # `init` keeps the keys below and fills in what it owns. Why each studio value is
-# set, and the full setup: .claude/skills/ue5-mcp/references/ue-mcp-server.md.
+# set, and the full setup: <STUDIO>/skills/ue5-mcp/references/ue-mcp-server.md.
 # Key reference: https://ue-mcp.com/docs/config-file/ (ue-mcp 1.4.11, MIT).
 #
 # Layers (lowest first): ~/.ue-mcp/config.yml, this file, ue-mcp.{env}.yml,
@@ -45,5 +45,5 @@ tasks: {}
 flows: {}
 
 # ue-mcp npm plugins. `ue-mcp plugin install` copies a plugin's skills into
-# .claude/skills/ — move them under the owning studio skill instead (same rule as --no-skills).
+# <STUDIO>/skills/ — move them under the owning studio skill instead (same rule as --no-skills).
 plugins: []

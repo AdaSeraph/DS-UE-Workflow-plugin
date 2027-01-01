@@ -49,7 +49,7 @@ it spawns is `localization-lead` (an operations-tier agent), and only in the
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `<STUDIO>/studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `<STUDIO>/studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -250,7 +250,7 @@ Fixture defaults.
   is not separately tested; Case 6 covers the unresolved root.
 - `extract` while `freeze-status.md` shows Status: ACTIVE (new keys appended to
   `## Post-Freeze Changes` with a freeze-violation warning) is not tested.
-- `freeze` (pre-freeze checklist and `AskUserQuestion` [A]/[B]), `brief`,
+- `freeze` (pre-freeze checklist and `ask_user_question` [A]/[B]), `brief`,
   `vo-pipeline` and `rtl-check` are not exercised by a dedicated case; `qa` is
   covered only for its NOT ASSESSED branch (Case 7).
 - The `qa` gate note — a FAIL blocks release for that locale only — needs a live

@@ -1,13 +1,13 @@
 # Automation Modes — Shared Skill Pattern
 
 This document defines the standard `modes.automation` pattern for every skill
-that uses `AskUserQuestion` or writes files. Skills reference this document
+that uses `ask_user_question` or writes files. Skills reference this document
 instead of embedding the full mode-handling rules inline — eliminating drift
 when the pattern needs updating.
 
 **Scope**: 68 skills across authoring, review, team orchestration,
 implementation, and utility categories. Any skill that gates a decision
-through `AskUserQuestion` or writes files should follow this pattern.
+through `ask_user_question` or writes files should follow this pattern.
 
 **Companion spec**: `<STUDIO>/docs/effects-map.md`
 section `modes.automation` is the source of truth for behavior. This document
@@ -24,7 +24,7 @@ is the implementation pattern.
 ## How to Use This Document
 
 In any skill, add a single resolution step at startup and reference the
-mode-aware AskUserQuestion pattern below at each gated site.
+mode-aware ask_user_question pattern below at each gated site.
 
 **Startup prelude** (add near Phase 0 / Phase 1):
 
@@ -34,13 +34,13 @@ Resolve automation mode (once, store for the run):
 2. Else read `modes.automation` from `project.yaml` → use that value
 3. Else → default to `collaborative`
 
-Pattern reference: `$DSH_UE_STUDIO_ROOT/docs/automation-modes.md`.
+Pattern reference: `"$DSH_UE_STUDIO_ROOT/docs/automation-modes.md"`.
 ```
 
 This resolution is automatic via `get_effective_yaml_key modes.automation` —
 the helper deep-merges project.local.yaml on top of project.yaml.
 
-**At each AskUserQuestion site**, follow the pattern table in §Universal
+**At each ask_user_question site**, follow the pattern table in §Universal
 Rules below. The skill author labels each decision as **major** or **minor**
 (per the classification matrix in §Major vs Minor) so the pattern can apply
 the right rule.
@@ -52,8 +52,8 @@ the right rule.
 | Mode | Speed | Control | What changes |
 |------|-------|---------|--------------|
 | `collaborative` | Slowest | Full — every decision is the user's | Default. Q→O→D→Draft→Approval strictly followed. |
-| `guided` | Balanced | High — major decisions are the user's, minor ones proceed automatically | AI states recommendation and proceeds for minor decisions. AskUserQuestion reserved for major decisions. |
-| `autonomous` | Fastest | Low — AI decides, logs, and proceeds | No AskUserQuestion (except `automation_always_ask` categories). All decisions logged. |
+| `guided` | Balanced | High — major decisions are the user's, minor ones proceed automatically | AI states recommendation and proceeds for minor decisions. ask_user_question reserved for major decisions. |
+| `autonomous` | Fastest | Low — AI decides, logs, and proceeds | No ask_user_question (except `automation_always_ask` categories). All decisions logged. |
 
 **Default**: `collaborative`. New projects start here.
 
@@ -65,7 +65,7 @@ the right rule.
 
 ### Collaborative (current v1.0 behavior — no change)
 
-- `AskUserQuestion` called for every multi-option decision
+- `ask_user_question` called for every multi-option decision
 - 2–4 options presented with pros/cons for every design choice
 - Full draft shown and approved before every file write
 - "May I write this to [filepath]?" asked before every write
@@ -74,7 +74,7 @@ the right rule.
 
 ### Guided
 
-- `AskUserQuestion` called for **major decisions only** (see classification below)
+- `ask_user_question` called for **major decisions only** (see classification below)
 - Minor decisions: AI states recommendation inline and proceeds — e.g.
   > *"Going with a static utility pattern here — it fits the existing architecture. Continuing unless you want to change direction."*
 - Updates to existing files: draft shown briefly before writing — proceeds after a short summary, does not wait for explicit "yes"
@@ -84,7 +84,7 @@ the right rule.
 
 ### Autonomous
 
-- No `AskUserQuestion` calls **except** for categories listed in `modes.automation_always_ask`
+- No `ask_user_question` calls **except** for categories listed in `modes.automation_always_ask`
 - No draft review
 - No "May I write?" prompts — writes directly
 - Picks the recommended option for every decision without presenting alternatives
@@ -114,7 +114,7 @@ returns every question as skipped, a reply that picks nothing.
 Skills label each gated decision as **major** or **minor** before applying
 the mode rules.
 
-### Major — always use AskUserQuestion in guided mode
+### Major — always use ask_user_question in guided mode
 
 | Decision type | Example |
 |---------------|---------|
@@ -139,7 +139,7 @@ the mode rules.
 ## `automation_always_ask` Categories
 
 Even in `autonomous` mode, certain decision categories ALWAYS trigger
-`AskUserQuestion`. The configured list lives at
+`ask_user_question`. The configured list lives at
 `modes.automation_always_ask` in `project.yaml`.
 
 **Default** (when unset): `[scope_changes, file_deletions, schema_changes]`.
@@ -193,7 +193,7 @@ the v1.0 Q→O→D→Draft→Approval protocol exactly.
 
 ## Decision Log Format (Autonomous Mode)
 
-When `autonomous` mode skips an `AskUserQuestion`, the skill calls
+When `autonomous` mode skips an `ask_user_question`, the skill calls
 `log_decision` to write a structured entry. Format per entry:
 
 ```markdown
@@ -224,7 +224,7 @@ the recommended default (so the audit trail is complete).
 
 These rules keep autonomous logs consistent across runs:
 
-- **Log every decision that would have shown an `AskUserQuestion` widget** —
+- **Log every decision that would have shown an `ask_user_question` widget** —
   including option/framing choices, not only final approvals. The
   framing/options decisions (which approach, which formula, which edge
   cases) are usually the most informative entries; do not log only the
@@ -254,7 +254,7 @@ The most common categorization mistake is treating a data-file append as a
 
 ---
 
-## The Pattern Skills Apply at Each AskUserQuestion Site
+## The Pattern Skills Apply at Each ask_user_question Site
 
 ```
 At each decision point in this skill:
@@ -265,10 +265,10 @@ At each decision point in this skill:
    architecture_decisions, version_bumps, external_calls.
 3. Apply the mode rule:
 
-   collaborative:           AskUserQuestion always.
-   guided + major:          AskUserQuestion with capped options + recommendation.
+   collaborative:           ask_user_question always.
+   guided + major:          ask_user_question with capped options + recommendation.
    guided + minor:          State recommendation inline, proceed.
-   autonomous + always_ask: AskUserQuestion (regardless of mode).
+   autonomous + always_ask: ask_user_question (regardless of mode).
    autonomous + other:      Pick recommended, log via log_decision, proceed.
 4. If the question comes back skipped, dismissed or empty, it is not an
    answer: see §Every mode: a question with no answer.

@@ -25,7 +25,7 @@ the override is not offered. Name each such check and what would let it run.
 After the yes, write both stage files with one command (quote a two-word stage):
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/scripts/set-stage.sh "<new-stage>"
+bash "$DSH_UE_STUDIO_ROOT/scripts/set-stage.sh" "<new-stage>"
 ```
 
 It sets `project.stage` in `project.yaml`: it edits the `stage:` line, adds a
@@ -52,7 +52,7 @@ the user's yes. Any other non-zero exit: report the message and stop.
 After the stage advance is confirmed, apply the raise trigger in
 `<STUDIO>/docs/settings-guidance.md § 4`: if the new stage is **Production** (or
 later) while the resolved `modes.workflow` is `minimal` (the `rigor: minimal`
-posture, from the config block above), add one line:
+posture, from the preflight output above), add one line:
 
 > "You're entering [stage] on `rigor: minimal` — most projects this size run
 > `standard`. Revisit with `/settings modes.rigor=standard`?"

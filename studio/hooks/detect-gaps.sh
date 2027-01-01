@@ -1,34 +1,36 @@
 #!/bin/bash
 
-# --- work from the project root ----------------------------------------------
-# Every path below is repo-relative, so a hook invoked with a working directory
-# that is not the repo root would silently read and write the WRONG TREE --
-# returning a near-empty result instead of the session-recovery block, and
-# creating stray trees such as docs/production/session-logs/ on write.
-#
-# PRECEDENCE IS LOAD-BEARING. A cwd that IS a project root carries real
-# information and must win: a caller sitting inside another project means that
-# project, not this one. Resolving to the script's own location first would
-# override them. So, in order:
-#   1. cwd holds project.yaml   -> cwd   (a project root)
-#   2. cwd holds $DSH_UE_STUDIO_ROOT/       -> cwd   (a project root not yet configured),
-#      unless cwd is itself named $DSH_UE_STUDIO_ROOT: a stray $DSH_UE_STUDIO_ROOT/ would
-#      make $DSH_UE_STUDIO_ROOT/ a root, and the hooks would write $DSH_UE_STUDIO_ROOT/production/
-#   3. CLAUDE_PROJECT_DIR       -> that  (populated in the hook environment),
-#      unless it names a $DSH_UE_STUDIO_ROOT folder, for the same reason as rule 2
-#   4. this script's location   -> <root>/.claude/hooks/../.. by construction
-# Rule 4 always works and needs no environment at all; rules 1-2 stop it from
-# overriding a caller that legitimately means somewhere else.
-#
-# NOT an upward search: that resolves a nested project to its parent's config.
-if [ -f "project.yaml" ] || { [ -d "$DSH_UE_STUDIO_ROOT" ] && [ "${PWD##*/}" != "$DSH_UE_STUDIO_ROOT" ]; }; then
-  CCGS_ROOT="$PWD"
-elif [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}" ] && case "${CLAUDE_PROJECT_DIR%/}" in */.claude|*\\$DSH_UE_STUDIO_ROOT) false ;; *) true ;; esac; then
-  CCGS_ROOT="$CLAUDE_PROJECT_DIR"
+# --- work from the project root (DSH standalone CLI guardrail) ---------------
+# Studio assets live under "$DSH_UE_STUDIO_ROOT" (default: this script's parent
+# studio directory). Project files live in the caller's workspace -- never fall
+# back to the plugin directory as the project root.
+# Precedence:
+#   1. --project-root <dir>     (when passed and directory exists)
+#   2. ${DSH_PROJECT_DIR:-}     (when set and directory exists)
+#   3. $PWD                     (project.yaml / AGENTS.md / .git marker, or safe cwd fallback)
+# No upward search: nested projects keep their own root.
+DSH_STUDIO_ROOT="${DSH_UE_STUDIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_DSH_ARG_ROOT=""
+_DSH_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project-root)
+      if [ $# -ge 2 ]; then _DSH_ARG_ROOT="$2"; shift 2; else shift; fi ;;
+    --project-root=*)
+      _DSH_ARG_ROOT="${1#--project-root=}"; shift ;;
+    *) _DSH_ARGS+=("$1"); shift ;;
+  esac
+done
+if [ ${#_DSH_ARGS[@]} -gt 0 ]; then set -- "${_DSH_ARGS[@]}"; else set --; fi
+if [ -n "$_DSH_ARG_ROOT" ] && [ -d "$_DSH_ARG_ROOT" ]; then
+  PROJECT_ROOT="$(cd "$_DSH_ARG_ROOT" 2>/dev/null && pwd)"
+elif [ -n "${DSH_PROJECT_DIR:-}" ] && [ -d "$DSH_PROJECT_DIR" ]; then
+  PROJECT_ROOT="$(cd "$DSH_PROJECT_DIR" 2>/dev/null && pwd)"
 else
-  CCGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
+  PROJECT_ROOT="$PWD"
 fi
-[ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
+CCGS_ROOT="$PROJECT_ROOT"
+[ -n "$PROJECT_ROOT" ] && cd "$PROJECT_ROOT" 2>/dev/null || true
 
 # Hook: detect-gaps.sh
 # Event: SessionStart
@@ -45,15 +47,15 @@ echo "=== Checking for Documentation Gaps ==="
 FRESH_PROJECT=true
 
 # Check if engine is configured (project.yaml first, fall back to technical-preferences.md)
-if [ -f "project.yaml" ] && [ -f "$DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
-  source $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh
+if [ -f "project.yaml" ] && [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
+  source "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh"
   ENGINE_NAME=$(get_yaml_key project.yaml engine.name 2>/dev/null)
   if [ -n "$ENGINE_NAME" ]; then
     FRESH_PROJECT=false
   fi
 fi
-if [ "$FRESH_PROJECT" = true ] && [ -f "$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md" ]; then
-  ENGINE_LINE=$(grep -E "^[[:space:]]*-[[:space:]]+\*\*Engine\*\*:" $DSH_UE_STUDIO_ROOT/docs/technical-preferences.md 2>/dev/null)
+if [ "$FRESH_PROJECT" = true ] && [ -f "docs/technical-preferences.md" ]; then
+  ENGINE_LINE=$(grep -E "^[[:space:]]*-[[:space:]]+\*\*Engine\*\*:" docs/technical-preferences.md 2>/dev/null)
   if [ -n "$ENGINE_LINE" ] && ! echo "$ENGINE_LINE" | grep -q "TO BE CONFIGURED" 2>/dev/null; then
     FRESH_PROJECT=false
   fi
@@ -78,7 +80,7 @@ fi
 # Check if source code exists.
 #
 # Unreal builds from `Source/` (and project plugins under `Plugins/*/Source/`),
-# per $DSH_UE_STUDIO_ROOT/docs/directory-structure.md. The template ships `Source/CLAUDE.md`,
+# per "$DSH_STUDIO_ROOT/docs/directory-structure.md." The template ships `Source/AGENTS.md`,
 # so the test is for C++ files, never for the directory.
 #
 # Tested directly rather than through resolve_code_root: this check runs before
@@ -103,10 +105,10 @@ if [ ! -f "project.yaml" ]; then
   LEGACY_FILES=""
   [ -f "production/stage.txt" ] && LEGACY_FILES="production/stage.txt"
   [ -f "production/review-mode.txt" ] && LEGACY_FILES="${LEGACY_FILES:+$LEGACY_FILES, }production/review-mode.txt"
-  if [ -f "$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md" ]; then
-    TP_ENGINE=$(grep -E "^[[:space:]]*-[[:space:]]+\*\*Engine\*\*:" $DSH_UE_STUDIO_ROOT/docs/technical-preferences.md 2>/dev/null)
+  if [ -f "docs/technical-preferences.md" ]; then
+    TP_ENGINE=$(grep -E "^[[:space:]]*-[[:space:]]+\*\*Engine\*\*:" docs/technical-preferences.md 2>/dev/null)
     if [ -n "$TP_ENGINE" ] && ! echo "$TP_ENGINE" | grep -q "TO BE CONFIGURED" 2>/dev/null; then
-      LEGACY_FILES="${LEGACY_FILES:+$LEGACY_FILES, }$DSH_UE_STUDIO_ROOT/docs/technical-preferences.md"
+      LEGACY_FILES="${LEGACY_FILES:+$LEGACY_FILES, }docs/technical-preferences.md"
     fi
   fi
   if [ -n "$LEGACY_FILES" ]; then
@@ -114,116 +116,16 @@ if [ ! -f "project.yaml" ]; then
     echo ""
     echo "⬆️  v1.0 PROJECT: legacy config ($LEGACY_FILES) but no project.yaml."
     echo "   Run: /adopt — it detects this and drives the migration (non-destructive)."
-    echo "   Preview first: bash $DSH_UE_STUDIO_ROOT/scripts/migrate-v1-config.sh --dry-run"
+    echo "   Preview first: bash $DSH_STUDIO_ROOT/scripts/migrate-v1-config.sh --dry-run"
   fi
 fi
 
-# --- Check 0c: project skill shadowed by a claude.ai-synced copy ---
-# A skill enabled on the user's claude.ai account is synced into
-# ~/.claude/skills/synced/<account>/<name>/ and listed to Claude as
-# `anthropic-skills:<name>` NEXT TO the project skill of the same name, so the
-# model sees both and can trigger either -- the account copy carries none of
-# this studio's routing. The fix is a `skillOverrides` key in settings, and it
-# must be the QUALIFIED name: the bare `<name>` key hides the PROJECT copy and
-# leaves the account one (verified on DeepSeek Harness 2.1.281; a wildcard key
-# matches nothing). See $DSH_UE_STUDIO_ROOT/docs/ue-skill-map.md § Account-synced copies.
-#
-# Derived, not listed: every project skill is compared against what is
-# actually synced on this machine, so a newly imported skill is covered without
-# editing this hook. No synced directory means no synced skills to shadow --
-# a true negative, not a check that could not run. Runs before the
-# fresh-project exit because a new project is exactly where this bites.
-SYNCED_ROOT="${HOME:-}/.claude/skills/synced"
-if [ -n "${HOME:-}" ] && [ -d "$SYNCED_ROOT" ] && [ -d "$DSH_UE_STUDIO_ROOT/skills" ]; then
-  SHADOWED=""
-  for _skill_dir in $DSH_UE_STUDIO_ROOT/skills/*/; do
-    _name=$(basename "$_skill_dir")
-    ls "$SYNCED_ROOT"/*/"$_name"/SKILL.md >/dev/null 2>&1 || continue
-    # "off" and "user-invocable-only" both remove the copy from Claude's list.
-    if ! grep -qE "\"anthropic-skills:${_name}\"[[:space:]]*:[[:space:]]*\"(off|user-invocable-only)\"" \
-         $DSH_UE_STUDIO_ROOT/settings.json $DSH_UE_STUDIO_ROOT/settings.local.json "$DSH_UE_STUDIO_ROOT/settings.json" 2>/dev/null; then
-      SHADOWED="${SHADOWED:+$SHADOWED }$_name"
-    fi
-  done
-  if [ -n "$SHADOWED" ]; then
-    echo ""
-    echo "⚠️  DUPLICATE SKILLS: also synced from claude.ai and not hidden — Claude sees two copies:"
-    echo "   $SHADOWED"
-    echo "   Add under skillOverrides in $DSH_UE_STUDIO_ROOT/settings.json, one per name:"
-    echo "     \"anthropic-skills:<name>\": \"off\"   (qualified — the bare name hides the project copy)"
-  fi
-fi
-
-# --- Check 0d: Epic's DeepSeek Harness plugin installed next to the studio copy ---
-# The studio carries EpicGames/unreal-engine-skills-for-claude-code-plugin --
-# its unreal-mcp, create-toolset and unreal-skill skills and its SessionStart
-# note -- merged into /ue5-mcp, /ue-toolset-authoring, /ue-mcp-skill-sync and
-# Check 0e below ($DSH_UE_STUDIO_ROOT/engine-reference/unreal/epic-ue-skills-plugin.md). With
-# the plugin also enabled, Claude sees both sets and either can trigger; the
-# plugin's carry none of the studio's reconciliations or routing.
-#
-# skillOverrides CANNOT hide a plugin skill. Verified on DeepSeek Harness 2.1.304 by
-# reading the init skills list: "<plugin>:<skill>": "off" and the bare name both
-# left the plugin's skills listed, while the same keys hid a project skill and
-# an anthropic-skills: copy. What works is `enabledPlugins` "<plugin>@<source>":
-# false at project scope -- verified the same way for an account-synced
-# (`@synced`) and an inline (`@inline`) plugin. $DSH_UE_STUDIO_ROOT/settings.json ships that
-# key for the official marketplace id.
-#
-# Derived from the manifests installed on this machine, not from a guessed
-# layout: any $DSH_UE_STUDIO_ROOT-plugin/plugin.json under ~/.claude/plugins naming the
-# plugin. marketplaces/ is pruned -- it holds catalog clones that list plugins
-# which are not installed. The source half of the id comes from the path
-# (cache/<marketplace>/..., synced/...); a path that fits neither is reported
-# with its location instead of being silently skipped.
-EPIC_PLUGIN="unreal-engine-skills-for-claude-code"
-PLUGINS_ROOT="${HOME:-}/.claude/plugins"
-if [ -n "${HOME:-}" ] && [ -d "$PLUGINS_ROOT" ]; then
-  EPIC_UNCOVERED=""
-  while IFS= read -r _manifest; do
-    grep -qE "\"name\"[[:space:]]*:[[:space:]]*\"${EPIC_PLUGIN}\"" "$_manifest" 2>/dev/null || continue
-    _rel="${_manifest#"$PLUGINS_ROOT"/}"
-    case "$_rel" in
-      cache/*)  _src="${_rel#cache/}"; _src="${_src%%/*}" ;;
-      synced/*) _src="synced" ;;
-      *)        _src="" ;;
-    esac
-    if [ -z "$_src" ]; then
-      _id="(source unknown: ${_manifest%/.claude-plugin/plugin.json})"
-    else
-      _id="${EPIC_PLUGIN}@${_src}"
-      grep -qE "\"${_id}\"[[:space:]]*:[[:space:]]*false" \
-        $DSH_UE_STUDIO_ROOT/settings.json $DSH_UE_STUDIO_ROOT/settings.local.json 2>/dev/null && continue
-    fi
-    case " $EPIC_UNCOVERED " in *" $_id "*) continue ;; esac
-    EPIC_UNCOVERED="${EPIC_UNCOVERED:+$EPIC_UNCOVERED }$_id"
-  done < <(find "$PLUGINS_ROOT" -maxdepth 7 -path "$PLUGINS_ROOT/marketplaces" -prune \
-             -o -type f -path '*/.claude-plugin/plugin.json' -print 2>/dev/null)
-  if [ -n "$EPIC_UNCOVERED" ]; then
-    echo ""
-    echo "⚠️  DUPLICATE MCP SKILLS: Epic's DeepSeek Harness plugin is installed and not disabled here:"
-    echo "   $EPIC_UNCOVERED"
-    echo "   Its unreal-mcp / create-toolset / unreal-skill are already merged into /ue5-mcp,"
-    echo "   /ue-toolset-authoring and /ue-mcp-skill-sync. skillOverrides cannot hide plugin"
-    echo "   skills — disable the plugin for this project in $DSH_UE_STUDIO_ROOT/settings.local.json:"
-    echo "     \"enabledPlugins\": { \"<id above>\": false }"
-  fi
-fi
-
-# --- Check 0e: Unreal MCP readiness (merged from Epic's unreal-context.sh) ---
-# Epic's plugin injects a SessionStart note naming the .uproject and whether a
-# .mcp.json exists. The studio already says it is Unreal-only, so this keeps the
-# useful half: whether DeepSeek Harness can reach the editor through Epic's server,
-# and the one-line fix when a step is missing. An OBSERVATION, never an action.
-#
-# Project root only, NOT an upward search (see the precedence note at the top).
-# Silent when the project uses neither the server nor a .mcp.json: that is a
-# project that does not drive the editor through MCP, a true negative.
-# Text checks, not a JSON parser (no jq here): the file is flattened to one line
-# and each plugin is read from the innermost {...} holding its "Name", so a
-# neighbouring entry's "Enabled" can never answer for it. Plugin entries hold
-# arrays, not nested objects, so the innermost braces are the entry.
+# --- Check 0e: Unreal MCP readiness (DSH installer state + .uproject) --------
+# Reports whether the project's .uproject enables ModelContextProtocol and
+# toolsets, and whether DSH's installer state tracks an Unreal MCP entry.
+# Never reads or writes a legacy MCP client config file.
 UPROJECT_FILE=$(ls ./*.uproject 2>/dev/null | head -1)
+DSH_MCP_STATE="${DSH_HOME:-$HOME/.dsh}/ue-studio-mcp-installer-state.json"
 if [ -n "$UPROJECT_FILE" ]; then
   _plugin_on() {
     tr -d '\r\n' < "$UPROJECT_FILE" 2>/dev/null \
@@ -237,16 +139,16 @@ if [ -n "$UPROJECT_FILE" ]; then
     _plugin_on "$_ts" && { MCP_TOOLS_ON=true; break; }
   done
   MCP_ENTRY=""
-  if [ -f .mcp.json ]; then
-    if grep -q '"unreal-mcp-proxy"' .mcp.json 2>/dev/null; then MCP_ENTRY="unreal-mcp-proxy"
-    elif grep -q '"unreal-mcp"' .mcp.json 2>/dev/null; then MCP_ENTRY="unreal-mcp"
+  if [ -f "$DSH_MCP_STATE" ]; then
+    if grep -q '"unreal-mcp-proxy"' "$DSH_MCP_STATE" 2>/dev/null; then MCP_ENTRY="unreal-mcp-proxy"
+    elif grep -q '"unreal-mcp"' "$DSH_MCP_STATE" 2>/dev/null; then MCP_ENTRY="unreal-mcp"
     fi
   fi
   if [ "$MCP_SERVER_ON" = true ] || [ -n "$MCP_ENTRY" ]; then
     echo ""
     if [ "$MCP_SERVER_ON" = true ] && [ -n "$MCP_ENTRY" ] && [ "$MCP_TOOLS_ON" = true ]; then
-      echo "🔌 Unreal MCP: $(basename "$UPROJECT_FILE") enables ModelContextProtocol; .mcp.json → $MCP_ENTRY."
-      echo "   Drive the editor per /ue5-mcp §0 (list_toolsets → describe_toolset → call_tool)."
+      echo "🔌 Unreal MCP: $(basename "$UPROJECT_FILE") enables ModelContextProtocol; DSH installer state → $MCP_ENTRY."
+      echo "   Enable the matching server row in DSH Plugins (ue-studio-mcp-unreal) and drive via /ue5-mcp §0."
     else
       echo "🔌 Unreal MCP is half-configured for $(basename "$UPROJECT_FILE"):"
       [ "$MCP_SERVER_ON" = true ] || \
@@ -254,29 +156,18 @@ if [ -n "$UPROJECT_FILE" ]; then
       [ "$MCP_SERVER_ON" = true ] && [ "$MCP_TOOLS_ON" != true ] && \
         echo "   - no AllToolsets / toolset plugin enabled — the server starts with (almost) no tools"
       [ -n "$MCP_ENTRY" ] || \
-        echo "   - no unreal-mcp entry in .mcp.json — in the editor console run: ModelContextProtocol.GenerateClientConfig ClaudeCode"
-      echo "   Fix: bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh epic   (steps: /ue5-mcp references/epic-server-setup.md)"
+        echo "   - no unreal-mcp entry recorded in $DSH_MCP_STATE — enable ue-studio-mcp-unreal in DSH or run setup-mcp.sh"
+      echo "   Check: bash \$DSH_STUDIO_ROOT/tools/mcp/setup-mcp.sh\ status --project \"$UPROJECT_FILE\""
+      echo "   Config: bash \$DSH_STUDIO_ROOT/tools/mcp/setup-mcp.sh\ dsh-config --format yaml --project \"$UPROJECT_FILE\""
     fi
   fi
 fi
 
-# --- Check 0f: ue-mcp (db-lyon) readiness and the studio's install flags ---
-# ue-mcp is the optional second MCP server (/ue5-mcp §0b). Its `init`, run
-# without the studio flags, writes a feedback hook into $DSH_UE_STUDIO_ROOT/settings*.json
-# and copies six skills into $DSH_UE_STUDIO_ROOT/skills/, both of which bypass the studio's
-# routing; its feedback tool files issues upstream (coordination rule 7). This
-# reports what it finds and never edits anything. Silent when no ue-mcp entry,
-# skill copy or hook exists: a project that does not use ue-mcp.
+# --- Check 0f: ue-mcp (db-lyon) readiness (DSH installer state) --------------
+# Inspects DSH's installer state file and project ue-mcp.yml (never legacy
+# host settings or skill directories).
 UEMCP_ENTRY=false
-[ -f .mcp.json ] && grep -q '"ue-mcp"' .mcp.json 2>/dev/null && UEMCP_ENTRY=true
-UEMCP_STRAY=""
-for _s in ue-mcp-workflow ue-mcp-blueprint ue-mcp-niagara ue-mcp-animation ue-mcp-native-cpp ue-mcp-epic-routing; do
-  [ -d "$DSH_UE_STUDIO_ROOT/skills/$_s" ] && UEMCP_STRAY="$UEMCP_STRAY $_s"
-done
-UEMCP_HOOK=""
-for _f in $DSH_UE_STUDIO_ROOT/settings.json $DSH_UE_STUDIO_ROOT/settings.local.json; do
-  grep -q 'ue-mcp hook' "$_f" 2>/dev/null && UEMCP_HOOK="$UEMCP_HOOK $_f"
-done
+[ -f "$DSH_MCP_STATE" ] && grep -q '"ue-mcp"' "$DSH_MCP_STATE" 2>/dev/null && UEMCP_ENTRY=true
 # `disable:` may be inline ([a, feedback]) or a block list (- feedback).
 _uemcp_feedback_off() {
   awk '
@@ -286,29 +177,21 @@ _uemcp_feedback_off() {
     END { exit found ? 0 : 1 }
   ' ue-mcp.yml 2>/dev/null
 }
-if [ "$UEMCP_ENTRY" = true ] || [ -n "$UEMCP_STRAY" ] || [ -n "$UEMCP_HOOK" ]; then
+if [ "$UEMCP_ENTRY" = true ]; then
   echo ""
-  if [ "$UEMCP_ENTRY" = true ]; then
-    UEMCP_PIN=$(grep -oE '"ue-mcp@[^"]+"' .mcp.json 2>/dev/null | head -1 | tr -d '"')
-    echo "🔌 ue-mcp: .mcp.json → ${UEMCP_PIN:-ue-mcp (no version found in its args)}. Drive it per /ue5-mcp §0b."
-    case "$UEMCP_PIN" in
-      ""|*@latest) echo "   - not pinned to a version: re-run bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh ue-mcp (init --pin) so the server and bridge move together" ;;
-    esac
-    [ -d Plugins/UE_MCP_Bridge ] || \
-      echo "   - Plugins/UE_MCP_Bridge is missing — the bridge never loads (run init, then restart the editor)"
-    if [ ! -f ue-mcp.yml ]; then
-      echo "   - no ue-mcp.yml — copy $DSH_UE_STUDIO_ROOT/docs/templates/ue-mcp.yml to the project root"
-    elif ! _uemcp_feedback_off; then
-      echo "   - ue-mcp.yml does not disable 'feedback' — feedback(submit) files upstream issues (coordination rule 7)"
-    fi
-  else
-    echo "🔌 ue-mcp leftovers without a ue-mcp entry in .mcp.json:"
+  UEMCP_PIN=$(grep -oE '"ue-mcp@[^"]+"' "$DSH_MCP_STATE" 2>/dev/null | head -1 | tr -d '"')
+  echo "🔌 ue-mcp: DSH installer state → ${UEMCP_PIN:-ue-mcp (no version found in its args)}. Drive it per /ue5-mcp §0b."
+  case "$UEMCP_PIN" in
+    ""|*@latest) echo "   - not pinned to a version: re-run bash \$DSH_STUDIO_ROOT/tools/mcp/setup-mcp.sh\ ue-mcp (init --pin)" ;;
+  esac
+  [ -d Plugins/UE_MCP_Bridge ] || \
+    echo "   - Plugins/UE_MCP_Bridge is missing — the bridge never loads (run init, then restart the editor)"
+  if [ ! -f ue-mcp.yml ]; then
+    echo "   - no ue-mcp.yml — copy \$DSH_STUDIO_ROOT/docs/templates/ue-mcp.yml\ to the project root"
+  elif ! _uemcp_feedback_off; then
+    echo "   - ue-mcp.yml does not disable 'feedback' — feedback(submit) files upstream issues (coordination rule 7)"
   fi
-  [ -n "$UEMCP_STRAY" ] && \
-    echo "   - init copied ue-mcp's skills into $DSH_UE_STUDIO_ROOT/skills/:$UEMCP_STRAY — they are merged into /ue5-mcp, /ue-niagara-effects and /ue-animation-system; remove the copies (init --no-skills)"
-  [ -n "$UEMCP_HOOK" ] && \
-    echo "   - ue-mcp feedback hook in$UEMCP_HOOK — run: npx ue-mcp uninstall-hooks"
-  echo "   Check: bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh status — set up again: bash $DSH_UE_STUDIO_ROOT/tools/mcp/setup-mcp.sh ue-mcp (flags: /ue5-mcp references/ue-mcp-server.md)"
+  echo "   Config: bash \$DSH_STUDIO_ROOT/tools/mcp/setup-mcp.sh\ dsh-config --format yaml --channels ue-mcp"
 fi
 
 if [ "$FRESH_PROJECT" = true ]; then
@@ -339,8 +222,8 @@ fi
 # Resolved AFTER the fresh-project early-exit above, so a brand-new project
 # never pays for the lookup.
 WORKFLOW="standard"
-if [ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ]; then
-    . $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh 2>/dev/null
+if [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
+    . "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" 2>/dev/null
     W=$(resolve_setting modes.workflow 2>/dev/null | cut -f1)
     [ -n "$W" ] && WORKFLOW="$W"
 fi
@@ -372,7 +255,7 @@ fi
 
 # A doc check that cannot locate the code root has not established that there
 # are no gaps -- it has established nothing (obligation 1 and 3 of
-# $DSH_UE_STUDIO_ROOT/rules/skill-authoring.md). Announce it, once, and only when the checks
+# "$DSH_STUDIO_ROOT/rules/skill-authoring.md"). Announce it, once, and only when the checks
 # would otherwise have had somewhere to look.
 if [ "$DOC_CHECKS" = true ] && [ -z "$CODE_ROOT" ]; then
   if [ -d Source ] || ls ./*.uproject >/dev/null 2>&1; then
@@ -505,21 +388,21 @@ fi
 #
 # Only a /gate-check PASS (or a CONCERNS whose risks you accepted) advances
 # the stage. A project that writes stories and game code without running one
-# keeps reporting `Concept` to the status line, to /help, and to every gate
+# keeps reporting `Concept` to the project status, to /help, and to every gate
 # checklist that branches on stage.
 #
-# This is an OBSERVATION, never a write. $DSH_UE_STUDIO_ROOT/STUDIO.md is explicit that the stage
+# This is an OBSERVATION, never a write. AGENTS.md is explicit that the stage
 # advances on a /gate-check PASS (or a CONCERNS whose risks you accepted) with
 # the user confirming, so a hook that advanced it silently would be the worse
 # bug. Say what is inconsistent and name
 # the skill that resolves it.
 #
 # Not at `minimal`: nothing on that path runs /gate-check, so a stage that never
-# moves is the design, not a gap. The status line shows story progress there
+# moves is the design, not a gap. The project status shows story progress there
 # instead, and /help routes by the brief -- telling the user to run /gate-check
 # contradicted both.
 STAGE=""
-if [ "$WORKFLOW" != "minimal" ] && [ -f $DSH_UE_STUDIO_ROOT/hooks/yaml-helper.sh ]; then
+if [ "$WORKFLOW" != "minimal" ] && [ -f "$DSH_STUDIO_ROOT/hooks/yaml-helper.sh" ]; then
     # get_yaml_key takes the file first; called with the key alone it returned
     # nothing, and only the legacy stage.txt was ever read.
     STAGE=$(get_yaml_key project.yaml project.stage 2>/dev/null)
@@ -534,7 +417,7 @@ if [ -n "$STAGE" ]; then
         if [ "$STORY_COUNT" -gt 0 ] && [ "$SRC_FILES" -gt 0 ]; then
             echo "⚠️  GAP: project.stage says '$STAGE', but $STORY_COUNT stories and $SRC_FILES source files exist"
             echo "    The stage only advances on a /gate-check PASS (or a CONCERNS whose risks you accepted),"
-            echo "    and none has moved it yet -- so the status line can sit at '$STAGE' indefinitely."
+            echo "    and none has moved it yet -- so the project status can sit at '$STAGE' indefinitely."
             echo "    Suggested action: /gate-check  (it asks before advancing; this hook never writes the stage)"
         fi
         ;;
@@ -542,13 +425,13 @@ if [ -n "$STAGE" ]; then
 fi
 
 # --- Summary ---
-if [ -d "$DSH_UE_STUDIO_ROOT/tools/unreal-plugins/AnimLoco" ]; then
-  [ -f "$DSH_UE_STUDIO_ROOT/skills/anim-architect/SKILL.md" ] || echo "⚠️  GAP: AnimLoco plugin exists but $DSH_UE_STUDIO_ROOT/skills/anim-architect/SKILL.md is missing"
-  [ -f "$DSH_UE_STUDIO_ROOT/agents/anim-blueprint-architect.md" ] || echo "⚠️  GAP: AnimLoco plugin exists but anim-blueprint-architect agent is missing"
-  [ -f "$DSH_UE_STUDIO_ROOT/hooks/validate-animloco-mcp.sh" ] || echo "⚠️  GAP: AnimLoco plugin exists but its MCP safety hook is missing"
+if [ -d "tools/unreal-plugins/AnimLoco" ]; then
+  [ -f "$DSH_STUDIO_ROOT/skills/anim-architect/SKILL.md" ] || echo "⚠️  GAP: AnimLoco plugin exists but skills/anim-architect/SKILL.md is missing"
+  [ -f "$DSH_STUDIO_ROOT/agents/anim-blueprint-architect.md" ] || echo "⚠️  GAP: AnimLoco plugin exists but anim-blueprint-architect agent is missing"
+  [ -f "$DSH_STUDIO_ROOT/hooks/validate-animloco-mcp.sh" ] || echo "⚠️  GAP: AnimLoco plugin exists but its MCP safety hook is missing"
 fi
 
-if [ -f "$DSH_UE_STUDIO_ROOT/skills/anim-architect/SKILL.md" ] && ! grep -q '## Agent handoff' "$DSH_UE_STUDIO_ROOT/skills/anim-architect/SKILL.md"; then
+if [ -f "$DSH_STUDIO_ROOT/skills/anim-architect/SKILL.md" ] && ! grep -q '## Agent handoff' "$DSH_STUDIO_ROOT/skills/anim-architect/SKILL.md"; then
   echo "⚠️  GAP: anim-architect skill has no Agent handoff section"
 fi
 

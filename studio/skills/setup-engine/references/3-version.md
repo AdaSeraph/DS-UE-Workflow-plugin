@@ -42,7 +42,7 @@ version is still the reference agents read when porting across versions. Find it
 now, while the engine is in hand:
 
 ```bash
-bash $DSH_UE_STUDIO_ROOT/skills/lyra-bootstrap/lyra-source.sh --pin <Major.Minor>
+bash "$DSH_UE_STUDIO_ROOT/skills/lyra-bootstrap/lyra-source.sh" --pin <Major.Minor>
 ```
 
 - **A source checkout** carries `Samples/Games/Lyra` (code and plugin source, no

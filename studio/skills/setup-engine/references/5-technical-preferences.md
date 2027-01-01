@@ -54,7 +54,7 @@ project ever needs them, that is a scoping decision, not an engine-setup default
 Present the derived values and ask the user to confirm or adjust before writing.
 
 ### Remaining Sections
-- **Performance Budgets**: Use `AskUserQuestion`:
+- **Performance Budgets**: Use `ask_user_question`:
   - Prompt: "Should I set default performance budgets now, or leave them for later?"
   - Options: `[A] Set defaults now (60fps, 16.6ms frame budget, engine-appropriate draw call limit)` / `[B] Leave as [TO BE CONFIGURED] — I'll set these when I know my target hardware`
   - If [A]: populate with the suggested defaults. If [B]: leave as placeholder.
@@ -79,11 +79,11 @@ Knowledge-skill routing (which `/ue-*` skill each specialist consults) lives in
 ## Engine Specialists
 - **Primary**: unreal-specialist
 - **Language/Code Specialist**: unreal-specialist (C++) — or ue-blueprint-specialist when Blueprint-primary
-- **Shader Specialist**: technical-artist (owns the render pipeline — materials, SceneViewExtension passes, RDG compute, engine shading; see `$DSH_UE_STUDIO_ROOT/docs/code-pipeline.md` § Roles)
+- **Shader Specialist**: technical-artist (owns the render pipeline — materials, SceneViewExtension passes, RDG compute, engine shading; see `<STUDIO>/docs/code-pipeline.md` § Roles)
 - **UI Specialist**: ue-umg-specialist (UMG widgets, CommonUI, input routing, widget styling)
 - **Additional Specialists**: ue-gas-specialist (Gameplay Ability System, attributes, gameplay effects), ue-blueprint-specialist (Blueprint architecture, BP/C++ boundary), ue-replication-specialist (property replication, RPCs, client prediction, online sessions), ue-animation-specialist (AnimInstance, montages, Motion Matching / GASP, IK)
-- **Knowledge Skills**: see `$DSH_UE_STUDIO_ROOT/docs/ue-skill-map.md` — each `/ue-*` skill has one owning agent
-- **Routing Notes**: Invoke primary for C++ architecture and broad engine decisions. Invoke Blueprint specialist for Blueprint graph architecture and BP/C++ boundary design. Invoke GAS specialist for all ability and attribute code. Invoke replication specialist for any multiplayer or networked systems. Invoke UMG specialist for all UI implementation. Invoke animation specialist for AnimBP, montage and Motion Matching work. Invoke rendering specialist for materials, render passes and shaders. Specialists **verify and consult**; primary programmer agents **implement**, and `technical-artist` implements the render pipeline (`$DSH_UE_STUDIO_ROOT/docs/code-pipeline.md`).
+- **Knowledge Skills**: see `<STUDIO>/docs/ue-skill-map.md` — each `/ue-*` skill has one owning agent
+- **Routing Notes**: Invoke primary for C++ architecture and broad engine decisions. Invoke Blueprint specialist for Blueprint graph architecture and BP/C++ boundary design. Invoke GAS specialist for all ability and attribute code. Invoke replication specialist for any multiplayer or networked systems. Invoke UMG specialist for all UI implementation. Invoke animation specialist for AnimBP, montage and Motion Matching work. Invoke rendering specialist for materials, render passes and shaders. Specialists **verify and consult**; primary programmer agents **implement**, and `technical-artist` implements the render pipeline (`<STUDIO>/docs/code-pipeline.md`).
 
 ### File Extension Routing
 
